@@ -58,11 +58,11 @@ RebConnect documentation.
 
 ## Reference
 
-- [بدون رابط، API و رابط وب](https://rebeccapanel.github.io/RebConnect/fa/reference/headless/): اجرای RebConnect بدون پنجره روی سرور یا روتر و کنترل آن با API، thronectl، رابط وب، Docker یا سرویس.
+- [بدون رابط، API و رابط وب](https://rebeccapanel.github.io/RebConnect/fa/reference/headless/): اجرای RebConnect بدون پنجره روی سرور یا روتر و کنترل آن با API، rebctl، رابط وب، Docker یا سرویس.
 - [پروتکل‌ها](https://rebeccapanel.github.io/RebConnect/fa/reference/protocols/): هر 32 نوع پروفایل RebConnect، فیلدهایی که هر ویرایشگر نشان می‌دهد و بخش‌های مشترک انتقال، TLS و مالتی‌پلکس.
 - [برای ارائه‌دهنده‌ها و پنل‌ها](https://rebeccapanel.github.io/RebConnect/fa/reference/providers/): RebConnect از اشتراک چه می‌خواند، لینک‌های عمیقی که می‌توانید به کاربران بدهید، تحویل مسیریابی و رفتار HWID.
 - [داده، پورت‌ها و حریم خصوصی](https://rebeccapanel.github.io/RebConnect/fa/reference/trust/): RebConnect چه نگه می‌دارد، کدام پورت‌ها را باز می‌کند، کی امتیاز می‌پرسد و چه از دستگاه شما بیرون می‌رود.
-- [Headless, API and web UI](https://rebeccapanel.github.io/RebConnect/reference/headless/): Run RebConnect without a window on a server or router, and control it through the API, thronectl, web UI, Docker or a service.
+- [Headless, API and web UI](https://rebeccapanel.github.io/RebConnect/reference/headless/): Run RebConnect without a window on a server or router, and control it through the API, rebctl, web UI, Docker or a service.
 - [Protocols](https://rebeccapanel.github.io/RebConnect/reference/protocols/): All 32 profile types in RebConnect, the fields each editor shows, and shared transport, TLS and multiplex sections.
 - [For providers and panels](https://rebeccapanel.github.io/RebConnect/reference/providers/): What RebConnect reads from a subscription, deep links you can offer users, routing delivery, and HWID behaviour.
 - [Data, ports and privacy](https://rebeccapanel.github.io/RebConnect/reference/trust/): What RebConnect stores, which ports it opens, when it asks for privileges, and what leaves your device.

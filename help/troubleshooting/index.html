@@ -413,7 +413,7 @@
 <h2 id="warp-blocked">WARP is slow or blocked</h2>
 <p>Generate the identity if you have not, then try another endpoint: right-click a WARP profile → <code>Find WARP endpoint</code>, filter by node, use a low-latency result. If WireGuard is filtered, switch the WARP mode to AmneziaWG or MASQUE; if UDP is blocked, MASQUE with HTTP/2. Sites that reject Cloudflare addresses need a Bypass WARP rule.</p>
 <h2 id="happ-refused">Encrypted Happ link refused</h2>
-<p><code>happ://crypt…</code> links are encrypted for Happ only. Ask the provider for a standard subscription link or a <code>throne://addsub/…</code> link; any panel can serve those.</p>
+<p><code>happ://crypt…</code> links are encrypted for Happ only. Ask the provider for a standard subscription link or a <code>rebconnect://addsub/…</code> link; any panel can serve those.</p>
 <h2 id="hotkeys">Global hotkeys do nothing</h2>
 <p>They start unbound; set them in Integration Settings → <code>Global Hotkeys</code>. On Linux they need X11 or KDE/Wayland; other Wayland sessions may not support them, and the tab says so. A chord without Ctrl, Alt or Meta is rejected unless it is an F-key.</p>
 <h2 id="expired-group">Group name is red</h2>
@@ -443,7 +443,7 @@
 <h2 id="restore-refused">Backup restore asks for a restart, or refuses the file</h2>
 <p><strong>Symptom:</strong> restore finishes but nothing changes until restart, or the file is rejected. <strong>Cause:</strong> restored settings apply on restart by design; rejection means the file is not a <code>.thrbackup</code> or is damaged. <strong>Check:</strong> the file extension and that it came from RebConnect backup, not a subscription export. <strong>Fix:</strong> restart when asked; for refusal, re-export the backup from the source machine. <strong>Verify:</strong> groups, routing and settings match the source after restart.</p>
 <h2 id="api-unreachable">Web UI or API cannot be reached</h2>
-<p><strong>Symptom:</strong> <code>thronectl web</code> or a script cannot connect. <strong>Cause:</strong> headless is not running, the API is off or on another port, or the key file path is wrong. <strong>Check:</strong> <code>Throne --health</code>, then <code>--print-connection</code> for the real <code>THRONE_ADDR</code> and <code>THRONE_KEY_FILE</code>. <strong>Fix:</strong> start headless first, align the environment, and remember the API is loopback-only until you open it. <strong>Verify:</strong> the UI loads on <code>127.0.0.1:9096</code> and health returns JSON.</p>
+<p><strong>Symptom:</strong> <code>rebctl web</code> or a script cannot connect. <strong>Cause:</strong> headless is not running, the API is off or on another port, or the key file path is wrong. <strong>Check:</strong> <code>RebConnect --health</code>, then <code>--print-connection</code> for the real <code>REBCONNECT_ADDR</code> and <code>REBCONNECT_KEY_FILE</code>. <strong>Fix:</strong> start headless first, align the environment, and remember the API is loopback-only until you open it. <strong>Verify:</strong> the UI loads on <code>127.0.0.1:9096</code> and health returns JSON.</p>
 
       </div>
       

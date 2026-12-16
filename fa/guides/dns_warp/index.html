@@ -383,7 +383,16 @@
         <p>این‌ها را از <code>Routing</code> ← <code>DNS, WARP and IP lists</code> باز کنید. پنجره Routing Settings نام دارد و سه تب دارد: <code>Routing</code>، <code>DNS</code> و <code>Exit</code>.</p>
 <h2 id="dns">DNS</h2>
 <p>DNS دفتر تلفنی است که نام سایت را به آدرس تبدیل می‌کند. هر که جواب دهد می‌بیند چه نام‌هایی را جستجو می‌کنید و جواب اشتباه شما را جای اشتباه می‌فرستد؛ پس <em>کجا</em> حل شدن نام‌ها تقریباً به اندازهٔ خروجی ترافیک مهم است.</p>
-<p>RebConnect نام‌ها را در دو جا حل می‌کند: <strong>Remote DNS</strong> برای ترافیک پروکسی‌شده که از داخل پروکسی پرسیده می‌شود تا شبکهٔ شما پرسش را نبیند و <strong>Direct DNS</strong> برای ترافیک مستقیم که آدرس خود سرورهای پروکسی شما را هم حل می‌کند.</p>
+<figure class="shot">
+  <img src="../../../images/screens/dns-tab.webp" alt="تنظیمات DNS" loading="lazy">
+  <figcaption>تنظیمات مسیریابی، تب DNS: سرورهای remote و direct، مسیریابی DNS و FakeIP.</figcaption>
+</figure>
+<ol>
+<li><strong>تب‌ها</strong>: ‏<strong>Routing</strong> و <strong>DNS</strong> و <strong>Exit</strong> — این تب DNS در تنظیمات مسیریابی است.</li>
+<li><strong>سرورها</strong>: سرور <strong>remote</strong> که از پروکسی استفاده می‌شود و سرور <strong>direct</strong> که بیرون از آن.</li>
+<li><strong>Resolution</strong>: ‏<strong>Enable DNS routing</strong> و رفتار با فایل hosts و گزینه‌های <strong>FakeIP</strong>.
+RebConnect نام‌ها را در دو جا حل می‌کند: <strong>Remote DNS</strong> برای ترافیک پروکسی‌شده که از داخل پروکسی پرسیده می‌شود تا شبکهٔ شما پرسش را نبیند و <strong>Direct DNS</strong> برای ترافیک مستقیم که آدرس خود سرورهای پروکسی شما را هم حل می‌کند.</li>
+</ol>
 <table>
 <thead>
 <tr>
@@ -500,7 +509,15 @@
 <p>پروفایل مسیریابی می‌تواند در تب <code>DNS</code> خودش DNS داشته باشد؛ ببینید <a href="/RebConnect/fa/guides/routing_rules/#dns-tab">قانون‌های مسیریابی</a>. اشتراک DNS با دستگاه‌های دیگر جداست: <code>Basic Settings</code> ← <code>Connection</code> ← سرور DNS، پورت 5533.</p>
 <h2 id="warp">WARP</h2>
 <p>تب <code>Exit</code> میان <code>Selected profile</code> و <code>Cloudflare WARP</code> انتخاب می‌کند. با WARP ترافیک پروکسی‌شده اول از کانفیگ انتخاب‌شده و بعد از Cloudflare بیرون می‌رود تا سایت‌ها به‌جای آدرس سرور شما آدرس Cloudflare ببینند. قانون‌ها می‌توانند با عمل Bypass WARP برای هر سایت از آن بگذرند.</p>
-<p><code>Generate WARP config</code> بعد از پرسیدن پذیرش شرایط WARP دستگاه ناشناس تازه‌ای در Cloudflare ثبت می‌کند و اندپوینت، آدرس‌های رابط و کلیدها را پر می‌کند. فیلد لایسنس WARP+ نیست؛ WARP داخلی ردهٔ رایگان است.</p>
+<figure class="shot">
+  <img src="../../../images/screens/exit-tab.webp" alt="خروجی از WARP" loading="lazy">
+  <figcaption>تب Exit: ترافیک از پروفایل انتخاب‌شده بیرون می‌رود، یا از Cloudflare WARP که بعد از آن زنجیر شده است.</figcaption>
+</figure>
+<ol>
+<li><strong>Exit Through</strong>: ‏<strong>Selected profile</strong> ترافیک را از کانفیگی که شروع کرده‌اید بیرون می‌فرستد؛ <strong>Cloudflare WARP</strong> وارپ را بعد از آن زنجیر می‌کند.</li>
+<li><strong>WARP</strong>: حالت (WireGuard یا MASQUE یا AmneziaWG)، endpoint و آدرس‌های رابط؛ <strong>Generate WARP config</strong> حساب را برایتان می‌سازد.
+<code>Generate WARP config</code> بعد از پرسیدن پذیرش شرایط WARP دستگاه ناشناس تازه‌ای در Cloudflare ثبت می‌کند و اندپوینت، آدرس‌های رابط و کلیدها را پر می‌کند. فیلد لایسنس WARP+ نیست؛ WARP داخلی ردهٔ رایگان است.</li>
+</ol>
 <h3 id="warp-setup">راه‌اندازی WARP، قدم‌به‌قدم</h3>
 <ol>
 <li>اول کانفیگ سالمی اجرا کنید. WARP <em>بعد از</em> پروفایل انتخاب‌شده‌تان زنجیر می‌شود، پس پروفایل باید از قبل ترافیک را ببرد.</li>

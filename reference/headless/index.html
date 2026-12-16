@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Run RebConnect without a window on a server or router, and control it through the API, thronectl, web UI, Docker or a service.">
+  <meta name="description" content="Run RebConnect without a window on a server or router, and control it through the API, rebctl, web UI, Docker or a service.">
   <title>Headless, API and web UI - RebConnect</title>
 
   
@@ -25,12 +25,12 @@
   <meta property="og:title" content="Headless, API and web UI">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://rebeccapanel.github.io/RebConnect/reference/headless/">
-  <meta property="og:description" content="Run RebConnect without a window on a server or router, and control it through the API, thronectl, web UI, Docker or a service.">
+  <meta property="og:description" content="Run RebConnect without a window on a server or router, and control it through the API, rebctl, web UI, Docker or a service.">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Headless, API and web UI">
-  <meta name="twitter:description" content="Run RebConnect without a window on a server or router, and control it through the API, thronectl, web UI, Docker or a service.">
+  <meta name="twitter:description" content="Run RebConnect without a window on a server or router, and control it through the API, rebctl, web UI, Docker or a service.">
   <link rel="canonical" href="https://rebeccapanel.github.io/RebConnect/reference/headless/">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Headless, API and web UI","url":"https://rebeccapanel.github.io/RebConnect/reference/headless/","description":"Run RebConnect without a window on a server or router, and control it through the API, thronectl, web UI, Docker or a service."}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Headless, API and web UI","url":"https://rebeccapanel.github.io/RebConnect/reference/headless/","description":"Run RebConnect without a window on a server or router, and control it through the API, rebctl, web UI, Docker or a service."}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"RebConnect","item":"https://rebeccapanel.github.io/RebConnect/"},{"@type":"ListItem","position":2,"name":"Reference","item":"https://rebeccapanel.github.io/RebConnect/reference/"},{"@type":"ListItem","position":3,"name":"Headless, API and web UI"}]}</script>
   <link rel="alternate" hreflang="en" href="https://rebeccapanel.github.io/RebConnect/reference/headless/">
 <link rel="alternate" hreflang="fa" href="https://rebeccapanel.github.io/RebConnect/fa/reference/headless/">
@@ -378,17 +378,17 @@
   <main id="main" class="docs-main">
     <article>
       <h1 class="docs-title">Headless, API and web UI</h1>
-      <p class="docs-lede">Run RebConnect without a window on a server or router, and control it through the API, thronectl, web UI, Docker or a service.</p>
+      <p class="docs-lede">Run RebConnect without a window on a server or router, and control it through the API, rebctl, web UI, Docker or a service.</p>
       <div class="prose">
         <p>The same program runs without a window for servers, VMs and routers. It shares profiles, subscriptions and routing with the desktop app, but a data folder can be used by either the GUI or a headless instance, not both at once.</p>
 <div class="admonition admonition-note">
 <p class="admonition-title">Note</p>
-<p>Operational names still say <strong>Throne</strong>: the binary is <code>Throne</code>, the core <code>ThroneCore</code>, the CLI <code>thronectl</code>, environment variables start with <code>THRONE_</code>, and data folders are named <code>Throne</code>. Use them exactly as written here.</p>
+<p>Operational names still say <strong>RebConnect</strong>: the binary is <code>RebConnect</code>, the core <code>RebCore</code>, the CLI <code>rebctl</code>, environment variables start with <code>REBCONNECT_</code>, and data folders are named <code>RebConnect</code>. Use them exactly as written here.</p>
 </div>
 <h2 id="start">Start headless</h2>
-<pre><code class="language-bash hljs">Throne --headless
+<pre><code class="language-bash hljs">RebConnect --headless
 </code></pre>
-<p><code>THRONE_HEADLESS</code> set to a truthy value does the same, and on Windows <code>--service</code> runs under the Service Control Manager. Useful flags; each also has an environment form where noted:</p>
+<p><code>REBCONNECT_HEADLESS</code> set to a truthy value does the same, and on Windows <code>--service</code> runs under the Service Control Manager. Useful flags; each also has an environment form where noted:</p>
 <table>
 <thead>
 <tr>
@@ -399,7 +399,7 @@
 <tbody>
 <tr>
 <td><code>--data-dir DIR</code></td>
-<td>Data folder (<code>THRONE_DATA_DIR</code>); alias <code>--appdata</code></td>
+<td>Data folder (<code>REBCONNECT_DATA_DIR</code>); alias <code>--appdata</code></td>
 </tr>
 <tr>
 <td><code>--no-resume</code></td>
@@ -439,7 +439,7 @@
 </tr>
 <tr>
 <td><code>--print-connection</code></td>
-<td>Print <code>THRONE_ADDR</code> / <code>THRONE_KEY_FILE</code> lines for scripts</td>
+<td>Print <code>REBCONNECT_ADDR</code> / <code>REBCONNECT_KEY_FILE</code> lines for scripts</td>
 </tr>
 <tr>
 <td><code>--check</code></td>
@@ -453,26 +453,26 @@
 </table>
 <p>GUI flags include <code>-appdata [DIR]</code>, <code>-tray</code>, <code>-many</code> for multiple instances, and <code>-debug</code>.</p>
 <h2 id="first-run">First run on Linux, step by step</h2>
-<p>You need the program installed so that <code>Throne</code> and <code>thronectl</code> are on your path (Linux packages and Docker provide both), and a subscription link or a backup from the desktop app. Then:</p>
+<p>You need the program installed so that <code>RebConnect</code> and <code>rebctl</code> are on your path (Linux packages and Docker provide both), and a subscription link or a backup from the desktop app. Then:</p>
 <ol>
 <li><strong>Stop the desktop app first.</strong> One data folder serves either the GUI or a headless instance, never both. If you plan to run headless permanently, give it its own folder with <code>--data-dir</code>.</li>
 <li><strong>Check the binary answers:</strong></li>
 </ol>
-<pre><code class="language-bash hljs">Throne --version
-Throne --check
+<pre><code class="language-bash hljs">RebConnect --version
+RebConnect --check
 </code></pre>
-<p><code>--version</code> prints <code>RebConnect &lt;version&gt;</code> even though the binary is called <code>Throne</code>. <code>--check</code> runs preflight checks and exits; fix anything it reports before going further.</p>
+<p><code>--version</code> prints <code>RebConnect &lt;version&gt;</code> even though the binary is called <code>RebConnect</code>. <code>--check</code> runs preflight checks and exits; fix anything it reports before going further.</p>
 <ol start="3">
 <li><strong>Start it in the foreground once</strong>, so you see the log with your own eyes:</li>
 </ol>
-<pre><code class="language-bash hljs">Throne --headless --data-dir /var/lib/throne
+<pre><code class="language-bash hljs">RebConnect --headless --data-dir /var/lib/rebconnect
 </code></pre>
 <p>On first start it creates the data folder, generates the API key at <code>config/api.key</code> inside it, and listens for API clients on <code>127.0.0.1:9095</code>. The local proxy inbound is <code>127.0.0.1:2080</code>, same as the desktop.</p>
 <ol start="4">
 <li><strong>Add your subscription</strong> through the web UI (next sections) or restore a desktop backup. A fresh headless install has no profiles until you do one of these; nothing connects by magic.</li>
 <li><strong>Verify from another terminal:</strong></li>
 </ol>
-<pre><code class="language-bash hljs">Throne --health
+<pre><code class="language-bash hljs">RebConnect --health
 curl -x socks5h://127.0.0.1:2080 https://example.com -o /dev/null -w '%{http_code}\n'
 </code></pre>
 <p><code>--health</code> prints JSON and exits. The <code>curl</code> line only succeeds when a profile is actually running and routing traffic; a connection refusal means no profile is up yet, not that headless is broken.</p>
@@ -484,18 +484,18 @@ curl -x socks5h://127.0.0.1:2080 https://example.com -o /dev/null -w '%{http_cod
 <ul>
 <li>Starting headless while the GUI still holds the same data folder. One of them must stop, or use separate <code>--data-dir</code> values.</li>
 <li>Expecting the API on the network. By default it is loopback-only; LAN access is an explicit opt-in (<code>--api-admin-lan</code>, <code>--api-allow</code>).</li>
-<li>Looking for a <code>rebconnect</code> command. The binary, CLI, units and variables all say Throne: <code>Throne</code>, <code>thronectl</code>, <code>throne.service</code>, <code>THRONE_*</code>.</li>
+<li>Looking for a <code>rebconnect</code> command. The binary, CLI, units and variables all say RebConnect: <code>RebConnect</code>, <code>rebctl</code>, <code>rebconnect.service</code>, <code>REBCONNECT_*</code>.</li>
 </ul>
 </div>
 <h2 id="api">The API</h2>
 <p>Remote control uses a custom encrypted protocol, not plain HTTP, on port <strong>9095</strong> by default. In the GUI it is off until enabled in Integration Settings; headless it listens on <code>127.0.0.1:9095</code> by default with a key generated at <code>&lt;data dir&gt;/config/api.key</code> with owner-only permissions. <code>--api-listen off</code> disables it.</p>
 <p>Endpoints cover status, groups, profiles, routes, live and historical traffic stats, settings, logs, events, connections and WARP, plus actions: connect/disconnect, modes, tests, import, backup and restore, rule-set and geo-asset updates, restart and shutdown. Management actions from the LAN require <code>--api-admin-lan</code> or the matching GUI switch.</p>
-<p>Scripts connect with <code>thronectl</code> or the API library; <code>Copy for scripts</code> in Integration Settings and <code>--print-connection</code> hand you the address and key reference:</p>
-<pre><code class="language-bash hljs">Throne --headless --data-dir /var/lib/throne --print-connection
+<p>Scripts connect with <code>rebctl</code> or the API library; <code>Copy for scripts</code> in Integration Settings and <code>--print-connection</code> hand you the address and key reference:</p>
+<pre><code class="language-bash hljs">RebConnect --headless --data-dir /var/lib/rebconnect --print-connection
 </code></pre>
-<p>That prints <code>THRONE_ADDR</code> and <code>THRONE_KEY_FILE</code> lines you can paste into a script's environment. Prefer the key <strong>file</strong> over the raw key: the file stays owner-only on disk, while a key pasted into shell history, a unit file or a chat log is copied forever.</p>
-<h2 id="web-ui">thronectl and the web UI</h2>
-<p>On Linux packages and Docker, <code>thronectl</code> is the command-line client. <code>thronectl web</code> serves a password-protected web UI for profiles, groups and subscriptions, traffic and logs, settings, and backup/restore.</p>
+<p>That prints <code>REBCONNECT_ADDR</code> and <code>REBCONNECT_KEY_FILE</code> lines you can paste into a script's environment. Prefer the key <strong>file</strong> over the raw key: the file stays owner-only on disk, while a key pasted into shell history, a unit file or a chat log is copied forever.</p>
+<h2 id="web-ui">rebctl and the web UI</h2>
+<p>On Linux packages and Docker, <code>rebctl</code> is the command-line client. <code>rebctl web</code> serves a password-protected web UI for profiles, groups and subscriptions, traffic and logs, settings, and backup/restore.</p>
 <table>
 <thead>
 <tr>
@@ -506,48 +506,48 @@ curl -x socks5h://127.0.0.1:2080 https://example.com -o /dev/null -w '%{http_cod
 </thead>
 <tbody>
 <tr>
-<td><code>THRONE_WEB_LISTEN</code></td>
+<td><code>REBCONNECT_WEB_LISTEN</code></td>
 <td><code>127.0.0.1:9096</code></td>
 <td>Web UI listen address</td>
 </tr>
 <tr>
-<td><code>THRONE_WEB_TLS</code></td>
+<td><code>REBCONNECT_WEB_TLS</code></td>
 <td><code>auto</code></td>
 <td><code>auto</code> self-signs HTTPS off-loopback; <code>on</code> / <code>off</code> force</td>
 </tr>
 <tr>
-<td><code>THRONE_WEB_TLS_CERT</code> / <code>THRONE_WEB_TLS_KEY</code></td>
+<td><code>REBCONNECT_WEB_TLS_CERT</code> / <code>REBCONNECT_WEB_TLS_KEY</code></td>
 <td></td>
 <td>Your own certificate</td>
 </tr>
 <tr>
-<td><code>THRONE_WEB_ALLOW_HOST</code></td>
+<td><code>REBCONNECT_WEB_ALLOW_HOST</code></td>
 <td></td>
 <td>Allowed Host values</td>
 </tr>
 <tr>
-<td><code>THRONE_WEB_PASSWORD_FILE</code></td>
+<td><code>REBCONNECT_WEB_PASSWORD_FILE</code></td>
 <td></td>
 <td>Password from a file</td>
 </tr>
 <tr>
-<td><code>THRONE_ADDR</code>, <code>THRONE_KEY</code>, <code>THRONE_KEY_FILE</code></td>
+<td><code>REBCONNECT_ADDR</code>, <code>REBCONNECT_KEY</code>, <code>REBCONNECT_KEY_FILE</code></td>
 <td></td>
-<td>How thronectl reaches the API</td>
+<td>How rebctl reaches the API</td>
 </tr>
 </tbody>
 </table>
-<p>The web password is generated and logged once on first start; change it in the UI or with <code>thronectl web passwd</code>. Keep the UI on loopback or behind TLS and a strong password; it can reconfigure everything.</p>
+<p>The web password is generated and logged once on first start; change it in the UI or with <code>rebctl web passwd</code>. Keep the UI on loopback or behind TLS and a strong password; it can reconfigure everything.</p>
 <h3 id="web-ui-walkthrough">Walking through the web UI</h3>
 <ol>
-<li>Start headless, then start the web UI with <code>thronectl web</code> (or let Docker/systemd start it). It needs to reach the API, so set <code>THRONE_ADDR</code> and <code>THRONE_KEY_FILE</code> if the defaults do not match your setup.</li>
-<li>Read the generated password from the first-start log line. It is shown once; if you missed it, reset it with <code>thronectl web passwd</code> instead of hunting through old logs.</li>
+<li>Start headless, then start the web UI with <code>rebctl web</code> (or let Docker/systemd start it). It needs to reach the API, so set <code>REBCONNECT_ADDR</code> and <code>REBCONNECT_KEY_FILE</code> if the defaults do not match your setup.</li>
+<li>Read the generated password from the first-start log line. It is shown once; if you missed it, reset it with <code>rebctl web passwd</code> instead of hunting through old logs.</li>
 <li>Open <code>http://127.0.0.1:9096</code> on the same machine, or tunnel to it over SSH. Log in and change the password immediately.</li>
 <li>Add a subscription or restore a backup, pick a profile, and connect — the same objects as the desktop app, in a browser.</li>
-<li>Check traffic and logs in the UI, then confirm from a shell with <code>Throne --health</code> and the <code>curl</code> proxy test above.</li>
+<li>Check traffic and logs in the UI, then confirm from a shell with <code>RebConnect --health</code> and the <code>curl</code> proxy test above.</li>
 </ol>
 <h2 id="docker">Docker</h2>
-<p>The image runs headless, with data in the <code>/var/lib/throne</code> volume, and starts the web UI when <code>THRONE_WEB_LISTEN</code> is set. Tun mode inside a container needs <code>NET_ADMIN</code> and the <code>/dev/net/tun</code> device, as in the shipped compose file, which also publishes the local proxy port 2080. A healthcheck runs <code>Throne --health</code>.</p>
+<p>The image runs headless, with data in the <code>/var/lib/rebconnect</code> volume, and starts the web UI when <code>REBCONNECT_WEB_LISTEN</code> is set. Tun mode inside a container needs <code>NET_ADMIN</code> and the <code>/dev/net/tun</code> device, as in the shipped compose file, which also publishes the local proxy port 2080. A healthcheck runs <code>RebConnect --health</code>.</p>
 <p>A minimal compose file looks like this. Replace the image name with the image you built or were given; everything else is the shape that matters:</p>
 <pre><code class="language-yaml hljs">services:
   rebconnect:
@@ -560,20 +560,20 @@ curl -x socks5h://127.0.0.1:2080 https://example.com -o /dev/null -w '%{http_cod
       - /dev/net/tun:/dev/net/tun
     environment:
       # Web UI inside the container; published to loopback only below.
-      THRONE_WEB_LISTEN: &quot;0.0.0.0:9096&quot;
+      REBCONNECT_WEB_LISTEN: &quot;0.0.0.0:9096&quot;
     ports:
       - &quot;127.0.0.1:2080:2080&quot;
       - &quot;127.0.0.1:9096:9096&quot;
     volumes:
-      - rebconnect-data:/var/lib/throne
+      - rebconnect-data:/var/lib/rebconnect
 volumes:
   rebconnect-data:
 </code></pre>
 <p>Read it line by line: <code>NET_ADMIN</code> plus the TUN device are only needed for Tun mode — drop both if the container only serves the local proxy. The ports publish to <code>127.0.0.1</code> on the host, so the proxy and web UI are not exposed to your network until you deliberately change that. The named volume keeps profiles, subscriptions and the API key across container replacements; deleting the volume deletes the setup.</p>
 <h2 id="services">Services</h2>
-<p>Linux packages ship systemd units that are never enabled automatically: <code>throne.service</code> for headless, <code>throne-web.service</code> for the web UI, and a per-user unit. Ambient capabilities can replace running as root, at the cost of the kill switch. macOS has a launchd plist for headless, and Windows installs a service named <code>Throne</code>.</p>
+<p>Linux packages ship systemd units that are never enabled automatically: <code>rebconnect.service</code> for headless, <code>rebconnect-web.service</code> for the web UI, and a per-user unit. Ambient capabilities can replace running as root, at the cost of the kill switch. macOS has a launchd plist for headless, and Windows installs a service named <code>RebConnect</code>.</p>
 <h2 id="data-folders">Data folders</h2>
-<p>Inside the data folder, <code>config/</code> holds <code>throne.db</code>, <code>throne_stats.db</code>, the headless <code>api.key</code>, icons, logs, temp files and Tailscale state; geo assets sit in the data root.</p>
+<p>Inside the data folder, <code>config/</code> holds <code>rebconnect.db</code>, <code>rebconnect_stats.db</code>, the headless <code>api.key</code>, icons, logs, temp files and Tailscale state; geo assets sit in the data root.</p>
 <table>
 <thead>
 <tr>
@@ -588,11 +588,11 @@ volumes:
 </tr>
 <tr>
 <td>GUI installed</td>
-<td>Linux <code>~/.config/Throne</code>, macOS <code>~/Library/Preferences/Throne</code>, Windows <code>%LOCALAPPDATA%\Throne</code></td>
+<td>Linux <code>~/.config/RebConnect</code>, macOS <code>~/Library/Preferences/RebConnect</code>, Windows <code>%LOCALAPPDATA%\RebConnect</code></td>
 </tr>
 <tr>
 <td>Headless</td>
-<td><code>--data-dir</code>, then <code>THRONE_DATA_DIR</code>, then systemd state directory, then Linux <code>/var/lib/throne</code>, macOS <code>/Library/Application Support/Throne</code>, Windows service <code>%ProgramData%\Throne</code></td>
+<td><code>--data-dir</code>, then <code>REBCONNECT_DATA_DIR</code>, then systemd state directory, then Linux <code>/var/lib/rebconnect</code>, macOS <code>/Library/Application Support/RebConnect</code>, Windows service <code>%ProgramData%\RebConnect</code></td>
 </tr>
 </tbody>
 </table>
@@ -601,13 +601,13 @@ volumes:
 <p>The API key is full control: whoever holds it can read profiles, change routing, restore backups and shut the program down. Treat it like a root password for this one program.</p>
 <ul>
 <li>Keep the API on loopback (<code>127.0.0.1:9095</code>) unless you truly need LAN control. If you enable LAN access, also set <code>--api-allow</code> to the specific addresses allowed, and remember management from the LAN needs <code>--api-admin-lan</code> on top.</li>
-<li>Reference the key by file (<code>THRONE_KEY_FILE</code>, <code>--api-key-file</code>) instead of pasting the value into scripts, unit files or environment dumps.</li>
+<li>Reference the key by file (<code>REBCONNECT_KEY_FILE</code>, <code>--api-key-file</code>) instead of pasting the value into scripts, unit files or environment dumps.</li>
 <li>The generated key file is owner-only (<code>config/api.key</code> in the data folder). Do not widen its permissions to make a script work; run the script as the right user instead.</li>
 <li>The web UI password is a second, separate secret. Changing one does not change the other.</li>
 <li>If a key may have leaked, stop the instance, delete <code>config/api.key</code>, and start again so a fresh key is generated; then update your scripts to the new key file.</li>
 </ul>
 <div class="verify">
-<p><strong>Check it worked:</strong> <code>Throne --health</code> returns JSON, <code>curl</code> through <code>127.0.0.1:2080</code> succeeds with a profile running, and the web UI loads on <code>127.0.0.1:9096</code> after login. From another machine on the network, both ports should refuse connections unless you deliberately opened them.</p>
+<p><strong>Check it worked:</strong> <code>RebConnect --health</code> returns JSON, <code>curl</code> through <code>127.0.0.1:2080</code> succeeds with a profile running, and the web UI loads on <code>127.0.0.1:9096</code> after login. From another machine on the network, both ports should refuse connections unless you deliberately opened them.</p>
 </div>
 
       </div>
@@ -647,7 +647,7 @@ volumes:
     <svg class="ic" aria-hidden="true"><use href="#i-list"/></svg>
     On this page
   </p>
-  <ul><li><a href="#start">Start headless</a></li><li><a href="#first-run">First run on Linux, step by step</a></li><li><a href="#api">The API</a></li><li><a href="#web-ui">thronectl and the web UI</a><ul><li><a href="#web-ui-walkthrough">Walking through the web UI</a></li></ul></li><li><a href="#docker">Docker</a></li><li><a href="#services">Services</a></li><li><a href="#data-folders">Data folders</a></li><li><a href="#api-safety">Keeping the API key safe</a></li></ul>
+  <ul><li><a href="#start">Start headless</a></li><li><a href="#first-run">First run on Linux, step by step</a></li><li><a href="#api">The API</a></li><li><a href="#web-ui">rebctl and the web UI</a><ul><li><a href="#web-ui-walkthrough">Walking through the web UI</a></li></ul></li><li><a href="#docker">Docker</a></li><li><a href="#services">Services</a></li><li><a href="#data-folders">Data folders</a></li><li><a href="#api-safety">Keeping the API key safe</a></li></ul>
 </nav>
 
     </main>

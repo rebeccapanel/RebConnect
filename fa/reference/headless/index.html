@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="اجرای RebConnect بدون پنجره روی سرور یا روتر و کنترل آن با API، thronectl، رابط وب، Docker یا سرویس.">
+  <meta name="description" content="اجرای RebConnect بدون پنجره روی سرور یا روتر و کنترل آن با API، rebctl، رابط وب، Docker یا سرویس.">
   <title>بدون رابط، API و رابط وب - RebConnect</title>
 
   
@@ -25,12 +25,12 @@
   <meta property="og:title" content="بدون رابط، API و رابط وب">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://rebeccapanel.github.io/RebConnect/fa/reference/headless/">
-  <meta property="og:description" content="اجرای RebConnect بدون پنجره روی سرور یا روتر و کنترل آن با API، thronectl، رابط وب، Docker یا سرویس.">
+  <meta property="og:description" content="اجرای RebConnect بدون پنجره روی سرور یا روتر و کنترل آن با API، rebctl، رابط وب، Docker یا سرویس.">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="بدون رابط، API و رابط وب">
-  <meta name="twitter:description" content="اجرای RebConnect بدون پنجره روی سرور یا روتر و کنترل آن با API، thronectl، رابط وب، Docker یا سرویس.">
+  <meta name="twitter:description" content="اجرای RebConnect بدون پنجره روی سرور یا روتر و کنترل آن با API، rebctl، رابط وب، Docker یا سرویس.">
   <link rel="canonical" href="https://rebeccapanel.github.io/RebConnect/fa/reference/headless/">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"بدون رابط، API و رابط وب","url":"https://rebeccapanel.github.io/RebConnect/fa/reference/headless/","description":"اجرای RebConnect بدون پنجره روی سرور یا روتر و کنترل آن با API، thronectl، رابط وب، Docker یا سرویس."}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"بدون رابط، API و رابط وب","url":"https://rebeccapanel.github.io/RebConnect/fa/reference/headless/","description":"اجرای RebConnect بدون پنجره روی سرور یا روتر و کنترل آن با API، rebctl، رابط وب، Docker یا سرویس."}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"RebConnect","item":"https://rebeccapanel.github.io/RebConnect/fa/"},{"@type":"ListItem","position":2,"name":"مرجع","item":"https://rebeccapanel.github.io/RebConnect/fa/reference/"},{"@type":"ListItem","position":3,"name":"بدون رابط، API و رابط وب"}]}</script>
   <link rel="alternate" hreflang="fa" href="https://rebeccapanel.github.io/RebConnect/fa/reference/headless/">
 <link rel="alternate" hreflang="en" href="https://rebeccapanel.github.io/RebConnect/reference/headless/">
@@ -378,7 +378,7 @@
   <main id="main" class="docs-main">
     <article>
       <h1 class="docs-title">بدون رابط، API و رابط وب</h1>
-      <p class="docs-lede">اجرای RebConnect بدون پنجره روی سرور یا روتر و کنترل آن با API، thronectl، رابط وب، Docker یا سرویس.</p>
+      <p class="docs-lede">اجرای RebConnect بدون پنجره روی سرور یا روتر و کنترل آن با API، rebctl، رابط وب، Docker یا سرویس.</p>
       <div class="prose">
         <p>همان برنامه برای سرورها، ماشین‌های مجازی و روترها بدون پنجره اجرا می‌شود. پروفایل‌ها، اشتراک‌ها و مسیریابی را با برنامهٔ دسکتاپ مشترک دارد، اما پوشهٔ داده را یا رابط گرافیکی استفاده می‌کند یا نمونهٔ بدون رابط، نه هر دو با هم.</p>
 
@@ -386,12 +386,12 @@
   <span class="callout-label">نکته</span>
   
 </aside>
-<p>نام‌های عملیاتی هنوز <strong>Throne</strong> می‌گویند: فایل اجرایی <code>Throne</code>، هسته <code>ThroneCore</code>، خط فرمان <code>thronectl</code>، متغیرهای محیط با <code>THRONE_</code> شروع می‌شوند و پوشه‌های داده <code>Throne</code> نام دارند. دقیقاً همان‌طور که اینجا نوشته شده استفاده کنید.
+<p>نام‌های عملیاتی هنوز <strong>RebConnect</strong> می‌گویند: فایل اجرایی <code>RebConnect</code>، هسته <code>RebCore</code>، خط فرمان <code>rebctl</code>، متغیرهای محیط با <code>REBCONNECT_</code> شروع می‌شوند و پوشه‌های داده <code>RebConnect</code> نام دارند. دقیقاً همان‌طور که اینجا نوشته شده استفاده کنید.
 {% end %}</p>
 <h2 id="start">شروع بدون رابط</h2>
-<pre><code class="language-bash hljs">Throne --headless
+<pre><code class="language-bash hljs">RebConnect --headless
 </code></pre>
-<p><code>THRONE_HEADLESS</code> با مقدار درست همین کار را می‌کند و در Windows گزینهٔ <code>--service</code> زیر مدیر کنترل سرویس اجرا می‌شود. پرچم‌های مفید؛ هر کدام هر جا گفته شده فرم محیط هم دارد:</p>
+<p><code>REBCONNECT_HEADLESS</code> با مقدار درست همین کار را می‌کند و در Windows گزینهٔ <code>--service</code> زیر مدیر کنترل سرویس اجرا می‌شود. پرچم‌های مفید؛ هر کدام هر جا گفته شده فرم محیط هم دارد:</p>
 <table>
 <thead>
 <tr>
@@ -402,7 +402,7 @@
 <tbody>
 <tr>
 <td><code>--data-dir DIR</code></td>
-<td>پوشهٔ داده (<code>THRONE_DATA_DIR</code>)؛ نام دیگر <code>--appdata</code></td>
+<td>پوشهٔ داده (<code>REBCONNECT_DATA_DIR</code>)؛ نام دیگر <code>--appdata</code></td>
 </tr>
 <tr>
 <td><code>--no-resume</code></td>
@@ -442,7 +442,7 @@
 </tr>
 <tr>
 <td><code>--print-connection</code></td>
-<td>چاپ خط‌های <code>THRONE_ADDR</code> / <code>THRONE_KEY_FILE</code> برای اسکریپت</td>
+<td>چاپ خط‌های <code>REBCONNECT_ADDR</code> / <code>REBCONNECT_KEY_FILE</code> برای اسکریپت</td>
 </tr>
 <tr>
 <td><code>--check</code></td>
@@ -456,26 +456,26 @@
 </table>
 <p>پرچم‌های رابط گرافیکی شامل <code>-appdata [DIR]</code>، <code>-tray</code>، <code>-many</code> برای چند نمونه و <code>-debug</code> است.</p>
 <h2 id="first-run">اجرای اول روی Linux، گام‌به‌گام</h2>
-<p>لازم است برنامه طوری نصب شده باشد که <code>Throne</code> و <code>thronectl</code> در مسیرتان باشند (بسته‌های Linux و Docker هر دو را می‌دهند) و لینک اشتراک یا پشتیبانی از برنامهٔ دسکتاپ داشته باشید. بعد:</p>
+<p>لازم است برنامه طوری نصب شده باشد که <code>RebConnect</code> و <code>rebctl</code> در مسیرتان باشند (بسته‌های Linux و Docker هر دو را می‌دهند) و لینک اشتراک یا پشتیبانی از برنامهٔ دسکتاپ داشته باشید. بعد:</p>
 <ol>
 <li><strong>اول برنامهٔ دسکتاپ را ببندید.</strong> یک پوشهٔ داده یا به رابط گرافیکی خدمت می‌دهد یا به نمونهٔ بدون رابط، هرگز هر دو. اگر قرار است بدون رابط دائمی اجرا شود، با <code>--data-dir</code> پوشهٔ خودش را بدهید.</li>
 <li><strong>بررسی کنید فایل اجرایی جواب می‌دهد:</strong></li>
 </ol>
-<pre><code class="language-bash hljs">Throne --version
-Throne --check
+<pre><code class="language-bash hljs">RebConnect --version
+RebConnect --check
 </code></pre>
-<p><code>--version</code> با اینکه فایل اجرایی <code>Throne</code> نام دارد <code>RebConnect &lt;version&gt;</code> چاپ می‌کند. <code>--check</code> بررسی‌های پیش‌پرواز را اجرا می‌کند و خارج می‌شود؛ هرچه گزارش کرد پیش از ادامه اصلاح کنید.</p>
+<p><code>--version</code> با اینکه فایل اجرایی <code>RebConnect</code> نام دارد <code>RebConnect &lt;version&gt;</code> چاپ می‌کند. <code>--check</code> بررسی‌های پیش‌پرواز را اجرا می‌کند و خارج می‌شود؛ هرچه گزارش کرد پیش از ادامه اصلاح کنید.</p>
 <ol start="3">
 <li><strong>یک بار در پیش‌زمینه اجراش کنید</strong> تا لاگ را با چشم خودتان ببینید:</li>
 </ol>
-<pre><code class="language-bash hljs">Throne --headless --data-dir /var/lib/throne
+<pre><code class="language-bash hljs">RebConnect --headless --data-dir /var/lib/rebconnect
 </code></pre>
 <p>در اجرای اول پوشهٔ داده را می‌سازد، کلید API را در <code>config/api.key</code> داخلش تولید می‌کند و روی <code>127.0.0.1:9095</code> منتظر مشتری‌های API می‌نشیند. ورودی پروکسی محلی <code>127.0.0.1:2080</code> است، مثل دسکتاپ.</p>
 <ol start="4">
 <li><strong>اشتراکتان را اضافه کنید</strong> از رابط وب (بخش‌های بعدی) یا پشتیبان دسکتاپ را بازیابی کنید. نصب تازهٔ بدون رابط تا یکی از این‌ها را نکنید هیچ پروفایلی ندارد؛ هیچ‌چیز جادویی وصل نمی‌شود.</li>
 <li><strong>از ترمینالی دیگر راستی‌آزمایی کنید:</strong></li>
 </ol>
-<pre><code class="language-bash hljs">Throne --health
+<pre><code class="language-bash hljs">RebConnect --health
 curl -x socks5h://127.0.0.1:2080 https://example.com -o /dev/null -w '%{http_code}\n'
 </code></pre>
 <p><code>--health</code> مقدار JSON چاپ می‌کند و خارج می‌شود. خط <code>curl</code> فقط وقتی موفق می‌شود که پروفایلی واقعاً در حال اجرا و مسیریابی ترافیک باشد؛ رد شدن اتصال یعنی هنوز پروفایلی بالا نیست، نه اینکه بدون رابط خراب است.</p>
@@ -487,18 +487,18 @@ curl -x socks5h://127.0.0.1:2080 https://example.com -o /dev/null -w '%{http_cod
 <ul>
 <li>اجرای بدون رابط درحالی‌که رابط گرافیکی همان پوشهٔ داده را نگه داشته است. یکی باید بایستد یا از مقدارهای جدا <code>--data-dir</code> استفاده کنید.</li>
 <li>انتظار API روی شبکه. پیش‌فرض فقط لوپ‌بک است؛ دسترسی LAN انتخاب صریح است (<code>--api-admin-lan</code> و <code>--api-allow</code>).</li>
-<li>دنبال دستور <code>rebconnect</code> گشتن. فایل اجرایی، خط فرمان، واحدها و متغیرها همه Throne می‌گویند: <code>Throne</code>، <code>thronectl</code>، <code>throne.service</code> و <code>THRONE_*</code>.</li>
+<li>دنبال دستور <code>rebconnect</code> گشتن. فایل اجرایی، خط فرمان، واحدها و متغیرها همه RebConnect می‌گویند: <code>RebConnect</code>، <code>rebctl</code>، <code>rebconnect.service</code> و <code>REBCONNECT_*</code>.</li>
 </ul>
 </div>
 <h2 id="api">API</h2>
 <p>کنترل راه‌دور پروتکل رمزگذاری‌شدهٔ سفارشی استفاده می‌کند، نه HTTP ساده، پیش‌فرض روی پورت <strong>9095</strong>. در رابط گرافیکی تا در Integration Settings فعال نشود خاموش است؛ بدون رابط پیش‌فرض روی <code>127.0.0.1:9095</code> گوش می‌دهد با کلیدی ساخته‌شده در <code>&lt;data dir&gt;/config/api.key</code> با مجوز فقط مالک. <code>--api-listen off</code> غیرفعالش می‌کند.</p>
 <p>اندپوینت‌ها وضعیت، گروه‌ها، پروفایل‌ها، مسیرها، آمار ترافیک زنده و تاریخی، تنظیمات، لاگ‌ها، رویدادها، اتصال‌ها و WARP را پوشش می‌دهند، به‌علاوهٔ عمل‌ها: اتصال/قطع، حالت‌ها، تست‌ها، ورود، پشتیبان و بازیابی، به‌روزرسانی rule-set و دارایی جغرافیایی، ری‌استارت و خاموشی. عمل‌های مدیریت از LAN به <code>--api-admin-lan</code> یا سوییچ متناظر رابط گرافیکی نیاز دارند.</p>
-<p>اسکریپت‌ها با <code>thronectl</code> یا کتابخانهٔ API وصل می‌شوند؛ <code>Copy for scripts</code> در Integration Settings و <code>--print-connection</code> آدرس و ارجاع کلید را به دستتان می‌دهند:</p>
-<pre><code class="language-bash hljs">Throne --headless --data-dir /var/lib/throne --print-connection
+<p>اسکریپت‌ها با <code>rebctl</code> یا کتابخانهٔ API وصل می‌شوند؛ <code>Copy for scripts</code> در Integration Settings و <code>--print-connection</code> آدرس و ارجاع کلید را به دستتان می‌دهند:</p>
+<pre><code class="language-bash hljs">RebConnect --headless --data-dir /var/lib/rebconnect --print-connection
 </code></pre>
-<p>خط‌های <code>THRONE_ADDR</code> و <code>THRONE_KEY_FILE</code> را چاپ می‌کند تا در محیط اسکریپت بچسبانید. فایل کلید را به کلید خام ترجیح دهید: فایل روی دیسک فقط‌مالک می‌ماند، درحالی‌که کلید چسبانده‌شده در تاریخچهٔ پوسته، فایل واحد یا لاگ گفتگو برای همیشه کپی می‌شود.</p>
-<h2 id="web-ui">thronectl و رابط وب</h2>
-<p>در بسته‌های Linux و Docker، <code>thronectl</code> مشتری خط فرمان است. <code>thronectl web</code> رابط وب رمزدار برای پروفایل‌ها، گروه‌ها و اشتراک‌ها، ترافیک و لاگ، تنظیمات و پشتیبان/بازیابی ارائه می‌دهد.</p>
+<p>خط‌های <code>REBCONNECT_ADDR</code> و <code>REBCONNECT_KEY_FILE</code> را چاپ می‌کند تا در محیط اسکریپت بچسبانید. فایل کلید را به کلید خام ترجیح دهید: فایل روی دیسک فقط‌مالک می‌ماند، درحالی‌که کلید چسبانده‌شده در تاریخچهٔ پوسته، فایل واحد یا لاگ گفتگو برای همیشه کپی می‌شود.</p>
+<h2 id="web-ui">rebctl و رابط وب</h2>
+<p>در بسته‌های Linux و Docker، <code>rebctl</code> مشتری خط فرمان است. <code>rebctl web</code> رابط وب رمزدار برای پروفایل‌ها، گروه‌ها و اشتراک‌ها، ترافیک و لاگ، تنظیمات و پشتیبان/بازیابی ارائه می‌دهد.</p>
 <table>
 <thead>
 <tr>
@@ -509,48 +509,48 @@ curl -x socks5h://127.0.0.1:2080 https://example.com -o /dev/null -w '%{http_cod
 </thead>
 <tbody>
 <tr>
-<td><code>THRONE_WEB_LISTEN</code></td>
+<td><code>REBCONNECT_WEB_LISTEN</code></td>
 <td><code>127.0.0.1:9096</code></td>
 <td>آدرس گوش دادن رابط وب</td>
 </tr>
 <tr>
-<td><code>THRONE_WEB_TLS</code></td>
+<td><code>REBCONNECT_WEB_TLS</code></td>
 <td><code>auto</code></td>
 <td><code>auto</code> بیرون از لوپ‌بک HTTPS خودامضا می‌کند؛ <code>on</code> / <code>off</code> اجبار</td>
 </tr>
 <tr>
-<td><code>THRONE_WEB_TLS_CERT</code> / <code>THRONE_WEB_TLS_KEY</code></td>
+<td><code>REBCONNECT_WEB_TLS_CERT</code> / <code>REBCONNECT_WEB_TLS_KEY</code></td>
 <td></td>
 <td>گواهی خودتان</td>
 </tr>
 <tr>
-<td><code>THRONE_WEB_ALLOW_HOST</code></td>
+<td><code>REBCONNECT_WEB_ALLOW_HOST</code></td>
 <td></td>
 <td>مقادیر مجاز Host</td>
 </tr>
 <tr>
-<td><code>THRONE_WEB_PASSWORD_FILE</code></td>
+<td><code>REBCONNECT_WEB_PASSWORD_FILE</code></td>
 <td></td>
 <td>رمز از فایل</td>
 </tr>
 <tr>
-<td><code>THRONE_ADDR</code>، <code>THRONE_KEY</code>، <code>THRONE_KEY_FILE</code></td>
+<td><code>REBCONNECT_ADDR</code>، <code>REBCONNECT_KEY</code>، <code>REBCONNECT_KEY_FILE</code></td>
 <td></td>
-<td>thronectl چطور به API برسد</td>
+<td>rebctl چطور به API برسد</td>
 </tr>
 </tbody>
 </table>
-<p>رمز وب بار اول ساخته و یک بار لاگ می‌شود؛ در رابط یا با <code>thronectl web passwd</code> عوضش کنید. رابط را روی لوپ‌بک یا پشت TLS و رمز قوی نگه دارید؛ می‌تواند همه‌چیز را دوباره پیکربندی کند.</p>
+<p>رمز وب بار اول ساخته و یک بار لاگ می‌شود؛ در رابط یا با <code>rebctl web passwd</code> عوضش کنید. رابط را روی لوپ‌بک یا پشت TLS و رمز قوی نگه دارید؛ می‌تواند همه‌چیز را دوباره پیکربندی کند.</p>
 <h3 id="web-ui-walkthrough">گشت در رابط وب</h3>
 <ol>
-<li>بدون رابط را اجرا کنید، بعد رابط وب را با <code>thronectl web</code> راه بیندازید (یا بگذارید Docker/systemd راهش بیندازد). باید به API برسد، پس اگر پیش‌فرض‌ها با چیدمانتان جور نیست <code>THRONE_ADDR</code> و <code>THRONE_KEY_FILE</code> را تنظیم کنید.</li>
-<li>رمز ساخته‌شده را از خط لاگ اجرای اول بخوانید. یک بار نشان داده می‌شود؛ اگر از دستش دادید به‌جای گشتن در لاگ‌های قدیمی با <code>thronectl web passwd</code> بازنشانی‌اش کنید.</li>
+<li>بدون رابط را اجرا کنید، بعد رابط وب را با <code>rebctl web</code> راه بیندازید (یا بگذارید Docker/systemd راهش بیندازد). باید به API برسد، پس اگر پیش‌فرض‌ها با چیدمانتان جور نیست <code>REBCONNECT_ADDR</code> و <code>REBCONNECT_KEY_FILE</code> را تنظیم کنید.</li>
+<li>رمز ساخته‌شده را از خط لاگ اجرای اول بخوانید. یک بار نشان داده می‌شود؛ اگر از دستش دادید به‌جای گشتن در لاگ‌های قدیمی با <code>rebctl web passwd</code> بازنشانی‌اش کنید.</li>
 <li><code>http://127.0.0.1:9096</code> را روی همان ماشین باز کنید یا با SSH به آن تونل بزنید. وارد شوید و رمز را فوراً عوض کنید.</li>
 <li>اشتراک اضافه کنید یا پشتیبان بازیابی کنید، پروفایل انتخاب کنید و وصل شوید — همان اشیای برنامهٔ دسکتاپ، در مرورگر.</li>
-<li>ترافیک و لاگ را در رابط بررسی کنید، بعد از پوسته با <code>Throne --health</code> و تست پروکسی <code>curl</code> بالا تأیید کنید.</li>
+<li>ترافیک و لاگ را در رابط بررسی کنید، بعد از پوسته با <code>RebConnect --health</code> و تست پروکسی <code>curl</code> بالا تأیید کنید.</li>
 </ol>
 <h2 id="docker">Docker</h2>
-<p>تصویر بدون رابط اجرا می‌شود، داده در حجم <code>/var/lib/throne</code> و وقتی <code>THRONE_WEB_LISTEN</code> تنظیم باشد رابط وب را راه می‌اندازد. حالت Tun داخل کانتینر به <code>NET_ADMIN</code> و دستگاه <code>/dev/net/tun</code> نیاز دارد، مثل فایل compose همراه که پورت پروکسی محلی 2080 را هم منتشر می‌کند. بررسی سلامت <code>Throne --health</code> را اجرا می‌کند.</p>
+<p>تصویر بدون رابط اجرا می‌شود، داده در حجم <code>/var/lib/rebconnect</code> و وقتی <code>REBCONNECT_WEB_LISTEN</code> تنظیم باشد رابط وب را راه می‌اندازد. حالت Tun داخل کانتینر به <code>NET_ADMIN</code> و دستگاه <code>/dev/net/tun</code> نیاز دارد، مثل فایل compose همراه که پورت پروکسی محلی 2080 را هم منتشر می‌کند. بررسی سلامت <code>RebConnect --health</code> را اجرا می‌کند.</p>
 <p>فایل compose کمینه چنین است. نام تصویر را با تصویری که ساخته‌اید یا به شما داده‌اند جایگزین کنید؛ بقیه همان شکلی است که مهم است:</p>
 <pre><code class="language-yaml hljs">services:
   rebconnect:
@@ -563,20 +563,20 @@ curl -x socks5h://127.0.0.1:2080 https://example.com -o /dev/null -w '%{http_cod
       - /dev/net/tun:/dev/net/tun
     environment:
       # Web UI inside the container; published to loopback only below.
-      THRONE_WEB_LISTEN: &quot;0.0.0.0:9096&quot;
+      REBCONNECT_WEB_LISTEN: &quot;0.0.0.0:9096&quot;
     ports:
       - &quot;127.0.0.1:2080:2080&quot;
       - &quot;127.0.0.1:9096:9096&quot;
     volumes:
-      - rebconnect-data:/var/lib/throne
+      - rebconnect-data:/var/lib/rebconnect
 volumes:
   rebconnect-data:
 </code></pre>
 <p>خط‌به‌خط بخوانیدش: <code>NET_ADMIN</code> و دستگاه TUN فقط برای حالت Tun لازم‌اند — اگر کانتینر فقط پروکسی محلی را ارائه می‌دهد هر دو را حذف کنید. پورت‌ها روی <code>127.0.0.1</code> میزبان منتشر می‌شوند، پس پروکسی و رابط وب در معرض شبکه‌تان نیستند تا وقتی عمداً عوضش کنید. حجم نام‌دار پروفایل‌ها، اشتراک‌ها و کلید API را میان جایگزینی‌های کانتینر نگه می‌دارد؛ حذف حجم یعنی حذف چیدمان.</p>
 <h2 id="services">سرویس‌ها</h2>
-<p>بسته‌های Linux واحدهای systemd می‌فرستند که هرگز خودکار فعال نمی‌شوند: <code>throne.service</code> برای بدون رابط، <code>throne-web.service</code> برای رابط وب و واحد کاربر. قابلیت‌های محیطی می‌توانند جای root را برای بدون رابط بگیرند، به هزینهٔ کیل‌سوییچ. macOS فهرست launchd برای بدون رابط دارد و Windows سرویسی به نام <code>Throne</code> نصب می‌کند.</p>
+<p>بسته‌های Linux واحدهای systemd می‌فرستند که هرگز خودکار فعال نمی‌شوند: <code>rebconnect.service</code> برای بدون رابط، <code>rebconnect-web.service</code> برای رابط وب و واحد کاربر. قابلیت‌های محیطی می‌توانند جای root را برای بدون رابط بگیرند، به هزینهٔ کیل‌سوییچ. macOS فهرست launchd برای بدون رابط دارد و Windows سرویسی به نام <code>RebConnect</code> نصب می‌کند.</p>
 <h2 id="data-folders">پوشه‌های داده</h2>
-<p>داخل پوشهٔ داده، <code>config/</code> شامل <code>throne.db</code>، <code>throne_stats.db</code>، <code>api.key</code> بدون رابط، آیکون‌ها، لاگ‌ها، فایل‌های موقت و وضعیت Tailscale است؛ دارایی‌های جغرافیایی در ریشهٔ داده می‌نشینند.</p>
+<p>داخل پوشهٔ داده، <code>config/</code> شامل <code>rebconnect.db</code>، <code>rebconnect_stats.db</code>، <code>api.key</code> بدون رابط، آیکون‌ها، لاگ‌ها، فایل‌های موقت و وضعیت Tailscale است؛ دارایی‌های جغرافیایی در ریشهٔ داده می‌نشینند.</p>
 <table>
 <thead>
 <tr>
@@ -591,11 +591,11 @@ volumes:
 </tr>
 <tr>
 <td>رابط گرافیکی نصب‌شده</td>
-<td>Linux <code>~/.config/Throne</code>، macOS <code>~/Library/Preferences/Throne</code>، Windows <code>%LOCALAPPDATA%\Throne</code></td>
+<td>Linux <code>~/.config/RebConnect</code>، macOS <code>~/Library/Preferences/RebConnect</code>، Windows <code>%LOCALAPPDATA%\RebConnect</code></td>
 </tr>
 <tr>
 <td>بدون رابط</td>
-<td><code>--data-dir</code>، بعد <code>THRONE_DATA_DIR</code>، بعد پوشهٔ وضعیت systemd، بعد Linux <code>/var/lib/throne</code>، macOS <code>/Library/Application Support/Throne</code>، سرویس Windows <code>%ProgramData%\Throne</code></td>
+<td><code>--data-dir</code>، بعد <code>REBCONNECT_DATA_DIR</code>، بعد پوشهٔ وضعیت systemd، بعد Linux <code>/var/lib/rebconnect</code>، macOS <code>/Library/Application Support/RebConnect</code>، سرویس Windows <code>%ProgramData%\RebConnect</code></td>
 </tr>
 </tbody>
 </table>
@@ -604,13 +604,13 @@ volumes:
 <p>کلید API کنترل کامل است: هرکس داشته باشدش می‌تواند پروفایل‌ها را بخواند، مسیریابی را عوض کند، پشتیبان بازیابی کند و برنامه را خاموش کند. مثل رمز root برای همین یک برنامه با آن رفتار کنید.</p>
 <ul>
 <li>API را روی لوپ‌بک (<code>127.0.0.1:9095</code>) نگه دارید مگر واقعاً به کنترل LAN نیاز داشته باشید. اگر دسترسی LAN را فعال می‌کنید، <code>--api-allow</code> را هم روی آدرس‌های مشخص مجاز تنظیم کنید و یادتان باشد مدیریت از LAN علاوه بر آن به <code>--api-admin-lan</code> نیاز دارد.</li>
-<li>کلید را با فایل ارجاع دهید (<code>THRONE_KEY_FILE</code> و <code>--api-key-file</code>) به‌جای چسباندن مقدارش در اسکریپت‌ها، فایل‌های واحد یا خروجی محیط.</li>
+<li>کلید را با فایل ارجاع دهید (<code>REBCONNECT_KEY_FILE</code> و <code>--api-key-file</code>) به‌جای چسباندن مقدارش در اسکریپت‌ها، فایل‌های واحد یا خروجی محیط.</li>
 <li>فایل کلید ساخته‌شده فقط‌مالک است (<code>config/api.key</code> در پوشهٔ داده). برای راه افتادن اسکریپت مجوزهايش را باز نکنید؛ به‌جایش اسکریپت را با کاربر درست اجرا کنید.</li>
 <li>رمز رابط وب راز دومی جدا است. عوض کردن یکی دیگری را عوض نمی‌کند.</li>
 <li>اگر کلیدی ممکن است لو رفته باشد، نمونه را متوقف کنید، <code>config/api.key</code> را حذف کنید و دوباره اجرا کنید تا کلید تازه ساخته شود؛ بعد اسکریپت‌هایتان را به فایل کلید تازه به‌روز کنید.</li>
 </ul>
 <div class="verify">
-<p><strong>بررسی کنید درست شد:</strong> <code>Throne --health</code> مقدار JSON برمی‌گرداند، <code>curl</code> از راه <code>127.0.0.1:2080</code> با پروفایل در حال اجرا موفق می‌شود و رابط وب بعد از ورود روی <code>127.0.0.1:9096</code> بارگذاری می‌شود. از ماشین دیگری روی شبکه، هر دو پورت باید اتصال را رد کنند مگر عمداً بازشان کرده باشید.</p>
+<p><strong>بررسی کنید درست شد:</strong> <code>RebConnect --health</code> مقدار JSON برمی‌گرداند، <code>curl</code> از راه <code>127.0.0.1:2080</code> با پروفایل در حال اجرا موفق می‌شود و رابط وب بعد از ورود روی <code>127.0.0.1:9096</code> بارگذاری می‌شود. از ماشین دیگری روی شبکه، هر دو پورت باید اتصال را رد کنند مگر عمداً بازشان کرده باشید.</p>
 </div>
 
       </div>
@@ -650,7 +650,7 @@ volumes:
     <svg class="ic" aria-hidden="true"><use href="#i-list"/></svg>
     در این صفحه
   </p>
-  <ul><li><a href="#start">شروع بدون رابط</a></li><li><a href="#first-run">اجرای اول روی Linux، گام‌به‌گام</a></li><li><a href="#api">API</a></li><li><a href="#web-ui">thronectl و رابط وب</a><ul><li><a href="#web-ui-walkthrough">گشت در رابط وب</a></li></ul></li><li><a href="#docker">Docker</a></li><li><a href="#services">سرویس‌ها</a></li><li><a href="#data-folders">پوشه‌های داده</a></li><li><a href="#api-safety">کلید API را امن نگه دارید</a></li></ul>
+  <ul><li><a href="#start">شروع بدون رابط</a></li><li><a href="#first-run">اجرای اول روی Linux، گام‌به‌گام</a></li><li><a href="#api">API</a></li><li><a href="#web-ui">rebctl و رابط وب</a><ul><li><a href="#web-ui-walkthrough">گشت در رابط وب</a></li></ul></li><li><a href="#docker">Docker</a></li><li><a href="#services">سرویس‌ها</a></li><li><a href="#data-folders">پوشه‌های داده</a></li><li><a href="#api-safety">کلید API را امن نگه دارید</a></li></ul>
 </nav>
 
     </main>

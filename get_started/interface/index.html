@@ -383,7 +383,18 @@
         <p>RebConnect has no menu bar. Navigation is the sidebar, actions live in right-click menus and page headers, and <strong>Ctrl+K</strong> finds every command and setting by name. This page is a guided tour: read it once with the app open next to it, clicking along, and the window will stop being a wall of switches and start being six places you know.</p>
 <h2 id="sidebar">Sidebar and header</h2>
 <p>The sidebar lists <code>Home</code>, <code>Routing</code>, <code>Subscriptions</code>, <code>Logs</code>, <code>Connections</code> and <code>Settings</code>. On a narrow window it collapses to icons, so do not panic if the labels disappear when you shrink the window — widen it and they return. The header holds the QR scan button, search (card layout), the <code>+</code> add button, and the window controls.</p>
-<p>A quick way to learn the sidebar: <code>Home</code> is where you connect, <code>Subscriptions</code> is where your configs come from, <code>Routing</code> decides where traffic goes, <code>Connections</code> and <code>Logs</code> are for looking at what is happening, and <code>Settings</code> is everything else. Day to day you will live on <code>Home</code>.</p>
+<figure class="shot">
+  <img src="../images/screens/home-annotated.webp" alt="The RebConnect window, numbered" loading="lazy">
+  <figcaption>The RebConnect window, numbered</figcaption>
+</figure>
+<ol>
+<li><strong>Connect card</strong>: the top switch connects the selected config; <strong>System Proxy</strong> and <strong>Tun Mode</strong> decide how traffic enters; <strong>Routing</strong> shows the active routing profile.</li>
+<li><strong>Group header</strong>: group name and config count; the arrow folds the group, the info button opens group actions.</li>
+<li><strong>Config rows</strong>: name on top, protocol and transport below; click to select, right-click for the menu.</li>
+<li><strong>Status area</strong>: running state, the local mixed proxy address, and live proxy/direct traffic once connected.</li>
+<li><strong>+ button</strong>: add configs, a subscription or a new group.
+A quick way to learn the sidebar: <code>Home</code> is where you connect, <code>Subscriptions</code> is where your configs come from, <code>Routing</code> decides where traffic goes, <code>Connections</code> and <code>Logs</code> are for looking at what is happening, and <code>Settings</code> is everything else. Day to day you will live on <code>Home</code>.</li>
+</ol>
 <h3 id="status-area">The status area</h3>
 <p>At the bottom of the sidebar is the status area. It is the most honest part of the window: whatever the switches say, this is what is actually happening. Learn to read it and most &quot;is it working?&quot; questions answer themselves.</p>
 <table>

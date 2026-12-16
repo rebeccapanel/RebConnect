@@ -470,6 +470,15 @@
 </div>
 <h2 id="settings-page">The Settings page</h2>
 <h3 id="appearance">Appearance</h3>
+<figure class="shot">
+  <img src="../../images/screens/settings-annotated.webp" alt="The Settings page, numbered" loading="lazy">
+  <figcaption>The Settings page, numbered</figcaption>
+</figure>
+<ol>
+<li><strong>Appearance</strong>: <strong>Theme</strong> and <strong>Home layout</strong> (Cards or Table).</li>
+<li><strong>General</strong>: the setting dialogs — Basic, Tun, Preset, Integration, Keyboard shortcuts and OTP Manager.</li>
+<li><strong>Network</strong>: allow other devices, kill switch, remember last profile, start with system and restart core.</li>
+</ol>
 <table>
 <thead>
 <tr>
@@ -494,6 +503,16 @@
 <p>Change these whenever you like; they only affect how the window looks. <code>Cards</code> is friendlier when you have a few groups; <code>Table</code> pays off when you have hundreds of configs and want to sort by latency or filter by country. The same theme choice also exists in <code>Basic Settings</code> → <code>Appearance</code>, with a live preview.</p>
 <h3 id="general-dialogs">General</h3>
 <p>Rows that open dialogs: <code>Basic Settings</code>, <code>Tun Settings</code>, <code>Preset Settings</code>, <code>Integration Settings</code>, <code>Keyboard shortcuts</code> (Integration Settings on the Shortcuts tab) and <code>OTP Manager</code>. Think of this section as the toolbox drawer: nothing here changes behaviour by itself, each row just opens the place where you change it.</p>
+<figure class="shot">
+  <img src="../../images/screens/tun-settings.webp" alt="Tun Settings" loading="lazy">
+  <figcaption>Tun Settings: MTU, strict route, Tun addresses and the private ranges that bypass the tunnel.</figcaption>
+</figure>
+<ol>
+<li><strong>MTU</strong>: the Tun interface packet size; 1500 unless your network needs less.</li>
+<li><strong>Switches</strong>: IPv6, strict route, Tun routing and auto redirect.</li>
+<li><strong>Tun addresses</strong>: the IPv4 and IPv6 ranges the tunnel interface uses.</li>
+<li><strong>Private Range Bypass</strong>: local ranges that never enter the tunnel.</li>
+</ol>
 <h3 id="network">Network</h3>
 <figure class="shot">
   <img src="../../images/screens/settings-network.webp" alt="Network switches in Settings" loading="lazy">
@@ -544,7 +563,16 @@
 </ul>
 <h3 id="tools-about">Tools and About</h3>
 <p><code>Auto Selector Stats</code> appears while an auto selector runs. <code>Open web dashboard</code> appears when the sing-box API port is enabled. <code>Traffic Statistics</code>, <code>Route lookup</code>, <code>Update rule-sets</code> (only while a profile runs) and <code>Open config folder</code> are always here. <code>Check for updates</code> and <code>About</code> show the version, core versions and project links; <code>Hide window</code>, <code>Restart program</code> and <code>Quit</code> finish the page.</p>
-<p>Two of these deserve a sentence each. <code>Route lookup</code> answers &quot;where would this site go?&quot; without connecting — use it before blaming a server. <code>Open config folder</code> is where your data lives; you rarely need it, but it is the first place to look when a support answer mentions a file.</p>
+<figure class="shot">
+  <img src="../../images/screens/preset-settings.webp" alt="Preset Settings" loading="lazy">
+  <figcaption>Preset Settings: multiplex, TLS and HTTP/2 & QUIC defaults applied to profiles.</figcaption>
+</figure>
+<ol>
+<li><strong>Tabs</strong>: <strong>Multiplex</strong>, <strong>TLS</strong> and <strong>HTTP/2 &amp; QUIC</strong> presets.</li>
+<li><strong>Sing-box multiplex</strong>: protocol, mode, max streams and padding defaults.</li>
+<li><strong>Xray multiplex</strong>: concurrency and UDP handling defaults.
+Two of these deserve a sentence each. <code>Route lookup</code> answers &quot;where would this site go?&quot; without connecting — use it before blaming a server. <code>Open config folder</code> is where your data lives; you rarely need it, but it is the first place to look when a support answer mentions a file.</li>
+</ol>
 <h2 id="walkthroughs">Walkthroughs</h2>
 <h3 id="language-theme">Change language and theme</h3>
 <ol>
@@ -559,7 +587,14 @@
 </div>
 <h3 id="lan-sharing">Share the proxy with other devices (LAN)</h3>
 <p>This lets a phone, console or second computer on the same network send its traffic through this computer's RebConnect. It is handy at home and risky on networks you do not control, so set a password first.</p>
+<figure class="shot">
+  <img src="../../images/screens/basic-connection.webp" alt="Connection settings" loading="lazy">
+  <figcaption>Basic Settings, Connection: listen address and port, and sharing the proxy with other devices.</figcaption>
+</figure>
 <ol>
+<li><strong>Local proxy</strong>: <strong>Listen Address</strong> and <strong>Listen Port</strong> other programs connect to, plus random port and mixed inbound switches.</li>
+<li><strong>Inbound options</strong>: proxy format, custom inbound JSON and restarting the proxy with the system proxy.</li>
+<li><strong>Authentication</strong>: require a username and password on the local proxy.</li>
 <li>Open <code>Basic Settings</code> → <code>Connection</code> and turn on <code>Enable authorization</code>.</li>
 <li>Set an <code>Inbound Username</code> and <code>Inbound Password</code>. Anyone on the network who can reach the port will need these.</li>
 <li>Confirm the dialog, then go to <code>Settings</code> → <code>Network</code> and turn on <code>Allow other devices to connect</code>.</li>
@@ -580,6 +615,16 @@
 <p>When you are done sharing, turn <code>Allow other devices to connect</code> back off. The authorization settings can stay; they also protect the local port.</p>
 <h2 id="basic-settings">Basic Settings</h2>
 <p>Nine tabs with a search field on the left. Changes apply when you confirm the dialog. The search field filters settings by name inside the dialog; <strong>Ctrl+K</strong> from the main window does the same across all dialogs and is usually quicker. Below, each tab in plain words: what it is for, when you would change it, and what to leave alone.</p>
+<figure class="shot">
+  <img src="../../images/screens/basic-settings.webp" alt="Basic Settings" loading="lazy">
+  <figcaption>Basic Settings: search on the left, sections from General to Backup, Apply at the top.</figcaption>
+</figure>
+<ol>
+<li><strong>Sections</strong>: search at the top, then General, Appearance, Connection, Testing, Subscriptions, Core, Logs, Security and Backup.</li>
+<li><strong>Language</strong>: interface language; a restart applies it.</li>
+<li><strong>Window</strong>: hide at startup, tray behaviour and delete confirmation.</li>
+<li><strong>Updates and downloads</strong>: beta versions and how RebConnect's own requests travel.</li>
+</ol>
 <h3 id="basic-general">General</h3>
 <p>Everyday program behaviour. Most people change <code>Language</code> here once and never come back.</p>
 <table>
@@ -627,9 +672,9 @@
 <td>For broken certificate setups; weakens safety</td>
 </tr>
 <tr>
-<td>Register throne:// links at startup</td>
+<td>Register rebconnect:// links at startup</td>
 <td>Install-dependent</td>
-<td>Handle <code>throne://</code> deep links, with Install/Uninstall buttons</td>
+<td>Handle <code>rebconnect://</code> deep links, with Install/Uninstall buttons</td>
 </tr>
 <tr>
 <td>Register config files at startup</td>
@@ -713,6 +758,15 @@
 <p>When you would change these: <code>Listen Port</code> if <code>2080</code> is taken by another program, or a specific app expects a different port. <code>Enable authorization</code> before any LAN sharing, as in the walkthrough above. <code>Random port</code> if you keep hitting port conflicts and nothing depends on a fixed port — but then anything you configured by hand must be updated each start. Leave <code>Listen Address</code>, <code>Custom Inbound</code> and <code>Disable mixed inbound</code> alone unless you know exactly why; the defaults are what the rest of the documentation assumes. The DNS server options matter only if you point other devices at RebConnect for DNS.</p>
 <h3 id="testing">Testing</h3>
 <p>How the latency, speed, exit and service tests behave. The defaults are sensible; change them when tests lie to you.</p>
+<figure class="shot">
+  <img src="../../images/screens/basic-testing.webp" alt="Testing settings" loading="lazy">
+  <figcaption>Basic Settings, Testing: the URL test address, timeout and how many profiles are tested at once.</figcaption>
+</figure>
+<ol>
+<li><strong>Latency</strong>: <strong>Latency Test URL</strong>, <strong>Concurrency</strong> and <strong>Timeout</strong> for the URL test.</li>
+<li><strong>Speed test</strong>: mode, timeout and the simple-download address.</li>
+<li><strong>Exit country</strong>: look up the exit country and choose the lookup service.</li>
+</ol>
 <table>
 <thead>
 <tr>

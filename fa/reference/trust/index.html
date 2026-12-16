@@ -382,14 +382,14 @@
       <div class="prose">
         <p>کلاینت پروکسی همهٔ ترافیک شما را می‌بیند و گاهی دسترسی ادمین می‌پرسد. این صفحه روشن می‌گوید چه نگه می‌دارد، چه باز می‌کند و چه می‌فرستد تا با ماشین خودتان بررسی کنید.</p>
 <h2 id="on-device">روی دستگاه شما</h2>
-<p>همه‌چیز در پوشهٔ داده زندگی می‌کند: پروفایل‌ها، اشتراک‌ها، پروفایل‌های مسیریابی، تنظیمات و ورودی‌های OTP در <code>config/throne.db</code>، تاریخچهٔ ترافیک در <code>config/throne_stats.db</code> و آیکون‌ها، لاگ‌ها و فایل‌های موقت کنارشان. <code>Settings</code> ← <code>Tools</code> ← <code>Open config folder</code> آن را باز می‌کند. مکان هر سکو در <a href="/RebConnect/fa/reference/headless/#data-folders">بدون رابط، API و رابط وب</a> است.</p>
-<p>نام‌های عملیاتی هنوز Throne می‌گویند: فایل‌های اجرایی <code>Throne</code> و <code>ThroneCore</code>، <code>thronectl</code>، متغیرهای <code>THRONE_*</code>، لینک‌های <code>throne://</code>، پوشه‌های <code>Throne</code> و پشتیبان‌های <code>.thrbackup</code>. این نام‌گذاری به ارث رسیده است، نه برنامهٔ دوم.</p>
+<p>همه‌چیز در پوشهٔ داده زندگی می‌کند: پروفایل‌ها، اشتراک‌ها، پروفایل‌های مسیریابی، تنظیمات و ورودی‌های OTP در <code>config/rebconnect.db</code>، تاریخچهٔ ترافیک در <code>config/rebconnect_stats.db</code> و آیکون‌ها، لاگ‌ها و فایل‌های موقت کنارشان. <code>Settings</code> ← <code>Tools</code> ← <code>Open config folder</code> آن را باز می‌کند. مکان هر سکو در <a href="/RebConnect/fa/reference/headless/#data-folders">بدون رابط، API و رابط وب</a> است.</p>
+<p>نام‌های عملیاتی هنوز RebConnect می‌گویند: فایل‌های اجرایی <code>RebConnect</code> و <code>RebCore</code>، <code>rebctl</code>، متغیرهای <code>REBCONNECT_*</code>، لینک‌های <code>rebconnect://</code>، پوشه‌های <code>RebConnect</code> و پشتیبان‌های <code>.thrbackup</code>. این نام‌گذاری به ارث رسیده است، نه برنامهٔ دوم.</p>
 <h3 id="data-walkthrough">گشت در پوشهٔ داده</h3>
 <p>از <code>Settings</code> ← <code>Tools</code> ← <code>Open config folder</code> بازش کنید و تقریباً این را می‌بینید:</p>
-<pre><code class="language-text hljs">Throne/
+<pre><code class="language-text hljs">RebConnect/
   config/
-    throne.db          profiles, subscriptions, routing, settings, OTP entries
-    throne_stats.db    traffic history
+    rebconnect.db          profiles, subscriptions, routing, settings, OTP entries
+    rebconnect_stats.db    traffic history
     api.key            headless/API key, only when the API has run
     icons/             custom icons you chose
     logs/              session logs
@@ -397,7 +397,7 @@
     tailscale/         Tailscale state, only if you use it
   (geo assets)        routing databases, in the data root
 </code></pre>
-<p>سه نتیجه دارد. اول، کپی کل پوشه کل چیدمانتان را کپی می‌کند — از جمله اطلاعات ورود و رازهای OTP — پس با کپی مثل پشتیبان رفتار کنید. دوم، حذف <code>throne_stats.db</code> فقط تاریخچهٔ ترافیک را از دست می‌دهد، درحالی‌که حذف <code>throne.db</code> هرچه مهم است را از دست می‌دهد. سوم، نسخهٔ پرتابل این پوشه را کنار برنامه نگه می‌دارد، پس حذف پوشهٔ برنامه داده‌تان را هم با خودش حذف می‌کند؛ اول پشتیبان بگیرید.</p>
+<p>سه نتیجه دارد. اول، کپی کل پوشه کل چیدمانتان را کپی می‌کند — از جمله اطلاعات ورود و رازهای OTP — پس با کپی مثل پشتیبان رفتار کنید. دوم، حذف <code>rebconnect_stats.db</code> فقط تاریخچهٔ ترافیک را از دست می‌دهد، درحالی‌که حذف <code>rebconnect.db</code> هرچه مهم است را از دست می‌دهد. سوم، نسخهٔ پرتابل این پوشه را کنار برنامه نگه می‌دارد، پس حذف پوشهٔ برنامه داده‌تان را هم با خودش حذف می‌کند؛ اول پشتیبان بگیرید.</p>
 <h2 id="ports">پورت‌هایی که باز می‌کند</h2>
 <table>
 <thead>
@@ -431,7 +431,7 @@
 <tr>
 <td><code>9096</code></td>
 <td>فقط رابط وب بدون رابط</td>
-<td><code>thronectl web</code>، پیش‌فرض لوپ‌بک</td>
+<td><code>rebctl web</code>، پیش‌فرض لوپ‌بک</td>
 </tr>
 </tbody>
 </table>
@@ -486,7 +486,7 @@
 <ul>
 <li><strong>مرور با System Proxy روشن.</strong> برنامه‌هایی که پروکسی سیستم را دنبال می‌کنند ترافیکشان را به سرور کانفیگ انتخابی می‌فرستند؛ برنامه‌هایی که نادیده‌اش می‌گیرند مستقیم وصل می‌شوند و ارائه‌دهنده هرگز نمی‌بیندشان. قانون‌های مسیریابی بعد بخش پروکسی‌شده را میان پروکسی، کانفیگ دوم، مستقیم، WARP و مسدود تقسیم می‌کنند.</li>
 <li><strong>Tun Mode با کیل‌سوییچ روشن.</strong> همه‌چیز از تصمیم‌های مسیریابی RebConnect بیرون می‌رود یا اصلاً نمی‌رود. اگر تونل بیفتد، اتصال‌ها می‌ایستند به‌جای اینکه به آدرس واقعی‌تان برگردند.</li>
-<li><strong>به‌روزرسانی اشتراک.</strong> یک GET به آدرس ارائه‌دهنده، پیش‌فرض از آدرس واقعی‌تان، با عامل کاربر <code>Throne/&lt;version&gt;</code> و هدرهای HWID فقط اگر فعالشان کرده باشید. اگر حتی آن درخواست هم نباید آدرستان را به ارائه‌دهنده نشان دهد، گزینهٔ از راه پروکسی را فعال کنید.</li>
+<li><strong>به‌روزرسانی اشتراک.</strong> یک GET به آدرس ارائه‌دهنده، پیش‌فرض از آدرس واقعی‌تان، با عامل کاربر <code>RebConnect/&lt;version&gt;</code> و هدرهای HWID فقط اگر فعالشان کرده باشید. اگر حتی آن درخواست هم نباید آدرستان را به ارائه‌دهنده نشان دهد، گزینهٔ از راه پروکسی را فعال کنید.</li>
 <li><strong>تست کانفیگ‌ها.</strong> تست‌های URL، آی‌پی خروجی و سرویس از پروفایل تست‌شده می‌روند، پس سرویس‌های تست آدرس خروجی را می‌بینند نه مال شما را. جستجوی کشور خروجی از سرویس جستجوی انتخابی‌تان می‌پرسد، آن هم از راه پروفایل.</li>
 <li><strong>به اشتراک گذاشتن به گوشی.</strong> با اجازهٔ دستگاه‌های دیگر، ترافیک گوشی اول به رایانه‌تان می‌رسد و بعد همان مسیریابی را دنبال می‌کند. رایانه‌تان برای کار کردن گوشی باید روشن و وصل بماند.</li>
 </ul>

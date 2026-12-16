@@ -383,6 +383,14 @@
         <p>When something behaves strangely — a site loads direct when it should be proxied, an app ignores the tunnel, speeds collapse — this page is how you find out what actually happened, instead of guessing. Three views, three questions: <code>Connections</code> answers &quot;where is this going right now?&quot;, <code>Logs</code> answers &quot;what did the core say?&quot;, and traffic statistics answer &quot;what used my bandwidth?&quot;.</p>
 <h2 id="connections">Connections</h2>
 <p>The <code>Connections</code> page lists live connections grouped by program, refreshed every second. Unattributed traffic groups under <code>System</code>, and identical connections collapse into one row with a count.</p>
+<figure class="shot">
+  <img src="../../images/screens/connections.webp" alt="The Connections page" loading="lazy">
+  <figcaption>Connections groups live traffic by process, with protocol, outbound, traffic and speed.</figcaption>
+</figure>
+<ol>
+<li><strong>Columns</strong>: process and destination, protocol, outbound, traffic and speed.</li>
+<li><strong>Connection list</strong>: live connections grouped by process; empty while nothing is running.</li>
+</ol>
 <table>
 <thead>
 <tr>

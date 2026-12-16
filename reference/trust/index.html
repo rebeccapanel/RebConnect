@@ -382,14 +382,14 @@
       <div class="prose">
         <p>A proxy client sees all your traffic and sometimes asks for administrator rights. This page states plainly what it stores, opens and sends, so you can check it against your own machine.</p>
 <h2 id="on-device">On your device</h2>
-<p>Everything lives in the data folder: profiles, subscriptions, routing profiles, settings and OTP entries in <code>config/throne.db</code>, traffic history in <code>config/throne_stats.db</code>, icons, logs and temp files beside them. <code>Settings</code> → <code>Tools</code> → <code>Open config folder</code> opens it. Locations per platform are in <a href="/RebConnect/reference/headless/#data-folders">Headless, API and web UI</a>.</p>
-<p>Operational names still say Throne: binaries <code>Throne</code> and <code>ThroneCore</code>, <code>thronectl</code>, <code>THRONE_*</code> variables, <code>throne://</code> links, <code>Throne</code> folders, <code>.thrbackup</code> backups. That is inherited naming, not a second program.</p>
+<p>Everything lives in the data folder: profiles, subscriptions, routing profiles, settings and OTP entries in <code>config/rebconnect.db</code>, traffic history in <code>config/rebconnect_stats.db</code>, icons, logs and temp files beside them. <code>Settings</code> → <code>Tools</code> → <code>Open config folder</code> opens it. Locations per platform are in <a href="/RebConnect/reference/headless/#data-folders">Headless, API and web UI</a>.</p>
+<p>Operational names still say RebConnect: binaries <code>RebConnect</code> and <code>RebCore</code>, <code>rebctl</code>, <code>REBCONNECT_*</code> variables, <code>rebconnect://</code> links, <code>RebConnect</code> folders, <code>.thrbackup</code> backups. That is inherited naming, not a second program.</p>
 <h3 id="data-walkthrough">Walking the data folder</h3>
 <p>Open it from <code>Settings</code> → <code>Tools</code> → <code>Open config folder</code> and you will see roughly this:</p>
-<pre><code class="language-text hljs">Throne/
+<pre><code class="language-text hljs">RebConnect/
   config/
-    throne.db          profiles, subscriptions, routing, settings, OTP entries
-    throne_stats.db    traffic history
+    rebconnect.db          profiles, subscriptions, routing, settings, OTP entries
+    rebconnect_stats.db    traffic history
     api.key            headless/API key, only when the API has run
     icons/             custom icons you chose
     logs/              session logs
@@ -397,7 +397,7 @@
     tailscale/         Tailscale state, only if you use it
   (geo assets)        routing databases, in the data root
 </code></pre>
-<p>Three consequences follow. First, copying the whole folder copies your entire setup — including credentials and OTP secrets — so treat a copy like a backup. Second, deleting <code>throne_stats.db</code> only loses traffic history, while deleting <code>throne.db</code> loses everything that matters. Third, the portable build keeps this folder next to the program, so deleting the program folder deletes your data with it; take a backup first.</p>
+<p>Three consequences follow. First, copying the whole folder copies your entire setup — including credentials and OTP secrets — so treat a copy like a backup. Second, deleting <code>rebconnect_stats.db</code> only loses traffic history, while deleting <code>rebconnect.db</code> loses everything that matters. Third, the portable build keeps this folder next to the program, so deleting the program folder deletes your data with it; take a backup first.</p>
 <h2 id="ports">Ports it opens</h2>
 <table>
 <thead>
@@ -431,7 +431,7 @@
 <tr>
 <td><code>9096</code></td>
 <td>Headless web UI only</td>
-<td><code>thronectl web</code>, loopback by default</td>
+<td><code>rebctl web</code>, loopback by default</td>
 </tr>
 </tbody>
 </table>
@@ -486,7 +486,7 @@
 <ul>
 <li><strong>Browsing with System Proxy on.</strong> Programs that follow the system proxy send their traffic to the selected config's server; programs that ignore it connect directly and your provider never sees them. Routing rules then split the proxied part between proxy, second config, direct, WARP and block.</li>
 <li><strong>Tun Mode with the kill switch on.</strong> Everything leaves through RebConnect's routing decisions or not at all. If the tunnel drops, connections stop instead of falling back to your real address.</li>
-<li><strong>Updating a subscription.</strong> One GET to the provider's URL, from your real address by default, carrying the <code>Throne/&lt;version&gt;</code> user agent and HWID headers only if you enabled them. Enable the through-proxy option if even that request should not reveal your address to the provider.</li>
+<li><strong>Updating a subscription.</strong> One GET to the provider's URL, from your real address by default, carrying the <code>RebConnect/&lt;version&gt;</code> user agent and HWID headers only if you enabled them. Enable the through-proxy option if even that request should not reveal your address to the provider.</li>
 <li><strong>Testing configs.</strong> URL, exit-IP and service tests go through the tested profile, so the test services see the exit address, not yours. The exit-country lookup asks the lookup service you chose, also through the profile.</li>
 <li><strong>Sharing to your phone.</strong> With other devices allowed, the phone's traffic arrives at your computer first and then follows the same routing. Your computer must stay on and connected for the phone to work.</li>
 </ul>

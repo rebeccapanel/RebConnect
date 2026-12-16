@@ -413,7 +413,7 @@
 <h2 id="warp-blocked">WARP کند یا مسدود است</h2>
 <p>اگر نساخته‌اید هویت را بسازید، بعد اندپوینت دیگری بیازمایید: روی پروفایل WARP راست‌کلیک ← <code>Find WARP endpoint</code>، با گره فیلتر کنید و نتیجهٔ کم‌تأخیر استفاده کنید. اگر WireGuard فیلتر است حالت WARP را به AmneziaWG یا MASQUE عوض کنید؛ اگر UDP مسدود است MASQUE با HTTP/2. سایت‌هایی که آدرس Cloudflare را رد می‌کنند قانون Bypass WARP می‌خواهند.</p>
 <h2 id="happ-refused">لینک رمزگذاری‌شدهٔ Happ رد شد</h2>
-<p>لینک‌های <code>happ://crypt…</code> فقط برای Happ رمزگذاری شده‌اند. از ارائه‌دهنده لینک اشتراک استاندارد یا لینک <code>throne://addsub/…</code> بخواهید؛ هر پنلی می‌تواند بدهد.</p>
+<p>لینک‌های <code>happ://crypt…</code> فقط برای Happ رمزگذاری شده‌اند. از ارائه‌دهنده لینک اشتراک استاندارد یا لینک <code>rebconnect://addsub/…</code> بخواهید؛ هر پنلی می‌تواند بدهد.</p>
 <h2 id="hotkeys">هات‌کی‌های سراسری کاری نمی‌کنند</h2>
 <p>بدون پیوند شروع می‌شوند؛ در Integration Settings ← <code>Global Hotkeys</code> تنظیمشان کنید. در Linux به X11 یا KDE/Wayland نیاز دارند؛ نشست‌های Wayland دیگر شاید پشتیبانی نکنند و تب همین را می‌گوید. ترکیب بدون Ctrl، Alt یا Meta رد می‌شود مگر کلید F باشد.</p>
 <h2 id="expired-group">نام گروه قرمز است</h2>
@@ -443,7 +443,7 @@
 <h2 id="restore-refused">بازیابی پشتیبان ری‌استارت می‌خواهد یا فایل را رد می‌کند</h2>
 <p><strong>نشانه:</strong> بازیابی تمام می‌شود اما تا ری‌استارت هیچ‌چیز عوض نمی‌شود یا فایل رد می‌شود. <strong>علت:</strong> تنظیمات بازیابی‌شده عمداً هنگام ری‌استارت اعمال می‌شوند؛ رد یعنی فایل <code>.thrbackup</code> نیست یا آسیب دیده است. <strong>بررسی:</strong> پسوند فایل و اینکه از پشتیبان RebConnect آمده باشد، نه خروجی اشتراک. <strong>اصلاح:</strong> وقتی خواست ری‌استارت کنید؛ برای رد، پشتیبان را از ماشین مبدأ دوباره خروجی بگیرید. <strong>راستی‌آزمایی:</strong> گروه‌ها، مسیریابی و تنظیمات بعد از ری‌استارت با مبدأ یکی‌اند.</p>
 <h2 id="api-unreachable">به رابط وب یا API نمی‌شود رسید</h2>
-<p><strong>نشانه:</strong> <code>thronectl web</code> یا اسکریپتی نمی‌تواند وصل شود. <strong>علت:</strong> بدون رابط در حال اجرا نیست، API خاموش یا روی پورت دیگری است یا مسیر فایل کلید اشتباه است. <strong>بررسی:</strong> <code>Throne --health</code>، بعد <code>--print-connection</code> برای <code>THRONE_ADDR</code> و <code>THRONE_KEY_FILE</code> واقعی. <strong>اصلاح:</strong> اول بدون رابط را اجرا کنید، محیط را هم‌تراز کنید و یادتان باشد API تا بازش نکنید فقط لوپ‌بک است. <strong>راستی‌آزمایی:</strong> رابط روی <code>127.0.0.1:9096</code> بارگذاری می‌شود و سلامت JSON برمی‌گرداند.</p>
+<p><strong>نشانه:</strong> <code>rebctl web</code> یا اسکریپتی نمی‌تواند وصل شود. <strong>علت:</strong> بدون رابط در حال اجرا نیست، API خاموش یا روی پورت دیگری است یا مسیر فایل کلید اشتباه است. <strong>بررسی:</strong> <code>RebConnect --health</code>، بعد <code>--print-connection</code> برای <code>REBCONNECT_ADDR</code> و <code>REBCONNECT_KEY_FILE</code> واقعی. <strong>اصلاح:</strong> اول بدون رابط را اجرا کنید، محیط را هم‌تراز کنید و یادتان باشد API تا بازش نکنید فقط لوپ‌بک است. <strong>راستی‌آزمایی:</strong> رابط روی <code>127.0.0.1:9096</code> بارگذاری می‌شود و سلامت JSON برمی‌گرداند.</p>
 
       </div>
       

@@ -383,7 +383,16 @@
         <p>Open these from <code>Routing</code> → <code>DNS, WARP and IP lists</code>. The window is called Routing Settings and has three tabs: <code>Routing</code>, <code>DNS</code> and <code>Exit</code>.</p>
 <h2 id="dns">DNS</h2>
 <p>DNS is the phone book that turns a site name into an address. Whoever answers can see which names you look up, and a wrong answer sends you to the wrong place — so <em>where</em> names are resolved matters almost as much as where traffic exits.</p>
-<p>RebConnect resolves names in two places: <strong>Remote DNS</strong> for proxied traffic, queried through the proxy so your network never sees the question, and <strong>Direct DNS</strong> for direct traffic, which also resolves your proxy servers' own addresses.</p>
+<figure class="shot">
+  <img src="../../images/screens/dns-tab.webp" alt="DNS settings" loading="lazy">
+  <figcaption>Routing Settings, DNS tab: remote and direct servers, DNS routing and FakeIP.</figcaption>
+</figure>
+<ol>
+<li><strong>Tabs</strong>: <strong>Routing</strong>, <strong>DNS</strong> and <strong>Exit</strong> — this is the DNS tab of Routing Settings.</li>
+<li><strong>Servers</strong>: the <strong>remote</strong> server used through the proxy and the <strong>direct</strong> server used outside it.</li>
+<li><strong>Resolution</strong>: <strong>Enable DNS routing</strong>, hosts-file handling and <strong>FakeIP</strong> options.
+RebConnect resolves names in two places: <strong>Remote DNS</strong> for proxied traffic, queried through the proxy so your network never sees the question, and <strong>Direct DNS</strong> for direct traffic, which also resolves your proxy servers' own addresses.</li>
+</ol>
 <table>
 <thead>
 <tr>
@@ -500,7 +509,15 @@
 <p>A routing profile can carry its own DNS on its <code>DNS</code> tab; see <a href="/RebConnect/guides/routing_rules/#dns-tab">Routing rules</a>. Sharing DNS with other devices is separate: <code>Basic Settings</code> → <code>Connection</code> → DNS server, port 5533.</p>
 <h2 id="warp">WARP</h2>
 <p>The <code>Exit</code> tab chooses between <code>Selected profile</code> and <code>Cloudflare WARP</code>. With WARP, proxied traffic leaves through your selected config first and then through Cloudflare, so sites see a Cloudflare address instead of your server's. Rules can skip it per site with the Bypass WARP action.</p>
-<p><code>Generate WARP config</code> registers a new anonymous Cloudflare device, after asking you to accept the WARP terms, and fills the endpoint, interface addresses and keys. There is no WARP+ licence field; the built-in WARP is the free tier.</p>
+<figure class="shot">
+  <img src="../../images/screens/exit-tab.webp" alt="Exit through WARP" loading="lazy">
+  <figcaption>The Exit tab: traffic leaves through the selected profile, or through Cloudflare WARP chained after it.</figcaption>
+</figure>
+<ol>
+<li><strong>Exit Through</strong>: <strong>Selected profile</strong> sends traffic out of the config you started; <strong>Cloudflare WARP</strong> chains WARP after it.</li>
+<li><strong>WARP</strong>: mode (WireGuard, MASQUE or AmneziaWG), endpoint and interface addresses; <strong>Generate WARP config</strong> creates the account for you.
+<code>Generate WARP config</code> registers a new anonymous Cloudflare device, after asking you to accept the WARP terms, and fills the endpoint, interface addresses and keys. There is no WARP+ licence field; the built-in WARP is the free tier.</li>
+</ol>
 <h3 id="warp-setup">WARP setup, step by step</h3>
 <ol>
 <li>Start a working config first. WARP is chained <em>after</em> your selected profile, so the profile must already carry traffic.</li>

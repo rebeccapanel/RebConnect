@@ -429,7 +429,7 @@
 </tr>
 </tbody>
 </table>
-<p>Requests send a <code>User-Agent</code> of <code>Throne/&lt;version&gt;</code> unless the user overrides it. Fetching is a single GET of one URL; there are no multiple-URL subscriptions.</p>
+<p>Requests send a <code>User-Agent</code> of <code>RebConnect/&lt;version&gt;</code> unless the user overrides it. Fetching is a single GET of one URL; there are no multiple-URL subscriptions.</p>
 <h3 id="example-response">One complete response, line by line</h3>
 <p>This is the shape of a good answer. Values are placeholders; the header names and formats are the contract.</p>
 <pre><code class="language-http hljs">HTTP/1.1 200 OK
@@ -490,7 +490,7 @@ trojan://&lt;password&gt;@nl1.example.com:443?sni=nl1.example.com#Netherlands-1
 </table>
 <p>Two response shapes to avoid: an HTML login or expired-account page with status 200 (RebConnect refuses it and leaves the group unchanged, so the user sees &quot;nothing updated&quot; with no explanation from you), and an empty body for a suspended account (same refusal). If the account is expired, still return the headers with <code>expire</code> in the past and an <code>Announce</code> saying so; the user then sees exactly what happened.</p>
 <h2 id="deep-links">Deep links</h2>
-<p>Offer these from your user panel. The scheme is <code>throne://</code>, exactly; there is no <code>rebconnect://</code> scheme.</p>
+<p>Offer these from your user panel. The scheme is <code>rebconnect://</code>, exactly; there is no <code>rebconnect://</code> scheme.</p>
 <table>
 <thead>
 <tr>
@@ -500,32 +500,32 @@ trojan://&lt;password&gt;@nl1.example.com:443?sni=nl1.example.com#Netherlands-1
 </thead>
 <tbody>
 <tr>
-<td><code>throne://add/&lt;base64 JSON&gt;</code></td>
+<td><code>rebconnect://add/&lt;base64 JSON&gt;</code></td>
 <td>Import one profile into the Default group, no confirmation</td>
 </tr>
 <tr>
-<td><code>throne://addsub/&lt;url or base64#name&gt;</code></td>
+<td><code>rebconnect://addsub/&lt;url or base64#name&gt;</code></td>
 <td>Ask, then add the subscription with auto-update on</td>
 </tr>
 <tr>
-<td><code>throne://route/&lt;base64&gt;</code></td>
+<td><code>rebconnect://route/&lt;base64&gt;</code></td>
 <td>Ask, then import a routing profile</td>
 </tr>
 <tr>
-<td><code>throne://remoteroute/…</code></td>
+<td><code>rebconnect://remoteroute/…</code></td>
 <td>Ask, then add remote routing profiles and fetch them</td>
 </tr>
 </tbody>
 </table>
 <p>In your panel, the buttons look like this. The subscription URL is percent-encoded or base64-carried depending on the form; test the exact link you ship by clicking it with RebConnect installed:</p>
-<pre><code class="language-text hljs">throne://addsub/https%3A%2F%2Fpanel.example.com%2Fsub%2F&lt;token&gt;#Example%20Provider
-throne://add/&lt;base64-json-of-one-profile&gt;
-throne://route/&lt;base64-routing-profile&gt;
+<pre><code class="language-text hljs">rebconnect://addsub/https%3A%2F%2Fpanel.example.com%2Fsub%2F&lt;token&gt;#Example%20Provider
+rebconnect://add/&lt;base64-json-of-one-profile&gt;
+rebconnect://route/&lt;base64-routing-profile&gt;
 </code></pre>
 <p><code>addsub</code> asks the user first and enables auto-update, so it is safe as a one-click button. <code>add</code> imports silently into the Default group, which suits a &quot;send this one config to the app&quot; action but is a poor substitute for a subscription. Never put a raw subscription token in a link you log or share publicly; the deep link carries the same secret as the subscription URL itself.</p>
 <p>Wrapper links in Happ, Streisand, Hiddify and sing-box styles are also recognised when pasted, dropped, scanned or imported from a file, and become subscription offers. Encrypted <code>happ://crypt…</code> and <code>v2raytun://crypt…</code> links are refused, because only those apps hold the keys.</p>
 <h2 id="routing-delivery">Delivering routing</h2>
-<p>Two channels: the <code>routing</code> header, or a <code>&lt;scheme&gt;://routing/…</code> line in the body. Happ-format routing (<code>GlobalProxy</code>, direct/proxy/block sites and IPs, <code>RouteOrder</code>) and <code>throne://route/…</code> are both accepted. DNS settings inside delivered routing are ignored; the user's DNS stays theirs.</p>
+<p>Two channels: the <code>routing</code> header, or a <code>&lt;scheme&gt;://routing/…</code> line in the body. Happ-format routing (<code>GlobalProxy</code>, direct/proxy/block sites and IPs, <code>RouteOrder</code>) and <code>rebconnect://route/…</code> are both accepted. DNS settings inside delivered routing are ignored; the user's DNS stays theirs.</p>
 <p>Delivery only applies when the user enables <code>Use the subscription's routing profile</code> for the group. The imported profile is group-owned, refreshed in place on every update, auto-selected for the group, and deleted with it. Sanitisation strips anything that would reach outside routing.</p>
 <h2 id="hwid">HWID</h2>
 <p>When the user enables HWID sending, requests carry <code>x-hwid</code>, <code>x-device-os</code>, <code>x-ver-os</code> and <code>x-device-model</code>. It is off by default, per-group overridable, and the values can be customised. If your panel refuses an update for missing HWID, RebConnect detects the refusal, leaves the group unchanged, and offers the user one click to send HWID for that subscription. Design refusal responses to be recognisable, and expect some users to decline: HWID identifies their device to you.</p>
@@ -534,7 +534,7 @@ throne://route/&lt;base64-routing-profile&gt;
 <h2 id="checklist-walkthrough">Walking the checklist</h2>
 <p>Before announcing support, test your own panel the way a user would:</p>
 <ol>
-<li>Install RebConnect, click your <code>throne://addsub/…</code> button, and confirm the prompt names your service.</li>
+<li>Install RebConnect, click your <code>rebconnect://addsub/…</code> button, and confirm the prompt names your service.</li>
 <li>Open the group: traffic bar, expiry badge, portal and support buttons, and your announcement with its red dot should all be present.</li>
 <li>Run the URL test on the group, connect to one config, and confirm the exit country matches the config name.</li>
 <li>Change one config on the panel (rename it, or rotate its port), update manually, and read the change report. It should list exactly that change.</li>
@@ -549,7 +549,7 @@ throne://route/&lt;base64-routing-profile&gt;
 <li>An announcement when something changes; users get a red dot until they read it.</li>
 <li>A sane <code>profile-update-interval</code>.</li>
 <li>Routing delivered in the header if you want domestic-direct defaults, knowing users opt in per group.</li>
-<li>A one-click <code>throne://addsub/…</code> button in your panel, next to the raw link.</li>
+<li>A one-click <code>rebconnect://addsub/…</code> button in your panel, next to the raw link.</li>
 <li>HWID only if you enforce device limits, with a recognisable refusal.</li>
 </ul>
 <div class="mistakes">

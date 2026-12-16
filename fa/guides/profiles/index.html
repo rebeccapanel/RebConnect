@@ -421,7 +421,7 @@
 <td>فایل در گروه فعلی، متن در Default</td>
 </tr>
 <tr>
-<td>لینک عمیق <code>throne://add/…</code></td>
+<td>لینک عمیق <code>rebconnect://add/…</code></td>
 <td></td>
 <td>گروه Default</td>
 </tr>
@@ -440,7 +440,17 @@
 <li><code>Type</code> را انتخاب کنید — ویرایشگر با <strong>Auto Selector</strong> از پیش انتخاب‌شده باز می‌شود که یک مخزن است، نه سرور؛ برای سروری که ارائه‌دهنده متنی توصیف کرده، پروتکل خودش را انتخاب کنید.</li>
 <li>نام، نشانی، پورت و فیلدهای خود پروتکل را پر کنید و ذخیره کنید.</li>
 </ol>
-<p>ورود دستی برای جزئیاتی است که به‌صورت متن داده شده‌اند («سرور: …، پورت: …، uuid: …») نه به‌صورت لینک. هر نوع و فیلدهایش در <a href="/RebConnect/fa/reference/protocols/">مرجع پروتکل‌ها</a> هست. پروفایل در گروهی می‌نشیند که الان نگاهش می‌کنید، از جمله گروه اشتراک.</p>
+<figure class="shot">
+  <img src="../../../images/screens/manual-add.webp" alt="واردکردن دستی پروفایل" loading="lazy">
+  <figcaption>«Enter manually» ویرایشگر را باز می‌کند؛ اول Type را انتخاب کنید، بعد فیلدهای همان پروتکل را پر کنید.</figcaption>
+</figure>
+<ol>
+<li><strong>Type و Name</strong>: اول نوع پروتکل را انتخاب کنید — مشخص می‌کند چه فیلدهایی بیایند — بعد پروفایل را نام بگذارید.</li>
+<li><strong>Profiles from</strong>: برای Auto Selector، گروه‌هایی که می‌تواند از میان پروفایل‌هایشان انتخاب کند.</li>
+<li><strong>Choose</strong>: روش انتخاب، مثلاً <strong>Fastest</strong> بر اساس تأخیر اندازه‌گیری‌شده.</li>
+<li><strong>Advanced</strong>: گزینه‌های کمترکاربرد انتخاب‌گر، تا وقتی لازم نشوند جمع‌اند.
+ورود دستی برای جزئیاتی است که به‌صورت متن داده شده‌اند («سرور: …، پورت: …، uuid: …») نه به‌صورت لینک. هر نوع و فیلدهایش در <a href="/RebConnect/fa/reference/protocols/">مرجع پروتکل‌ها</a> هست. پروفایل در گروهی می‌نشیند که الان نگاهش می‌کنید، از جمله گروه اشتراک.</li>
+</ol>
 <h3 id="add-file">وارد کردن از فایل</h3>
 <ol>
 <li><strong>Ctrl+O</strong> بزنید (یا <code>+</code> ← <code>Import from file</code>) و یک یا چند فایل انتخاب کنید. کشیدن فایل روی پنجره هم همین کار را می‌کند.</li>
@@ -453,14 +463,21 @@
 <li><strong>Ctrl+Shift+Q</strong> بزنید (یا <code>+</code> ← <code>Scan QR code</code>).</li>
 </ol>
 <p>پنجره لحظه‌ای پنهان می‌شود، از همهٔ صفحه‌ها عکس گرفته می‌شود و هر کد QR پیدا شود وارد می‌شود. QR کانفیگ پروفایلی در گروه Default می‌شود؛ QR اشتراک گروه اشتراک می‌شود. کدهای QR داخل فایل تصویری با وارد کردن فایل یا کشیدن و رها کردن می‌آیند.</p>
-<p>ورود ساده تکراری‌زدایی نمی‌شود: همان لینک دو بار یعنی دو پروفایل و <code>Clean up</code> ← <code>Remove duplicates</code> درستش می‌کند. لینک عمیق <code>throne://add/…</code>، مثلاً از دکمهٔ «افزودن به برنامه» ارائه‌دهنده، در گروه Default وارد می‌شود.</p>
+<p>ورود ساده تکراری‌زدایی نمی‌شود: همان لینک دو بار یعنی دو پروفایل و <code>Clean up</code> ← <code>Remove duplicates</code> درستش می‌کند. لینک عمیق <code>rebconnect://add/…</code>، مثلاً از دکمهٔ «افزودن به برنامه» ارائه‌دهنده، در گروه Default وارد می‌شود.</p>
 <h3 id="schemes">طرح‌های لینک</h3>
-<p>لینک‌های اشتراک‌گذاری برای SOCKS ‏(<code>socks5://</code>، <code>socks4://</code>، <code>socks4a://</code>، <code>socks://</code>)، ‏HTTP(S)، <code>ss://</code>، <code>trojan://</code>، <code>vmess://</code>، <code>vless://</code> (ویژگی‌های مخصوص Xray خودکار به ویرایشگر Xray می‌روند)، <code>hysteria://</code>، <code>hysteria2://</code> و <code>hy2://</code> از جمله گونه‌های realm، <code>tuic://</code>، <code>naive+https://</code> و <code>naive+quic://</code>، <code>tt://</code> ‏(TrustTunnel)، <code>anytls://</code>، <code>mieru://</code> و <code>mierus://</code>، <code>snell://</code>، <code>shadowtls://</code>، <code>wg://</code>، <code>wireguard://</code>، <code>awg://</code>، <code>amneziawg://</code>، <code>warp://</code>، <code>masque://</code>، <code>ssh://</code>، <code>dnst://</code> و خانوادهٔ <code>slipnet://</code>، <code>masterdns://</code> و <code>stormdns://</code>، به‌علاوهٔ <code>json://</code> و <code>throne://add/</code> برای پروفایل کامل و لینک‌های <code>vpn://</code> ‏AmneziaVPN وارد می‌شوند. طرح‌ها باید حروف کوچک باشند.</p>
+<p>لینک‌های اشتراک‌گذاری برای SOCKS ‏(<code>socks5://</code>، <code>socks4://</code>، <code>socks4a://</code>، <code>socks://</code>)، ‏HTTP(S)، <code>ss://</code>، <code>trojan://</code>، <code>vmess://</code>، <code>vless://</code> (ویژگی‌های مخصوص Xray خودکار به ویرایشگر Xray می‌روند)، <code>hysteria://</code>، <code>hysteria2://</code> و <code>hy2://</code> از جمله گونه‌های realm، <code>tuic://</code>، <code>naive+https://</code> و <code>naive+quic://</code>، <code>tt://</code> ‏(TrustTunnel)، <code>anytls://</code>، <code>mieru://</code> و <code>mierus://</code>، <code>snell://</code>، <code>shadowtls://</code>، <code>wg://</code>، <code>wireguard://</code>، <code>awg://</code>، <code>amneziawg://</code>، <code>warp://</code>، <code>masque://</code>، <code>ssh://</code>، <code>dnst://</code> و خانوادهٔ <code>slipnet://</code>، <code>masterdns://</code> و <code>stormdns://</code>، به‌علاوهٔ <code>json://</code> و <code>rebconnect://add/</code> برای پروفایل کامل و لینک‌های <code>vpn://</code> ‏AmneziaVPN وارد می‌شوند. طرح‌ها باید حروف کوچک باشند.</p>
 <p>لینک‌های پوششی برنامه‌های دیگر (<code>happ://</code>، <code>streisand://</code>، <code>hiddify://</code>، سبک sing-box) هنگام چسباندن، رها کردن، QR و وارد کردن فایل شناخته می‌شوند و پیشنهاد اشتراک می‌شوند. لینک‌های رمز‌شدهٔ <code>happ://crypt…</code> رد می‌شوند.</p>
 <h3 id="files">قالب‌های فایل</h3>
 <p>فهرست کامل در <a href="#add-file">وارد کردن از فایل</a> بالاست. خلاصه‌اش: اگر کلاینت دیگری صادرش کرده باشد، RebConnect احتمالاً می‌خواندش.</p>
 <h2 id="menu">منوی پروفایل</h2>
 <p>روی پروفایل راست‌کلیک کنید. اول با Ctrl یا Shift چندتایی انتخاب کنید تا روی چند پروفایل یکجا عمل کنید.</p>
+<figure class="shot">
+  <img src="../../../images/screens/profile-menu.webp" alt="منوی راست‌کلیک پروفایل" loading="lazy">
+  <figcaption>روی کانفیگ راست‌کلیک کنید: Start و Test و Edit و Duplicate و Pin to top و Share و Delete اینجایند.</figcaption>
+</figure>
+<ol>
+<li><strong>منوی پروفایل</strong>: ‏<strong>Start</strong> این کانفیگ را وصل می‌کند؛ <strong>Test</strong> زیرمنوی تست را باز می‌کند؛ <strong>Edit</strong> و <strong>Duplicate</strong> و <strong>Pin to top</strong> مدیریتش می‌کنند؛ <strong>Share</strong> کپی یا صادرش می‌کند؛ <strong>Delete</strong> حذفش می‌کند.</li>
+</ol>
 <table>
 <thead>
 <tr>
@@ -513,9 +530,19 @@
 </table>
 <h3 id="sharing">اشتراک‌گذاری و صادر کردن</h3>
 <p><code>Share</code> راه بیرون رفتن کانفیگ از RebConnect است:</p>
+<figure class="shot">
+  <img src="../../../images/screens/profile-editor.webp" alt="ویرایش پروفایل VLESS" loading="lazy">
+  <figcaption>Edit همهٔ فیلدهای پروفایل را نشان می‌دهد؛ اینجا یک کانفیگ VLESS (Xray) با Reality و SNI و فینگرپرینت و کلیدهایش.</figcaption>
+</figure>
+<ol>
+<li><strong>Common</strong>: ‏<strong>Name</strong> و <strong>Address</strong> و <strong>Port</strong> سرور؛ <strong>Advanced Settings</strong> بقیهٔ گزینه‌های عمومی را دارد.</li>
+<li><strong>فیلدهای پروتکل</strong>: اینجا <strong>UUID</strong> و <strong>Encryption</strong> و <strong>Flow</strong> در VLESS (Xray).</li>
+<li><strong>Security Settings</strong>: ‏<strong>SNI</strong> و <strong>Fingerprint</strong> و کلید عمومی Reality و شناسهٔ کوتاه و SpiderX.</li>
+<li><strong>Settings</strong>: ‏<strong>Network</strong> و <strong>Security</strong> و <strong>Finalmask</strong> و <strong>Multiplex</strong> همین پروفایل.</li>
+</ol>
 <ul>
-<li><code>QR code and link</code> کد QRای نشان می‌دهد که دستگاه دیگری اسکن کند و می‌تواند میان لینک اشتراک‌گذاری بومی و لینک عمیق <code>throne://add/…</code> جابه‌جا شود.</li>
-<li><code>Copy link</code> لینک اشتراک‌گذاری را کپی می‌کند؛ <code>Copy deep link</code> قالب <code>throne://add/…</code> را. هر کدام را برای خودتان به دستگاه دیگری بفرستید و آنجا بچسبانید.</li>
+<li><code>QR code and link</code> کد QRای نشان می‌دهد که دستگاه دیگری اسکن کند و می‌تواند میان لینک اشتراک‌گذاری بومی و لینک عمیق <code>rebconnect://add/…</code> جابه‌جا شود.</li>
+<li><code>Copy link</code> لینک اشتراک‌گذاری را کپی می‌کند؛ <code>Copy deep link</code> قالب <code>rebconnect://add/…</code> را. هر کدام را برای خودتان به دستگاه دیگری بفرستید و آنجا بچسبانید.</li>
 <li><code>Copy test result</code> خلاصهٔ تأخیر/خروج را به‌صورت متن کپی می‌کند؛ هنگام گزارش سرور کند به ارائه‌دهنده به کار می‌آید.</li>
 <li><code>Export config</code> کانفیگ ساخته‌شدهٔ sing-box و، وقتی پروفایل از Xray استفاده می‌کند، کانفیگ Xray را آمادهٔ کپی در ابزار دیگری نشان می‌دهد.</li>
 </ul>
@@ -533,6 +560,14 @@
 </div>
 <h2 id="testing">تست</h2>
 <p>تست‌ها پیش از وصل شدن جواب «این کانفیگ خوب است؟» را می‌دهند. در هسته‌ای موقت اجرا می‌شوند و هیچ‌وقت پروفایل در حال اجرا را به هم نمی‌ریزند، پس می‌توانید کل گروه را تست کنید در حالی که اتصال فعلی‌تان ادامه دارد. هر بار یک نشست تست اجرا می‌شود؛ <code>Stop testing</code> ‏(Ctrl+.) لغو می‌کند و نتیجه‌های قبلی را نگه می‌دارد، <code>Clear results</code> پاکشان می‌کند.</p>
+<figure class="shot">
+  <img src="../../../images/screens/test-menu.webp" alt="زیرمنوی تست" loading="lazy">
+  <figcaption>در Test این‌ها هست: URL test و Speed test و Service check و Exit IP و Compound test و Resolve domain.</figcaption>
+</figure>
+<ol>
+<li><strong>Test</strong>: ورودی‌ای که زیرمنوی تست پروفایل‌های انتخاب‌شده را باز می‌کند.</li>
+<li><strong>زیرمنوی تست</strong>: ‏<strong>URL test</strong> تأخیر را می‌سنجد، <strong>Speed test</strong> سرعت را، <strong>Service check</strong> بازشدن سرویس‌ها را، <strong>Exit IP</strong> آدرسی را که سایت‌ها می‌بینند، <strong>Compound test</strong> چند تست با هم و <strong>Resolve domain</strong> فقط DNS را.</li>
+</ol>
 <table>
 <thead>
 <tr>

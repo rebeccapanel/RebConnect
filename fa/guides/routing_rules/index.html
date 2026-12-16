@@ -383,7 +383,18 @@
         <p>این صفحه ویرایشگر پشت یک پروفایل مسیریابی است. برای صفحهٔ روزمره، پروفایل آماده و کانفیگ دوم از <a href="/RebConnect/fa/guides/routing/">مسیریابی</a> شروع کنید.</p>
 <h2 id="editor">ویرایشگر</h2>
 <p>هر پروفایل ساخت‌یافته <code>Name</code>، یک <code>Final Exit</code> برای ترافیکی که هیچ قانونی با آن جور نشد (پیش‌فرض <code>Proxy</code>، یا <code>Direct</code>، <code>Block</code>، <code>Bypass WARP</code>) و تب‌های <code>Quick lists</code>، <code>Rules</code>، <code>Endpoints</code> در صورت نیاز و <code>DNS</code> دارد. تغییرات ذخیره‌نشده پیش از بستن تأیید می‌شوند.</p>
-<p><strong>پروفایل راه‌دور</strong> بخش آدرس اضافه می‌کند: <code>Preview</code> بدون اعمال می‌گیرد و <code>Fetch now</code> قانون‌هایی را که از آدرس آمده‌اند جایگزین می‌کند. قانون‌هایی که خودتان اضافه کنید در به‌روزرسانی‌ها می‌مانند و <code>Auto update</code> هنگام به‌روزرسانی خودکار اشتراک‌ها دوباره می‌گیرد.</p>
+<figure class="shot">
+  <img src="../../../images/screens/routing-editor.webp" alt="ویرایشگر پروفایل مسیریابی" loading="lazy">
+  <figcaption>ویرایشگر: Name و Final Exit و تب‌های Quick lists و Rules و DNS. هر چهار لیست سریع خالی شروع می‌شوند.</figcaption>
+</figure>
+<ol>
+<li><strong>Name و Final Exit</strong>: نام پروفایل و جایی که ترافیکِ بی‌قانون می‌رود — اینجا <strong>Proxy</strong>.</li>
+<li><strong>تب‌ها</strong>: ‏<strong>Quick lists</strong> برای لیست‌های ساده، <strong>Rules</strong> برای قانون‌های کامل و <strong>DNS</strong> برای DNS همین پروفایل.</li>
+<li><strong>Direct list</strong>: ورودی‌هایی که از پروکسی رد نمی‌شوند؛ اینجا <code>example.ir</code> و همهٔ پسوندهای <code>.ir</code>.</li>
+<li><strong>Proxy list</strong>: ورودی‌هایی که حتماً از پروکسی می‌روند؛ اینجا <code>youtube.com</code>.</li>
+<li><strong>Block list</strong>: ورودی‌هایی که کامل رد می‌شوند؛ اینجا هرچه با کلیدواژهٔ <code>ads</code> جور شود. لیست چهارم، <strong>Bypass WARP</strong>، فقط خروجی WARP را رد می‌کند.
+<strong>پروفایل راه‌دور</strong> بخش آدرس اضافه می‌کند: <code>Preview</code> بدون اعمال می‌گیرد و <code>Fetch now</code> قانون‌هایی را که از آدرس آمده‌اند جایگزین می‌کند. قانون‌هایی که خودتان اضافه کنید در به‌روزرسانی‌ها می‌مانند و <code>Auto update</code> هنگام به‌روزرسانی خودکار اشتراک‌ها دوباره می‌گیرد.</li>
+</ol>
 <h2 id="build-from-scratch">ساخت پروفایل از صفر</h2>
 <p>هدف این مثال: سایت‌های داخلی مستقیم، یک سایت ویدیو از پروکسی، تبلیغات مسدود و بقیه از پروکسی.</p>
 <ol>

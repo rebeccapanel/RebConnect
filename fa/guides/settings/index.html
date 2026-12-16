@@ -470,6 +470,15 @@
 </div>
 <h2 id="settings-page">صفحهٔ Settings</h2>
 <h3 id="appearance">ظاهر</h3>
+<figure class="shot">
+  <img src="../../../images/screens/settings-annotated.webp" alt="صفحهٔ تنظیمات با شماره‌گذاری" loading="lazy">
+  <figcaption>صفحهٔ تنظیمات با شماره‌گذاری</figcaption>
+</figure>
+<ol>
+<li><strong>Appearance</strong>: ‏<strong>Theme</strong> و <strong>Home layout</strong> (کارت یا جدول).</li>
+<li><strong>General</strong>: دیالوگ‌های تنظیمات — Basic و Tun و Preset و Integration و Keyboard shortcuts و OTP Manager.</li>
+<li><strong>Network</strong>: اجازه به دستگاه‌های دیگر، kill switch، به‌خاطر سپردن آخرین پروفایل، اجرا همراه سیستم و راه‌اندازی دوبارهٔ هسته.</li>
+</ol>
 <table>
 <thead>
 <tr>
@@ -494,6 +503,16 @@
 <p>هر وقت خواستید این‌ها را عوض کنید؛ فقط ظاهر پنجره را تغییر می‌دهند. <code>Cards</code> با چند گروه دوستانه‌تر است؛ <code>Table</code> وقتی صدها کانفیگ دارید و می‌خواهید بر اساس تأخیر مرتب یا بر اساس کشور فیلتر کنید می‌ارزد. همان انتخاب تم در <code>Basic Settings</code> ← <code>Appearance</code> هم با پیش‌نمایش زنده هست.</p>
 <h3 id="general-dialogs">عمومی</h3>
 <p>ردیف‌هایی که دیالوگ باز می‌کنند: <code>Basic Settings</code>، <code>Tun Settings</code>، <code>Preset Settings</code>، <code>Integration Settings</code>، <code>Keyboard shortcuts</code> (Integration Settings روی تب Shortcuts) و <code>OTP Manager</code>. این بخش را کشوی ابزار بدانید: هیچ ردیفی به‌تنهایی رفتار را عوض نمی‌کند، هر ردیف فقط جایی را باز می‌کند که تغییرش می‌دهید.</p>
+<figure class="shot">
+  <img src="../../../images/screens/tun-settings.webp" alt="تنظیمات Tun" loading="lazy">
+  <figcaption>تنظیمات Tun: ‏MTU و strict route و آدرس‌های Tun و بازه‌های خصوصی که از تونل رد نمی‌شوند.</figcaption>
+</figure>
+<ol>
+<li><strong>MTU</strong>: اندازهٔ بستهٔ رابط Tun؛ 1500 مگر شبکه‌تان کمتر بخواهد.</li>
+<li><strong>کلیدها</strong>: IPv6 و strict route و مسیریابی Tun و auto redirect.</li>
+<li><strong>آدرس‌های Tun</strong>: بازه‌های IPv4 و IPv6 رابط تونل.</li>
+<li><strong>Private Range Bypass</strong>: بازه‌های محلی که هرگز وارد تونل نمی‌شوند.</li>
+</ol>
 <h3 id="network">شبکه</h3>
 <figure class="shot">
   <img src="../../../images/screens/settings-network.webp" alt="سوییچ‌های شبکه در تنظیمات" loading="lazy">
@@ -544,7 +563,16 @@
 </ul>
 <h3 id="tools-about">ابزارها و درباره</h3>
 <p><code>Auto Selector Stats</code> تا وقتی انتخاب‌گر خودکار در حال اجراست دیده می‌شود. <code>Open web dashboard</code> وقتی پورت API مربوط به sing-box فعال باشد دیده می‌شود. <code>Traffic Statistics</code>، <code>Route lookup</code>، <code>Update rule-sets</code> (فقط وقتی پروفایلی در حال اجراست) و <code>Open config folder</code> همیشه اینجا هستند. <code>Check for updates</code> و <code>About</code> نسخه، نسخهٔ هسته‌ها و لینک‌های پروژه را نشان می‌دهند؛ <code>Hide window</code>، <code>Restart program</code> و <code>Quit</code> صفحه را تمام می‌کنند.</p>
-<p>دو تا از این‌ها هر کدام جمله‌ای می‌ارزند. <code>Route lookup</code> بدون اتصال جواب می‌دهد «این سایت کجا می‌رود؟» — پیش از سرزنش سرور از آن استفاده کنید. <code>Open config folder</code> جایی است که داده‌تان زندگی می‌کند؛ به‌ندرت لازمش دارید، ولی وقتی پاسخ پشتیبانی به فایلی اشاره می‌کند اولین جا برای نگاه کردن است.</p>
+<figure class="shot">
+  <img src="../../../images/screens/preset-settings.webp" alt="تنظیمات Preset" loading="lazy">
+  <figcaption>تنظیمات Preset: پیش‌فرض‌های multiplex و TLS و HTTP/2 و QUIC که روی پروفایل‌ها اعمال می‌شوند.</figcaption>
+</figure>
+<ol>
+<li><strong>تب‌ها</strong>: پیش‌فرض‌های <strong>Multiplex</strong> و <strong>TLS</strong> و <strong>HTTP/2 &amp; QUIC</strong>.</li>
+<li><strong>Multiplex در sing-box</strong>: پیش‌فرض‌های پروتکل، حالت، بیشینهٔ جریان و padding.</li>
+<li><strong>Multiplex در Xray</strong>: پیش‌فرض‌های هم‌زمانی و رفتار با UDP.
+دو تا از این‌ها هر کدام جمله‌ای می‌ارزند. <code>Route lookup</code> بدون اتصال جواب می‌دهد «این سایت کجا می‌رود؟» — پیش از سرزنش سرور از آن استفاده کنید. <code>Open config folder</code> جایی است که داده‌تان زندگی می‌کند؛ به‌ندرت لازمش دارید، ولی وقتی پاسخ پشتیبانی به فایلی اشاره می‌کند اولین جا برای نگاه کردن است.</li>
+</ol>
 <h2 id="walkthroughs">آموزش‌های گام‌به‌گام</h2>
 <h3 id="language-theme">تغییر زبان و تم</h3>
 <ol>
@@ -559,7 +587,14 @@
 </div>
 <h3 id="lan-sharing">اشتراک پروکسی با دستگاه‌های دیگر (LAN)</h3>
 <p>این کار می‌گذارد گوشی، کنسول یا رایانهٔ دوم در همان شبکه ترافیکش را از RebConnect این رایانه بفرستد. در خانه به‌دردبخور و روی شبکه‌هایی که کنترلشان نمی‌کنید پرخطر است، پس اول رمز بگذارید.</p>
+<figure class="shot">
+  <img src="../../../images/screens/basic-connection.webp" alt="تنظیمات اتصال" loading="lazy">
+  <figcaption>تنظیمات پایه، بخش Connection: آدرس و پورت شنود و اشتراک‌گذاری پروکسی با دستگاه‌های دیگر.</figcaption>
+</figure>
 <ol>
+<li><strong>پروکسی محلی</strong>: ‏<strong>Listen Address</strong> و <strong>Listen Port</strong> که برنامه‌های دیگر به آن وصل می‌شوند، به‌همراه کلیدهای پورت تصادفی و ورودی ترکیبی.</li>
+<li><strong>گزینه‌های ورودی</strong>: قالب پروکسی، JSON ورودی سفارشی و راه‌اندازی دوبارهٔ پروکسی همراه پروکسی سیستمی.</li>
+<li><strong>Authentication</strong>: خواستن نام کاربری و رمز روی پروکسی محلی.</li>
 <li><code>Basic Settings</code> ← <code>Connection</code> را باز و <code>Enable authorization</code> را روشن کنید.</li>
 <li><code>Inbound Username</code> و <code>Inbound Password</code> تنظیم کنید. هر کس در شبکه که به پورت برسد به این‌ها نیاز خواهد داشت.</li>
 <li>دیالوگ را تأیید کنید، بعد به <code>Settings</code> ← <code>Network</code> بروید و <code>Allow other devices to connect</code> را روشن کنید.</li>
@@ -580,6 +615,16 @@
 <p>وقتی اشتراک تمام شد، <code>Allow other devices to connect</code> را دوباره خاموش کنید. تنظیمات احراز هویت می‌توانند بمانند؛ از پورت محلی هم محافظت می‌کنند.</p>
 <h2 id="basic-settings">Basic Settings</h2>
 <p>نه تب با فیلد جستجو در چپ. تغییرات هنگام تأیید دیالوگ اعمال می‌شوند. فیلد جستجو تنظیمات را با نام داخل دیالوگ فیلتر می‌کند؛ <strong>Ctrl+K</strong> از پنجرهٔ اصلی همین کار را میان همهٔ دیالوگ‌ها می‌کند و معمولاً سریع‌تر است. پایین‌تر هر تب با زبان ساده: برای چیست، کی عوضش می‌کنید و چه چیزی را دست‌نخورده بگذارید.</p>
+<figure class="shot">
+  <img src="../../../images/screens/basic-settings.webp" alt="تنظیمات پایه" loading="lazy">
+  <figcaption>تنظیمات پایه: جست‌وجو در چپ، بخش‌ها از General تا Backup و Apply در بالا.</figcaption>
+</figure>
+<ol>
+<li><strong>بخش‌ها</strong>: جست‌وجو در بالا و بعد General و Appearance و Connection و Testing و Subscriptions و Core و Logs و Security و Backup.</li>
+<li><strong>Language</strong>: زبان رابط؛ با راه‌اندازی دوباره اعمال می‌شود.</li>
+<li><strong>Window</strong>: پنهان‌شدن هنگام شروع، رفتار سینی سیستم و تأیید حذف.</li>
+<li><strong>Updates and downloads</strong>: نسخه‌های بتا و اینکه درخواست‌های خود RebConnect چطور بروند.</li>
+</ol>
 <h3 id="basic-general">عمومی</h3>
 <p>رفتار روزمرهٔ برنامه. بیشتر مردم <code>Language</code> را اینجا یک بار عوض می‌کنند و دیگر برنمی‌گردند.</p>
 <table>
@@ -627,9 +672,9 @@
 <td>برای چیدمان گواهی خراب؛ ایمنی را ضعیف می‌کند</td>
 </tr>
 <tr>
-<td>Register throne:// links at startup</td>
+<td>Register rebconnect:// links at startup</td>
 <td>وابسته به نصب</td>
-<td>مدیریت لینک‌های عمیق <code>throne://</code> با دکمه‌های Install/Uninstall</td>
+<td>مدیریت لینک‌های عمیق <code>rebconnect://</code> با دکمه‌های Install/Uninstall</td>
 </tr>
 <tr>
 <td>Register config files at startup</td>
@@ -713,6 +758,15 @@
 <p>کی این‌ها را عوض می‌کنید: <code>Listen Port</code> اگر <code>2080</code> را برنامهٔ دیگری گرفته یا برنامهٔ خاصی پورت دیگری انتظار دارد. <code>Enable authorization</code> پیش از هر اشتراک LAN، مثل آموزش بالا. <code>Random port</code> اگر مدام به برخورد پورت می‌خورید و چیزی به پورت ثابت وابسته نیست — ولی آن‌وقت هر چه دستی تنظیم کرده‌اید باید هر اجرا به‌روز شود. <code>Listen Address</code>، <code>Custom Inbound</code> و <code>Disable mixed inbound</code> را دست‌نخورده بگذارید مگر دقیقاً بدانید چرا؛ پیش‌فرض‌ها همان‌اند که بقیهٔ مستندات فرض می‌گیرند. گزینه‌های سرور DNS فقط وقتی مهم‌اند که دستگاه‌های دیگر را برای DNS به RebConnect نشانه بگیرید.</p>
 <h3 id="testing">تست</h3>
 <p>تست‌های تأخیر، سرعت، خروجی و سرویس چطور رفتار می‌کنند. پیش‌فرض‌ها معقول‌اند؛ وقتی تست‌ها به شما دروغ می‌گویند عوضشان کنید.</p>
+<figure class="shot">
+  <img src="../../../images/screens/basic-testing.webp" alt="تنظیمات تست" loading="lazy">
+  <figcaption>تنظیمات پایه، بخش Testing: آدرس URL test، مهلت و تعداد پروفایل‌هایی که هم‌زمان تست می‌شوند.</figcaption>
+</figure>
+<ol>
+<li><strong>Latency</strong>: ‏<strong>Latency Test URL</strong> و <strong>Concurrency</strong> و <strong>Timeout</strong> برای URL test.</li>
+<li><strong>Speed test</strong>: حالت، مهلت و نشانی دانلود ساده.</li>
+<li><strong>Exit country</strong>: پیدا کردن کشور خروجی و انتخاب سرویس جست‌وجو.</li>
+</ol>
 <table>
 <thead>
 <tr>

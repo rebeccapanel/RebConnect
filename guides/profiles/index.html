@@ -421,7 +421,7 @@
 <td>Files to current group, text to Default</td>
 </tr>
 <tr>
-<td><code>throne://add/…</code> deep link</td>
+<td><code>rebconnect://add/…</code> deep link</td>
 <td></td>
 <td>Default group</td>
 </tr>
@@ -440,7 +440,17 @@
 <li>Pick the <code>Type</code> — the editor opens with <strong>Auto Selector</strong> preselected, which is a pool, not a server; for a server your provider described in text, choose its protocol instead.</li>
 <li>Fill in name, address, port and the protocol's own fields, then save.</li>
 </ol>
-<p>Manual entry is for details given as text (&quot;server: …, port: …, uuid: …&quot;) rather than as a link. Every type and its fields are in the <a href="/RebConnect/reference/protocols/">protocols reference</a>. The profile lands in the group you are currently viewing, including a subscription group.</p>
+<figure class="shot">
+  <img src="../../images/screens/manual-add.webp" alt="Entering a profile by hand" loading="lazy">
+  <figcaption>Enter manually opens the editor; pick the Type first, then fill the fields for that protocol.</figcaption>
+</figure>
+<ol>
+<li><strong>Type and Name</strong>: pick the protocol type first — it decides which fields appear — then name the profile.</li>
+<li><strong>Profiles from</strong>: for Auto Selector, the groups whose profiles it may choose from.</li>
+<li><strong>Choose</strong>: how the selector picks, for example <strong>Fastest</strong> by measured latency.</li>
+<li><strong>Advanced</strong>: the less common selector options, folded away until needed.
+Manual entry is for details given as text (&quot;server: …, port: …, uuid: …&quot;) rather than as a link. Every type and its fields are in the <a href="/RebConnect/reference/protocols/">protocols reference</a>. The profile lands in the group you are currently viewing, including a subscription group.</li>
+</ol>
 <h3 id="add-file">Import from a file</h3>
 <ol>
 <li>Press <strong>Ctrl+O</strong> (or <code>+</code> → <code>Import from file</code>) and pick one or more files. Dragging files onto the window works the same way.</li>
@@ -453,14 +463,21 @@
 <li>Press <strong>Ctrl+Shift+Q</strong> (or <code>+</code> → <code>Scan QR code</code>).</li>
 </ol>
 <p>The window hides for a moment, every screen is captured, and each QR code found is imported. A config QR becomes a profile in the Default group; a subscription QR becomes a subscription group. QR codes inside image files import through file import or drag-and-drop instead.</p>
-<p>Plain imports are not deduplicated: the same link twice makes two profiles, and <code>Clean up</code> → <code>Remove duplicates</code> fixes that. A <code>throne://add/…</code> deep link, for example from a provider's &quot;add to app&quot; button, imports into the Default group.</p>
+<p>Plain imports are not deduplicated: the same link twice makes two profiles, and <code>Clean up</code> → <code>Remove duplicates</code> fixes that. A <code>rebconnect://add/…</code> deep link, for example from a provider's &quot;add to app&quot; button, imports into the Default group.</p>
 <h3 id="schemes">Link schemes</h3>
-<p>Share links import for SOCKS (<code>socks5://</code>, <code>socks4://</code>, <code>socks4a://</code>, <code>socks://</code>), HTTP(S), <code>ss://</code>, <code>trojan://</code>, <code>vmess://</code>, <code>vless://</code> (Xray-only traits route to the Xray editor automatically), <code>hysteria://</code>, <code>hysteria2://</code> and <code>hy2://</code> including realm variants, <code>tuic://</code>, <code>naive+https://</code> and <code>naive+quic://</code>, <code>tt://</code> (TrustTunnel), <code>anytls://</code>, <code>mieru://</code> and <code>mierus://</code>, <code>snell://</code>, <code>shadowtls://</code>, <code>wg://</code>, <code>wireguard://</code>, <code>awg://</code>, <code>amneziawg://</code>, <code>warp://</code>, <code>masque://</code>, <code>ssh://</code>, <code>dnst://</code> and the <code>slipnet://</code> family, <code>masterdns://</code> and <code>stormdns://</code>, plus <code>json://</code> and <code>throne://add/</code> for whole profiles and AmneziaVPN <code>vpn://</code> links. Schemes must be lowercase.</p>
+<p>Share links import for SOCKS (<code>socks5://</code>, <code>socks4://</code>, <code>socks4a://</code>, <code>socks://</code>), HTTP(S), <code>ss://</code>, <code>trojan://</code>, <code>vmess://</code>, <code>vless://</code> (Xray-only traits route to the Xray editor automatically), <code>hysteria://</code>, <code>hysteria2://</code> and <code>hy2://</code> including realm variants, <code>tuic://</code>, <code>naive+https://</code> and <code>naive+quic://</code>, <code>tt://</code> (TrustTunnel), <code>anytls://</code>, <code>mieru://</code> and <code>mierus://</code>, <code>snell://</code>, <code>shadowtls://</code>, <code>wg://</code>, <code>wireguard://</code>, <code>awg://</code>, <code>amneziawg://</code>, <code>warp://</code>, <code>masque://</code>, <code>ssh://</code>, <code>dnst://</code> and the <code>slipnet://</code> family, <code>masterdns://</code> and <code>stormdns://</code>, plus <code>json://</code> and <code>rebconnect://add/</code> for whole profiles and AmneziaVPN <code>vpn://</code> links. Schemes must be lowercase.</p>
 <p>Wrapper links from other apps (<code>happ://</code>, <code>streisand://</code>, <code>hiddify://</code>, sing-box style) are recognised on paste, drop, QR and file import and become subscription offers. Encrypted <code>happ://crypt…</code> links are refused.</p>
 <h3 id="files">File formats</h3>
 <p>See <a href="#add-file">Import from a file</a> above for the full list. The short version: if another client exported it, RebConnect probably reads it.</p>
 <h2 id="menu">The profile menu</h2>
 <p>Right-click a profile. Multi-select with Ctrl or Shift first to act on several at once.</p>
+<figure class="shot">
+  <img src="../../images/screens/profile-menu.webp" alt="The profile right-click menu" loading="lazy">
+  <figcaption>Right-click a config: Start, Test, Edit, Duplicate, Pin to top, Share and Delete live here.</figcaption>
+</figure>
+<ol>
+<li><strong>Profile menu</strong>: <strong>Start</strong> connects this config; <strong>Test</strong> opens the test submenu; <strong>Edit</strong>, <strong>Duplicate</strong> and <strong>Pin to top</strong> manage it; <strong>Share</strong> copies or exports it; <strong>Delete</strong> removes it.</li>
+</ol>
 <table>
 <thead>
 <tr>
@@ -513,9 +530,19 @@
 </table>
 <h3 id="sharing">Sharing and exporting</h3>
 <p><code>Share</code> is how a config leaves RebConnect:</p>
+<figure class="shot">
+  <img src="../../images/screens/profile-editor.webp" alt="Editing a VLESS profile" loading="lazy">
+  <figcaption>Edit shows every field of the profile; here a VLESS (Xray) Reality config with its SNI, fingerprint and keys.</figcaption>
+</figure>
+<ol>
+<li><strong>Common</strong>: <strong>Name</strong>, <strong>Address</strong> and <strong>Port</strong> of the server; <strong>Advanced Settings</strong> holds the rest of the common options.</li>
+<li><strong>Protocol fields</strong>: here VLESS (Xray) <strong>UUID</strong>, <strong>Encryption</strong> and <strong>Flow</strong>.</li>
+<li><strong>Security Settings</strong>: <strong>SNI</strong>, <strong>Fingerprint</strong> and the Reality public key, short ID and SpiderX.</li>
+<li><strong>Settings</strong>: <strong>Network</strong>, <strong>Security</strong>, <strong>Finalmask</strong> and <strong>Multiplex</strong> for this profile.</li>
+</ol>
 <ul>
-<li><code>QR code and link</code> shows a QR code another device can scan, and can switch between the native share link and a <code>throne://add/…</code> deep link.</li>
-<li><code>Copy link</code> copies the share link; <code>Copy deep link</code> copies the <code>throne://add/…</code> form. Send either to yourself on another device and paste it there.</li>
+<li><code>QR code and link</code> shows a QR code another device can scan, and can switch between the native share link and a <code>rebconnect://add/…</code> deep link.</li>
+<li><code>Copy link</code> copies the share link; <code>Copy deep link</code> copies the <code>rebconnect://add/…</code> form. Send either to yourself on another device and paste it there.</li>
 <li><code>Copy test result</code> copies the latency/exit summary as text — handy when reporting a slow server to your provider.</li>
 <li><code>Export config</code> shows the generated sing-box config, and the Xray config when the profile uses Xray, ready to copy into another tool.</li>
 </ul>
@@ -533,6 +560,14 @@
 </div>
 <h2 id="testing">Testing</h2>
 <p>Tests answer &quot;is this config good?&quot; before you connect to it. They run in a throwaway core and never disturb the running profile, so you can test a whole group while your current connection carries on. One test session runs at a time; <code>Stop testing</code> (Ctrl+.) cancels and keeps earlier results, <code>Clear results</code> wipes them.</p>
+<figure class="shot">
+  <img src="../../images/screens/test-menu.webp" alt="The Test submenu" loading="lazy">
+  <figcaption>Test holds URL test, Speed test, Service check, Exit IP, Compound test and Resolve domain.</figcaption>
+</figure>
+<ol>
+<li><strong>Test</strong>: the entry that opens the test submenu for the selected profiles.</li>
+<li><strong>Test submenu</strong>: <strong>URL test</strong> measures latency, <strong>Speed test</strong> throughput, <strong>Service check</strong> whether services open, <strong>Exit IP</strong> the address sites see, <strong>Compound test</strong> several at once, <strong>Resolve domain</strong> DNS only.</li>
+</ol>
 <table>
 <thead>
 <tr>

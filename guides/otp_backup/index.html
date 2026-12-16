@@ -383,7 +383,16 @@
         <p>Two safety nets live here. The OTP Manager keeps your two-factor codes next to the configs that need them. Backup copies your whole setup — profiles, routing, settings, OTP entries — into one file you can restore on this or another computer. Both are simple; both deserve care, because both involve secrets.</p>
 <h2 id="otp">OTP Manager</h2>
 <p>RebConnect includes an authenticator for two-factor codes, so the codes for your panel and servers live next to the configs that need them. Open it from <code>Settings</code> → <code>General</code> → <code>OTP Manager</code>, or from the tray's <code>OTP codes</code>.</p>
-<p>Each entry shows its name, the current code, and a countdown for TOTP or the counter for HOTP. Click an entry to copy the code. Hover for edit, export and delete; drag to reorder. The tray popup has search and stays open so you can copy several codes in a row.</p>
+<figure class="shot">
+  <img src="../../images/screens/otp-manager.webp" alt="OTP Manager" loading="lazy">
+  <figcaption>OTP Manager: your two-factor entries, with Import and Scan QR code at the bottom.</figcaption>
+</figure>
+<ol>
+<li><strong>Entry list</strong>: your two-factor entries with their codes; empty until you import or add one.</li>
+<li><strong>Import</strong>: add entries from a link, text, file or clipboard.</li>
+<li><strong>Scan QR code</strong>: add an entry by scanning its QR code.
+Each entry shows its name, the current code, and a countdown for TOTP or the counter for HOTP. Click an entry to copy the code. Hover for edit, export and delete; drag to reorder. The tray popup has search and stays open so you can copy several codes in a row.</li>
+</ol>
 <p>Quick vocabulary, because the setup screens use these words: <strong>TOTP</strong> codes change every 30 seconds by default and are what most services mean by &quot;authenticator app&quot;. <strong>HOTP</strong> codes change each time you use one, driven by a counter. If a service shows you a QR code, it is almost certainly TOTP with the defaults.</p>
 <h3 id="otp-add">Adding entries</h3>
 <p><code>Import</code> offers:</p>
@@ -466,6 +475,14 @@
 <p>Note the placeholder is only the literal text <code>{otp}</code>. There is no menu of other placeholders, and it works in these VPN profile editors, not in arbitrary fields elsewhere.</p>
 <h2 id="backup">Backup</h2>
 <p><code>Basic Settings</code> → <code>Backup</code> creates one backup file containing the parts you tick:</p>
+<figure class="shot">
+  <img src="../../images/screens/basic-backup.webp" alt="Backup settings" loading="lazy">
+  <figcaption>Basic Settings, Backup: choose what goes into the backup file and where it is kept.</figcaption>
+</figure>
+<ol>
+<li><strong>Create backup</strong>: choose the parts — profiles, routing profiles, settings, OTP entries, IP lists and custom icons — then <strong>Create backup</strong>.</li>
+<li><strong>Restore backup</strong>: pick a backup file and the parts to restore; the app restarts after restoring.</li>
+</ol>
 <ul>
 <li>Profiles (groups and proxies)</li>
 <li>Routing profiles</li>
@@ -504,7 +521,7 @@
 <h3 id="webdav-setup">Set up WebDAV</h3>
 <ol>
 <li>Open <code>Basic Settings</code> → <code>Backup</code> and open <code>WebDAV Settings</code>.</li>
-<li>Enter the server URL, username and password. Set the folder (default <code>Throne</code>) and a device name you will recognise in the backup list, for example the computer's name.</li>
+<li>Enter the server URL, username and password. Set the folder (default <code>RebConnect</code>) and a device name you will recognise in the backup list, for example the computer's name.</li>
 <li>Decide whether to connect through the proxy. Turn it on if the WebDAV server is only reachable through your tunnel; leave it off if it is on your local network.</li>
 <li>Press <code>Test</code>. Fix URL or credentials until the test passes; do not upload blind.</li>
 <li>Save the settings. These credentials are never written into a backup file.</li>

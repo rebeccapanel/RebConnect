@@ -431,8 +431,18 @@
 </div>
 <p>The simulator below lets you try this model with sample rules before touching your real profile.</p>
 <h2 id="profiles">Profiles</h2>
-<p>Click a profile to make it active. The pencil edits its rules; <code>More</code> duplicates it, copies a <code>throne://route/…</code> share link, or deletes it. At least one routing profile must exist. The seeded <strong>Default</strong> profile has no rules and sends everything through the proxy.</p>
-<p><code>New</code> creates a profile four ways:</p>
+<p>Click a profile to make it active. The pencil edits its rules; <code>More</code> duplicates it, copies a <code>rebconnect://route/…</code> share link, or deletes it. At least one routing profile must exist. The seeded <strong>Default</strong> profile has no rules and sends everything through the proxy.</p>
+<figure class="shot">
+  <img src="../../images/screens/routing-annotated.webp" alt="The Routing page, numbered" loading="lazy">
+  <figcaption>The Routing page, numbered</figcaption>
+</figure>
+<ol>
+<li><strong>Profiles</strong>: routing profiles with their rule count; the checked one is <strong>Active</strong>, the pencil edits it.</li>
+<li><strong>Download a ready-made profile</strong>: China, Iran and Russia profiles fetched for you.</li>
+<li><strong>Through other configs</strong>: rules that send one site or app through a second config, listed above the add row.</li>
+<li><strong>Options</strong>: <strong>Block ads</strong>, <strong>Toggle WARP</strong>, <strong>Route lookup</strong> and the DNS/WARP/IP-lists settings.
+<code>New</code> creates a profile four ways:</li>
+</ol>
 <table>
 <thead>
 <tr>
@@ -481,6 +491,13 @@
 </div>
 <h2 id="second-config">Through other configs</h2>
 <p><code>Send traffic through another config</code> adds a rule to the active profile: pick what to match, type the value, choose the config. Everything else keeps using the selected one. Both configs run in the same core, so there is no second connection to manage.</p>
+<figure class="shot">
+  <img src="../../images/screens/through-other.webp" alt="Send traffic through another config" loading="lazy">
+  <figcaption>Send traffic through another config: choose what to match, the value, and the config it should use.</figcaption>
+</figure>
+<ol>
+<li><strong>Send traffic through another config</strong>: <strong>Match</strong> chooses what to match (domain, exact domain, keyword, IP or app), <strong>Value</strong> is the site or app, <strong>Config</strong> is the second config it will use; <strong>OK</strong> adds the rule.</li>
+</ol>
 <table>
 <thead>
 <tr>
@@ -546,6 +563,16 @@
 </script>
 <h2 id="route-lookup">Route lookup: ask before you connect</h2>
 <p><code>Route lookup</code> answers &quot;where would this go?&quot; for one destination, without connecting. It is the fastest way to understand — and debug — a routing profile.</p>
+<figure class="shot">
+  <img src="../../images/screens/route-lookup.webp" alt="Route Lookup" loading="lazy">
+  <figcaption>Route Lookup: fill in a process, domain or IP and press Test to see which rule it matches.</figcaption>
+</figure>
+<ol>
+<li><strong>Routing profile</strong>: the profile whose rules are tested.</li>
+<li><strong>Test input</strong>: <strong>Process</strong>, <strong>Domain</strong>, <strong>IP address</strong>, <strong>Port</strong>, <strong>Network</strong> and <strong>Sniffed protocol</strong> — fill what you know.</li>
+<li><strong>Test</strong>: runs the lookup without connecting.</li>
+<li><strong>Result table</strong>: the matched <strong>Rule</strong>, its <strong>Action</strong> and <strong>Details</strong>.</li>
+</ol>
 <h3 id="route-lookup-walkthrough">Walkthrough</h3>
 <ol>
 <li>Open <code>Routing</code> → <code>Route lookup</code>. While a profile is running it tests the live configuration and says so; otherwise pick the routing profile to test.</li>

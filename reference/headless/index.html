@@ -383,7 +383,7 @@
         <p>On a server, a virtual machine or a router there is often no desktop to open, so the same program can run with no window at all. Profiles, subscriptions and routing are shared with the desktop app — with one firm limit: a single data folder belongs either to the GUI or to a headless instance at any moment, never to both simultaneously.</p>
 <div class="admonition admonition-note">
 <p class="admonition-title">Note</p>
-<p>Every operational name uses the current branding: the binary is <code>RebConnect</code>, the core is <code>RebCore</code>, the command-line client is <code>rebctl</code>, environment variables begin with <code>REBCONNECT_</code>, and the data folders are called <code>RebConnect</code>. <strong>Throne</strong> survives only as the former name — an old data folder under that name is copied or renamed on first start. Copy the names exactly as they appear on this page.</p>
+<p>Every operational name uses the current branding: the binary is <code>RebConnect</code>, the core is <code>RebCore</code>, the command-line client is <code>rebctl</code>, environment variables begin with <code>REBCONNECT_</code>, and the data folders are called <code>RebConnect</code>. Copy the names exactly as they appear on this page.</p>
 </div>
 <h2 id="start">Start headless</h2>
 <pre><code class="language-bash hljs">RebConnect --headless
@@ -484,7 +484,7 @@ curl -x socks5h://127.0.0.1:2080 https://example.com -o /dev/null -w '%{http_cod
 <ul>
 <li>Launching headless while the GUI still owns the same data folder. Stop one side, or give each its own <code>--data-dir</code>.</li>
 <li>Assuming the API is reachable across the network. It binds to loopback unless you explicitly opt into LAN access with <code>--api-admin-lan</code> and <code>--api-allow</code>.</li>
-<li>Searching for a <code>Throne</code> or <code>thronectl</code> command out of old habit. Binary, CLI, service units and variables alike use the current naming: <code>RebConnect</code>, <code>rebctl</code>, <code>rebconnect.service</code>, <code>REBCONNECT_*</code>.</li>
+<li>Looking for a differently named command. Binary, CLI, service units and variables alike use the same naming: <code>RebConnect</code>, <code>rebctl</code>, <code>rebconnect.service</code>, <code>REBCONNECT_*</code>.</li>
 </ul>
 </div>
 <h2 id="api">The API</h2>
@@ -596,7 +596,7 @@ volumes:
 </tr>
 </tbody>
 </table>
-<p>Backups are the clean way to move data between the GUI and a headless instance. They keep the <code>.thrbackup</code> extension from the former name, with <code>RebConnect-backup.thrbackup</code> as the default filename; see <a href="/RebConnect/guides/otp_backup/#backup">OTP and backup</a>. Note that restoring through the API rejects any archive containing extra-core or local-file profiles.</p>
+<p>Backups are the clean way to move data between the GUI and a headless instance. They use the <code>.thrbackup</code> extension, with <code>RebConnect-backup.thrbackup</code> as the default filename; see <a href="/RebConnect/guides/otp_backup/#backup">OTP and backup</a>. Note that restoring through the API rejects any archive containing extra-core or local-file profiles.</p>
 <h2 id="api-safety">Keeping the API key safe</h2>
 <p>Possession of the API key amounts to full control: its holder can read profiles, alter routing, restore backups and shut the program down. Handle it with the same care as a root password, scoped to this one program.</p>
 <ul>

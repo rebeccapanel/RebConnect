@@ -384,7 +384,7 @@
 
 <aside class="callout callout--info">
   <span class="callout-label">نکته</span>
-  <p>همهٔ نام‌های عملیاتی نام‌گذاری کنونی را دارند: فایل اجرایی <code>RebConnect</code>، هسته <code>RebCore</code>، مشتری خط فرمان <code>rebctl</code>، متغیرهای محیط با <code>REBCONNECT_</code> آغاز می‌شوند و پوشه‌های داده <code>RebConnect</code> نام دارند. <strong>Throne</strong> تنها به‌عنوان نام پیشین مانده است؛ پوشهٔ دادهٔ قدیمی با آن نام هنگام اجرای اول کپی یا تغییرنام داده می‌شود. نام‌ها را دقیقاً همان‌گونه که در این صفحه آمده‌اند به کار ببرید.</p>
+  <p>همهٔ نام‌های عملیاتی نام‌گذاری کنونی را دارند: فایل اجرایی <code>RebConnect</code>، هسته <code>RebCore</code>، مشتری خط فرمان <code>rebctl</code>، متغیرهای محیط با <code>REBCONNECT_</code> آغاز می‌شوند و پوشه‌های داده <code>RebConnect</code> نام دارند. نام‌ها را دقیقاً همان‌گونه که در این صفحه آمده‌اند به کار ببرید.</p>
 
 </aside>
 <h2 id="start">شروع بدون رابط</h2>
@@ -486,7 +486,7 @@ curl -x socks5h://127.0.0.1:2080 https://example.com -o /dev/null -w '%{http_cod
 <ul>
 <li>راه‌اندازی حالت بدون رابط در حالی که رابط گرافیکی هنوز مالک همان پوشهٔ داده است. یک طرف را متوقف کنید یا به هر کدام <code>--data-dir</code> جداگانه بدهید.</li>
 <li>فرض اینکه API در سراسر شبکه در دسترس است. اتصال آن به لوپ‌بک است، مگر آنکه با <code>--api-admin-lan</code> و <code>--api-allow</code> صریحاً دسترسی LAN را برگزینید.</li>
-<li>جست‌وجوی دستور <code>Throne</code> یا <code>thronectl</code> از روی عادت قدیمی. فایل اجرایی، خط فرمان، واحدهای سرویس و متغیرها همگی نام‌گذاری کنونی را دارند: <code>RebConnect</code>، <code>rebctl</code>، <code>rebconnect.service</code> و <code>REBCONNECT_*</code>.</li>
+<li>جست‌وجوی دستوری با نام دیگر. فایل اجرایی، خط فرمان، واحدهای سرویس و متغیرها همگی یک نام‌گذاری را دارند: <code>RebConnect</code>، <code>rebctl</code>، <code>rebconnect.service</code> و <code>REBCONNECT_*</code>.</li>
 </ul>
 </div>
 <h2 id="api">API</h2>
@@ -598,7 +598,7 @@ volumes:
 </tr>
 </tbody>
 </table>
-<p>پشتیبان‌ها راه پاکیزهٔ جابه‌جایی داده میان رابط گرافیکی و نمونهٔ بدون رابط‌اند. پسوند <code>.thrbackup</code> را از نام پیشین نگه داشته‌اند و نام پیش‌فرض فایلشان <code>RebConnect-backup.thrbackup</code> است؛ <a href="/RebConnect/fa/guides/otp_backup/#backup">OTP و پشتیبان‌گیری</a> را ببینید. توجه کنید که بازیابی از راه API هر آرشیوی را که پروفایل هستهٔ اضافی یا فایل محلی داشته باشد رد می‌کند.</p>
+<p>پشتیبان‌ها راه پاکیزهٔ جابه‌جایی داده میان رابط گرافیکی و نمونهٔ بدون رابط‌اند. پسوند <code>.thrbackup</code> را دارند و نام پیش‌فرض فایلشان <code>RebConnect-backup.thrbackup</code> است؛ <a href="/RebConnect/fa/guides/otp_backup/#backup">OTP و پشتیبان‌گیری</a> را ببینید. توجه کنید که بازیابی از راه API هر آرشیوی را که پروفایل هستهٔ اضافی یا فایل محلی داشته باشد رد می‌کند.</p>
 <h2 id="api-safety">کلید API را امن نگه دارید</h2>
 <p>در اختیار داشتن کلید API به معنای کنترل کامل است: دارندهٔ آن می‌تواند پروفایل‌ها را بخواند، مسیریابی را تغییر دهد، پشتیبان بازیابی کند و برنامه را خاموش کند. با آن همان مراقبتی را داشته باشید که با رمز root دارید، در محدودهٔ همین یک برنامه.</p>
 <ul>

@@ -250,7 +250,7 @@ Language: fa
 
 **هدف این صفحه:** در پایان آن می‌دانید RebConnect چه کاری انجام می‌دهد، آگاهانه چه کاری انجام نمی‌دهد، هر اتصال چطور از آن عبور می‌کند و صفحه‌های بعدی این مستندات از چه واژه‌هایی استفاده می‌کنند. در این صفحه هیچ تنظیمی تغییر نمی‌کند؛ این نقشه‌ای است که پیش از سفر اول می‌خوانید.
 
-RebConnect یک کلاینت پروکسی دسکتاپ رایگان و متن‌باز برای Windows، Linux و macOS است که با Qt ساخته شده است. این برنامه انشعابی (fork) از Throne است و دو هستهٔ پروکسی را اجرا می‌کند: [sing-box](https://github.com/SagerNet/sing-box) و [Xray-core](https://github.com/xtls/xray-core). هسته همان موتوری است که زیر پنجرهٔ برنامه کار می‌کند؛ بخشی که واقعاً پروتکل‌های پروکسی را اجرا می‌کند و ترافیک شما را جابه‌جا می‌کند. شما سرورها و قانون‌ها را در رابط کاربری انتخاب می‌کنید و هسته آن‌ها را به اجرا درمی‌آورد.
+RebConnect یک کلاینت پروکسی دسکتاپ رایگان و متن‌باز برای Windows، Linux و macOS است که با Qt ساخته شده است. این برنامه دو هستهٔ پروکسی را اجرا می‌کند: [sing-box](https://github.com/SagerNet/sing-box) و [Xray-core](https://github.com/xtls/xray-core). هسته همان موتوری است که زیر پنجرهٔ برنامه کار می‌کند؛ بخشی که واقعاً پروتکل‌های پروکسی را اجرا می‌کند و ترافیک شما را جابه‌جا می‌کند. شما سرورها و قانون‌ها را در رابط کاربری انتخاب می‌کنید و هسته آن‌ها را به اجرا درمی‌آورد.
 
 به زبان ساده، RebConnect میان برنامه‌های شما و شبکه می‌نشیند. وقتی مرورگر، یک بازی یا ابزار ترمینال اتصالی باز می‌کند، RebConnect می‌تواند آن اتصال را بگیرد و به‌جای آنکه مستقیم از شبکهٔ خودتان بیرون برود، از سروری که انتخاب کرده‌اید عبور دهد. در نتیجه سایت مقصد آدرس سرور را می‌بیند، نه آدرس شما را، و سایتی که از شبکهٔ شما مسدود یا بسیار کند است ممکن است از راه سرور به‌صورت عادی باز شود.
 
@@ -361,7 +361,7 @@ RebConnect یک کلاینت پروکسی دسکتاپ رایگان و متن‌
 | **Inbound** | در محلی ورود به هسته ــ به‌صورت پیش‌فرض `127.0.0.1:2080` ــ که برنامه‌های دیگر می‌توانند به‌عنوان نشانی پروکسی از آن استفاده کنند |
 | **Core** | sing-box یا Xray، موتوری که پروفایل‌های شما را اجرا می‌کند |
 
-دو نکتهٔ نام‌گذاری از سردرگمی بی‌مورد در ادامه جلوگیری می‌کند. نخست، برچسب‌های رابط کاربری در هر دو زبان این مستندات به انگلیسی، دقیقاً همان‌طور که برنامه نشان می‌دهد و به‌صورت پررنگ نقل می‌شوند، تا واژه‌ای که اینجا می‌خوانید همان واژه‌ای باشد که آنجا رویش کلیک می‌کنید. اسکرین‌شات‌ها برنامهٔ دسکتاپ را در تم تیره نشان می‌دهند. دوم، چون RebConnect انشعابی از Throne است، نام‌های عملیاتی با نام برنامه یکی‌اند: نام فرایند و هسته RebConnect و RebCore، فرمان `rebctl`، متغیرهای محیطی `REBCONNECT_*`، لینک‌های `rebconnect://` و فایل پایگاه دادهٔ `rebconnect.db`. نسخه‌های قدیمی‌تر برای این‌ها نام Throne را به کار می‌بردند؛ نام‌های فعلی بالا همان‌هایی هستند که نرم‌افزار واقعاً به کار می‌برد و مستندات هم همان‌ها را به کار می‌برد.
+دو نکتهٔ نام‌گذاری از سردرگمی بی‌مورد در ادامه جلوگیری می‌کند. نخست، برچسب‌های رابط کاربری در هر دو زبان این مستندات به انگلیسی، دقیقاً همان‌طور که برنامه نشان می‌دهد و به‌صورت پررنگ نقل می‌شوند، تا واژه‌ای که اینجا می‌خوانید همان واژه‌ای باشد که آنجا رویش کلیک می‌کنید. اسکرین‌شات‌ها برنامهٔ دسکتاپ را در تم تیره نشان می‌دهند. دوم، نام‌های عملیاتی با نام برنامه یکی‌اند: نام فرایند و هسته RebConnect و RebCore، فرمان `rebctl`، متغیرهای محیطی `REBCONNECT_*`، لینک‌های `rebconnect://` و فایل پایگاه دادهٔ `rebconnect.db`. این‌ها همان نام‌هایی هستند که نرم‌افزار واقعاً به کار می‌برد و مستندات هم همان‌ها را به کار می‌برد.
 
 ## بعدی {#next}
 
@@ -3833,11 +3833,11 @@ Language: fa
 
 همین آن را برای سرور یا روتری که کسی جلوی صفحه‌اش ننشسته است قابل استفاده می‌کند. جزئیات در [بدون رابط، API و رابط وب](@/reference/headless.fa.md) آمده است.
 
-## چرا پشتیبان‌ها هنوز به .thrbackup ختم می‌شوند؟ {#throne-names}
+## چرا پشتیبان‌ها به .thrbackup ختم می‌شوند؟ {#backup-extension}
 
-RebConnect از کدبیس Throne روییده و نام‌های عملیاتی‌اش هم‌نام خودش شده‌اند: لینک‌های `rebconnect://`، پوشه‌های `RebConnect`، متغیرهای محیطی `REBCONNECT_*`، هستهٔ `RebCore` و ابزار خط فرمان `rebctl`.
+آرشیوهای پشتیبان پسوند `.thrbackup` دارند. این قالبی است که برنامهٔ دسکتاپ، نمونهٔ بدون رابط و کلاینت اندروید مشترک به کار می‌برند، پس پشتیبانی که یکی ساخته باشد را بقیه می‌توانند بازیابی کنند.
 
-تنها پسوند پشتیبان، `.thrbackup`، نام قدیمی را نگه داشته تا پشتیبان‌های موجود شناخته‌پذیر بمانند. پوشهٔ دادهٔ قدیمی Throne در اجرای اول کپی و تغییرنام داده می‌شود و چیزی برای اصلاح کردن از سوی شما وجود ندارد.
+فقط پسوند ثابت است؛ بقیهٔ چیزها، از جمله لینک‌های `rebconnect://`، پوشه‌های `RebConnect`، متغیرهای محیطی `REBCONNECT_*`، هستهٔ `RebCore` و ابزار خط فرمان `rebctl`، نام RebConnect را دارند. چیزی برای تغییر دادن از سوی شما وجود ندارد.
 
 ## چطور به رایانهٔ تازه بروم؟ {#move}
 
@@ -4398,7 +4398,7 @@ Language: fa
 عبارت‌های اینجا از خود برنامه پیروی می‌کنند تا خوانده‌هایتان با صفحهٔ نمایش هم‌خوان باشد. چند قرارداد کار را آسان‌تر می‌کند:
 
 1. هر چه با `سبک کد` آمده عین عبارت است؛ نام فیلد، نام فایل، پورت یا دستور. آن را حرف‌به‌حرف و با همان حروف بزرگ و کوچک تایپ کنید.
-2. نام‌ها در همه‌جا از نام‌گذاری کنونی پیروی می‌کنند: فایل اجرایی و پوشه‌ها RebConnect هستند، لینک‌ها `rebconnect://` به کار می‌برند و متغیرها با `REBCONNECT_*` آغاز می‌شوند. **Throne** تنها نام پیشین است؛ هنوز ممکن است آن را در پوشهٔ دادهٔ قدیمی ببینید که هنگام اجرای اول کپی یا تغییرنام داده می‌شود، و در پسوند پشتیبان `.thrbackup`. هر جا این تفاوت ممکن است گمراهتان کند، صفحه همان‌جا یادآوری می‌کند.
+2. نام‌ها در همه‌جا از نام‌گذاری کنونی پیروی می‌کنند: فایل اجرایی و پوشه‌ها RebConnect هستند، لینک‌ها `rebconnect://` به کار می‌برند و متغیرها با `REBCONNECT_*` آغاز می‌شوند. تنها استثنا پسوند پشتیبان `.thrbackup` است که با کلاینت اندروید مشترک است.
 3. واژه‌های ناآشنا — پروفایل، گروه، پروفایل مسیریابی، خروجی — در واژه‌نامهٔ [نمای کلی](@/get_started/_index.fa.md#glossary) هر یک در یک خط تعریف شده‌اند.
 
 ---
@@ -4411,7 +4411,7 @@ Language: fa
 روی سرور، ماشین مجازی یا روتر اغلب دسکتاپی برای باز کردن وجود ندارد؛ برای همین همان برنامه می‌تواند کاملاً بدون پنجره اجرا شود. پروفایل‌ها، اشتراک‌ها و مسیریابی با برنامهٔ دسکتاپ مشترک‌اند، با یک محدودیت قطعی: هر پوشهٔ داده در هر لحظه یا در اختیار رابط گرافیکی است یا نمونهٔ بدون رابط، و هرگز هر دو با هم نیستند.
 
 {% alert_info() %}
-همهٔ نام‌های عملیاتی نام‌گذاری کنونی را دارند: فایل اجرایی `RebConnect`، هسته `RebCore`، مشتری خط فرمان `rebctl`، متغیرهای محیط با `REBCONNECT_` آغاز می‌شوند و پوشه‌های داده `RebConnect` نام دارند. **Throne** تنها به‌عنوان نام پیشین مانده است؛ پوشهٔ دادهٔ قدیمی با آن نام هنگام اجرای اول کپی یا تغییرنام داده می‌شود. نام‌ها را دقیقاً همان‌گونه که در این صفحه آمده‌اند به کار ببرید.
+همهٔ نام‌های عملیاتی نام‌گذاری کنونی را دارند: فایل اجرایی `RebConnect`، هسته `RebCore`، مشتری خط فرمان `rebctl`، متغیرهای محیط با `REBCONNECT_` آغاز می‌شوند و پوشه‌های داده `RebConnect` نام دارند. نام‌ها را دقیقاً همان‌گونه که در این صفحه آمده‌اند به کار ببرید.
 {% end %}
 
 ## شروع بدون رابط {#start}
@@ -4480,7 +4480,7 @@ curl -x socks5h://127.0.0.1:2080 https://example.com -o /dev/null -w '%{http_cod
 
 - راه‌اندازی حالت بدون رابط در حالی که رابط گرافیکی هنوز مالک همان پوشهٔ داده است. یک طرف را متوقف کنید یا به هر کدام `--data-dir` جداگانه بدهید.
 - فرض اینکه API در سراسر شبکه در دسترس است. اتصال آن به لوپ‌بک است، مگر آنکه با `--api-admin-lan` و `--api-allow` صریحاً دسترسی LAN را برگزینید.
-- جست‌وجوی دستور `Throne` یا `thronectl` از روی عادت قدیمی. فایل اجرایی، خط فرمان، واحدهای سرویس و متغیرها همگی نام‌گذاری کنونی را دارند: `RebConnect`، `rebctl`، `rebconnect.service` و `REBCONNECT_*`.
+- جست‌وجوی دستوری با نام دیگر. فایل اجرایی، خط فرمان، واحدهای سرویس و متغیرها همگی یک نام‌گذاری را دارند: `RebConnect`، `rebctl`، `rebconnect.service` و `REBCONNECT_*`.
 
 </div>
 
@@ -4565,7 +4565,7 @@ volumes:
 | رابط گرافیکی نصب‌شده | Linux در `~/.config/RebConnect`، macOS در `~/Library/Preferences/RebConnect` و Windows در `%LOCALAPPDATA%\RebConnect` |
 | بدون رابط | نخست `--data-dir`، سپس `REBCONNECT_DATA_DIR`، سپس پوشهٔ وضعیت systemd و پس از آن Linux در `/var/lib/rebconnect`، macOS در `/Library/Application Support/RebConnect` یا مکان سرویس Windows در `%ProgramData%\RebConnect` |
 
-پشتیبان‌ها راه پاکیزهٔ جابه‌جایی داده میان رابط گرافیکی و نمونهٔ بدون رابط‌اند. پسوند `.thrbackup` را از نام پیشین نگه داشته‌اند و نام پیش‌فرض فایلشان `RebConnect-backup.thrbackup` است؛ [OTP و پشتیبان‌گیری](@/guides/otp_backup.fa.md#backup) را ببینید. توجه کنید که بازیابی از راه API هر آرشیوی را که پروفایل هستهٔ اضافی یا فایل محلی داشته باشد رد می‌کند.
+پشتیبان‌ها راه پاکیزهٔ جابه‌جایی داده میان رابط گرافیکی و نمونهٔ بدون رابط‌اند. پسوند `.thrbackup` را دارند و نام پیش‌فرض فایلشان `RebConnect-backup.thrbackup` است؛ [OTP و پشتیبان‌گیری](@/guides/otp_backup.fa.md#backup) را ببینید. توجه کنید که بازیابی از راه API هر آرشیوی را که پروفایل هستهٔ اضافی یا فایل محلی داشته باشد رد می‌کند.
 
 ## کلید API را امن نگه دارید {#api-safety}
 
@@ -4941,7 +4941,7 @@ Language: fa
 
 هر آنچه RebConnect نگه می‌دارد در یک پوشهٔ داده زندگی می‌کند. پروفایل‌ها، اشتراک‌ها، پروفایل‌های مسیریابی، تنظیمات و ورودی‌های OTP در `config/rebconnect.db` نشسته‌اند؛ تاریخچهٔ ترافیک جداگانه در `config/rebconnect_stats.db` نگه داشته می‌شود و آیکون‌ها، لاگ‌ها و فایل‌های موقت کنارشان قرار دارند. این پوشه را از **Settings** ← **Tools** ← **Open config folder** می‌توانید باز کنید و مکان آن در هر سکو در [بدون رابط، API و رابط وب](@/reference/headless.fa.md#data-folders) آمده است.
 
-نام‌ها با خود برنامه یکی‌اند: فایل‌های اجرایی `RebConnect` و `RebCore` هستند، ابزار خط فرمان `rebctl` نام دارد، متغیرهای محیطی با `REBCONNECT_*` آغاز می‌شوند، لینک‌های عمیق از `rebconnect://` استفاده می‌کنند و پوشه‌ها `RebConnect` نامیده می‌شوند. تنها پسوند پشتیبان، `.thrbackup`، هنوز نام پیشین پروژه یعنی Throne را دارد؛ پوشهٔ دادهٔ قدیمی Throne در اجرای اول کپی و تغییرنام داده می‌شود.
+نام‌ها با خود برنامه یکی‌اند: فایل‌های اجرایی `RebConnect` و `RebCore` هستند، ابزار خط فرمان `rebctl` نام دارد، متغیرهای محیطی با `REBCONNECT_*` آغاز می‌شوند، لینک‌های عمیق از `rebconnect://` استفاده می‌کنند و پوشه‌ها `RebConnect` نامیده می‌شوند. تنها پسوند پشتیبان، `.thrbackup`، متفاوت است و با کلاینت اندروید مشترک است.
 
 ### گشت در پوشهٔ داده {#data-walkthrough}
 
@@ -5037,7 +5037,7 @@ Language: en
 
 **Goal of this page:** by the end of it you will know what RebConnect does, what it deliberately does not do, how a connection travels through it, and which words the rest of the documentation uses. No settings are changed here; this is the map you read before the first journey.
 
-RebConnect is a free, open-source desktop proxy client for Windows, Linux and macOS, built with Qt. It is a fork of Throne, and it runs two proxy cores, [sing-box](https://github.com/SagerNet/sing-box) and [Xray-core](https://github.com/xtls/xray-core). A core is the engine underneath the window: it is the part that actually speaks the proxy protocols and moves your traffic. You choose servers and rules in the interface; the core carries them out.
+RebConnect is a free, open-source desktop proxy client for Windows, Linux and macOS, built with Qt. It runs two proxy cores, [sing-box](https://github.com/SagerNet/sing-box) and [Xray-core](https://github.com/xtls/xray-core). A core is the engine underneath the window: it is the part that actually speaks the proxy protocols and moves your traffic. You choose servers and rules in the interface; the core carries them out.
 
 In everyday terms, RebConnect sits between your programs and the network. When your browser, a game or a terminal tool opens a connection, RebConnect can take that connection and send it out through a server you have chosen, instead of letting it leave directly from your own network. The site at the other end then sees the server's address rather than yours, and a site that is blocked or painfully slow from your network may load normally through the server.
 
@@ -5148,7 +5148,7 @@ The app and this documentation share a small vocabulary. Learn these seven words
 | **Inbound** | A local door into the core — by default `127.0.0.1:2080` — that other programs can use as a proxy address |
 | **Core** | sing-box or Xray, the engine that runs your profiles |
 
-Two naming notes prevent needless confusion later. First, interface labels are quoted in English, exactly as the app shows them and in bold, in both languages of this documentation, so the word you read here is the word you click there. Screenshots show the desktop app in its dark theme. Second, because RebConnect is a fork of Throne, the operational names match the app name: the process and core names RebConnect and RebCore, the `rebctl` command, `REBCONNECT_*` environment variables, `rebconnect://` links and the `rebconnect.db` database file. Earlier versions used the Throne name for these; the current names above are the ones the software actually uses, so the documentation uses them too.
+Two naming notes prevent needless confusion later. First, interface labels are quoted in English, exactly as the app shows them and in bold, in both languages of this documentation, so the word you read here is the word you click there. Screenshots show the desktop app in its dark theme. Second, the operational names match the app name: the process and core names RebConnect and RebCore, the `rebctl` command, `REBCONNECT_*` environment variables, `rebconnect://` links and the `rebconnect.db` database file. These are the names the software actually uses, so the documentation uses them too.
 
 ## Next {#next}
 
@@ -8613,11 +8613,11 @@ Yes. RebConnect is not limited to a desktop window: it has a headless mode with 
 
 That makes it usable on a server or router where nobody is sitting in front of a screen. The details are in [Headless, API and web UI](@/reference/headless.md).
 
-## Why do backups still end in .thrbackup? {#throne-names}
+## Why do backups end in .thrbackup? {#backup-extension}
 
-RebConnect grew out of the Throne codebase, and its operational names were renamed to match: `rebconnect://` links, `RebConnect` folders, `REBCONNECT_*` environment variables, the `RebCore` core and the `rebctl` command-line tool.
+Backup archives use the `.thrbackup` extension. It is the format the desktop app, the headless instance and the Android client all share, so a backup made by one can be restored by the others.
 
-Only the backup extension, `.thrbackup`, kept the old name, so existing backups stay recognisable. An old Throne data folder is copied and renamed on first start; there is nothing for you to fix.
+Only the extension is fixed; everything else, including `rebconnect://` links, `RebConnect` folders, `REBCONNECT_*` environment variables, the `RebCore` core and the `rebctl` command-line tool, carries the RebConnect name. There is nothing for you to change.
 
 ## How do I move to a new computer? {#move}
 
@@ -9173,7 +9173,7 @@ Task-oriented explanations live in the guides; come here when you need a precise
 Wording here follows the program itself, so what you read should line up with what is on your screen. A few conventions help:
 
 1. Anything in `code style` is literal — a field name, a filename, a port or a command — and should be typed character for character, capitals included.
-2. Names follow the current branding throughout: the binary and folders say RebConnect, links use `rebconnect://`, and variables begin with `REBCONNECT_*`. **Throne** is only the former name — you may still meet it in an old data folder, which is copied or renamed on first start, and in the `.thrbackup` backup extension. Wherever that distinction could trip you up, the page says so.
+2. Names follow the current branding throughout: the binary and folders say RebConnect, links use `rebconnect://`, and variables begin with `REBCONNECT_*`. The one exception is the `.thrbackup` backup extension, which is shared with the Android client.
 3. Unfamiliar vocabulary — profile, group, routing profile, exit — is defined in a single line each in the glossary on the [overview](@/get_started/_index.md#glossary).
 
 ---
@@ -9186,7 +9186,7 @@ Language: en
 On a server, a virtual machine or a router there is often no desktop to open, so the same program can run with no window at all. Profiles, subscriptions and routing are shared with the desktop app — with one firm limit: a single data folder belongs either to the GUI or to a headless instance at any moment, never to both simultaneously.
 
 > [!NOTE]
-> Every operational name uses the current branding: the binary is `RebConnect`, the core is `RebCore`, the command-line client is `rebctl`, environment variables begin with `REBCONNECT_`, and the data folders are called `RebConnect`. **Throne** survives only as the former name — an old data folder under that name is copied or renamed on first start. Copy the names exactly as they appear on this page.
+> Every operational name uses the current branding: the binary is `RebConnect`, the core is `RebCore`, the command-line client is `rebctl`, environment variables begin with `REBCONNECT_`, and the data folders are called `RebConnect`. Copy the names exactly as they appear on this page.
 
 ## Start headless {#start}
 
@@ -9254,7 +9254,7 @@ The `--health` invocation prints JSON and exits. The `curl` request can only suc
 
 - Launching headless while the GUI still owns the same data folder. Stop one side, or give each its own `--data-dir`.
 - Assuming the API is reachable across the network. It binds to loopback unless you explicitly opt into LAN access with `--api-admin-lan` and `--api-allow`.
-- Searching for a `Throne` or `thronectl` command out of old habit. Binary, CLI, service units and variables alike use the current naming: `RebConnect`, `rebctl`, `rebconnect.service`, `REBCONNECT_*`.
+- Looking for a differently named command. Binary, CLI, service units and variables alike use the same naming: `RebConnect`, `rebctl`, `rebconnect.service`, `REBCONNECT_*`.
 
 </div>
 
@@ -9339,7 +9339,7 @@ Within the data folder, the `config/` directory holds `rebconnect.db`, `rebconne
 | GUI installed | Linux `~/.config/RebConnect`, macOS `~/Library/Preferences/RebConnect`, Windows `%LOCALAPPDATA%\RebConnect` |
 | Headless | `--data-dir` first, then `REBCONNECT_DATA_DIR`, then the systemd state directory, then Linux `/var/lib/rebconnect`, macOS `/Library/Application Support/RebConnect`, or the Windows service location `%ProgramData%\RebConnect` |
 
-Backups are the clean way to move data between the GUI and a headless instance. They keep the `.thrbackup` extension from the former name, with `RebConnect-backup.thrbackup` as the default filename; see [OTP and backup](@/guides/otp_backup.md#backup). Note that restoring through the API rejects any archive containing extra-core or local-file profiles.
+Backups are the clean way to move data between the GUI and a headless instance. They use the `.thrbackup` extension, with `RebConnect-backup.thrbackup` as the default filename; see [OTP and backup](@/guides/otp_backup.md#backup). Note that restoring through the API rejects any archive containing extra-core or local-file profiles.
 
 ## Keeping the API key safe {#api-safety}
 
@@ -9712,7 +9712,7 @@ A proxy client is in a sensitive position: all of your traffic passes through it
 
 Everything RebConnect keeps lives in one data folder. Profiles, subscriptions, routing profiles, settings, and OTP entries sit in `config/rebconnect.db`; traffic history is kept separately in `config/rebconnect_stats.db`; and icons, logs, and temp files live alongside them. You can open the folder from **Settings** → **Tools** → **Open config folder**, and the location on each platform is listed in [Headless, API and web UI](@/reference/headless.md#data-folders).
 
-The names match the program: the binaries are `RebConnect` and `RebCore`, the command-line tool is `rebctl`, environment variables start with `REBCONNECT_*`, deep links use `rebconnect://`, and the folders are called `RebConnect`. Only the backup extension, `.thrbackup`, still carries the former project name, Throne; an old Throne data folder is copied and renamed on first start.
+The names match the program: the binaries are `RebConnect` and `RebCore`, the command-line tool is `rebctl`, environment variables start with `REBCONNECT_*`, deep links use `rebconnect://`, and the folders are called `RebConnect`. Only the backup extension, `.thrbackup`, is different: it is shared with the Android client.
 
 ### Walking the data folder {#data-walkthrough}
 

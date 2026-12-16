@@ -1,0 +1,724 @@
+# RebConnect
+Cross-platform desktop proxy client, powered by sing-box and Xray-core.
+
+Base URL: https://rebeccapanel.github.io/RebConnect
+
+RebConnect documentation.
+
+---
+
+Title: RebConnect
+URL: https://rebeccapanel.github.io/RebConnect/
+Source: content/_index.md
+Language: en
+
+<!-- no blank lines inside a section: CommonMark ends an HTML block at the first blank line -->
+<section class="hero hero-tilt">
+  <div class="hero-sentinel" aria-hidden="true"></div>
+  <div class="tilt-bg" aria-hidden="true"><div class="tilt-grid"><img src="./images/screens/routing.png" alt="" loading="eager"><img src="./images/screens/settings.png" alt="" loading="eager"><img src="./images/screens/subscriptions.png" alt="" loading="eager"><img src="./images/screens/home.png" alt="" loading="eager"><img src="./images/screens/settings.png" alt="" loading="eager"><img src="./images/screens/routing.png" alt="" loading="eager"><img src="./images/screens/home.png" alt="" loading="eager"><img src="./images/screens/subscriptions.png" alt="" loading="eager"><img src="./images/screens/routing.png" alt="" loading="eager"></div></div>
+  <div class="hero-inner hero-center">
+    <div class="hero-copy">
+      <span class="hero-badge">Open-source · Windows · Linux · macOS</span>
+      <h1>One client for <em>every connection</em>.</h1>
+      <p class="hero-sub">Subscriptions, rule-based routing, system proxy and Tun mode, powered by sing-box and Xray-core.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="./get_started/">
+          Get Started
+          <svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="./get_started/downloads/">
+          Downloads
+        </a>
+      </div>
+    </div>
+    <div class="tilt-front"><img src="./images/screens/home.png" alt="The RebConnect home screen" width="1000" loading="eager"></div>
+  </div>
+</section>
+<!-- no blank lines inside a section -->
+<section class="stats">
+  <div><b>20+</b><span>protocols</span></div>
+  <div><b>2</b><span>cores: sing-box and Xray</span></div>
+  <div><b>3</b><span>desktop systems</span></div>
+  <div><b>5</b><span>interface languages</span></div>
+</section>
+<section class="row">
+  <div class="row-text"><span class="eyebrow">Routing</span><h2>Decide where every request goes</h2><p>A routing profile is a list of rules: this site goes through the proxy, that one goes direct, ads are blocked. Start from a ready-made profile for China, Iran or Russia, or write your own with the rule editor. A built-in route lookup tells you which rule a host would match before you connect.</p><a class="text-link" href="./guides/routing/">Read the routing guide →</a></div>
+  <div class="row-shot"><img src="./images/screens/routing.png" alt="Routing" loading="lazy"></div>
+</section>
+<section class="row rev">
+  <div class="row-text"><span class="eyebrow">Two configs, one core</span><h2>Use more than one server at the same time</h2><p>Keep Tun mode on config X and still send one site, one address range or one app through config Z. Both run inside the same core, so there is no second process to start, watch or restart. Add the rule from the Routing page in four clicks.</p><a class="text-link" href="./guides/routing/#other-configs">How it works →</a></div>
+  <div class="row-shot"><img src="./images/screens/home.png" alt="Two configs, one core" loading="lazy"></div>
+</section>
+<section class="row">
+  <div class="row-text"><span class="eyebrow">Subscriptions</span><h2>Add once, stay up to date</h2><p>Paste a subscription link and RebConnect turns it into a group. Groups refresh on their own and show what was added, changed or removed after every update. Test a whole group for latency, and see each exit as a country flag when the test ends.</p><a class="text-link" href="./get_started/configuration/">Quick start →</a></div>
+  <div class="row-shot"><img src="./images/screens/subscriptions.png" alt="Subscriptions" loading="lazy"></div>
+</section>
+<section class="row rev">
+  <div class="row-text"><span class="eyebrow">Settings</span><h2>Small controls for the things that matter</h2><p>Kill switch, start with the system, remember the last profile, allow other devices on your network: each is one toggle in Settings. Pick the theme and choose between a card list and a table with sorting, filters and columns of your own.</p><a class="text-link" href="./guides/startup/">Start with the system →</a></div>
+  <div class="row-shot"><img src="./images/screens/settings.png" alt="Settings" loading="lazy"></div>
+</section>
+<section class="lp">
+  <div class="lp-head"><h2>Two ways to get online</h2><p>Turn on one, or both together.</p></div>
+  <div class="cards two">
+    <div class="card"><h3>System Proxy</h3><p>Sets the operating system proxy to RebConnect. Browsers and every program that follows the system proxy go through it. Light, needs no special rights.</p></div>
+    <div class="card"><h3>Tun Mode</h3><p>Creates a virtual network adapter and carries the traffic of the whole computer: games, command-line tools, DNS, and programs that ignore proxy settings. Needs administrator or root rights.</p></div>
+  </div>
+</section>
+<section class="band">
+  <div class="band-inner"><span class="eyebrow">Kill switch</span><h2>If the tunnel drops, nothing leaks.</h2><p>With the kill switch on, RebConnect blocks every connection that does not go through it, even when no profile is running. For sensitive sites and services, a dropped connection means no connection, not your real address.</p><a class="text-link" href="./guides/kill_switch/">Read about the kill switch →</a></div>
+</section>
+<section class="lp">
+  <div class="lp-head"><h2>And the small things</h2></div>
+  <div class="cards">
+    <div class="card"><h3>Back where you left off</h3><p>Start with the system and reconnect to the last config in the last mode.</p></div>
+    <div class="card"><h3>Live connections</h3><p>See which program talks to which site, with the icon of each destination.</p></div>
+    <div class="card"><h3>Cloudflare WARP</h3><p>Leave through WARP instead of a server with one switch on the Routing page.</p></div>
+    <div class="card"><h3>Latency and exit country</h3><p>Test a config and see where its traffic really comes out.</p></div>
+    <div class="card"><h3>Keyboard shortcuts</h3><p>Most actions have a shortcut you can change, and the window takes focus the moment it opens.</p></div>
+    <div class="card"><h3>Five languages</h3><p>English, فارسی, العربية, Русский and 简体中文.</p></div>
+  </div>
+</section>
+<section class="lp">
+  <div class="lp-head"><h2>Three steps</h2></div>
+  <div class="cards">
+    <div class="card"><span class="num">1</span><h3>Add</h3><p>Paste a link, scan a QR code or add a subscription.</p></div>
+    <div class="card"><span class="num">2</span><h3>Route</h3><p>Pick a routing profile, or send some traffic through another config.</p></div>
+    <div class="card"><span class="num">3</span><h3>Connect</h3><p>Turn on System Proxy or Tun mode and you are online.</p></div>
+  </div>
+</section>
+<section class="lp">
+  <div class="lp-head"><h2>Many protocols</h2><p>And a custom outbound for sing-box or Xray when you need something else.</p></div>
+  <div class="chips"><span>VLESS</span><span>VMess</span><span>Trojan</span><span>Shadowsocks</span><span>Hysteria2</span><span>TUIC</span><span>WireGuard</span><span>AnyTLS</span><span>ShadowTLS</span><span>NaïveProxy</span><span>SSH</span><span>SOCKS</span><span>HTTP</span><span>XHTTP</span><span>MASQUE</span><span>AmneziaWG</span><span>Mieru</span><span>Snell</span><span>OpenVPN</span><span>OpenConnect</span><span>IKEv2</span></div>
+</section>
+<section class="lp faq">
+  <div class="lp-head"><h2>Questions</h2></div>
+  <details><summary>Is RebConnect free?</summary><p>Yes. It is open-source under the GPL-3.0 license.</p></details>
+  <details><summary>Which servers and panels does it work with?</summary><p>Any. RebConnect is a standalone client: it takes subscription links and share links from any provider or panel, including Rebecca.</p></details>
+  <details><summary>Can two configs run at the same time?</summary><p>Yes, inside one core. Use a routing rule to send chosen traffic through the second config.</p></details>
+  <details><summary>Why is my internet blocked with nothing running?</summary><p>The kill switch is on. Start a profile or turn it off in Settings.</p></details>
+  <details><summary>Which systems does it run on?</summary><p>Windows, Linux and macOS.</p></details>
+</section>
+<section class="cta">
+  <h2>Ready to connect?</h2>
+  <p>Free, open-source, and a few minutes from your first connection.</p>
+  <div class="hero-actions">
+    <a class="btn btn-primary" href="./get_started/downloads/">Download RebConnect</a>
+    <a class="btn btn-ghost" href="https://github.com/rebeccapanel/RebConnect">GitHub</a>
+  </div>
+</section>
+
+---
+
+Title: RebConnect
+URL: https://rebeccapanel.github.io/RebConnect/fa/
+Source: content/_index.fa.md
+Language: fa
+
+<!-- no blank lines inside a section: CommonMark ends an HTML block at the first blank line -->
+<section class="hero hero-tilt">
+  <div class="hero-sentinel" aria-hidden="true"></div>
+  <div class="tilt-bg" aria-hidden="true"><div class="tilt-grid"><img src="../images/screens/routing.png" alt="" loading="eager"><img src="../images/screens/settings.png" alt="" loading="eager"><img src="../images/screens/subscriptions.png" alt="" loading="eager"><img src="../images/screens/home.png" alt="" loading="eager"><img src="../images/screens/settings.png" alt="" loading="eager"><img src="../images/screens/routing.png" alt="" loading="eager"><img src="../images/screens/home.png" alt="" loading="eager"><img src="../images/screens/subscriptions.png" alt="" loading="eager"><img src="../images/screens/routing.png" alt="" loading="eager"></div></div>
+  <div class="hero-inner hero-center">
+    <div class="hero-copy">
+      <span class="hero-badge">متن‌باز · Windows · Linux · macOS</span>
+      <h1>یک کلاینت برای <em>هر اتصال</em>.</h1>
+      <p class="hero-sub">اشتراک‌ها، مسیریابی مبتنی بر قانون، پروکسی سیستمی و حالت Tun، با موتور sing-box و Xray-core.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="../get_started/">
+          شروع کار
+          <svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="../get_started/downloads/">
+          دانلودها
+        </a>
+      </div>
+    </div>
+    <div class="tilt-front"><img src="../images/screens/home.png" alt="صفحهٔ اصلی RebConnect" width="1000" loading="eager"></div>
+  </div>
+</section>
+<!-- no blank lines inside a section -->
+<section class="stats">
+  <div><b>20+</b><span>پروتکل</span></div>
+  <div><b>2</b><span>هسته: sing-box و Xray</span></div>
+  <div><b>3</b><span>سیستم‌عامل دسکتاپ</span></div>
+  <div><b>5</b><span>زبان رابط</span></div>
+</section>
+<section class="row">
+  <div class="row-text"><span class="eyebrow">مسیریابی</span><h2>تعیین کنید هر درخواست به کجا برود</h2><p>پروفایل مسیریابی فهرستی از قانون‌هاست: این سایت از پروکسی بگذرد، آن یکی مستقیم برود، تبلیغات مسدود شود. از پروفایل آمادهٔ چین، ایران یا روسیه شروع کنید یا با ویرایشگر قانون پروفایل خودتان را بنویسید. ابزار «Route lookup» پیش از اتصال نشان می‌دهد یک میزبان با کدام قانون جور می‌شود.</p><a class="text-link" href="../guides/routing/">خواندن راهنمای مسیریابی →</a></div>
+  <div class="row-shot"><img src="../images/screens/routing.png" alt="مسیریابی" loading="lazy"></div>
+</section>
+<section class="row rev">
+  <div class="row-text"><span class="eyebrow">دو کانفیگ، یک هسته</span><h2>هم‌زمان از بیش از یک سرور استفاده کنید</h2><p>حالت Tun را روی کانفیگ X نگه دارید و باز هم یک سایت، یک محدودهٔ آدرس یا یک برنامه را از کانفیگ Z عبور دهید. هر دو داخل یک هسته اجرا می‌شوند، پس فرایند دومی برای راه‌اندازی، نظارت یا ری‌استارت نیست. قانون را در چهار کلیک از صفحهٔ Routing اضافه کنید.</p><a class="text-link" href="../guides/routing/#other-configs">چطور کار می‌کند →</a></div>
+  <div class="row-shot"><img src="../images/screens/home.png" alt="دو کانفیگ، یک هسته" loading="lazy"></div>
+</section>
+<section class="row">
+  <div class="row-text"><span class="eyebrow">اشتراک‌ها</span><h2>یک بار اضافه کنید، همیشه به‌روز بمانید</h2><p>لینک اشتراک را بچسبانید تا RebConnect آن را به یک گروه تبدیل کند. گروه‌ها خودشان تازه می‌شوند و بعد از هر به‌روزرسانی نشان می‌دهند چه چیزی اضافه، عوض یا حذف شده است. تأخیر کل گروه را تست کنید و بعد از پایان تست کشور هر خروجی را با پرچم ببینید.</p><a class="text-link" href="../get_started/configuration/">شروع سریع →</a></div>
+  <div class="row-shot"><img src="../images/screens/subscriptions.png" alt="اشتراک‌ها" loading="lazy"></div>
+</section>
+<section class="row rev">
+  <div class="row-text"><span class="eyebrow">تنظیمات</span><h2>کنترل‌های کوچک برای چیزهای مهم</h2><p>کیل‌سوییچ، اجرا همراه سیستم، به‌خاطر سپردن آخرین پروفایل، اجازه به دستگاه‌های دیگر شبکه: هر کدام یک سوییچ در Settings است. تم را انتخاب کنید و میان فهرست کارتی و جدول با مرتب‌سازی، فیلتر و ستون‌های دلخواه یکی را بردارید.</p><a class="text-link" href="../guides/startup/">اجرا همراه سیستم →</a></div>
+  <div class="row-shot"><img src="../images/screens/settings.png" alt="تنظیمات" loading="lazy"></div>
+</section>
+<section class="lp">
+  <div class="lp-head"><h2>دو راه برای اتصال</h2><p>یکی را روشن کنید، یا هر دو را با هم.</p></div>
+  <div class="cards two">
+    <div class="card"><h3>پروکسی سیستمی</h3><p>پروکسی سیستم‌عامل را روی RebConnect تنظیم می‌کند. مرورگرها و هر برنامه‌ای که از پروکسی سیستم پیروی کند از آن می‌گذرد. سبک است و دسترسی ویژه نمی‌خواهد.</p></div>
+    <div class="card"><h3>حالت Tun</h3><p>یک آداپتور شبکهٔ مجازی می‌سازد و ترافیک کل رایانه را عبور می‌دهد: بازی‌ها، ابزارهای خط فرمان، DNS و برنامه‌هایی که تنظیمات پروکسی را نادیده می‌گیرند. دسترسی ادمین یا root لازم دارد.</p></div>
+  </div>
+</section>
+<section class="band">
+  <div class="band-inner"><span class="eyebrow">کیل‌سوییچ</span><h2>اگر تونل قطع شود، چیزی نشت نمی‌کند.</h2><p>وقتی کیل‌سوییچ روشن است، RebConnect هر اتصالی را که از آن عبور نکند مسدود می‌کند، حتی وقتی هیچ پروفایلی اجرا نمی‌شود. برای سایت‌ها و سرویس‌های حساس، قطع شدن اتصال یعنی بی‌اتصال شدن، نه لو رفتن آدرس واقعی شما.</p><a class="text-link" href="../guides/kill_switch/">دربارهٔ کیل‌سوییچ بخوانید →</a></div>
+</section>
+<section class="lp">
+  <div class="lp-head"><h2>و جزئیات کوچک</h2></div>
+  <div class="cards">
+    <div class="card"><h3>همان‌جا که بودید</h3><p>همراه سیستم اجرا شود و به آخرین کانفیگ در آخرین حالت وصل شود.</p></div>
+    <div class="card"><h3>اتصال‌های زنده</h3><p>ببینید کدام برنامه با کدام سایت صحبت می‌کند، با آیکون هر مقصد.</p></div>
+    <div class="card"><h3>Cloudflare WARP</h3><p>با یک سوییچ در صفحهٔ Routing به‌جای سرور از WARP خارج شوید.</p></div>
+    <div class="card"><h3>تأخیر و کشور خروجی</h3><p>یک کانفیگ را تست کنید و ببینید ترافیکش واقعاً از کجا بیرون می‌آید.</p></div>
+    <div class="card"><h3>شورتکات‌ها</h3><p>بیشتر کارها شورتکاتی دارند که می‌توانید عوضش کنید، و پنجره همان لحظهٔ باز شدن فوکوس می‌گیرد.</p></div>
+    <div class="card"><h3>پنج زبان</h3><p>English، فارسی، العربية، Русский و 简体中文.</p></div>
+  </div>
+</section>
+<section class="lp">
+  <div class="lp-head"><h2>سه قدم</h2></div>
+  <div class="cards">
+    <div class="card"><span class="num">1</span><h3>افزودن</h3><p>لینک را بچسبانید، QR را اسکن کنید یا اشتراک اضافه کنید.</p></div>
+    <div class="card"><span class="num">2</span><h3>مسیریابی</h3><p>یک پروفایل مسیریابی انتخاب کنید، یا بخشی از ترافیک را از کانفیگ دیگری بفرستید.</p></div>
+    <div class="card"><span class="num">3</span><h3>اتصال</h3><p>System Proxy یا Tun Mode را روشن کنید تا وصل شوید.</p></div>
+  </div>
+</section>
+<section class="lp">
+  <div class="lp-head"><h2>پروتکل‌های متنوع</h2><p>و برای هر چیز دیگری، خروجی سفارشی sing-box یا Xray.</p></div>
+  <div class="chips"><span>VLESS</span><span>VMess</span><span>Trojan</span><span>Shadowsocks</span><span>Hysteria2</span><span>TUIC</span><span>WireGuard</span><span>AnyTLS</span><span>ShadowTLS</span><span>NaïveProxy</span><span>SSH</span><span>SOCKS</span><span>HTTP</span><span>XHTTP</span><span>MASQUE</span><span>AmneziaWG</span><span>Mieru</span><span>Snell</span><span>OpenVPN</span><span>OpenConnect</span><span>IKEv2</span></div>
+</section>
+<section class="lp faq">
+  <div class="lp-head"><h2>پرسش‌ها</h2></div>
+  <details><summary>آیا RebConnect رایگان است؟</summary><p>بله. متن‌باز و تحت مجوز GPL-3.0 است.</p></details>
+  <details><summary>با کدام سرورها و پنل‌ها کار می‌کند؟</summary><p>با همه. RebConnect یک کلاینت مستقل است و لینک اشتراک و لینک اشتراکی هر ارائه‌دهنده یا پنلی را، از جمله Rebecca، می‌پذیرد.</p></details>
+  <details><summary>آیا دو کانفیگ هم‌زمان اجرا می‌شوند؟</summary><p>بله، داخل یک هسته. با یک قانون مسیریابی ترافیک انتخابی را از کانفیگ دوم عبور دهید.</p></details>
+  <details><summary>چرا بدون اجرای هیچ پروفایلی اینترنت مسدود است؟</summary><p>کیل‌سوییچ روشن است. یک پروفایل را اجرا کنید یا آن را در Settings خاموش کنید.</p></details>
+  <details><summary>روی کدام سیستم‌ها اجرا می‌شود؟</summary><p>Windows، Linux و macOS.</p></details>
+</section>
+<section class="cta">
+  <h2>آمادهٔ اتصال هستید؟</h2>
+  <p>رایگان، متن‌باز، و چند دقیقه تا اولین اتصال.</p>
+  <div class="hero-actions">
+    <a class="btn btn-primary" href="../get_started/downloads/">دانلود RebConnect</a>
+    <a class="btn btn-ghost" href="https://github.com/rebeccapanel/RebConnect">GitHub</a>
+  </div>
+</section>
+
+---
+
+Title: شروع کار
+URL: https://rebeccapanel.github.io/RebConnect/fa/get_started/
+Source: content/get_started/_index.fa.md
+Language: fa
+
+## RebConnect چیست {#what-is-rebconnect}
+
+RebConnect یک کلاینت پروکسی دسکتاپ رایگان و متن‌باز است. روی Windows، Linux و macOS اجرا می‌شود، از sing-box و Xray-core به‌عنوان موتور استفاده می‌کند و به‌صورت پروکسی سیستمی یا در حالت Tun کار می‌کند.
+
+شما سرور اضافه می‌کنید (لینک تکی یا اشتراک)، با یک پروفایل مسیریابی تعیین می‌کنید کدام ترافیک از آن‌ها بگذرد، و وصل می‌شوید.
+
+## پنجرهٔ برنامه {#window}
+
+نوار کناری شش صفحه دارد:
+
+| صفحه | کاربرد |
+| --- | --- |
+| Home | اتصال، روشن کردن System Proxy و Tun و انتخاب کانفیگ |
+| Routing | پروفایل‌های مسیریابی، قانون برای هر کانفیگ، WARP و خروجی |
+| Subscriptions | گروه‌های اشتراک و به‌روزرسانی آن‌ها |
+| Logs | لاگ هسته و برنامه |
+| Connections | اتصال‌های زنده به تفکیک برنامه |
+| Settings | ظاهر، گزینه‌های شبکه و بقیهٔ تنظیمات |
+
+## بعدی {#next}
+
+- [نصب RebConnect](@/get_started/installation.fa.md)
+- [افزودن کانفیگ و اتصال](@/get_started/configuration.fa.md)
+- [مسیریابی](@/guides/routing.fa.md)
+
+---
+
+Title: شروع سریع
+URL: https://rebeccapanel.github.io/RebConnect/fa/get_started/configuration/
+Source: content/get_started/configuration.fa.md
+Language: fa
+
+به یک لینک اشتراک یا لینک اشتراکی از ارائه‌دهنده‌تان نیاز دارید، یا مشخصات سرور خودتان.
+
+## افزودن کانفیگ {#add}
+
+1. در بالای `Home` روی `+` بزنید.
+2. لینکی را از کلیپ‌بورد بچسبانید، دستی اضافه کنید، یا کد QR را اسکن کنید. برای اشتراک، به `Subscriptions` بروید و آن‌جا اضافه‌اش کنید: یک گروه می‌شود که خودش به‌روز می‌شود.
+3. گروه با کانفیگ‌هایش در `Home` نمایش داده می‌شود. روی `Test` گروه بزنید تا تأخیر سنجیده شود. بعد از تست، کشور خروجی هر کانفیگ با یک پرچم نشان داده می‌شود.
+
+با دکمهٔ جست‌وجو کنار `+` کانفیگ‌ها را بر اساس نام فیلتر کنید. با `Esc` جست‌وجو بسته می‌شود.
+
+## اتصال {#connect}
+
+1. روی یک کانفیگ بزنید تا انتخاب شود.
+2. سوییچ اتصال بالای `Home` را روشن کنید.
+3. انتخاب کنید ترافیک چگونه وارد شود:
+   - `System Proxy` پروکسی سیستم‌عامل را تنظیم می‌کند. برنامه‌هایی که از آن پیروی می‌کنند از RebConnect می‌گذرند.
+   - `Tun Mode` ترافیک کل رایانه را از RebConnect عبور می‌دهد. [پروکسی سیستمی و حالت Tun](@/guides/proxy_modes.fa.md) را ببینید.
+
+## شخصی‌سازی {#appearance}
+
+`Settings` ← `Appearance` تم و `Home layout` را دارد: `Cards` (فهرست پیش‌فرض گروه‌ها) یا `Table` که مرتب‌سازی، فیلتر و ستون‌های قابل انتخاب اضافه می‌کند.
+
+---
+
+Title: دانلودها
+URL: https://rebeccapanel.github.io/RebConnect/fa/get_started/downloads/
+Source: content/get_started/downloads.fa.md
+Language: fa
+
+نصب‌کننده و بستهٔ پرتابل هر نسخه در [GitHub Releases](https://github.com/rebeccapanel/RebConnect/releases) هست.
+
+- **Windows:** نصب‌کننده را اجرا کنید، یا بستهٔ پرتابل را از حالت فشرده خارج کنید و `RebConnect.exe` را باز کنید.
+- **Linux:** بسته یا آرشیو پرتابل مناسب توزیع خود را بگیرید.
+- **macOS:** پیش از اولین اجرا `RebConnect.app` را به `/Applications` ببرید و یک بار پرچم قرنطینه را بردارید: `xattr -d com.apple.quarantine /Applications/RebConnect.app`.
+
+جزئیات در [نصب](@/get_started/installation.fa.md) آمده است.
+
+---
+
+Title: نصب
+URL: https://rebeccapanel.github.io/RebConnect/fa/get_started/installation/
+Source: content/get_started/installation.fa.md
+Language: fa
+
+فایل‌ها را از [دانلودها](@/get_started/downloads.fa.md) بگیرید.
+
+## Windows {#windows}
+
+نصب‌کننده را اجرا کنید، یا بستهٔ پرتابل را هر جا که خواستید باز کنید و `RebConnect.exe` را اجرا کنید. حالت Tun و کیل‌سوییچ به دسترسی ادمین نیاز دارند و RebConnect بار اول که از آن‌ها استفاده کنید همین را می‌پرسد.
+
+## Linux {#linux}
+
+بستهٔ مناسب توزیع خود را نصب کنید، یا آرشیو پرتابل را باز کنید و فایل `RebConnect` را اجرا کنید. حالت Tun و کیل‌سوییچ لازم دارند هسته با دسترسی root اجرا شود و RebConnect برای تنظیم آن اجازه می‌خواهد.
+
+## macOS {#macos}
+
+اپل برنامه‌های بدون گواهی امضاشده را مسدود می‌کند، پس یک بار پرچم قرنطینه را بردارید:
+
+```text
+xattr -d com.apple.quarantine /path/to/RebConnect.app
+```
+
+پیش از اولین اجرا برنامه را به `/Applications` ببرید. ارتقای دسترسی داخلی `Terminal` را باز می‌کند تا هسته setuid-root شود و تا وقتی برنامه در `Downloads` است ممکن است شکست بخورد.
+
+## به‌روزرسانی {#updates}
+
+`Settings` ← `About` ← `Check for updates` آخرین نسخهٔ RebConnect را بررسی می‌کند.
+
+---
+
+Title: راهنماها
+URL: https://rebeccapanel.github.io/RebConnect/fa/guides/
+Source: content/guides/_index.fa.md
+Language: fa
+
+این راهنماها قابلیت‌هایی را پوشش می‌دهند که هر روز استفاده می‌کنید. تازه آمده‌اید؟ از [مسیریابی](@/guides/routing.fa.md) و [پروکسی سیستمی و حالت Tun](@/guides/proxy_modes.fa.md) شروع کنید.
+
+---
+
+Title: کیل‌سوییچ
+URL: https://rebeccapanel.github.io/RebConnect/fa/guides/kill_switch/
+Source: content/guides/kill_switch.fa.md
+Language: fa
+
+کیل‌سوییچ تا وقتی RebConnect اجراست همهٔ ترافیکی را که از آن عبور نمی‌کند مسدود می‌کند، حتی وقتی هیچ پروفایلی روشن نیست. اگر اتصال قطع شود، چیزی از شبکهٔ واقعی شما بیرون نمی‌رود. برای سایت‌ها و سرویس‌های حساس از آن استفاده کنید.
+
+## روشن کردن {#enable}
+
+`Settings` ← `Network` ← `Kill switch`. همین گزینه در `Basic Settings` زیر `Protection` هم هست.
+
+کیل‌سوییچ مثل حالت Tun لازم دارد هسته با دسترسی ادمین یا root اجرا شود. اگر نباشد RebConnect آن را می‌پرسد.
+
+## چه انتظاری داشته باشیم {#expect}
+
+- وقتی کیل‌سوییچ روشن است و پروفایلی اجرا نمی‌شود، اینترنت شما عمداً مسدود است. یک پروفایل را راه بیندازید یا سوییچ را خاموش کنید.
+- بخش وضعیت و دکمهٔ شروع نشان می‌دهند کیل‌سوییچ آماده (armed)، در حال مسدودسازی یا ناموفق است.
+- اگر نتواند فعال شود، RebConnect دلیلش را نشان می‌دهد و به‌جای عبور دادن ترافیک، مسدودسازی را ادامه می‌دهد.
+
+## خاموش کردن {#disable}
+
+همان سوییچ را خاموش کنید. اگر اتصالی در حال اجرا باشد تأییدیه نشان داده می‌شود.
+
+---
+
+Title: پروکسی سیستمی و حالت Tun
+URL: https://rebeccapanel.github.io/RebConnect/fa/guides/proxy_modes/
+Source: content/guides/proxy_modes.fa.md
+Language: fa
+
+## پروکسی سیستمی {#system-proxy}
+
+`System Proxy` پروکسی سیستم‌عامل را روی پورت mixed برنامهٔ RebConnect تنظیم می‌کند. برنامه‌هایی که پروکسی سیستم را رعایت می‌کنند، مثل مرورگرها، از آن می‌گذرند. برنامه‌هایی که نادیده‌اش می‌گیرند نمی‌گذرند.
+
+## حالت Tun {#tun}
+
+`Tun Mode` یک آداپتور شبکهٔ مجازی می‌سازد و ترافیک کل رایانه را از آن عبور می‌دهد، از جمله پرس‌وجوهای DNS و برنامه‌هایی که تنظیمات پروکسی را نادیده می‌گیرند.
+
+حالت Tun لازم دارد هسته با دسترسی ادمین (Windows) یا root (Linux و macOS) اجرا شود. RebConnect بار اول آن را می‌پرسد. اگر رد کنید حالت Tun خاموش می‌ماند.
+
+## کدام را انتخاب کنیم {#which-mode}
+
+برای وب‌گردی از پروکسی سیستمی استفاده کنید. وقتی برنامه‌ای پروکسی سیستم را رعایت نمی‌کند، برای بازی‌ها، یا وقتی می‌خواهید همه‌چیز پوشش داده شود از حالت Tun استفاده کنید. می‌توانید هر دو را هم‌زمان روشن کنید.
+
+---
+
+Title: مسیریابی
+URL: https://rebeccapanel.github.io/RebConnect/fa/guides/routing/
+Source: content/guides/routing.fa.md
+Language: fa
+
+پروفایل مسیریابی تعیین می‌کند کدام ترافیک از پروکسی بگذرد، کدام مستقیم برود و کدام مسدود شود. از `Routing` در نوار کناری بازش کنید.
+
+## پروفایل‌های مسیریابی {#profiles}
+
+کارت `Profiles` پروفایل‌های شما را فهرست می‌کند. روی یکی بزنید تا فعال شود. مداد قانون‌هایش را باز می‌کند و `More` کپی، اشتراک‌گذاری یا حذفش را می‌دهد. `New` از فهرست قانون، JSON خام، آدرس راه‌دور یا کلیپ‌بورد پروفایل می‌سازد.
+
+`Download a ready-made profile` پروفایل‌های آمادهٔ چین، ایران و روسیه را پیشنهاد می‌کند.
+
+## عبور ترافیک از کانفیگ دیگر {#other-configs}
+
+هر چه وصل می‌کنید در **یک** هسته اجرا می‌شود. برای استفادهٔ هم‌زمان از دو کانفیگ به هستهٔ دوم نیازی نیست.
+
+کارت `Through other configs` اجازه می‌دهد ترافیکی که با یک قانون جور شود از کانفیگ دیگری غیر از کانفیگ انتخاب‌شده خارج شود. بقیه از همان کانفیگ انتخاب‌شده می‌رود.
+
+1. روی `Send traffic through another config` بزنید.
+2. نوع تطبیق را انتخاب کنید: دامنه با زیردامنه‌ها، دامنهٔ دقیق، بخشی از دامنه، آدرس یا محدودهٔ IP، یا نام برنامه.
+3. مقدار را بنویسید، مثلاً `example.com`.
+4. کانفیگ مقصد را انتخاب کنید و `OK` بزنید.
+
+قانون در کارت با دکمهٔ حذف نمایش داده می‌شود. مثلاً وقتی Tun روی کانفیگ X است، `example.com` می‌تواند از کانفیگ Z خارج شود و بقیه از X.
+
+محدودیت‌ها:
+
+- کانفیگی که از هستهٔ اضافه (extra core) یا کانفیگ کامل سفارشی استفاده می‌کند مقصد نمی‌شود.
+- پروفایل Auto Selector مقصد نمی‌شود.
+- اگر کانفیگ مقصد بعداً حذف شود، تا وقتی قانون را حذف یا عوض نکنید ساخت پیکربندی ممکن نیست.
+- کارت نمی‌تواند پروفایلی را تغییر دهد که قفل است، JSON خام است، از آدرس به‌روز می‌شود یا اشتراک به‌روزش می‌کند. اول از آن کپی بگیرید.
+
+## گزینه‌ها {#options}
+
+- `Block ads` یک قانون مسدودسازی تبلیغات اضافه می‌کند.
+- `Toggle WARP` از Cloudflare WARP عبور می‌دهد.
+- `Route lookup` نشان می‌دهد یک میزبان با کدام قانون جور می‌شود.
+- `Update rule-sets` فایل‌های rule-set را به‌روز می‌کند.
+- `DNS, WARP and IP lists` پنجرهٔ پیشرفته را باز می‌کند.
+
+## خروج از کجا {#exit}
+
+`Selected profile` از کانفیگی که در `Home` انتخاب کرده‌اید خارج می‌شود. `Cloudflare WARP` به‌جای آن از WARP خارج می‌شود.
+
+---
+
+Title: اجرا همراه سیستم
+URL: https://rebeccapanel.github.io/RebConnect/fa/guides/startup/
+Source: content/guides/startup.fa.md
+Language: fa
+
+دو گزینه در `Settings` ← `Network` با هم کار می‌کنند:
+
+- `Start with system` هنگام ورود شما RebConnect را اجرا می‌کند (Windows، Linux و macOS).
+- `Remember last proxy` کانفیگی را که هنگام بستن برنامه در حال اجرا بود دوباره وصل می‌کند و `System Proxy` و `Tun Mode` را همان‌طور که بودند برمی‌گرداند.
+
+با روشن بودن هر دو، بعد از ری‌استارت به همان حالت قبل برمی‌گردید. مثلاً کانفیگ X در حالت Tun، دوباره کانفیگ X در حالت Tun می‌شود.
+
+حالت Tun و کیل‌سوییچ به دسترسی ادمین یا root نیاز دارند. بدون آن RebConnect اجرا می‌شود و می‌گوید نتوانسته حالت را برگرداند.
+
+---
+
+Title: راهنما
+URL: https://rebeccapanel.github.io/RebConnect/fa/help/
+Source: content/help/_index.fa.md
+Language: fa
+
+پرسش‌های رایج در [پرسش‌های متداول](@/help/faq.fa.md) است. مشکلات را در [GitHub](https://github.com/rebeccapanel/RebConnect/issues) گزارش کنید.
+
+---
+
+Title: پرسش‌های متداول
+URL: https://rebeccapanel.github.io/RebConnect/fa/help/faq/
+Source: content/help/faq.fa.md
+Language: fa
+
+## آیا دو کانفیگ هم‌زمان اجرا می‌شوند؟ {#two-configs}
+
+بله، داخل یک هسته. با [عبور از کانفیگ‌های دیگر](@/guides/routing.fa.md#other-configs) ترافیک انتخاب‌شده را از کانفیگ دوم عبور دهید.
+
+## در Linux شورتکات‌ها درست بعد از اجرا کار نمی‌کنند {#linux-shortcuts}
+
+رفع شد: پنجره هنگام باز شدن فوکوس می‌گیرد. اگر باز هم رخ داد، دسکتاپ و window manager خود را گزارش کنید.
+
+## اینترنت مسدود است و پروفایلی اجرا نمی‌شود {#blocked}
+
+[کیل‌سوییچ](@/guides/kill_switch.fa.md) روشن است. یک پروفایل را اجرا کنید یا آن را خاموش کنید.
+
+## تنظیمات کجاست؟ {#settings}
+
+`Settings` ظاهر، شبکه و بقیه را دارد. `Basic Settings` گزینه‌های جزئی‌تر را دارد.
+
+---
+
+Title: Get Started
+URL: https://rebeccapanel.github.io/RebConnect/get_started/
+Source: content/get_started/_index.md
+Language: en
+
+## What is RebConnect {#what-is-rebconnect}
+
+RebConnect is a free, open-source desktop proxy client. It runs on Windows, Linux and macOS, uses sing-box and Xray-core as its engines, and works as a system proxy or in Tun mode.
+
+You add servers (single links or subscriptions), decide which traffic goes through them with a routing profile, and connect.
+
+## The window {#window}
+
+The sidebar has six pages:
+
+| Page | What it is for |
+| --- | --- |
+| Home | Connect, switch System Proxy and Tun mode, and pick a config |
+| Routing | Routing profiles, per-config rules, WARP and the exit |
+| Subscriptions | Subscription groups and their updates |
+| Logs | The core and application logs |
+| Connections | Live connections, per program |
+| Settings | Appearance, network options and everything else |
+
+## Next {#next}
+
+- [Install RebConnect](@/get_started/installation.md)
+- [Add a config and connect](@/get_started/configuration.md)
+- [Routing](@/guides/routing.md)
+
+---
+
+Title: Quick Start
+URL: https://rebeccapanel.github.io/RebConnect/get_started/configuration/
+Source: content/get_started/configuration.md
+Language: en
+
+You need a subscription link or a share link from your provider, or the details of your own server.
+
+## Add configs {#add}
+
+1. Click `+` at the top of `Home`.
+2. Paste a link from the clipboard, add one by hand, or scan a QR code. For a subscription, open `Subscriptions` and add it there: it becomes a group that updates itself.
+3. The group appears on `Home` with its configs. Click `Test` on a group to measure latency. After a test, each config shows its exit country as a flag.
+
+Use the search button next to `+` to filter the configs by name. Press `Esc` to close the search.
+
+## Connect {#connect}
+
+1. Click a config to select it.
+2. Turn on the connect switch at the top of `Home`.
+3. Choose how the traffic gets in:
+   - `System Proxy` sets the proxy of the operating system. Programs that follow it go through RebConnect.
+   - `Tun Mode` sends the traffic of the whole computer through RebConnect. See [System Proxy and Tun mode](@/guides/proxy_modes.md).
+
+## Make it yours {#appearance}
+
+`Settings` → `Appearance` has the theme and the `Home layout`: `Cards` (the default list of groups) or `Table`, which adds sorting, filters and choosable columns.
+
+---
+
+Title: Downloads
+URL: https://rebeccapanel.github.io/RebConnect/get_started/downloads/
+Source: content/get_started/downloads.md
+Language: en
+
+Installers and portable ZIP files for every release are on [GitHub Releases](https://github.com/rebeccapanel/RebConnect/releases).
+
+- **Windows:** use the installer, or unzip the portable package and run `RebConnect.exe`.
+- **Linux:** use the package or the portable archive for your distribution.
+- **macOS:** drag `RebConnect.app` to `/Applications` before the first launch, then remove the quarantine flag once: `xattr -d com.apple.quarantine /Applications/RebConnect.app`.
+
+See [Installation](@/get_started/installation.md) for the details.
+
+---
+
+Title: Installation
+URL: https://rebeccapanel.github.io/RebConnect/get_started/installation/
+Source: content/get_started/installation.md
+Language: en
+
+Get the files from [Downloads](@/get_started/downloads.md).
+
+## Windows {#windows}
+
+Run the installer, or unzip the portable package anywhere and start `RebConnect.exe`. Tun mode and the kill switch need administrator rights: RebConnect asks for them the first time you use either.
+
+## Linux {#linux}
+
+Install the package for your distribution, or unpack the portable archive and run the `RebConnect` binary. Tun mode and the kill switch need the core to run with root rights, and RebConnect asks to set that up.
+
+## macOS {#macos}
+
+Apple blocks apps without a signed certificate, so remove the quarantine flag once:
+
+```text
+xattr -d com.apple.quarantine /path/to/RebConnect.app
+```
+
+Move the app to `/Applications` before the first launch. The built-in privilege escalation opens `Terminal` to make the core setuid-root, and that can fail while the app is still in `Downloads`.
+
+## Updates {#updates}
+
+`Settings` → `About` → `Check for updates` looks at the latest release of RebConnect.
+
+---
+
+Title: Guides
+URL: https://rebeccapanel.github.io/RebConnect/guides/
+Source: content/guides/_index.md
+Language: en
+
+These guides cover the features you use every day. New here? Start with [Routing](@/guides/routing.md) and [System Proxy and Tun mode](@/guides/proxy_modes.md).
+
+---
+
+Title: Kill switch
+URL: https://rebeccapanel.github.io/RebConnect/guides/kill_switch/
+Source: content/guides/kill_switch.md
+Language: en
+
+The kill switch blocks all traffic that does not go through RebConnect while it runs, even when no profile is on. If the connection drops, nothing leaks out of your real network. Use it for sensitive sites and services.
+
+## Turn it on {#enable}
+
+`Settings` → `Network` → `Kill switch`. The same option is in `Basic Settings` under `Protection`.
+
+The kill switch needs the core to run with administrator or root rights, like Tun mode. RebConnect asks for them if they are missing.
+
+## What to expect {#expect}
+
+- With the kill switch on and no profile running, your internet is blocked on purpose. Start a profile, or turn the switch off.
+- The status area and the start button tell you when the kill switch is armed, blocking or failed.
+- If it cannot arm, RebConnect shows why and keeps blocking instead of letting traffic through.
+
+## Turn it off {#disable}
+
+Turn the same switch off. A confirmation appears if a connection is running.
+
+---
+
+Title: System Proxy and Tun mode
+URL: https://rebeccapanel.github.io/RebConnect/guides/proxy_modes/
+Source: content/guides/proxy_modes.md
+Language: en
+
+## System proxy {#system-proxy}
+
+`System Proxy` sets the proxy of the operating system to RebConnect's mixed port. Programs that respect the system proxy, such as browsers, go through it. Programs that ignore it do not.
+
+## Tun mode {#tun}
+
+`Tun Mode` creates a virtual network adapter and sends the traffic of the whole computer through it, including DNS queries and programs that ignore proxy settings.
+
+Tun mode needs the core to run with administrator (Windows) or root (Linux and macOS) rights. RebConnect asks for them the first time. If you decline, Tun mode stays off.
+
+## Which one {#which-mode}
+
+Use the system proxy for browsing. Use Tun mode when a program does not follow the system proxy, for games, or when you want everything to be covered. You can turn both on together.
+
+---
+
+Title: Routing
+URL: https://rebeccapanel.github.io/RebConnect/guides/routing/
+Source: content/guides/routing.md
+Language: en
+
+A routing profile decides which traffic goes through the proxy, which goes direct and which is blocked. Open it from `Routing` in the sidebar.
+
+## Routing profiles {#profiles}
+
+The `Profiles` card lists your profiles. Click one to make it active. The pencil opens its rules, and `More` duplicates, shares or deletes it. `New` creates a profile from the rule list, raw JSON, a remote URL or the clipboard.
+
+`Download a ready-made profile` offers profiles for China, Iran and Russia.
+
+## Send traffic through another config {#other-configs}
+
+Everything you connect runs in **one** core. You do not need a second core to use two configs at once.
+
+The `Through other configs` card lets traffic that matches a rule leave through a different config than the one you selected. The rest keeps using the selected one.
+
+1. Click `Send traffic through another config`.
+2. Choose what to match: a domain with its sub-domains, an exact domain, part of a domain, an IP address or range, or an app name.
+3. Type the value, for example `example.com`.
+4. Choose the config the traffic should use, then click `OK`.
+
+The rule appears in the card with a button to remove it. For example, with Tun mode on config X, `example.com` can leave through config Z while everything else leaves through X.
+
+Limits:
+
+- A config that uses an extra core, or a custom full config, cannot be a target.
+- An Auto Selector profile cannot be a target.
+- If a target config is deleted later, the configuration cannot be built until you remove or change the rule.
+- The card cannot change a profile that is locked, raw JSON, updated from a URL or updated by a subscription. Duplicate it first.
+
+## Options {#options}
+
+- `Block ads` adds a block rule for ads.
+- `Toggle WARP` routes through Cloudflare WARP.
+- `Route lookup` shows which rule a host would match.
+- `Update rule-sets` refreshes the rule-set files.
+- `DNS, WARP and IP lists` opens the advanced window.
+
+## Exit through {#exit}
+
+`Selected profile` leaves through the config you picked on `Home`. `Cloudflare WARP` leaves through WARP instead.
+
+---
+
+Title: Start with the system
+URL: https://rebeccapanel.github.io/RebConnect/guides/startup/
+Source: content/guides/startup.md
+Language: en
+
+Two options in `Settings` → `Network` work together:
+
+- `Start with system` starts RebConnect when you sign in (Windows, Linux and macOS).
+- `Remember last proxy` reconnects the config that was running when you closed the app, and restores `System Proxy` and `Tun Mode` the way they were.
+
+With both on, a restart brings you back to where you were. For example, config X in Tun mode comes back as config X in Tun mode.
+
+Tun mode and the kill switch need administrator or root rights. Without them, RebConnect starts and says it could not restore the mode.
+
+---
+
+Title: Help
+URL: https://rebeccapanel.github.io/RebConnect/help/
+Source: content/help/_index.md
+Language: en
+
+Common questions are in the [FAQ](@/help/faq.md). Report problems on [GitHub](https://github.com/rebeccapanel/RebConnect/issues).
+
+---
+
+Title: FAQ
+URL: https://rebeccapanel.github.io/RebConnect/help/faq/
+Source: content/help/faq.md
+Language: en
+
+## Can two configs run at the same time? {#two-configs}
+
+Yes, inside one core. Use [Through other configs](@/guides/routing.md#other-configs) to send chosen traffic through a second config.
+
+## Shortcuts do not work right after launch on Linux {#linux-shortcuts}
+
+Fixed: the window now takes focus when it opens. If it still happens, report your desktop and window manager.
+
+## The internet is blocked and no profile is running {#blocked}
+
+The [kill switch](@/guides/kill_switch.md) is on. Start a profile or turn it off.
+
+## Where are my settings? {#settings}
+
+`Settings` has Appearance, Network and the rest. `Basic Settings` holds the detailed options.

@@ -1,0 +1,36 @@
+# RebConnect
+
+> Cross-platform desktop proxy client, powered by sing-box and Xray-core.
+
+RebConnect documentation.
+
+## Pages
+
+- [RebConnect](https://rebeccapanel.github.io/RebConnect/): Cross-platform desktop proxy client, powered by sing-box and Xray-core.
+- [RebConnect](https://rebeccapanel.github.io/RebConnect/fa/): کلاینت پروکسی دسکتاپ؛ چندپلتفرمی و مبتنی بر sing-box و Xray-core.
+
+## Get Started
+
+- [شروع سریع](https://rebeccapanel.github.io/RebConnect/fa/get_started/configuration/): اولین کانفیگ را اضافه کنید و وصل شوید.
+- [دانلودها](https://rebeccapanel.github.io/RebConnect/fa/get_started/downloads/): RebConnect را برای Windows، Linux و macOS از کجا بگیریم.
+- [نصب](https://rebeccapanel.github.io/RebConnect/fa/get_started/installation/): نصب RebConnect روی Windows، Linux و macOS.
+- [Quick Start](https://rebeccapanel.github.io/RebConnect/get_started/configuration/): Add your first config and connect.
+- [Downloads](https://rebeccapanel.github.io/RebConnect/get_started/downloads/): Where to get RebConnect for Windows, Linux and macOS.
+- [Installation](https://rebeccapanel.github.io/RebConnect/get_started/installation/): Install RebConnect on Windows, Linux and macOS.
+
+## Guides
+
+- [کیل‌سوییچ](https://rebeccapanel.github.io/RebConnect/fa/guides/kill_switch/): تا وقتی RebConnect اجراست، همهٔ ترافیکی را که از آن نمی‌گذرد مسدود کن.
+- [پروکسی سیستمی و حالت Tun](https://rebeccapanel.github.io/RebConnect/fa/guides/proxy_modes/): انتخاب میان پروکسی سیستمی و حالت Tun.
+- [مسیریابی](https://rebeccapanel.github.io/RebConnect/fa/guides/routing/): تعیین کنید کدام ترافیک از پروکسی بگذرد، بخشی از ترافیک را از کانفیگ دیگری عبور دهید و از WARP استفاده کنید.
+- [اجرا همراه سیستم](https://rebeccapanel.github.io/RebConnect/fa/guides/startup/): RebConnect را هنگام بوت اجرا کنید و به آخرین کانفیگ در آخرین حالت وصل شوید.
+- [Kill switch](https://rebeccapanel.github.io/RebConnect/guides/kill_switch/): Block all traffic outside RebConnect while it runs.
+- [System Proxy and Tun mode](https://rebeccapanel.github.io/RebConnect/guides/proxy_modes/): Choose between the system proxy and Tun mode.
+- [Routing](https://rebeccapanel.github.io/RebConnect/guides/routing/): Choose which traffic goes through the proxy, send some traffic through another config, and use WARP.
+- [Start with the system](https://rebeccapanel.github.io/RebConnect/guides/startup/): Start RebConnect at boot and reconnect to the last config in the last mode.
+
+## Help
+
+- [پرسش‌های متداول](https://rebeccapanel.github.io/RebConnect/fa/help/faq/): پاسخ پرسش‌های رایج دربارهٔ RebConnect.
+- [FAQ](https://rebeccapanel.github.io/RebConnect/help/faq/): Answers to common questions about RebConnect.
+

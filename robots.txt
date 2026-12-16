@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://rebeccapanel.github.io/RebConnect/sitemap.xml

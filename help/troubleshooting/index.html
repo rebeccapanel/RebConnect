@@ -380,70 +380,197 @@
       <h1 class="docs-title">Troubleshooting</h1>
       <p class="docs-lede">Fixes named by the exact message or symptom: Unavailable, Unknown, no internet, subscription reports, Tun and macOS issues.</p>
       <div class="prose">
-        <p>Entries are named by what you see. Start at the <a href="/RebConnect/help/#ladder">diagnostic ladder</a> if you do not know which entry is yours. Newer entries follow one shape — <strong>Symptom</strong> (what you see), <strong>Cause</strong> (why it happens), <strong>Check</strong> (how to confirm), <strong>Fix</strong> (what to change), <strong>Verify</strong> (how to prove it worked) — so you can stop as soon as a check disagrees.</p>
+        <p>Every entry below is named by what you actually see on screen, so you can find yours by matching the message rather than by guessing at the mechanism. If you do not know which entry is yours, start at the <a href="/RebConnect/help/#ladder">diagnostic ladder</a> and work down it first. Each entry follows the same shape — <strong>Symptom</strong> (what you see), <strong>Cause</strong> (why it happens), <strong>Check</strong> (how to confirm that cause), <strong>Fix</strong> (what to change), and <strong>Verify</strong> (how to prove it worked). Read them in that order and stop as soon as a check disagrees with the cause: the entry you are in is then the wrong one, and the check that disagreed tells you where to go next.</p>
 <h2 id="unavailable">&quot;Unavailable&quot; or &quot;Timeout&quot; on every config</h2>
-<p>The URL test request failed through those profiles. Check in order: your own network works without RebConnect; the subscription is not expired (group name red, expiry badge); update the subscription and retest; try <code>Basic Settings</code> → <code>Testing</code> with a different Latency Test URL if the default is blocked. If one config works and others do not, those servers are down or filtered; that is provider territory.</p>
+<p><strong>Symptom:</strong> every config you test reports <code>Unavailable</code> or <code>Timeout</code>, with no latency figure for any of them.</p>
+<p><strong>Cause:</strong> the URL test request failed through those profiles. That can mean your own network is down, the subscription behind the configs has expired, the configs are stale, or the default test address itself is blocked — the test cannot distinguish these on its own.</p>
+<p><strong>Check:</strong> work through the possibilities in order. First confirm your own network works without RebConnect. Then look for an expired subscription: a red group name and an expiry badge. Then update the subscription and retest. If the default test address may be blocked, open <strong>Basic Settings</strong> → <strong>Testing</strong> and try a different <strong>Latency Test URL</strong>.</p>
+<p><strong>Fix:</strong> fix whichever check failed — restore your network, renew or update the subscription, or keep the alternative <strong>Latency Test URL</strong>. If one config works and the others do not, those servers are down or filtered; that is provider territory, and no local setting will revive them.</p>
+<p><strong>Verify:</strong> rerun the URL test. At least the configs whose cause you fixed should now answer with a latency figure instead of <code>Unavailable</code> or <code>Timeout</code>.</p>
 <h2 id="unknown">&quot;Unknown&quot; test result</h2>
-<p>The test itself was inconclusive, usually because your local network dropped during the test. It is not counted as a dead config and auto-clear will not delete it. Retest on a stable connection. Setting a <code>Direct Test URL</code> in Testing settings helps RebConnect tell local outages from dead profiles.</p>
+<p><strong>Symptom:</strong> a config's test result reads <code>Unknown</code> rather than a latency, <code>Unavailable</code>, or <code>Timeout</code>.</p>
+<p><strong>Cause:</strong> the test itself was inconclusive, usually because your local network dropped during the test. <code>Unknown</code> is not counted as a dead config, and auto-clear will not delete it.</p>
+<p><strong>Check:</strong> note whether your connection was stable while the test ran, then retest the same config on a stable connection.</p>
+<p><strong>Fix:</strong> usually nothing needs fixing beyond retesting. Setting a <strong>Direct Test URL</strong> in the Testing settings helps RebConnect tell local outages apart from dead profiles in future tests.</p>
+<p><strong>Verify:</strong> on a stable connection the same config produces a definite result — a latency if it works, or <code>Unavailable</code> if it genuinely does not.</p>
 <h2 id="connect-ok">&quot;Connect OK&quot; instead of a latency</h2>
-<p>Normal for OpenVPN, OpenConnect and IKEv2 profiles that connected without a latency figure. The profile works; there is simply no millisecond number to show.</p>
+<p><strong>Symptom:</strong> the test result reads <code>Connect OK</code> where other configs show a number of milliseconds.</p>
+<p><strong>Cause:</strong> this is normal for OpenVPN, OpenConnect and IKEv2 profiles that connected without a latency figure. The profile works; there is simply no millisecond number to show.</p>
+<p><strong>Check:</strong> confirm the profile is one of those types and that traffic actually passes when you start it.</p>
+<p><strong>Fix:</strong> none. <code>Connect OK</code> is a success result, not a degraded one.</p>
+<p><strong>Verify:</strong> start the profile and load a page through it; it should work exactly as a config with a latency figure does.</p>
 <h2 id="not-running">&quot;Not Running&quot; but the internet works</h2>
-<p>No profile is started and traffic is direct. Start a profile and turn on System Proxy or Tun Mode. If only the browser is proxied, System Proxy is on and Tun is off; that is expected coverage, not a fault.</p>
+<p><strong>Symptom:</strong> the status reads <code>Not Running</code>, yet browsing and everything else still work.</p>
+<p><strong>Cause:</strong> no profile is started, so traffic is going direct, outside RebConnect. A working internet connection in this state is expected — it is simply not proxied.</p>
+<p><strong>Check:</strong> look at the status area and confirm no profile is started. Note also the related case: if only the browser is proxied, <strong>System Proxy</strong> is on and Tun is off; that is expected coverage, not a fault.</p>
+<p><strong>Fix:</strong> start a profile, then turn on <strong>System Proxy</strong> or <strong>Tun Mode</strong>, depending on how much of the computer you want covered.</p>
+<p><strong>Verify:</strong> the status no longer reads <code>Not Running</code>, and the traffic you meant to proxy now goes through the started profile.</p>
 <h2 id="local-proxy-only">&quot;Local proxy only&quot;</h2>
-<p>A profile runs, but neither System Proxy nor Tun Mode is on, so only programs pointed at <code>127.0.0.1:2080</code> are proxied. Turn on a mode on the Home connect card.</p>
+<p><strong>Symptom:</strong> the status reads <code>Local proxy only</code> even though a profile is running.</p>
+<p><strong>Cause:</strong> a profile runs, but neither <strong>System Proxy</strong> nor <strong>Tun Mode</strong> is on, so only programs explicitly pointed at <code>127.0.0.1:2080</code> are proxied. Everything else goes direct.</p>
+<p><strong>Check:</strong> confirm on the Home connect card that both modes are off while the profile itself is started.</p>
+<p><strong>Fix:</strong> turn on a mode on the Home connect card — <strong>System Proxy</strong> for programs that follow it, <strong>Tun Mode</strong> for the whole computer.</p>
+<p><strong>Verify:</strong> the <code>Local proxy only</code> status clears, and a program that was previously going direct now goes through the profile.</p>
 <h2 id="no-internet">No internet with nothing running</h2>
-<p>The kill switch is on. It blocks traffic outside RebConnect even with no profile started. Start a profile, or turn it off in <code>Settings</code> → <code>Network</code>. If RebConnect was killed rather than quit, reopen it and toggle the switch off to clear leftover rules.</p>
+<p><strong>Symptom:</strong> the internet stops working entirely, even though no profile is started.</p>
+<p><strong>Cause:</strong> the kill switch is on. It blocks traffic outside RebConnect even with no profile started, by design.</p>
+<p><strong>Check:</strong> open <strong>Settings</strong> → <strong>Network</strong> and see whether the kill switch is enabled. Also recall how RebConnect was last closed: if it was killed rather than quit, leftover rules may still be in place.</p>
+<p><strong>Fix:</strong> either start a profile, so traffic has its intended path, or turn the kill switch off in <strong>Settings</strong> → <strong>Network</strong>. If RebConnect was killed rather than quit, reopen it and toggle the switch off to clear the leftover rules.</p>
+<p><strong>Verify:</strong> with a profile started, traffic flows through it; with the switch off and nothing running, direct traffic works again.</p>
+<div class="admonition admonition-warning">
+<p class="admonition-title">Warning</p>
+<p>The kill switch keeps blocking outside traffic while it is on, including when no profile is running. Turning it off restores direct access — and removes that protection.</p>
+</div>
 <h2 id="partial-coverage">Browser works, game or terminal does not</h2>
-<p>System Proxy only covers programs that follow it. Turn on Tun Mode for whole-computer coverage. If Tun is on and one app still goes direct, check <code>Connections</code> for its outbound and the matched rule; a direct rule or private-range bypass may be sending it out.</p>
+<p><strong>Symptom:</strong> the browser is proxied correctly, but a game, a terminal, or another program is not.</p>
+<p><strong>Cause:</strong> <strong>System Proxy</strong> only covers programs that follow it; programs that ignore it go direct. If <strong>Tun Mode</strong> is already on and one app still goes direct, a direct rule or a private-range bypass may be sending it out.</p>
+<p><strong>Check:</strong> confirm which mode is on. If Tun is on, open <strong>Connections</strong>, find the app, and read its outbound and the matched rule.</p>
+<p><strong>Fix:</strong> turn on <strong>Tun Mode</strong> for whole-computer coverage. If a rule is the cause, adjust that rule so the app no longer matches the direct or bypass path.</p>
+<p><strong>Verify:</strong> the app now appears in <strong>Connections</strong> with the expected outbound, and it behaves as proxied rather than direct.</p>
 <h2 id="sub-unchanged">Subscription update left the group unchanged</h2>
-<p>That is protection, not failure. The response was empty, an HTML page, all filtered out by your group filters, or refused for HWID. The report says which. For HTML, try the group's <code>Advanced</code> request options: TLS 1.2, HTTP/1.1, or a different User Agent. For HWID, decide whether to send it. For filters, loosen <code>Keep only matching</code> or country rules.</p>
+<p><strong>Symptom:</strong> you update a subscription and the group comes back exactly as it was.</p>
+<p><strong>Cause:</strong> that is protection, not failure. The response was empty, an HTML page, all filtered out by your group filters, or refused for HWID — and in each case RebConnect kept the existing configs rather than replacing them with nothing.</p>
+<p><strong>Check:</strong> read the update report; it says which of those happened.</p>
+<p><strong>Fix:</strong> match the fix to the report. For an HTML response, try the group's <strong>Advanced</strong> request options: TLS 1.2, HTTP/1.1, or a different User Agent. For HWID, decide whether to send it. For filters, loosen <strong>Keep only matching</strong> or the country rules.</p>
+<p><strong>Verify:</strong> update again; this time the report shows configs actually arriving and the group changing to match the provider's current list.</p>
+<div class="admonition admonition-note">
+<p class="admonition-title">Note</p>
+<p>An unchanged group after an update means the old configs were deliberately preserved. Treat the report as the diagnosis, not as an error to dismiss.</p>
+</div>
 <h2 id="sub-removed">Subscription configs disappeared after update</h2>
-<p>The provider stopped sending them and reconcile deleted them; the change report lists them. Turn on <code>Keep working profiles</code> in the group's Advanced settings if tested-good configs should survive provider drops.</p>
+<p><strong>Symptom:</strong> configs that were in the group before an update are gone afterwards.</p>
+<p><strong>Cause:</strong> the provider stopped sending them, and reconcile deleted them to match the provider's current list. The change report lists exactly which ones were removed.</p>
+<p><strong>Check:</strong> open the change report from the update and confirm the missing configs are the ones listed as removed.</p>
+<p><strong>Fix:</strong> if tested-good configs should survive provider drops, turn on <strong>Keep working profiles</strong> in the group's Advanced settings, so future updates retain them.</p>
+<p><strong>Verify:</strong> on the next update, a config the provider drops but that tests good is kept instead of deleted.</p>
 <h2 id="wrong-exit">A site goes through the wrong config</h2>
-<p>Check <code>Route lookup</code> for the domain first. If lookup is right but live traffic is wrong, open <code>Connections</code>, find the app, and read the matched rule on hover. Common causes: a per-group routing profile overriding the global one, an earlier rule matching first, or the app using a different domain than the one you ruled. Reroute from the connection's right-click menu.</p>
+<p><strong>Symptom:</strong> a site exits through a different config — or a different country — than the one your rules intend.</p>
+<p><strong>Cause:</strong> common causes are a per-group routing profile overriding the global one, an earlier rule matching before the rule you expected, or the app using a different domain than the one you ruled.</p>
+<p><strong>Check:</strong> run <strong>Route lookup</strong> for the domain first. If the lookup is right but live traffic is wrong, open <strong>Connections</strong>, find the app, and read the matched rule on hover.</p>
+<p><strong>Fix:</strong> correct whichever cause the check exposed — the overriding group profile, the earlier rule, or the domain in your rule. You can also reroute directly from the connection's right-click menu.</p>
+<p><strong>Verify:</strong> reload the site and watch <strong>Connections</strong>: the matched rule and outbound are now the ones you intended.</p>
 <h2 id="missing-target">Second-config rule broke the configuration</h2>
-<p>The profile a rule points to was deleted. Remove or retarget the rule on the Routing page, or restore the profile from a backup. RebConnect warns about missing targets instead of silently sending that traffic elsewhere.</p>
+<p><strong>Symptom:</strong> RebConnect warns that a routing rule points at a profile that no longer exists, and the configuration is broken.</p>
+<p><strong>Cause:</strong> the profile a second-config rule points to was deleted, leaving the rule with a missing target.</p>
+<p><strong>Check:</strong> open the Routing page and find the rule whose target is reported missing.</p>
+<p><strong>Fix:</strong> remove the rule, retarget it to an existing profile, or restore the deleted profile from a backup. RebConnect warns about missing targets instead of silently sending that traffic elsewhere, so the warning itself is the safeguard working.</p>
+<p><strong>Verify:</strong> the warning is gone and the configuration applies cleanly, with the rule pointing at a profile that exists.</p>
 <h2 id="tun-fails">Tun Mode fails to start</h2>
-<p>Grant the core privileges when asked; check <code>Disable privilege request</code> is off in <code>Basic Settings</code> → <code>Security</code>. Use <code>Restart core</code> in Tun Settings after a failed start. Another VPN or Tun client holding routes is a common conflict; disconnect it and retry. On Linux, check the adapter address ranges do not collide with your LAN.</p>
+<p><strong>Symptom:</strong> <strong>Tun Mode</strong> refuses to start, or fails as soon as you turn it on.</p>
+<p><strong>Cause:</strong> the core may lack the privileges it asked for, another VPN or Tun client may be holding the routes, or — on Linux — the adapter address ranges may collide with your LAN.</p>
+<p><strong>Check:</strong> confirm <strong>Disable privilege request</strong> is off in <strong>Basic Settings</strong> → <strong>Security</strong>, so the core is allowed to ask. Check whether another VPN or Tun client is connected. On Linux, compare the adapter address ranges with your LAN's range.</p>
+<p><strong>Fix:</strong> grant the core privileges when asked. Disconnect the conflicting VPN or Tun client and retry. Use <strong>Restart core</strong> in <strong>Tun Settings</strong> after a failed start. On Linux, resolve any address-range collision with your LAN.</p>
+<p><strong>Verify:</strong> <strong>Tun Mode</strong> starts and stays on, and whole-computer traffic goes through the profile.</p>
 <h2 id="macos-quarantine">macOS will not open the app</h2>
-<p>Remove the quarantine flag and move the app to <code>/Applications</code> before first launch:</p>
+<p><strong>Symptom:</strong> macOS refuses to open RebConnect, or privilege escalation fails when it does open.</p>
+<p><strong>Cause:</strong> the quarantine flag is still on the app, or the app is being run from <code>~/Downloads</code> instead of <code>/Applications</code>.</p>
+<p><strong>Check:</strong> confirm where the app lives. If privilege escalation fails, it is probably still in <code>~/Downloads</code>.</p>
+<p><strong>Fix:</strong> move the app to <code>/Applications</code> before first launch, and remove the quarantine flag:</p>
 <pre><code class="language-text hljs">xattr -d com.apple.quarantine /Applications/RebConnect.app
 </code></pre>
-<p>If privilege escalation fails, the app is probably still in <code>~/Downloads</code>; move it and retry.</p>
+<p><strong>Verify:</strong> the app opens from <code>/Applications</code>, and privilege escalation succeeds when a mode asks for it.</p>
 <h2 id="warp-blocked">WARP is slow or blocked</h2>
-<p>Generate the identity if you have not, then try another endpoint: right-click a WARP profile → <code>Find WARP endpoint</code>, filter by node, use a low-latency result. If WireGuard is filtered, switch the WARP mode to AmneziaWG or MASQUE; if UDP is blocked, MASQUE with HTTP/2. Sites that reject Cloudflare addresses need a Bypass WARP rule.</p>
+<p><strong>Symptom:</strong> WARP profiles are slow, or WARP traffic is blocked outright, and some sites reject the connection.</p>
+<p><strong>Cause:</strong> the WARP identity may not be generated yet, the current endpoint may be a poor or filtered one, WireGuard or UDP may be filtered on your network, or the site may reject Cloudflare addresses.</p>
+<p><strong>Check:</strong> confirm the identity exists. Then right-click a WARP profile, choose <strong>Find WARP endpoint</strong>, filter by node, and compare the latency of the results.</p>
+<p><strong>Fix:</strong> generate the identity if you have not, then switch to a low-latency endpoint from the finder. If WireGuard is filtered, switch the WARP mode to AmneziaWG or MASQUE; if UDP is blocked, use MASQUE with HTTP/2. Sites that reject Cloudflare addresses need a <strong>Bypass WARP</strong> rule.</p>
+<p><strong>Verify:</strong> the WARP profile tests at a usable latency, and the sites that failed either load through WARP or bypass it under the new rule.</p>
 <h2 id="happ-refused">Encrypted Happ link refused</h2>
-<p><code>happ://crypt…</code> links are encrypted for Happ only. Ask the provider for a standard subscription link or a <code>rebconnect://addsub/…</code> link; any panel can serve those.</p>
+<p><strong>Symptom:</strong> importing a <code>happ://crypt…</code> link is refused.</p>
+<p><strong>Cause:</strong> <code>happ://crypt…</code> links are encrypted for Happ only; no other client can read them.</p>
+<p><strong>Check:</strong> look at the link's scheme. If it begins <code>happ://crypt</code>, this entry is the whole story — the link itself is the problem, not your setup.</p>
+<p><strong>Fix:</strong> ask the provider for a standard subscription link or a <code>rebconnect://addsub/…</code> link; any panel can serve those.</p>
+<p><strong>Verify:</strong> the standard or <code>rebconnect://addsub/…</code> link imports and the subscription group appears.</p>
 <h2 id="hotkeys">Global hotkeys do nothing</h2>
-<p>They start unbound; set them in Integration Settings → <code>Global Hotkeys</code>. On Linux they need X11 or KDE/Wayland; other Wayland sessions may not support them, and the tab says so. A chord without Ctrl, Alt or Meta is rejected unless it is an F-key.</p>
+<p><strong>Symptom:</strong> pressing your global hotkeys has no effect.</p>
+<p><strong>Cause:</strong> hotkeys start unbound, so nothing is assigned until you set them. On Linux they need X11 or KDE/Wayland; other Wayland sessions may not support them. A chord without Ctrl, Alt or Meta is also rejected unless it is an F-key.</p>
+<p><strong>Check:</strong> open <strong>Integration Settings</strong> → <strong>Global Hotkeys</strong> and see what is actually bound; on Linux, the tab itself says whether your session supports them.</p>
+<p><strong>Fix:</strong> bind the hotkeys there, using a chord that includes Ctrl, Alt or Meta, or an F-key. On an unsupported Wayland session, there is nothing to fix inside RebConnect.</p>
+<p><strong>Verify:</strong> each bound chord triggers its action while another program has focus.</p>
 <h2 id="expired-group">Group name is red</h2>
-<p><strong>Symptom:</strong> the group name is red and configs fail tests. <strong>Cause:</strong> the subscription expiry date has passed, or the traffic quota is used up. <strong>Check:</strong> the subscription card shows the expiry badge and used/total. <strong>Fix:</strong> renew with the provider, then update the subscription; if you already renewed, the update is what clears the red. <strong>Verify:</strong> the name returns to normal colour and the URL test answers again.</p>
+<p><strong>Symptom:</strong> the group name is red and its configs fail tests.</p>
+<p><strong>Cause:</strong> the subscription expiry date has passed, or the traffic quota is used up.</p>
+<p><strong>Check:</strong> the subscription card shows the expiry badge and the used/total traffic; one of the two will explain the red name.</p>
+<p><strong>Fix:</strong> renew with the provider, then update the subscription. If you have already renewed, the update is what clears the red — renewing alone does not change what RebConnect last fetched.</p>
+<p><strong>Verify:</strong> the group name returns to its normal colour and the URL test answers again.</p>
 <h2 id="announcement-dot">Red dot on the group info button</h2>
-<p><strong>Symptom:</strong> a red dot sits on the group's info icon. <strong>Cause:</strong> an unread provider announcement, not an error. <strong>Check:</strong> open the details dialog and read it. <strong>Fix:</strong> none needed; opening it marks it read. <strong>Verify:</strong> the dot is gone. If it returns after every update, the provider is still sending the announcement.</p>
+<p><strong>Symptom:</strong> a red dot sits on the group's info icon.</p>
+<p><strong>Cause:</strong> an unread provider announcement. It is not an error, and nothing is broken.</p>
+<p><strong>Check:</strong> open the group's details dialog and read the announcement.</p>
+<p><strong>Fix:</strong> none needed; opening the dialog marks the announcement read.</p>
+<p><strong>Verify:</strong> the dot is gone. If it returns after every update, the provider is still sending the announcement, and it will keep reappearing until they stop.</p>
 <h2 id="slow-test">Tests are slow but browsing is fine</h2>
-<p><strong>Symptom:</strong> latency numbers look bad, yet pages load well. <strong>Cause:</strong> the URL test measures one request to the Latency Test URL, which may itself be far away or filtered; it is a comparison tool, not a speedometer. <strong>Check:</strong> run the Exit IP test and load a real page through the profile. <strong>Fix:</strong> if the default test URL is the problem, set another in <code>Basic Settings</code> → <code>Testing</code>. <strong>Verify:</strong> numbers become consistent between configs, even if the absolute value stays high.</p>
+<p><strong>Symptom:</strong> latency numbers look bad, yet pages load well through the same configs.</p>
+<p><strong>Cause:</strong> the URL test measures one request to the <strong>Latency Test URL</strong>, which may itself be far away or filtered. It is a comparison tool between configs, not a speedometer for your browsing.</p>
+<p><strong>Check:</strong> run the <strong>Exit IP</strong> test and load a real page through the profile; if both are fine, the config is fine and the test address is the problem.</p>
+<p><strong>Fix:</strong> if the default test URL is the cause, set another in <strong>Basic Settings</strong> → <strong>Testing</strong>.</p>
+<p><strong>Verify:</strong> the numbers become consistent between configs, even if the absolute value stays high.</p>
 <h2 id="exit-mismatch">Exit country is not the one in the name</h2>
-<p><strong>Symptom:</strong> a config named for one country exits in another. <strong>Cause:</strong> names are provider labels; servers move, and some providers route several countries through one exit. <strong>Check:</strong> the Exit IP test flag and country, not the name. <strong>Fix:</strong> filter or rename by tested country, or ask the provider. <strong>Verify:</strong> the flag in the list matches the service you open.</p>
+<p><strong>Symptom:</strong> a config named for one country exits in another.</p>
+<p><strong>Cause:</strong> names are provider labels, not measurements. Servers move, and some providers route several countries through one exit.</p>
+<p><strong>Check:</strong> trust the <strong>Exit IP</strong> test's flag and country, not the name in the list.</p>
+<p><strong>Fix:</strong> filter or rename by the tested country, or ask the provider to correct the label.</p>
+<p><strong>Verify:</strong> the flag in the list matches the country the service you open actually sees.</p>
 <h2 id="service-fails">One service fails its check, others pass</h2>
-<p><strong>Symptom:</strong> the service check is green except, say, one streaming or AI service. <strong>Cause:</strong> that service rejects this exit's address range, often datacenter or Cloudflare ranges. <strong>Check:</strong> try another config and country; check whether WARP exit is on. <strong>Fix:</strong> use a config the service accepts, or a Bypass WARP rule if WARP is the cause. <strong>Verify:</strong> the service check passes and the real service loads.</p>
+<p><strong>Symptom:</strong> the service check is green except for one service — say, a streaming or AI service.</p>
+<p><strong>Cause:</strong> that service rejects this exit's address range, often datacenter or Cloudflare ranges. The config itself is working; the service is refusing the address it arrives from.</p>
+<p><strong>Check:</strong> try another config and another country, and check whether WARP exit is on, since a Cloudflare range is a common trigger.</p>
+<p><strong>Fix:</strong> use a config the service accepts, or add a <strong>Bypass WARP</strong> rule if WARP is the cause.</p>
+<p><strong>Verify:</strong> the service check passes and the real service loads, not just the check.</p>
 <h2 id="paste-nothing">Pasting a link does nothing</h2>
-<p><strong>Symptom:</strong> Ctrl+V or <code>Paste from clipboard</code> adds nothing, or an import report appears. <strong>Cause:</strong> the clipboard held a web page, a link with spaces, an encrypted wrapper link, or an uppercase scheme. <strong>Check:</strong> paste into a text editor first and look at what is actually there. <strong>Fix:</strong> copy the original link again, whole, from the provider message; ask for a standard link if it is <code>happ://crypt…</code>. <strong>Verify:</strong> the profile or group appears, and the import report is empty.</p>
+<p><strong>Symptom:</strong> Ctrl+V or <strong>Paste from clipboard</strong> adds nothing, or an import report appears instead of a profile.</p>
+<p><strong>Cause:</strong> the clipboard held a web page, a link with spaces in it, an encrypted wrapper link, or an uppercase scheme — none of which is an importable link as pasted.</p>
+<p><strong>Check:</strong> paste into a text editor first and look at what is actually there, character for character.</p>
+<p><strong>Fix:</strong> copy the original link again, whole, from the provider message. If it is a <code>happ://crypt…</code> link, ask for a standard link instead.</p>
+<p><strong>Verify:</strong> the profile or group appears, and the import report is empty.</p>
 <h2 id="qr-nothing">QR scan finds nothing</h2>
-<p><strong>Symptom:</strong> <code>Scan QR code</code> hides the window, waits, and imports nothing. <strong>Cause:</strong> the code was too small, partly covered, or on a screen that was not captured. <strong>Check:</strong> enlarge the code so it is fully visible, then scan again. <strong>Fix:</strong> or save the QR as an image and use <code>Import from file</code>. <strong>Verify:</strong> the imported profile appears in the Default group.</p>
+<p><strong>Symptom:</strong> <strong>Scan QR code</strong> hides the window, waits, and imports nothing.</p>
+<p><strong>Cause:</strong> the code was too small, partly covered, or on a screen that was not captured.</p>
+<p><strong>Check:</strong> make sure the whole code is visible on the captured screen, large enough to read, with nothing overlapping it.</p>
+<p><strong>Fix:</strong> enlarge the code so it is fully visible, then scan again. Or save the QR as an image and use <strong>Import from file</strong> instead.</p>
+<p><strong>Verify:</strong> the imported profile appears in the <strong>Default</strong> group.</p>
 <h2 id="type-locked">I cannot change a profile's type</h2>
-<p><strong>Symptom:</strong> the type field is fixed while editing. <strong>Cause:</strong> type is chosen at creation; fields differ too much to convert safely. <strong>Check:</strong> whether a share link exists for the correct type. <strong>Fix:</strong> add a new profile of the right type (or paste the link), copy the values, delete the old one. <strong>Verify:</strong> the new profile passes the URL test before you delete the old.</p>
+<p><strong>Symptom:</strong> the type field is fixed while you edit a profile; it cannot be changed.</p>
+<p><strong>Cause:</strong> type is chosen at creation. The fields differ too much between types to convert one into another safely, so editing keeps the original type.</p>
+<p><strong>Check:</strong> see whether a share link exists for the correct type — pasting it is the fastest way to get a correctly typed profile.</p>
+<p><strong>Fix:</strong> add a new profile of the right type, or paste the share link, copy the values across, and delete the old profile.</p>
+<p><strong>Verify:</strong> the new profile passes the URL test before you delete the old one, so you are never left without a working copy.</p>
 <h2 id="selector-switching">Auto Selector keeps switching</h2>
-<p><strong>Symptom:</strong> the exit country changes often, or sessions drop when it switches. <strong>Cause:</strong> members have similar latency, or the best one is unstable and keeps failing checks. <strong>Check:</strong> Auto Selector Stats — look at checks, failures and last OK per member. <strong>Fix:</strong> raise switch tolerance, restrict the pool to steadier countries, or pin a preferred profile. <strong>Verify:</strong> Stats shows one member holding for a long stretch.</p>
+<p><strong>Symptom:</strong> the exit country changes often, or sessions drop each time Auto Selector switches.</p>
+<p><strong>Cause:</strong> the members have similar latency, so the lead keeps changing hands, or the best member is unstable and keeps failing its checks.</p>
+<p><strong>Check:</strong> open <strong>Auto Selector Stats</strong> and look at checks, failures and last OK per member; the pattern there shows whether the pool is too evenly matched or one member is flapping.</p>
+<p><strong>Fix:</strong> raise the switch tolerance, restrict the pool to steadier countries, or pin a preferred profile.</p>
+<p><strong>Verify:</strong> Stats shows one member holding for a long stretch instead of the lead rotating.</p>
 <h2 id="connections-empty">Connections page is empty</h2>
-<p><strong>Symptom:</strong> traffic flows but <code>Connections</code> shows nothing. <strong>Cause:</strong> connection statistics are disabled, or no profile is running so nothing passes through RebConnect. <strong>Check:</strong> <code>Basic Settings</code> → <code>Core</code> → connection statistics, and the status area. <strong>Fix:</strong> enable statistics and start a profile. <strong>Verify:</strong> opening a page adds a row within a second.</p>
+<p><strong>Symptom:</strong> traffic flows, but <strong>Connections</strong> shows nothing at all.</p>
+<p><strong>Cause:</strong> connection statistics are disabled, or no profile is running, so nothing passes through RebConnect to be listed.</p>
+<p><strong>Check:</strong> look at <strong>Basic Settings</strong> → <strong>Core</strong> for the connection statistics setting, and at the status area to confirm a profile is actually running.</p>
+<p><strong>Fix:</strong> enable connection statistics and start a profile.</p>
+<p><strong>Verify:</strong> opening a page adds a row to <strong>Connections</strong> within a second.</p>
 <h2 id="lan-phone">Phone cannot use the shared proxy</h2>
-<p><strong>Symptom:</strong> the phone times out pointing at your computer. <strong>Cause:</strong> other devices are not allowed, the phone has the wrong address or port, or a firewall blocks <code>2080</code>. <strong>Check:</strong> <code>Allow other devices</code> is on, the computer's LAN address is current, and the phone proxy is that address with port <code>2080</code>. <strong>Fix:</strong> correct the address, allow the port in the firewall, and keep the computer awake and connected. <strong>Verify:</strong> the phone loads a page and the connection appears in <code>Connections</code>.</p>
+<p><strong>Symptom:</strong> the phone times out when pointed at your computer's proxy.</p>
+<p><strong>Cause:</strong> other devices are not allowed, the phone has the wrong address or port, or a firewall blocks <code>2080</code>.</p>
+<p><strong>Check:</strong> confirm <strong>Allow other devices</strong> is on, the computer's LAN address is current, and the phone's proxy is that address with port <code>2080</code>.</p>
+<p><strong>Fix:</strong> correct the address on the phone, allow the port through the firewall, and keep the computer awake and connected while the phone uses it.</p>
+<p><strong>Verify:</strong> the phone loads a page through the proxy, and its connection appears in <strong>Connections</strong> on the computer.</p>
 <h2 id="dns-fails">DNS names do not resolve in Tun Mode</h2>
-<p><strong>Symptom:</strong> sites fail by name but work by address, only in Tun Mode. <strong>Cause:</strong> the routing profile's DNS settings point at a resolver that is unreachable through the tunnel. <strong>Check:</strong> the profile's DNS tab — remote and direct servers, and whether DNS routing is on. <strong>Fix:</strong> return DNS to the global default, or set a resolver you know answers; see <a href="/RebConnect/guides/dns_warp/#dns">DNS and WARP</a>. <strong>Verify:</strong> names resolve and pages load with Tun still on.</p>
+<p><strong>Symptom:</strong> sites fail by name but work by address, and only in <strong>Tun Mode</strong>.</p>
+<p><strong>Cause:</strong> the routing profile's DNS settings point at a resolver that is unreachable through the tunnel, so names never resolve even though the tunnel itself carries traffic.</p>
+<p><strong>Check:</strong> open the profile's DNS tab and inspect the remote and direct servers, and whether DNS routing is on.</p>
+<p><strong>Fix:</strong> return DNS to the global default, or set a resolver you know answers. See <a href="/RebConnect/guides/dns_warp/#dns">DNS and WARP</a> for how the pieces fit together.</p>
+<p><strong>Verify:</strong> names resolve and pages load with Tun still on — turning Tun off to make it work is not the fix, only a confirmation of the cause.</p>
 <h2 id="restore-refused">Backup restore asks for a restart, or refuses the file</h2>
-<p><strong>Symptom:</strong> restore finishes but nothing changes until restart, or the file is rejected. <strong>Cause:</strong> restored settings apply on restart by design; rejection means the file is not a <code>.thrbackup</code> or is damaged. <strong>Check:</strong> the file extension and that it came from RebConnect backup, not a subscription export. <strong>Fix:</strong> restart when asked; for refusal, re-export the backup from the source machine. <strong>Verify:</strong> groups, routing and settings match the source after restart.</p>
+<p><strong>Symptom:</strong> a restore finishes but nothing changes until you restart, or the backup file is rejected outright.</p>
+<p><strong>Cause:</strong> restored settings apply on restart by design, so the delay is expected. Rejection means the file is not a <code>.thrbackup</code> or is damaged.</p>
+<p><strong>Check:</strong> check the file extension, and that the file came from a RebConnect backup rather than a subscription export.</p>
+<p><strong>Fix:</strong> restart when asked. For a refused file, re-export the backup from the source machine and restore the fresh copy.</p>
+<p><strong>Verify:</strong> after the restart, groups, routing and settings match the source machine.</p>
 <h2 id="api-unreachable">Web UI or API cannot be reached</h2>
-<p><strong>Symptom:</strong> <code>rebctl web</code> or a script cannot connect. <strong>Cause:</strong> headless is not running, the API is off or on another port, or the key file path is wrong. <strong>Check:</strong> <code>RebConnect --health</code>, then <code>--print-connection</code> for the real <code>REBCONNECT_ADDR</code> and <code>REBCONNECT_KEY_FILE</code>. <strong>Fix:</strong> start headless first, align the environment, and remember the API is loopback-only until you open it. <strong>Verify:</strong> the UI loads on <code>127.0.0.1:9096</code> and health returns JSON.</p>
+<p><strong>Symptom:</strong> <code>rebctl web</code> or a script cannot connect to the Web UI or API.</p>
+<p><strong>Cause:</strong> headless is not running, the API is off or on another port, or the key file path is wrong.</p>
+<p><strong>Check:</strong> run <code>RebConnect --health</code> first, then <code>--print-connection</code> to see the real <code>REBCONNECT_ADDR</code> and <code>REBCONNECT_KEY_FILE</code> values instead of assuming them.</p>
+<p><strong>Fix:</strong> start headless first, align the environment with what <code>--print-connection</code> reports, and remember the API is loopback-only until you open it.</p>
+<p><strong>Verify:</strong> the UI loads on <code>127.0.0.1:9096</code> and the health check returns JSON.</p>
 
       </div>
       

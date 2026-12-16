@@ -380,12 +380,14 @@
       <h1 class="docs-title">Profiles and testing</h1>
       <p class="docs-lede">Add and import profiles, test latency, exit IP, services and speed, share, clean up, chain and auto-select.</p>
       <div class="prose">
-        <p>A <strong>profile</strong> is one config: a server, a chain, or an auto selector that picks between servers. Profiles live in <strong>groups</strong>; a subscription is a group that refreshes itself. This page covers getting profiles in, finding out which ones are actually good, and keeping the list tidy.</p>
+        <p>A <strong>profile</strong> is one config. It can be a single server, a chain that passes traffic through several servers, or an auto selector that picks between servers for you. Profiles live in <strong>groups</strong>, and a subscription is simply a group that refreshes itself from its provider.</p>
+<p>This page follows the life of a profile from start to finish: getting profiles into RebConnect, finding out which ones are actually good before you connect to them, sharing or removing the ones you do not need, and finally combining profiles into an auto selector or a chain so you stop choosing by hand.</p>
 <figure class="shot">
   <img src="../../images/screens/home-profiles.webp" alt="Config rows with flags, types and latency" loading="lazy">
   <figcaption>Configs with exit-country flags and latency results.</figcaption>
 </figure>
 <h2 id="adding">Adding profiles</h2>
+<p>There are six ways in, and they differ mainly in where the new profile lands. Paste and QR scan always go to the Default group, because they have no group context of their own. Manual entry and file import go to the group you are currently viewing, which is what you want when you are building up one particular group.</p>
 <table>
 <thead>
 <tr>
@@ -428,17 +430,25 @@
 </tbody>
 </table>
 <h3 id="add-paste">Paste a config link</h3>
+<p>Pasting is the fastest route when a provider hands you a share link.</p>
 <ol>
-<li>Copy the whole link, for example a <code>vless://…</code> or <code>trojan://…</code> line.</li>
-<li>Press <strong>Ctrl+V</strong> in RebConnect.</li>
+<li>Copy the whole link, for example a <code>vless://…</code> or <code>trojan://…</code> line. Copy it in full; a link cut short in the middle will not import.</li>
+<li>Bring RebConnect to the front and press <strong>Ctrl+V</strong>, or use <code>+</code> → <code>Paste from clipboard</code>.</li>
 </ol>
-<p><strong>What you should see:</strong> a new profile in the Default group, named from the link. Paste several links at once and each line becomes a profile. A bare <code>http(s)://</code> link is the exception: it is treated as a <a href="/RebConnect/guides/subscriptions/#add">subscription</a>, not a profile.</p>
-<p><strong>If nothing appears:</strong> the link was probably cut short when copied, or its scheme is not lowercase — schemes must be lowercase, so <code>VLESS://…</code> is refused while <code>vless://…</code> works.</p>
+<p><strong>Verify:</strong> a new profile appears in the Default group, named from the link itself. If you paste several links at once, each line becomes its own profile, so a block of links from a provider imports in one go.</p>
+<p>One exception is worth remembering: a bare <code>http(s)://</code> link is not treated as a profile at all. It is treated as a <a href="/RebConnect/guides/subscriptions/#add">subscription</a>, because an ordinary web address is how subscription feeds are delivered.</p>
+<p><strong>Common mistakes:</strong></p>
+<ul>
+<li><strong>Nothing appears.</strong> The link was probably cut short when copied. Copy it again, making sure the selection covers the entire line.</li>
+<li><strong>The link is refused outright.</strong> Check the scheme: schemes must be lowercase, so <code>VLESS://…</code> is refused while <code>vless://…</code> works.</li>
+<li><strong>The profile is not in the group you expected.</strong> Paste always lands in the Default group. Move it afterwards with <code>Move to group</code> if it belongs elsewhere.</li>
+</ul>
 <h3 id="add-manual">Enter one by hand</h3>
+<p>Manual entry is for details given as text — &quot;server: …, port: …, uuid: …&quot; — rather than as a ready-made link.</p>
 <ol>
-<li>Press <strong>Ctrl+N</strong> (or <code>+</code> → <code>Enter manually</code>).</li>
-<li>Pick the <code>Type</code> — the editor opens with <strong>Auto Selector</strong> preselected, which is a pool, not a server; for a server your provider described in text, choose its protocol instead.</li>
-<li>Fill in name, address, port and the protocol's own fields, then save.</li>
+<li>Press <strong>Ctrl+N</strong>, or use <code>+</code> → <code>Enter manually</code>.</li>
+<li>Pick the <code>Type</code> first. This step matters: the editor opens with <strong>Auto Selector</strong> preselected, and an auto selector is a pool of other profiles, not a server. If your provider described a server in text, choose that server's protocol instead.</li>
+<li>Fill in the name, address, port and the fields belonging to that protocol, then save.</li>
 </ol>
 <figure class="shot">
   <img src="../../images/screens/manual-add.webp" alt="Entering a profile by hand" loading="lazy">
@@ -448,29 +458,39 @@
 <li><strong>Type and Name</strong>: pick the protocol type first — it decides which fields appear — then name the profile.</li>
 <li><strong>Profiles from</strong>: for Auto Selector, the groups whose profiles it may choose from.</li>
 <li><strong>Choose</strong>: how the selector picks, for example <strong>Fastest</strong> by measured latency.</li>
-<li><strong>Advanced</strong>: the less common selector options, folded away until needed.
-Manual entry is for details given as text (&quot;server: …, port: …, uuid: …&quot;) rather than as a link. Every type and its fields are in the <a href="/RebConnect/reference/protocols/">protocols reference</a>. The profile lands in the group you are currently viewing, including a subscription group.</li>
+<li><strong>Advanced</strong>: the less common selector options, folded away until needed.</li>
 </ol>
+<p><strong>Verify:</strong> the saved profile appears in the group you were viewing when you opened the editor. That includes a subscription group, so check you are looking at the right group before you start if the destination matters.</p>
+<p>Every type and its fields are documented in the <a href="/RebConnect/reference/protocols/">protocols reference</a>. If a field name in your provider's text does not match anything in the editor, that reference is the place to check which protocol the details belong to.</p>
+<p><strong>Common mistake:</strong> filling in the Auto Selector form with server details. If the form asks for <code>Profiles from</code> and <code>Choose</code>, you are building a pool, not a server — go back and change the <code>Type</code>.</p>
 <h3 id="add-file">Import from a file</h3>
+<p>File import covers everything another client can export, and RebConnect reads files by their content rather than by their extension.</p>
 <ol>
-<li>Press <strong>Ctrl+O</strong> (or <code>+</code> → <code>Import from file</code>) and pick one or more files. Dragging files onto the window works the same way.</li>
+<li>Press <strong>Ctrl+O</strong>, or use <code>+</code> → <code>Import from file</code>, and pick one or more files.</li>
+<li>Alternatively, drag the files onto the RebConnect window; dragging works the same way.</li>
 </ol>
-<p>Files are read by content, up to 50 MB each: share-link lists, base64 documents, sing-box JSON (full config, outbound list or single outbound), Xray JSON (chains kept), Clash/mihomo YAML or JSON with <code>proxies:</code>, WireGuard <code>.conf</code> including AmneziaWG, OpenVPN <code>.ovpn</code>, OpenConnect XML and command-line forms, SIP008, TrustTunnel subscription JSON, and QR images. Clash <code>proxy-providers</code> are not downloaded; the import report offers to add them as subscriptions instead.</p>
-<p><strong>What you should see:</strong> the imported profiles in the current group. When something cannot be imported, a report lists what succeeded, what failed and why, with the offending lines redacted — read it before assuming the file was empty.</p>
+<p>Each file can be up to 50 MB. The formats read are: share-link lists, base64 documents, sing-box JSON (a full config, an outbound list or a single outbound), Xray JSON with its chains kept, Clash/mihomo YAML or JSON with <code>proxies:</code>, WireGuard <code>.conf</code> including AmneziaWG, OpenVPN <code>.ovpn</code>, OpenConnect XML and command-line forms, SIP008, TrustTunnel subscription JSON, and QR images.</p>
+<p>One thing file import deliberately does not do: Clash <code>proxy-providers</code> are not downloaded. Instead, the import report offers to add them as subscriptions, which is the better home for something that is meant to refresh itself.</p>
+<p><strong>Verify:</strong> the imported profiles appear in the current group. When something cannot be imported, do not guess — a report lists what succeeded, what failed and why, with the offending lines redacted so credentials do not sit on screen. Read that report before assuming the file was empty; a file that imported nothing usually says exactly which lines it choked on.</p>
+<p><strong>Example:</strong> a provider sends a Clash YAML file. You drag it onto the window, the <code>proxies:</code> entries become profiles in the group you are viewing, and the report notes that the file also contained <code>proxy-providers</code> and offers to add those as subscriptions instead of fetching them silently.</p>
 <h3 id="add-qr">Scan a QR code</h3>
+<p>QR import has two routes, depending on where the code is: on your screen, or inside an image file.</p>
+<p>For a code on screen:</p>
 <ol>
-<li>Show the QR code on screen (a provider page, a chat, another app).</li>
-<li>Press <strong>Ctrl+Shift+Q</strong> (or <code>+</code> → <code>Scan QR code</code>).</li>
+<li>Show the QR code on screen — a provider page, a chat, another app.</li>
+<li>Press <strong>Ctrl+Shift+Q</strong>, or use <code>+</code> → <code>Scan QR code</code>.</li>
 </ol>
-<p>The window hides for a moment, every screen is captured, and each QR code found is imported. A config QR becomes a profile in the Default group; a subscription QR becomes a subscription group. QR codes inside image files import through file import or drag-and-drop instead.</p>
-<p>Plain imports are not deduplicated: the same link twice makes two profiles, and <code>Clean up</code> → <code>Remove duplicates</code> fixes that. A <code>rebconnect://add/…</code> deep link, for example from a provider's &quot;add to app&quot; button, imports into the Default group.</p>
+<p>The window hides for a moment, every screen is captured, and each QR code found is imported. A config QR becomes a profile in the Default group; a subscription QR becomes a subscription group. If several codes are visible at once, all of them are imported, so close or cover any code you do not want.</p>
+<p>For a QR code inside an image file, use file import or drag-and-drop instead: drop the image onto the window, or pick it through <code>Import from file</code>, and the code inside it is read from the file.</p>
+<p><strong>Verify:</strong> look in the Default group for a config profile, or in your group list for a new subscription group. If nothing arrived, the code was probably not fully visible on screen when the capture happened; show it larger and scan again.</p>
+<p>Two general import rules apply to every route above. First, plain imports are not deduplicated: importing the same link twice makes two profiles. That is intentional — RebConnect does not silently decide two configs are &quot;the same&quot; — and <code>Clean up</code> → <code>Remove duplicates</code> is the tool that fixes it afterwards. Second, a <code>rebconnect://add/…</code> deep link, for example from a provider's &quot;add to app&quot; button, imports into the Default group just like a paste.</p>
 <h3 id="schemes">Link schemes</h3>
 <p>Share links import for SOCKS (<code>socks5://</code>, <code>socks4://</code>, <code>socks4a://</code>, <code>socks://</code>), HTTP(S), <code>ss://</code>, <code>trojan://</code>, <code>vmess://</code>, <code>vless://</code> (Xray-only traits route to the Xray editor automatically), <code>hysteria://</code>, <code>hysteria2://</code> and <code>hy2://</code> including realm variants, <code>tuic://</code>, <code>naive+https://</code> and <code>naive+quic://</code>, <code>tt://</code> (TrustTunnel), <code>anytls://</code>, <code>mieru://</code> and <code>mierus://</code>, <code>snell://</code>, <code>shadowtls://</code>, <code>wg://</code>, <code>wireguard://</code>, <code>awg://</code>, <code>amneziawg://</code>, <code>warp://</code>, <code>masque://</code>, <code>ssh://</code>, <code>dnst://</code> and the <code>slipnet://</code> family, <code>masterdns://</code> and <code>stormdns://</code>, plus <code>json://</code> and <code>rebconnect://add/</code> for whole profiles and AmneziaVPN <code>vpn://</code> links. Schemes must be lowercase.</p>
-<p>Wrapper links from other apps (<code>happ://</code>, <code>streisand://</code>, <code>hiddify://</code>, sing-box style) are recognised on paste, drop, QR and file import and become subscription offers. Encrypted <code>happ://crypt…</code> links are refused.</p>
+<p>Wrapper links from other apps (<code>happ://</code>, <code>streisand://</code>, <code>hiddify://</code>, sing-box style) are recognised on paste, drop, QR and file import and become subscription offers rather than profiles. Encrypted <code>happ://crypt…</code> links are refused: RebConnect cannot read what is inside them, so it says so instead of importing something broken.</p>
 <h3 id="files">File formats</h3>
 <p>See <a href="#add-file">Import from a file</a> above for the full list. The short version: if another client exported it, RebConnect probably reads it.</p>
 <h2 id="menu">The profile menu</h2>
-<p>Right-click a profile. Multi-select with Ctrl or Shift first to act on several at once.</p>
+<p>Everything you can do to an existing profile starts with a right-click on it. To act on several profiles at once, multi-select them first with Ctrl or Shift, then right-click; the menu then applies to the whole selection.</p>
 <figure class="shot">
   <img src="../../images/screens/profile-menu.webp" alt="The profile right-click menu" loading="lazy">
   <figcaption>Right-click a config: Start, Test, Edit, Duplicate, Pin to top, Share and Delete live here.</figcaption>
@@ -528,8 +548,9 @@ Manual entry is for details given as text (&quot;server: …, port: …, uuid: �
 </tr>
 </tbody>
 </table>
+<p>A few of these deserve a sentence each. <code>Pin to top</code> keeps a profile at the top of its group no matter how the group is sorted, which is how you keep a proven winner findable after a subscription update reshuffles the list. <code>Move to group</code> can target any group, including a subscription group, or create a new group on the spot. <code>Reset traffic</code> zeroes only that profile's counters, for example when you want to measure one server's usage from today. <code>Delete</code> is safe to use on the running profile: it stops the profile first, then removes it.</p>
 <h3 id="sharing">Sharing and exporting</h3>
-<p><code>Share</code> is how a config leaves RebConnect:</p>
+<p><code>Share</code> is how a config leaves RebConnect — to your other device, to a friend, or into another tool.</p>
 <figure class="shot">
   <img src="../../images/screens/profile-editor.webp" alt="Editing a VLESS profile" loading="lazy">
   <figcaption>Edit shows every field of the profile; here a VLESS (Xray) Reality config with its SNI, fingerprint and keys.</figcaption>
@@ -540,26 +561,31 @@ Manual entry is for details given as text (&quot;server: …, port: …, uuid: �
 <li><strong>Security Settings</strong>: <strong>SNI</strong>, <strong>Fingerprint</strong> and the Reality public key, short ID and SpiderX.</li>
 <li><strong>Settings</strong>: <strong>Network</strong>, <strong>Security</strong>, <strong>Finalmask</strong> and <strong>Multiplex</strong> for this profile.</li>
 </ol>
+<p>The share actions are:</p>
 <ul>
 <li><code>QR code and link</code> shows a QR code another device can scan, and can switch between the native share link and a <code>rebconnect://add/…</code> deep link.</li>
 <li><code>Copy link</code> copies the share link; <code>Copy deep link</code> copies the <code>rebconnect://add/…</code> form. Send either to yourself on another device and paste it there.</li>
-<li><code>Copy test result</code> copies the latency/exit summary as text — handy when reporting a slow server to your provider.</li>
+<li><code>Copy test result</code> copies the latency/exit summary as text — handy when reporting a slow server to your provider, because it carries the measured numbers instead of an impression.</li>
 <li><code>Export config</code> shows the generated sing-box config, and the Xray config when the profile uses Xray, ready to copy into another tool.</li>
 </ul>
-<p>Treat a share link like a password: whoever has it can use the server as you.</p>
+<p><strong>Example:</strong> you have a working profile on your desktop and want it on your laptop. Right-click it, choose <code>Share</code> → <code>Copy link</code>, send the link to yourself, and paste it into RebConnect on the laptop with Ctrl+V. It lands in the laptop's Default group, ready to test and start.</p>
+<p>Treat a share link like a password: whoever has it can use the server as you. The same goes for the QR code, which is only the link in picture form.</p>
 <h3 id="cleanup">Cleaning up a group</h3>
-<p>Group right-click offers the same tests for the whole group, <code>Clean up</code>, subscription update, sorting (card layout), edit, and delete. <code>Clean up</code> removes four kinds of clutter, each as its own action so you choose:</p>
+<p>Groups accumulate clutter: duplicates from double pastes, servers that died months ago, configs the core rejects. Right-clicking a group offers the same tests as a profile, applied to the whole group, plus <code>Clean up</code>, subscription update, sorting (in the card layout), edit, and delete.</p>
+<p><code>Clean up</code> removes four kinds of clutter, each as its own action so you choose what goes:</p>
 <ul>
 <li><code>Remove duplicates</code> — identical profiles, usually from pasting twice.</li>
-<li><code>Remove unavailable</code> — profiles whose last URL test timed out. Run a URL test first, or this removes nothing.</li>
+<li><code>Remove unavailable</code> — profiles whose last URL test timed out. Run a URL test first, or this removes nothing, because without a test there is no &quot;last result&quot; to judge by.</li>
 <li><code>Remove invalid</code> — profiles the core rejects outright.</li>
 <li><code>Remove insecure</code> — profiles with certificate checks off or unprotected traffic.</li>
 </ul>
+<p>Order matters. <code>Remove unavailable</code> is only as fresh as your last URL test, so test first and clean second; cleaning on stale results can delete a server that has since recovered, or keep one that died yesterday.</p>
 <div class="example">
 <p><strong>Example — taming a 300-config group.</strong> Run a group URL test, then <code>Clean up</code> → <code>Remove unavailable</code>, then <code>Remove duplicates</code>. What remains is the working set. If the group is a subscription, prefer <a href="/RebConnect/guides/subscriptions/#filter">filters</a> instead: cleanup edits today's list, filters keep every future update trimmed automatically.</p>
 </div>
+<p><strong>Verify:</strong> after cleanup, the group's profile count drops and the remaining profiles are the ones with working test results. If <code>Remove unavailable</code> removed nothing, that almost always means no URL test has run on the group yet.</p>
 <h2 id="testing">Testing</h2>
-<p>Tests answer &quot;is this config good?&quot; before you connect to it. They run in a throwaway core and never disturb the running profile, so you can test a whole group while your current connection carries on. One test session runs at a time; <code>Stop testing</code> (Ctrl+.) cancels and keeps earlier results, <code>Clear results</code> wipes them.</p>
+<p>Tests answer &quot;is this config good?&quot; before you connect to it. They run in a throwaway core and never disturb the running profile, so you can test a whole group while your current connection carries on untouched. One test session runs at a time. <code>Stop testing</code> (Ctrl+.) cancels the current session and keeps the results gathered so far; <code>Clear results</code> wipes the results entirely.</p>
 <figure class="shot">
   <img src="../../images/screens/test-menu.webp" alt="The Test submenu" loading="lazy">
   <figcaption>Test holds URL test, Speed test, Service check, Exit IP, Compound test and Resolve domain.</figcaption>
@@ -606,12 +632,14 @@ Manual entry is for details given as text (&quot;server: …, port: …, uuid: �
 </tr>
 </tbody>
 </table>
+<p>Reach for the tests in this order of usefulness. The URL test is the everyday workhorse: it separates working profiles from dead ones and ranks the working ones. <code>Exit IP</code> and <code>Service check</code> answer where you appear to be and what opens from there. <code>Speed test</code> measures throughput, which latency alone does not tell you. <code>Compound test</code> chains them — URL test first, then service check, then speed, each step only on the survivors of the previous one — so a large group narrows down without wasting time speed-testing dead servers.</p>
 <h3 id="url-test">What the URL test really measures</h3>
 <p>The URL test opens a real connection through the profile and requests a small page (by default <code>http://cp.cloudflare.com/</code>). The number shown is how long that took, in milliseconds — the same path your browser traffic will take, including the handshake with the server. It runs twice and keeps the better time, so one hiccup does not condemn a good server.</p>
 <div class="admonition admonition-note">
 <p class="admonition-title">Note</p>
 <p>There is no TCP ping test, on purpose. A server can answer pings and still fail every real request; the URL test measures the path your traffic will actually take.</p>
 </div>
+<p>That distinction is the whole point. A ping only proves the server machine is awake. The URL test proves the config works end to end: the handshake succeeds, the server accepts your credentials, and real HTTP traffic comes back. When you compare two profiles, you are comparing the experience you will actually get, not the experience of a ping packet.</p>
 <h3 id="reading-results">Reading the results</h3>
 <table>
 <thead>
@@ -659,7 +687,8 @@ Manual entry is for details given as text (&quot;server: …, port: …, uuid: �
 </tr>
 </tbody>
 </table>
-<p>Latency is not the whole story. A 60 ms server in a country a service blocks is worse, for that service, than a 180 ms server in the right country — which is what the flag and the service check are for.</p>
+<p>Two results are commonly misread. <code>Unknown</code> is not a verdict on the profile at all — it means the test could not conclude, for example because your own network dropped mid-test — so re-run rather than delete. And a blank cell is not a failure either; it only means no test has covered that profile yet.</p>
+<p>Latency is not the whole story. A 60 ms server in a country a service blocks is worse, for that service, than a 180 ms server in the right country — which is what the flag and the service check are for. Pick by latency among profiles that exit where you need to exit, not by latency alone.</p>
 <h3 id="choosing">Choosing a good config, step by step</h3>
 <ol>
 <li>Right-click the group → <code>Test</code> → <code>URL test</code>. Wait for it to finish; working profiles also get exit-country flags.</li>
@@ -671,20 +700,26 @@ Manual entry is for details given as text (&quot;server: …, port: …, uuid: �
 <div class="example">
 <p><strong>Example — a config for Gemini.</strong> After a group URL test, the fastest profile is 45 ms but exits in a country Gemini refuses. In the table layout, filter the Exit IP column with <code>gemini+US</code>: only profiles where Gemini sees a US exit remain. The best of those is 160 ms. That is the right choice for Gemini, even though it is not the fastest overall. The <a href="/RebConnect/guides/recipes/#service-ready">recipes</a> page walks through this as a full setup.</p>
 </div>
-<p>Test settings live in <code>Basic Settings</code> → <code>Testing</code>: the latency URL (default <code>http://cp.cloudflare.com/</code>), timeout (5000 ms), concurrency (10), speed test mode and URL, the exit-country lookup service, and which services the service check covers. See <a href="/RebConnect/guides/settings/#testing">Settings</a>. If every profile in every group shows <code>Unavailable</code> at once, suspect your own connection first and re-test one known-good profile before deleting anything.</p>
-<p><code>Resolve domain</code> rewrites the profile address in place. It helps when DNS is filtered, but the profile then keeps that IP even if the provider moves the server.</p>
+<p>Test settings live in <code>Basic Settings</code> → <code>Testing</code>: the latency URL (default <code>http://cp.cloudflare.com/</code>), timeout (5000 ms), concurrency (10), speed test mode and URL, the exit-country lookup service, and which services the service check covers. See <a href="/RebConnect/guides/settings/#testing">Settings</a>.</p>
+<p><strong>Common mistakes:</strong></p>
+<ul>
+<li><strong>Everything shows <code>Unavailable</code> at once.</strong> If every profile in every group fails together, suspect your own connection first. Re-test one known-good profile before deleting anything; a local outage makes good servers look dead.</li>
+<li><strong>Deleting on an <code>Unknown</code>.</strong> <code>Unknown</code> means the test was inconclusive, not that the profile is broken.</li>
+<li><strong>Trusting latency for downloads.</strong> A low number says the path responds quickly, not that it carries bulk traffic quickly. That is what <code>Speed test</code> is for.</li>
+</ul>
+<p>One test changes the profile itself, so use it knowingly: <code>Resolve domain</code> rewrites the profile address in place, replacing the hostname with the resolved IP. It helps when DNS is filtered, but the profile then keeps that IP even if the provider moves the server, so a profile that worked for months can silently go stale after a provider-side move.</p>
 <h2 id="auto-selector">Auto Selector</h2>
-<p>An <strong>Auto Selector</strong> is a profile that health-checks a pool of other profiles and always runs a working, fast one. Instead of you re-testing after every provider change, the selector notices a dead server and moves you to a standby. It is the single biggest quality-of-life feature for subscription users.</p>
+<p>An <strong>Auto Selector</strong> is a profile that health-checks a pool of other profiles and always runs a working, fast one. Instead of you re-testing after every provider change, the selector notices a dead server and moves you to a standby. For subscription users, whose server list changes under them regularly, it is the single biggest quality-of-life feature on this page.</p>
 <h3 id="auto-setup">Set one up</h3>
 <ol>
-<li>Press <strong>Ctrl+N</strong> and leave the type as <strong>Auto Selector</strong>. Name it something obvious, like &quot;Auto — fastest&quot;.</li>
-<li>In <code>Profiles from</code>, tick the group or groups to pool. The summary line tells you how many profiles qualify.</li>
+<li>Press <strong>Ctrl+N</strong> and leave the type as <strong>Auto Selector</strong>. Name it something obvious, like &quot;Auto — fastest&quot;, so you recognise it in the list at a glance.</li>
+<li>In <code>Profiles from</code>, tick the group or groups to pool. The summary line tells you how many profiles qualify, so read it before saving.</li>
 <li>Optionally narrow the pool: <code>Only names matching</code> for name patterns, <code>Only countries</code> for tested exit countries.</li>
 <li>Leave <code>Choose</code> on <code>Fastest</code> unless you have a reason for priority tiers.</li>
 <li>Save, then start the selector like any profile, with System Proxy or Tun Mode.</li>
 </ol>
-<p><strong>What you should see:</strong> the selector connects, and <code>Settings</code> → <code>Tools</code> → <code>Auto Selector Stats</code> shows which member is carrying traffic, which standbys are ready, and why it last switched. If one config must win for a while — a call, a game — pin it there with <code>Use this profile</code>, and release it later with <code>Back to automatic</code>.</p>
-<p><strong>If the pool is empty:</strong> chains, other selectors, Tailscale, VPN-endpoint and extra-core profiles cannot join, and <code>Only countries</code> skips profiles whose exit country was never tested. Run a group URL test first so flags exist, then check the editor summary for how many were skipped and why.</p>
+<p><strong>Verify:</strong> the selector connects, and <code>Settings</code> → <code>Tools</code> → <code>Auto Selector Stats</code> shows which member is carrying traffic, which standbys are ready, and why it last switched. That stats view is also where you take manual control: if one config must win for a while — a call, a game — pin it there with <code>Use this profile</code>, and release it later with <code>Back to automatic</code>.</p>
+<p><strong>If the pool is empty:</strong> some profiles can never join a pool — chains, other selectors, Tailscale, VPN-endpoint and extra-core profiles are excluded. On top of that, <code>Only countries</code> skips profiles whose exit country was never tested, because there is no flag to match against. Run a group URL test first so flags exist, then check the editor summary for how many profiles were skipped and why.</p>
 <table>
 <thead>
 <tr>
@@ -751,22 +786,30 @@ Manual entry is for details given as text (&quot;server: …, port: …, uuid: �
 </tr>
 </tbody>
 </table>
-<p>The defaults are sane: a check every 300 seconds, three warm standbys, and no switching unless the new profile is better by more than 300 ms, so it does not flap between two similar servers. Lower <code>Check interval</code> only if your provider's servers die often; every check is real traffic through each pooled profile.</p>
+<p>The defaults are sane, and most people should leave them alone: a check every 300 seconds, three warm standbys, and no switching unless the new profile is better by more than 300 ms, so it does not flap between two similar servers. Lower <code>Check interval</code> only if your provider's servers die often; every check is real traffic through each pooled profile, so an aggressive interval on a large pool is a steady stream of test requests.</p>
+<p><strong>Example:</strong> your subscription group holds dozens of servers and the good ones change weekly. Pool the whole group, leave <code>Choose</code> on <code>Fastest</code>, and start the selector once. From then on, a server dying mid-evening costs you a switch to a warm standby instead of a manual re-test of the group.</p>
 <h2 id="chains">Proxy chains</h2>
-<p>A <strong>Proxy Chain</strong> profile sends traffic through several profiles in order, top to bottom: your traffic enters the first hop and leaves from the last. A group's Front Proxy and Landing Proxy do the same for every profile in the group.</p>
+<p>A <strong>Proxy Chain</strong> profile sends traffic through several profiles in order, top to bottom: your traffic enters the first hop and leaves from the last. A group's Front Proxy and Landing Proxy do the same for every profile in the group, wrapping each one with a hop in front and a hop behind.</p>
 <div class="example">
 <p><strong>Example — why chain at all?</strong> Your fastest server is in a country a service blocks; your clean-exit server is slow to reach directly. Chain them: fast server first, clean server last. Traffic rides the fast path most of the way and exits where the service wants. The cost is two handshakes and two servers that both must stay up.</p>
 </div>
+<p>To build one:</p>
 <ol>
 <li>Press <strong>Ctrl+N</strong>, set the type to <strong>Proxy Chain</strong>, and name it.</li>
 <li>Add hops with <code>Select profile</code>, in order: first hop at the top, exit at the bottom.</li>
 <li>Click <code>Test hops</code>. Each hop is tested alone and through the hops above it, so you can see exactly which hop is broken instead of guessing.</li>
 <li>Save and start the chain like any profile.</li>
 </ol>
-<p><strong>If a hop fails alone,</strong> that profile is broken by itself — fix or replace it before blaming the chain. <strong>If it passes alone but fails through the hops above,</strong> the earlier hop cannot reach it; reorder or pick a different pairing.</p>
+<p><strong>Verify and diagnose with <code>Test hops</code>:</strong> the two failure shapes point at different culprits. <strong>If a hop fails alone,</strong> that profile is broken by itself — fix or replace it before blaming the chain. <strong>If it passes alone but fails through the hops above,</strong> the earlier hop cannot reach it; reorder the hops or pick a different pairing.</p>
+<p><strong>Common mistake:</strong> debugging the chain as a whole when one hop is simply dead. Always read the per-hop results first; a chain is only as reliable as its weakest hop, and every extra hop is another server that must stay up.</p>
 <h2 id="editing">Editing a profile</h2>
-<p>The editor's <code>Common</code> section holds type, name, address and port. Each protocol adds its own fields, and server profiles get an <code>Advanced Settings</code> button for dial options, TLS tricks, QUIC parameters and endpoint sources such as IP lists. Transport, TLS and multiplex sections are shared where the protocol supports them. All fields per protocol are documented in the <a href="/RebConnect/reference/protocols/">protocols reference</a>.</p>
-<p>Two editing habits save pain. Clone a profile (Ctrl+D) before experimenting with its advanced fields, so the working original survives. And remember the type cannot change after creation: to turn a VLESS profile into something else, create a new profile and delete the old one.</p>
+<p>The editor's <code>Common</code> section holds type, name, address and port. Each protocol adds its own fields, and server profiles get an <code>Advanced Settings</code> button for dial options, TLS tricks, QUIC parameters and endpoint sources such as IP lists. Transport, TLS and multiplex sections are shared where the protocol supports them, so a setting learned on one protocol usually looks the same on another. All fields per protocol are documented in the <a href="/RebConnect/reference/protocols/">protocols reference</a>.</p>
+<p>Two editing habits save pain:</p>
+<ol>
+<li>Clone a profile (Ctrl+D) before experimenting with its advanced fields, so the working original survives whatever the experiment does. If the experiment wins, delete the original; if it breaks, you have lost nothing.</li>
+<li>Remember the type cannot change after creation. To turn a VLESS profile into something else, create a new profile of the right type and delete the old one; there is no convert button hiding in the editor.</li>
+</ol>
+<p><strong>Verify:</strong> after saving an edit, run a URL test on the profile before relying on it. A field changed in the editor only proves itself when real traffic goes through, and the test takes seconds compared with discovering the breakage mid-task.</p>
 
       </div>
       

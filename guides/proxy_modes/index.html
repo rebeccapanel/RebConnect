@@ -380,69 +380,81 @@
       <h1 class="docs-title">System Proxy and Tun mode</h1>
       <p class="docs-lede">How traffic enters RebConnect: system proxy, Tun mode, both together, and sharing with other devices.</p>
       <div class="prose">
-        <p>Starting a profile runs the core. <code>System Proxy</code> and <code>Tun Mode</code> decide how your traffic gets into it. They are independent switches on the Home connect card, and both can be on at once. Routing rules apply either way.</p>
-<p>Think of it as two doors into the same building. System Proxy is a door only programs that knock on it use. Tun Mode moves the whole street so every program walks through. Which door you pick changes <em>coverage</em>, not where traffic exits — that is <a href="/RebConnect/guides/routing/">Routing</a>.</p>
+        <p>Starting a profile runs the core, but that alone does not move any traffic. Two independent switches on the Home connect card — <code>System Proxy</code> and <code>Tun Mode</code>, both off by default — decide how your traffic gets into the core. Either one can be on, both can be on at once, or neither. Whichever you choose, your routing rules still apply to everything that enters.</p>
+<p>It helps to separate two questions that are easy to blur together:</p>
+<ol>
+<li><strong>How does traffic get in?</strong> That is this page: through the system proxy, through the Tun adapter, through both, or only from programs you point at RebConnect by hand.</li>
+<li><strong>Where does it go out?</strong> That is <a href="/RebConnect/guides/routing/">Routing</a>: through your profile, direct, or blocked.</li>
+</ol>
+<p>Think of RebConnect as a building with two doors. System Proxy is a door only programs that knock on it use. Tun Mode moves the whole street, so every program walks through whether it knocks or not. Picking a door changes <em>coverage</em> — which programs are captured — not the exit each connection takes.</p>
 <figure class="shot">
   <img src="../../images/diagrams/proxy-vs-tun.webp" alt="Diagram comparing System Proxy and Tun Mode" loading="lazy">
   <figcaption>System Proxy covers programs that follow it; Tun Mode covers the whole computer.</figcaption>
 </figure>
 <h2 id="system-proxy">System Proxy</h2>
-<p>RebConnect sets the operating system proxy to its local inbound, <code>127.0.0.1:2080</code> by default. Browsers and every program that follows the system proxy go through it. Programs with their own proxy setting can point at the same address manually; the sidebar status shows it as <code>Mixed: 127.0.0.1:2080</code>, one port serving both SOCKS and HTTP.</p>
-<p>System Proxy needs no administrator rights and switches instantly. Its limit is coverage: games, many command-line tools and anything that ignores proxy settings bypass it, and DNS may still resolve outside.</p>
+<p>With <code>System Proxy</code> on, RebConnect writes its local inbound — <code>127.0.0.1:2080</code> by default — into the operating system proxy settings. Browsers and every other program that follows the system proxy then send their requests to RebConnect, which applies your routing rules and sends each one out through the profile, direct, or blocked.</p>
+<p>The sidebar status shows this inbound as <code>Mixed: 127.0.0.1:2080</code>: one port serving both SOCKS and HTTP. A program with its own proxy setting can point at that same address manually, whether or not the system proxy switch is on.</p>
+<p>System Proxy needs no administrator rights, installs nothing, and switches instantly. Its limit is coverage. It only captures programs that follow the system setting or that you configure by hand; games, many command-line tools, and anything else that ignores proxy settings bypass it entirely, and DNS may still resolve outside RebConnect.</p>
 <h3 id="system-proxy-steps">Turning it on, step by step</h3>
 <ol>
 <li>On <code>Home</code>, select a profile and start it with the connect switch. The card shows the profile name.</li>
 <li>Turn on <code>System Proxy</code>. RebConnect writes <code>127.0.0.1:2080</code> into the operating system proxy settings.</li>
-<li>Open your browser. It reads the system setting and sends its requests to RebConnect, which applies your routing rules and sends them out through the profile, direct, or blocked.</li>
-<li>Turn <code>System Proxy</code> off again and RebConnect removes the system setting; the profile keeps running for manual use.</li>
+<li>Open your browser. It reads the system setting, sends its requests to RebConnect, and routing decides each request's exit.</li>
+<li>When you are done, turn <code>System Proxy</code> off. RebConnect removes the system setting; the profile keeps running, so programs pointed at <code>127.0.0.1:2080</code> by hand keep working.</li>
 </ol>
-<p>Nothing is installed and no password is asked. If a program was already open, some need a restart before they notice the new system proxy.</p>
+<p>No password is asked at any point. One catch: a program that was already open may have read the proxy setting only at startup, so if an open app seems unaffected, restart that app before assuming something is wrong.</p>
 <h2 id="tun">Tun Mode</h2>
-<p>Tun mode creates a virtual network adapter and routes the whole computer through RebConnect: every program, every protocol, and DNS. It is the mode to use when you want nothing to leak around the proxy.</p>
-<p>It needs administrator (Windows) or root (Linux, macOS) rights for the core, asked once. Options such as MTU, IPv6, strict route and private-range bypass are in <code>Settings</code> → <code>General</code> → <code>Tun Settings</code>, documented in <a href="/RebConnect/guides/settings/#tun-settings">Settings</a>.</p>
-<p>If Tun fails to start, the Tun Settings dialog has a <code>Restart core</code> button that stops the running profile and restarts the core cleanly.</p>
+<p>Tun Mode creates a virtual network adapter and routes the whole computer through RebConnect: every program, every protocol, and DNS lookups too. Nothing needs a proxy setting, and nothing can quietly go around it. This is the mode to use when you want no leaks around the proxy.</p>
+<p>The price is privilege: creating the adapter needs administrator rights on Windows or root on Linux and macOS, asked once when the core starts Tun. Finer options — MTU, IPv6, strict route, and private-range bypass — live in <code>Settings</code> → <code>General</code> → <code>Tun Settings</code> and are documented in <a href="/RebConnect/guides/settings/#tun-settings">Settings</a>. If Tun fails to start, that same Tun Settings dialog has a <code>Restart core</code> button, which stops the running profile and restarts the core cleanly.</p>
 <h3 id="tun-steps">Turning it on, step by step</h3>
 <ol>
 <li>Start a profile on <code>Home</code>.</li>
 <li>Turn on <code>Tun Mode</code>. The first time, the system asks for administrator or root rights so the core can create the virtual adapter.</li>
 <li>From that moment the operating system sends the computer's traffic into the adapter: browser, games, terminal tools, DNS lookups — including programs that have no proxy setting at all.</li>
-<li>Routing rules still decide each connection's exit, so a domestic site can go direct even in Tun Mode.</li>
+<li>Routing rules still decide each connection's exit, so a domestic site can go direct even in Tun Mode. Tun decides what is <em>captured</em>; routing decides where it <em>goes</em>.</li>
 <li>Turn <code>Tun Mode</code> off and the adapter and its routes are removed.</li>
 </ol>
 <div class="example">
 <p><strong>Example:</strong> a game has no proxy option and connects to its servers directly. With System Proxy only, the game never touches RebConnect and you see nothing of it in <a href="/RebConnect/guides/connections_logs/#connections">Connections</a>. Turn on Tun Mode and the same game appears in Connections, follows your routing rules, and exits through your profile.</p>
 </div>
 <h2 id="both">Both together</h2>
-<p>With both on, programs that follow the system proxy enter through the proxy inbound and everything else through the adapter. This is a common setup: the browser is fast and explicit, and nothing else escapes. The connect card subtitle shows which mode is carrying traffic: <code>Tun mode</code>, <code>System proxy</code>, or <code>Local proxy only</code> when neither is on but a profile is running for manual use.</p>
+<p>The two switches are independent, so both can be on at once — and that is a common setup. Programs that follow the system proxy enter through the proxy inbound; everything else is captured by the Tun adapter. The browser path stays fast and explicit, and nothing else escapes. No program goes through twice: each one enters once, through whichever door it uses, and routing applies once.</p>
+<p>The connect card subtitle always names the state you are in:</p>
+<ul>
+<li><code>Tun mode</code> — Tun Mode is on and carrying the computer's traffic.</li>
+<li><code>System proxy</code> — only the system proxy is on.</li>
+<li><code>Local proxy only</code> — a profile is running but neither switch is on, so only programs you point at <code>127.0.0.1:2080</code> yourself are proxied.</li>
+</ul>
 <h2 id="local-only">Local proxy only</h2>
-<p>With both switches off and a profile running, RebConnect is a plain local proxy at <code>127.0.0.1:2080</code>. Point a single program at it when you want only that program proxied. The listen address, port, random port, authentication and custom inbounds are in <code>Basic Settings</code> → <code>Connection</code>.</p>
+<p>With both switches off and a profile running, RebConnect is simply a local proxy listening on <code>127.0.0.1:2080</code> by default. Nothing on the computer is captured automatically; you point individual programs at that address when you want only those programs proxied and everything else untouched. The listen address and port, the random-port option, authentication, and custom inbounds are all in <code>Basic Settings</code> → <code>Connection</code>.</p>
 <div class="example">
-<p><strong>Example — only the browser:</strong> leave both switches off, start a profile, then set your browser's proxy to SOCKS5 or HTTP, host <code>127.0.0.1</code>, port <code>2080</code>. That browser is proxied; every other program on the computer is untouched. The connect card subtitle reads <code>Local proxy only</code>, which is this state — not an error.</p>
+<p><strong>Example — only the browser:</strong> leave both switches off, start a profile, then set your browser's proxy to SOCKS5 or HTTP, host <code>127.0.0.1</code>, port <code>2080</code>. That browser is proxied; every other program on the computer behaves exactly as before. The connect card subtitle reads <code>Local proxy only</code> — that is this state working as intended, not an error.</p>
 </div>
 <h2 id="lan">Share with other devices</h2>
-<p><code>Settings</code> → <code>Network</code> → <code>Allow other devices to connect</code> opens the inbound to your local network, so a phone or another computer can use this machine as its proxy by pointing at its LAN address and port 2080. The sidebar then shows the LAN address instead of <code>127.0.0.1</code>.</p>
-<div class="admonition admonition-warning">
-<p class="admonition-title">Warning</p>
-<p>Anyone on the network can then use your proxy, and your subscription traffic. Turn on <code>Enable authorization</code> in <code>Basic Settings</code> → <code>Connection</code> and set a username and password, especially on shared networks.</p>
-</div>
-<p>A separate switch, <code>Allow other devices to use this DNS server</code> in the same Connection tab, shares the built-in DNS server on port 5533.</p>
+<p>RebConnect can also serve other devices on your local network. <code>Settings</code> → <code>Network</code> → <code>Allow other devices to connect</code> opens the inbound beyond this machine, so a phone or another computer can use this computer as its proxy by pointing at its LAN address on port 2080. The sidebar status then shows that LAN address instead of <code>127.0.0.1</code>, which is how you know sharing is active and which address to give the other device.</p>
+<aside class="callout callout--warning">
+  <span class="callout-label">Warning</span>
+  <p>Anyone on the network can then use your proxy — and your subscription traffic. Turn on <code>Enable authorization</code> in <code>Basic Settings</code> → <code>Connection</code> and set a username and password, especially on shared networks.</p>
+
+</aside>
+<p>A separate switch, <code>Allow other devices to use this DNS server</code> in the same <code>Connection</code> tab, shares the built-in DNS server with the network on port 5533 by default. It is independent of the proxy sharing above: each switch opens only its own service.</p>
 <h3 id="phone">Phone through this computer</h3>
 <ol>
 <li>Connect the phone and this computer to the same Wi-Fi.</li>
 <li>Start a profile and turn on <code>Allow other devices to connect</code>. The sidebar status now shows the computer's LAN address, for example <code>Mixed: 192.168.1.20:2080</code>.</li>
 <li>On the phone, open the Wi-Fi network's proxy settings and set the proxy host to that LAN address and the port to <code>2080</code>.</li>
-<li>Browse on the phone. Its traffic enters RebConnect on this computer and follows the same routing rules.</li>
+<li>Browse on the phone. Its traffic enters RebConnect on this computer and follows the same routing rules as local traffic.</li>
 </ol>
-<p>This is a proxy, not a VPN, for the phone: apps that ignore the Wi-Fi proxy setting bypass it. When you finish, turn <code>Allow other devices to connect</code> off.</p>
+<p>For the phone this is a proxy, not a VPN: apps that ignore the Wi-Fi proxy setting bypass it, exactly as programs that ignore the system proxy do on the computer. When you finish, turn <code>Allow other devices to connect</code> off so the inbound closes again.</p>
 <h2 id="scenarios">Five situations, walked through</h2>
 <h3 id="scenario-browse">&quot;I only browse and chat&quot;</h3>
-<p>System Proxy alone. Start a profile, turn on <code>System Proxy</code>, done. No admin rights, instant on/off, and domestic sites can still go direct through routing rules.</p>
+<p>System Proxy alone. Start a profile, turn on <code>System Proxy</code>, done. No administrator rights, instant on and off, and domestic sites can still go direct through your routing rules. This is enough for browsers and everyday apps that follow the system setting.</p>
 <h3 id="scenario-game">&quot;My game / terminal tool must go through the proxy&quot;</h3>
-<p>Tun Mode. Games and many command-line tools ignore proxy settings, so System Proxy never sees them. Tun Mode captures the whole computer, including their DNS.</p>
+<p>Tun Mode. Games and many command-line tools ignore proxy settings, so System Proxy never sees them at all. Tun Mode captures the whole computer — those programs and their DNS included — without configuring each one.</p>
 <h3 id="scenario-nothing-leaks">&quot;Nothing may leak, ever&quot;</h3>
-<p>Tun Mode plus the <a href="/RebConnect/guides/kill_switch/">kill switch</a>. Tun captures everything while connected; the kill switch blocks traffic that would bypass RebConnect if the tunnel drops or no profile is running. Check the result in Connections: every program you use should appear there.</p>
+<p>Tun Mode plus the <a href="/RebConnect/guides/kill_switch/">kill switch</a>. Tun captures everything while connected; the kill switch blocks traffic that would bypass RebConnect if the tunnel drops or no profile is running. Verify the result in Connections: every program you use should appear there.</p>
 <h3 id="scenario-one-app">&quot;Only one program, nothing else&quot;</h3>
-<p>Both switches off (<code>Local proxy only</code>) and point that one program at <code>127.0.0.1:2080</code>. Everything else on the computer stays exactly as it was.</p>
+<p>Both switches off — the <code>Local proxy only</code> state — and point that one program at <code>127.0.0.1:2080</code>. Everything else on the computer stays exactly as it was, and stopping is just removing that program's proxy setting.</p>
 <h3 id="scenario-phone">&quot;My phone, through this PC&quot;</h3>
 <p>Start a profile here, turn on <code>Allow other devices to connect</code>, and set the phone's Wi-Fi proxy to this computer's LAN address, port <code>2080</code> — the full steps are under <a href="#lan">Share with other devices</a>. Add authorization if the network is shared.</p>
 <h2 id="which">Which mode should you use</h2>
@@ -451,28 +463,34 @@
 <tr>
 <th>Situation</th>
 <th>Mode</th>
+<th>Why</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Browsing, everyday apps</td>
 <td>System Proxy</td>
+<td>No admin rights, instant switching, covers proxy-aware programs</td>
 </tr>
 <tr>
 <td>Games, terminal tools, apps ignoring proxies</td>
 <td>Tun Mode</td>
+<td>Captures the whole computer, DNS included</td>
 </tr>
 <tr>
 <td>Nothing may leak, ever</td>
 <td>Tun Mode, plus the <a href="/RebConnect/guides/kill_switch/">kill switch</a></td>
+<td>Tun captures; the kill switch covers drops</td>
 </tr>
 <tr>
 <td>One program only</td>
 <td>Neither; point it at <code>127.0.0.1:2080</code></td>
+<td>Everything else stays untouched</td>
 </tr>
 <tr>
 <td>Phone or console through this computer</td>
 <td>Tun or System Proxy, plus Allow other devices</td>
+<td>The other device uses this machine as its proxy</td>
 </tr>
 </tbody>
 </table>
@@ -482,11 +500,18 @@
 <p><strong>&quot;Both switches are on; is traffic going through twice?&quot;</strong> No. A program enters once, through whichever door it uses: proxy-aware programs through the system proxy inbound, everything else through the Tun adapter. Routing then applies once.</p>
 <p><strong>&quot;The subtitle says Local proxy only. Is something broken?&quot;</strong> No. It means a profile is running but neither switch is on, so only programs you point at <code>127.0.0.1:2080</code> manually are proxied.</p>
 <p><strong>&quot;I turned on System Proxy but nothing changed in an already-open app.&quot;</strong> Some programs read the proxy setting only at startup. Restart that program.</p>
-<p><strong>&quot;Tun Mode asks for a password every time?&quot;</strong> It needs administrator/root rights to create the adapter; that request is expected. System Proxy never asks.</p>
+<p><strong>&quot;Tun Mode is on, but a domestic site still goes direct. Is Tun broken?&quot;</strong> No — that is routing working. Tun captures the connection; your routing rules then send it direct. Capture and exit are separate decisions.</p>
+<p><strong>&quot;Tun Mode asks for a password every time?&quot;</strong> It needs administrator or root rights to create the virtual adapter; that request is expected. System Proxy never asks.</p>
 </div>
 <h2 id="check-it-worked">Check it worked</h2>
 <div class="verify">
-<p><strong>Check it worked:</strong> the connect card subtitle names the mode carrying traffic (<code>Tun mode</code>, <code>System proxy</code> or <code>Local proxy only</code>), the sidebar shows live Proxy speeds while you browse, and a site that shows your IP reports the profile's exit address. In Tun Mode a terminal tool or game also appears in <a href="/RebConnect/guides/connections_logs/#connections">Connections</a>; in System Proxy only, their absence is expected. If the IP is still your real one in the browser, check the profile is actually started, then restart the browser.</p>
+<p><strong>Check it worked:</strong></p>
+<ol>
+<li>The connect card subtitle names the mode carrying traffic: <code>Tun mode</code>, <code>System proxy</code>, or <code>Local proxy only</code>.</li>
+<li>While you browse, the sidebar shows live Proxy speeds, and a site that shows your IP reports the profile's exit address rather than your real one.</li>
+<li>In Tun Mode, a terminal tool or game also appears in <a href="/RebConnect/guides/connections_logs/#connections">Connections</a>. In System Proxy only, their absence is expected — they were never captured.</li>
+<li>If the browser still shows your real IP, first check that the profile is actually started, then restart the browser so it re-reads the system proxy setting.</li>
+</ol>
 </div>
 
       </div>

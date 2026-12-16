@@ -380,13 +380,13 @@
       <h1 class="docs-title">Settings</h1>
       <p class="docs-lede">Every RebConnect setting explained: the Settings page, Basic Settings tabs, Tun, Preset and Integration settings.</p>
       <div class="prose">
-        <p><code>Settings</code> in the sidebar is the front door. Everyday switches are there; detailed options open as dialogs. <strong>Ctrl+K</strong> searches every setting by name and opens its dialog with the field highlighted, which is usually faster than remembering where things live. If you only remember one thing from this page, remember that: press <strong>Ctrl+K</strong>, type a few letters of what you want, press <code>Enter</code>.</p>
+        <p>Your goal on this page is simple: find the one control you need, change it once, and know what should happen next. Start with <code>Settings</code> in the sidebar. The switches you touch day to day sit on that page itself; everything more detailed opens in a dialog. Faster still, press <strong>Ctrl+K</strong>, type part of the setting's name, and press <code>Enter</code> — the right dialog opens with the field already highlighted, so you never have to memorise which tab hides what.</p>
 <figure class="shot">
   <img src="../../images/screens/settings.webp" alt="The Settings page" loading="lazy">
   <figcaption>Settings: Appearance, General, Network, Tools, About.</figcaption>
 </figure>
 <h2 id="finder">Where is it?</h2>
-<p>The settings people look for most, and exactly where each one lives:</p>
+<p>Use this table when you know what you want to achieve but not where the control lives. Follow the path from left to right, clicking each label in turn:</p>
 <table>
 <thead>
 <tr>
@@ -466,9 +466,10 @@
 </tbody>
 </table>
 <div class="example">
-<p><strong>Example:</strong> you want RebConnect in Persian. Press <strong>Ctrl+K</strong>, type <code>language</code>, press <code>Enter</code>. The Basic Settings dialog opens on the General tab with <code>Language</code> highlighted. Pick فارسی, confirm, and restart RebConnect. Done — no hunting through tabs.</p>
+<p><strong>Example:</strong> you want the interface in Persian. Press <strong>Ctrl+K</strong>, type <code>language</code>, and press <code>Enter</code>. You land in the Basic Settings dialog, on its General tab, with <code>Language</code> highlighted. Choose فارسی, confirm the dialog, restart RebConnect, and the whole window comes back in Persian.</p>
 </div>
 <h2 id="settings-page">The Settings page</h2>
+<p>Open <code>Settings</code> from the sidebar and you see one scrolling page divided into named sections. Work through them top to bottom below; each section answers a different kind of question, from &quot;how does it look?&quot; to &quot;who may connect?&quot;.</p>
 <h3 id="appearance">Appearance</h3>
 <figure class="shot">
   <img src="../../images/screens/settings-annotated.webp" alt="The Settings page, numbered" loading="lazy">
@@ -500,9 +501,9 @@
 </tr>
 </tbody>
 </table>
-<p>Change these whenever you like; they only affect how the window looks. <code>Cards</code> is friendlier when you have a few groups; <code>Table</code> pays off when you have hundreds of configs and want to sort by latency or filter by country. The same theme choice also exists in <code>Basic Settings</code> → <code>Appearance</code>, with a live preview.</p>
+<p>Nothing in this section can break a connection, so experiment freely and watch the window change as you choose. Pick <code>Cards</code> while your list of groups is short and you just want to tap one and go. Switch to <code>Table</code> once you juggle many configs and need to sort by latency, filter by country, or choose which columns are visible. If you prefer to see a theme before committing to it, the same choice lives in <code>Basic Settings</code> → <code>Appearance</code> with a live preview.</p>
 <h3 id="general-dialogs">General</h3>
-<p>Rows that open dialogs: <code>Basic Settings</code>, <code>Tun Settings</code>, <code>Preset Settings</code>, <code>Integration Settings</code>, <code>Keyboard shortcuts</code> (Integration Settings on the Shortcuts tab) and <code>OTP Manager</code>. Think of this section as the toolbox drawer: nothing here changes behaviour by itself, each row just opens the place where you change it.</p>
+<p>This section is a row of doors. Each row — <code>Basic Settings</code>, <code>Tun Settings</code>, <code>Preset Settings</code>, <code>Integration Settings</code>, <code>Keyboard shortcuts</code> (which opens Integration Settings on its Shortcuts tab) and <code>OTP Manager</code> — opens a dialog where the actual change happens. Clicking a row by itself changes nothing, which makes this a safe place to look around.</p>
 <figure class="shot">
   <img src="../../images/screens/tun-settings.webp" alt="Tun Settings" loading="lazy">
   <figcaption>Tun Settings: MTU, strict route, Tun addresses and the private ranges that bypass the tunnel.</figcaption>
@@ -554,15 +555,15 @@
 </tr>
 </tbody>
 </table>
-<p>These five are the switches with real consequences, so here is when you would touch each one:</p>
+<p>Unlike Appearance, these five switches have consequences beyond the window, so decide based on the situation in front of you:</p>
 <ul>
-<li><strong>Allow other devices to connect</strong> — only when another device on your network (phone, console, second computer) should use this computer's proxy. Leave it off otherwise; an open proxy on a shared network is an invitation. Full walkthrough below.</li>
-<li><strong>Kill switch</strong> — when a dropped tunnel must never leak your real address. Read <a href="/RebConnect/guides/kill_switch/">Kill switch</a> before the first time, because with it on and no profile running, the internet simply stops.</li>
-<li><strong>Remember last profile</strong> and <strong>Start with system</strong> — together they make a restart invisible: RebConnect launches at sign-in and reconnects to the same config in the same mode. See <a href="/RebConnect/guides/startup/">Start with the system</a>.</li>
-<li><strong>Restart core</strong> — the &quot;have you tried turning it off and on&quot; button for the engine only. Use it when a profile misbehaves but the program itself is fine; it is faster than quitting and relaunching.</li>
+<li><strong>Allow other devices to connect</strong> — turn this on only when a phone, console or second computer on your network should route through this machine's proxy. On any network you do not fully control, an open proxy invites strangers to spend your bandwidth and borrow your exit address, so leave it off until you need it. The full, password-first procedure is in the walkthrough further down.</li>
+<li><strong>Kill switch</strong> — off by default. Turn it on when a dropped tunnel must never expose your real address, but read <a href="/RebConnect/guides/kill_switch/">Kill switch</a> first: with the switch on and no profile running, ordinary internet access stops entirely, which can look like a broken connection if you are not expecting it.</li>
+<li><strong>Remember last profile</strong> and <strong>Start with system</strong> — enable both when you want reboots to take care of themselves: RebConnect launches as you sign in and reconnects to the same config, in the same mode, without you opening the window. See <a href="/RebConnect/guides/startup/">Start with the system</a>.</li>
+<li><strong>Restart core</strong> — reach for this when a profile misbehaves yet the program itself looks healthy. It restarts only the engine, which is quicker than quitting and relaunching everything.</li>
 </ul>
 <h3 id="tools-about">Tools and About</h3>
-<p><code>Auto Selector Stats</code> appears while an auto selector runs. <code>Open web dashboard</code> appears when the sing-box API port is enabled. <code>Traffic Statistics</code>, <code>Route lookup</code>, <code>Update rule-sets</code> (only while a profile runs) and <code>Open config folder</code> are always here. <code>Check for updates</code> and <code>About</code> show the version, core versions and project links; <code>Hide window</code>, <code>Restart program</code> and <code>Quit</code> finish the page.</p>
+<p>The remaining rows mix everyday utilities with information about the program. Some appear only when relevant: <code>Auto Selector Stats</code> shows while an auto selector is running, <code>Open web dashboard</code> shows when the sing-box API port is enabled, and <code>Update rule-sets</code> shows only while a profile runs. Always present are <code>Traffic Statistics</code>, <code>Route lookup</code> and <code>Open config folder</code>. At the bottom, <code>Check for updates</code> and <code>About</code> report the version, the core versions and links to the project, and <code>Hide window</code>, <code>Restart program</code> and <code>Quit</code> close out the page.</p>
 <figure class="shot">
   <img src="../../images/screens/preset-settings.webp" alt="Preset Settings" loading="lazy">
   <figcaption>Preset Settings: multiplex, TLS and HTTP/2 & QUIC defaults applied to profiles.</figcaption>
@@ -571,22 +572,24 @@
 <li><strong>Tabs</strong>: <strong>Multiplex</strong>, <strong>TLS</strong> and <strong>HTTP/2 &amp; QUIC</strong> presets.</li>
 <li><strong>Sing-box multiplex</strong>: protocol, mode, max streams and padding defaults.</li>
 <li><strong>Xray multiplex</strong>: concurrency and UDP handling defaults.
-Two of these deserve a sentence each. <code>Route lookup</code> answers &quot;where would this site go?&quot; without connecting — use it before blaming a server. <code>Open config folder</code> is where your data lives; you rarely need it, but it is the first place to look when a support answer mentions a file.</li>
+Two rows here are worth learning before you need them. <code>Route lookup</code> tells you where a given site would be sent, without connecting to anything — check it before blaming a server for a routing decision. <code>Open config folder</code> opens the folder where your data lives; you will rarely need it, but whenever a support answer names a file, this is where that file is.</li>
 </ol>
 <h2 id="walkthroughs">Walkthroughs</h2>
+<p>The two tasks people most often come to Settings for, done end to end: changing how the program looks and speaks, and sharing its proxy with another device.</p>
 <h3 id="language-theme">Change language and theme</h3>
+<p>Goal: the interface in your language, in a theme you like, with a Home layout that suits your list.</p>
 <ol>
-<li>Open <code>Settings</code> → <code>General</code> → <code>Basic Settings</code> and stay on the <code>General</code> tab.</li>
-<li>Set <code>Language</code> to the language you want. <code>System</code> follows your operating system.</li>
-<li>Confirm the dialog and restart RebConnect; the language applies after restart.</li>
-<li>For the theme, go back to <code>Settings</code> → <code>Appearance</code> and pick a <code>Theme</code>. <code>Default</code> is the bundled dark theme; <code>System</code> follows your OS light/dark choice.</li>
-<li>While you are there, try <code>Home layout</code>: <code>Cards</code> for a simple list, <code>Table</code> for sorting and filters.</li>
+<li>Click <code>Settings</code> in the sidebar, then in the <code>General</code> section click <code>Basic Settings</code>. The dialog opens; stay on its <code>General</code> tab.</li>
+<li>Find <code>Language</code> and choose your language. Choosing <code>System</code> makes RebConnect follow your operating system's language instead.</li>
+<li>Confirm the dialog, then quit and restart RebConnect. The new language only takes over after that restart — nothing is wrong if the window still looks unchanged before it.</li>
+<li>Back in <code>Settings</code>, scroll to <code>Appearance</code> and pick a <code>Theme</code>. <code>Default</code> is the bundled dark theme; <code>System</code> follows your operating system's light or dark choice.</li>
+<li>In the same section, set <code>Home layout</code>: <code>Cards</code> for a simple, tappable list, or <code>Table</code> when you want sorting and filters.</li>
 </ol>
 <div class="verify">
-<p><strong>Check it worked:</strong> after the restart the sidebar and menus are in the new language, and the window uses the theme you picked. If the language did not change, you probably did not restart yet.</p>
+<p><strong>Check it worked:</strong> after the restart, the sidebar and menus read in the new language and the window wears the theme you chose. If the language looks unchanged, the restart in step 3 has almost certainly not happened yet.</p>
 </div>
 <h3 id="lan-sharing">Share the proxy with other devices (LAN)</h3>
-<p>This lets a phone, console or second computer on the same network send its traffic through this computer's RebConnect. It is handy at home and risky on networks you do not control, so set a password first.</p>
+<p>Goal: a phone, console or second computer on the same network sends its traffic through this computer's RebConnect. This is convenient at home and a liability on networks you do not control, so the order below matters: set a password first, open the door second.</p>
 <figure class="shot">
   <img src="../../images/screens/basic-connection.webp" alt="Connection settings" loading="lazy">
   <figcaption>Basic Settings, Connection: listen address and port, and sharing the proxy with other devices.</figcaption>
@@ -595,26 +598,26 @@ Two of these deserve a sentence each. <code>Route lookup</code> answers &quot;wh
 <li><strong>Local proxy</strong>: <strong>Listen Address</strong> and <strong>Listen Port</strong> other programs connect to, plus random port and mixed inbound switches.</li>
 <li><strong>Inbound options</strong>: proxy format, custom inbound JSON and restarting the proxy with the system proxy.</li>
 <li><strong>Authentication</strong>: require a username and password on the local proxy.</li>
-<li>Open <code>Basic Settings</code> → <code>Connection</code> and turn on <code>Enable authorization</code>.</li>
-<li>Set an <code>Inbound Username</code> and <code>Inbound Password</code>. Anyone on the network who can reach the port will need these.</li>
-<li>Confirm the dialog, then go to <code>Settings</code> → <code>Network</code> and turn on <code>Allow other devices to connect</code>.</li>
-<li>Start a profile, so there is something to share.</li>
-<li>On the other device, set its proxy to this computer's LAN address and port <code>2080</code> (the <code>Listen Port</code>, unless you changed it), and enter the username and password when asked.</li>
+<li>Open <code>Settings</code> → <code>General</code> → <code>Basic Settings</code>, switch to the <code>Connection</code> tab, and turn on <code>Enable authorization</code>.</li>
+<li>Fill in <code>Inbound Username</code> and <code>Inbound Password</code>. From now on, anything that reaches the proxy port — on this computer or across the network — must present these credentials.</li>
+<li>Confirm the dialog. Then go to <code>Settings</code> → <code>Network</code> and turn on <code>Allow other devices to connect</code>. The local proxy, which normally listens only on <code>127.0.0.1:2080</code>, now also accepts connections from your LAN.</li>
+<li>Start a profile. Sharing only forwards traffic; without a running profile there is nowhere for the other device's traffic to go.</li>
+<li>On the other device, enter this computer's LAN address as the proxy host and <code>2080</code> as the port (or whatever you set as <code>Listen Port</code>), then supply the username and password from step 2 when asked.</li>
 </ol>
 <div class="verify">
-<p><strong>Check it worked:</strong> on the other device, open a site that shows your IP address; it should show the exit of the profile running here. In RebConnect, the <code>Connections</code> page shows those connections with the other device's address in the <code>Source</code> column.</p>
+<p><strong>Check it worked:</strong> on the other device, open a page that displays your IP address; it should show the exit address of the profile running on this computer. Back in RebConnect, open the <code>Connections</code> page: the other device's connections appear there, with its address in the <code>Source</code> column.</p>
 </div>
 <div class="mistakes">
 <p><strong>Common mistakes:</strong></p>
 <ul>
-<li>Turning on <code>Allow other devices to connect</code> on café or dorm Wi-Fi without authorization. Everyone on that network can then use your proxy — and your bandwidth and exit IP.</li>
-<li>Forgetting step 4: sharing is on, but no profile is running, so the other device connects to a proxy that goes nowhere.</li>
-<li>Pointing the other device at <code>127.0.0.1</code>. That address means &quot;this device itself&quot;, never the computer running RebConnect. Use the computer's LAN address.</li>
+<li>Turning on <code>Allow other devices to connect</code> on café or dormitory Wi-Fi before setting authorization. Everyone on that network can then use your proxy, your bandwidth and your exit IP.</li>
+<li>Skipping step 4. Sharing is switched on but no profile is running, so the other device connects successfully to a proxy that leads nowhere.</li>
+<li>Entering <code>127.0.0.1</code> on the other device. That address always means &quot;this device itself&quot;, never the computer running RebConnect — use that computer's LAN address instead.</li>
 </ul>
 </div>
-<p>When you are done sharing, turn <code>Allow other devices to connect</code> back off. The authorization settings can stay; they also protect the local port.</p>
+<p>When you finish sharing, return to <code>Settings</code> → <code>Network</code> and turn <code>Allow other devices to connect</code> off again. The authorization you set can stay in place; it also guards the local port against other programs on this computer.</p>
 <h2 id="basic-settings">Basic Settings</h2>
-<p>Nine tabs with a search field on the left. Changes apply when you confirm the dialog. The search field filters settings by name inside the dialog; <strong>Ctrl+K</strong> from the main window does the same across all dialogs and is usually quicker. Below, each tab in plain words: what it is for, when you would change it, and what to leave alone.</p>
+<p>This is the largest dialog: nine tabs, with a search field on the left that filters settings by name as you type. Changes take effect when you confirm the dialog, not while you are still editing, so you can look around and back out safely. From the main window, <strong>Ctrl+K</strong> searches across every dialog at once and is usually the quicker route in. The sections below follow the tabs in order: what each one controls, when you would change it, and what is best left alone.</p>
 <figure class="shot">
   <img src="../../images/screens/basic-settings.webp" alt="Basic Settings" loading="lazy">
   <figcaption>Basic Settings: search on the left, sections from General to Backup, Apply at the top.</figcaption>
@@ -626,7 +629,7 @@ Two of these deserve a sentence each. <code>Route lookup</code> answers &quot;wh
 <li><strong>Updates and downloads</strong>: beta versions and how RebConnect's own requests travel.</li>
 </ol>
 <h3 id="basic-general">General</h3>
-<p>Everyday program behaviour. Most people change <code>Language</code> here once and never come back.</p>
+<p>Everyday behaviour of the program itself. For most people this tab is visited once, to set <code>Language</code>, and then forgotten — which is exactly how it should be.</p>
 <table>
 <thead>
 <tr>
@@ -683,12 +686,12 @@ Two of these deserve a sentence each. <code>Route lookup</code> answers &quot;wh
 </tr>
 </tbody>
 </table>
-<p>When you would change these: <code>Hide main window at startup</code> pairs with start-with-system so the window never pops up at sign-in. <code>Disable tray</code> is for people who expect the close button to really quit. <code>Send RebConnect's own requests through the proxy</code> helps when subscription links are blocked on your direct connection — but note it needs a profile already running to fetch through. Leave <code>Ignore TLS errors…</code> off unless a provider's certificate is genuinely broken; it removes a real safety check. <code>Skip confirmation when deleting profiles</code> saves clicks and causes regrets; the default is safer.</p>
+<p>When to touch these: pair <code>Hide main window at startup</code> with start-with-system if you want RebConnect running after sign-in without a window popping up. Turn on <code>Disable tray</code> if you expect the close button to quit the program outright, as in most applications. <code>Send RebConnect's own requests through the proxy</code> helps when subscription links are blocked on your direct connection — but it can only fetch through a profile that is already running, so it cannot rescue a first-time setup with nothing connected. Keep <code>Ignore TLS errors…</code> off unless a provider's certificate is genuinely broken; it switches off a real safety check. And think twice about <code>Skip confirmation when deleting profiles</code>: it saves one click per deletion and removes your last chance to catch a misclick.</p>
 <h3 id="basic-appearance">Appearance</h3>
-<p>Theme again, with live preview. <code>Enable custom icons</code> replaces the tray/status icons with your own square PNG files for the off, proxy, connected and Tun states. <code>Follow status icon in taskbar</code> mirrors the state there. <code>Animations</code> toggles interface animation. <code>Font</code> and <code>Font Size</code> set the interface font. <code>Show profile security</code> adds transport and TLS detail to the Type column. <code>Table style</code> chooses <code>Classic</code> or <code>Refined</code> row highlighting.</p>
-<p>When you would change these: a bigger <code>Font Size</code> if the config list is hard to read; <code>Show profile security</code> when comparing many similar configs and the transport/TLS detail matters; <code>Animations</code> off on a slow machine or if motion bothers you. Everything here is cosmetic and safe to experiment with.</p>
+<p>The theme choice again, this time with a live preview so you see the result before confirming. Beyond that: <code>Enable custom icons</code> swaps the tray and status icons for your own square PNG files, one each for the off, proxy, connected and Tun states. <code>Follow status icon in taskbar</code> mirrors the current state there as well. <code>Animations</code> turns interface animation on or off. <code>Font</code> and <code>Font Size</code> control the interface font. <code>Show profile security</code> adds transport and TLS detail to the Type column, and <code>Table style</code> chooses between <code>Classic</code> and <code>Refined</code> row highlighting.</p>
+<p>When to touch these: raise <code>Font Size</code> if the config list strains your eyes; enable <code>Show profile security</code> when you compare many similar configs and the transport or TLS difference is the deciding factor; switch <code>Animations</code> off on a slow machine, or simply if motion distracts you. Everything on this tab is cosmetic, so the worst outcome of experimenting is a window you dislike looking at.</p>
 <h3 id="connection">Connection</h3>
-<p>How other programs on this computer — and, if you allow it, on your network — talk to RebConnect. The default is a mixed SOCKS+HTTP proxy on <code>127.0.0.1:2080</code>, reachable only from this computer.</p>
+<p>This tab defines how other programs reach RebConnect — programs on this computer, and, if you allow it, devices on your network. Out of the box, RebConnect offers a mixed SOCKS+HTTP proxy listening on <code>127.0.0.1:2080</code>, which only this computer can reach.</p>
 <table>
 <thead>
 <tr>
@@ -755,9 +758,9 @@ Two of these deserve a sentence each. <code>Route lookup</code> answers &quot;wh
 </tr>
 </tbody>
 </table>
-<p>When you would change these: <code>Listen Port</code> if <code>2080</code> is taken by another program, or a specific app expects a different port. <code>Enable authorization</code> before any LAN sharing, as in the walkthrough above. <code>Random port</code> if you keep hitting port conflicts and nothing depends on a fixed port — but then anything you configured by hand must be updated each start. Leave <code>Listen Address</code>, <code>Custom Inbound</code> and <code>Disable mixed inbound</code> alone unless you know exactly why; the defaults are what the rest of the documentation assumes. The DNS server options matter only if you point other devices at RebConnect for DNS.</p>
+<p>When to touch these: change <code>Listen Port</code> if another program already occupies <code>2080</code>, or if a particular application insists on a different port — then update that application to match. Turn on <code>Enable authorization</code> before any LAN sharing, following the walkthrough above. Consider <code>Random port</code> only if port conflicts keep biting and nothing you configured by hand depends on a fixed number, because a changing port means re-entering it wherever you typed it manually. Leave <code>Listen Address</code>, <code>Custom Inbound</code> and <code>Disable mixed inbound</code> at their defaults unless you have a specific reason: the rest of this documentation assumes <code>127.0.0.1:2080</code>. The two DNS options — the built-in server on port <code>5533</code> and sharing it with your LAN — matter only if you deliberately point other devices at RebConnect for DNS.</p>
 <h3 id="testing">Testing</h3>
-<p>How the latency, speed, exit and service tests behave. The defaults are sensible; change them when tests lie to you.</p>
+<p>Here you tune how the latency, speed, exit-country and service tests behave. The defaults are chosen to be sensible on an ordinary connection; adjust them when test results stop matching reality.</p>
 <figure class="shot">
   <img src="../../images/screens/basic-testing.webp" alt="Testing settings" loading="lazy">
   <figcaption>Basic Settings, Testing: the URL test address, timeout and how many profiles are tested at once.</figcaption>
@@ -828,11 +831,11 @@ Two of these deserve a sentence each. <code>Route lookup</code> answers &quot;wh
 </tr>
 </tbody>
 </table>
-<p>When you would change these: lower <code>Concurrency</code> on a weak connection if group tests time out in waves; raise <code>Timeout</code> if good servers keep showing as unavailable on a slow network. Turn off services you never use in the <code>Service Check list</code> to make service checks faster. Change <code>Lookup service</code> only if exit countries come back wrong or empty. The test URLs rarely need changing.</p>
+<p>When to touch these: if testing a whole group produces waves of timeouts on a weak connection, lower <code>Concurrency</code> so fewer profiles compete at once. If servers you know are good keep reporting as unavailable on a slow network, raise <code>Timeout</code> to give each request more time. Switch off entries in the <code>Service Check list</code> that you never use, and service checks finish sooner. Change <code>Lookup service</code> only when exit countries come back wrong or empty. The test URLs themselves rarely need changing.</p>
 <h3 id="basic-subscriptions">Subscriptions</h3>
-<p>Auto-update schedule, clear-before-update, change window, stopping the active profile, User Agent, TLS and HTTP versions, HWID sending and custom system parameters. All explained in <a href="/RebConnect/guides/subscriptions/#auto-update">Subscriptions</a>. In short: this tab decides whether groups refresh themselves and what RebConnect tells the provider when fetching. If you added a subscription and it never updates, this tab (plus the group's own settings) is where the answer lives.</p>
+<p>This tab governs how subscription groups refresh: the auto-update schedule, whether old profiles are cleared before an update, the change window, whether the active profile stops during an update, the User Agent sent to the provider, TLS and HTTP versions, HWID sending, and custom system parameters. Each option is explained where it is used, in <a href="/RebConnect/guides/subscriptions/#auto-update">Subscriptions</a>. In short, this tab decides whether groups keep themselves current and what RebConnect tells the provider when it fetches. If a subscription you added never updates, the answer is here or in that group's own settings.</p>
 <h3 id="core">Core</h3>
-<p>Engine-level behaviour: statistics, time sync, and where geo data comes from.</p>
+<p>Engine-level behaviour: what statistics are collected, whether the clock is synced through the core, and where geo data is downloaded from.</p>
 <table>
 <thead>
 <tr>
@@ -869,10 +872,10 @@ Two of these deserve a sentence each. <code>Route lookup</code> answers &quot;wh
 </tr>
 </tbody>
 </table>
-<p>When you would change these: keep <code>Enable connection statistics</code> on — the <code>Connections</code> page and several diagnostics depend on it. Turn on <code>Disable traffic statistics</code> only if you do not want usage history recorded. <code>NTP Settings</code> is a fix for a specific pain: if TLS connections fail and your system clock is wrong, syncing time through the core can rescue you. Geo asset providers matter when the default source is unreachable from your network; the Iran and Russia options exist for exactly that.</p>
+<p>When to touch these: leave <code>Enable connection statistics</code> on — the <code>Connections</code> page and several diagnostics are built on it, and turning it off blinds them. Enable <code>Disable traffic statistics</code> only if you actively do not want a usage history kept. <code>NTP Settings</code> solves one specific problem: TLS fails when your system clock is wrong, and syncing time through the core can get you connected again. Switch the geo asset provider when the default source is unreachable from your network; the Iran and Russia options exist for precisely that situation.</p>
 <h3 id="basic-logs">Logs</h3>
-<p><code>Max log lines</code> (default 500), log font and size, sing-box log level (<code>info</code> default, from <code>trace</code> to <code>panic</code>), Xray log level (<code>warning</code> default), and <code>Hide lines matching</code>, a pattern for lines you never want to see.</p>
-<p>When you would change these: raise <code>Max log lines</code> before reproducing a problem you want to report, so the interesting part is not pushed out. Lower the log level to <code>debug</code> or <code>trace</code> only while diagnosing — the stream becomes a flood. <code>Hide lines matching</code> is for the one repetitive line that drowns everything else. Day to day, the defaults are right; see <a href="/RebConnect/guides/connections_logs/#logs">Connections, logs and traffic</a> for reading what is there.</p>
+<p>Four controls: <code>Max log lines</code> (default 500) caps how much history is kept, the log font and size set how it reads, the sing-box log level (default <code>info</code>, ranging from <code>trace</code> to <code>panic</code>) and Xray log level (default <code>warning</code>) set how much each engine reports, and <code>Hide lines matching</code> takes a pattern for lines you never want to see again.</p>
+<p>When to touch these: before reproducing a problem you intend to report, raise <code>Max log lines</code> so the interesting part is not pushed out of the buffer before you can copy it. Drop a log level to <code>debug</code> or <code>trace</code> only while actively diagnosing — the output becomes a flood, and everyday use drowns in it. Use <code>Hide lines matching</code> for the one repetitive line that buries everything else. Otherwise the defaults are right; for reading what the log is telling you, see <a href="/RebConnect/guides/connections_logs/#logs">Connections, logs and traffic</a>.</p>
 <h3 id="security">Security</h3>
 <table>
 <thead>
@@ -920,11 +923,11 @@ Two of these deserve a sentence each. <code>Route lookup</code> answers &quot;wh
 </tr>
 </tbody>
 </table>
-<p>When you would change these: honestly, rarely. <code>Skip TLS certificate authentication by default</code> is the dangerous one — it makes new profiles accept any certificate, which quietly removes protection against man-in-the-middle attacks. Leave it off; if one specific server needs insecure TLS, set that on the profile itself so the exception is visible. <code>Disable privilege request</code> means Tun mode and the kill switch cannot start; only use it if you run RebConnect in an environment where elevation is impossible and you accept system-proxy-only operation. Certificate store options are for corporate networks with their own roots.</p>
+<p>When to touch these: honestly, almost never. The dangerous row is <code>Skip TLS certificate authentication by default</code>: it makes every new profile accept any certificate, quietly removing your protection against man-in-the-middle attacks. Keep it off; if one particular server truly needs insecure TLS, set that on the profile itself, where the exception stays visible. <code>Disable privilege request</code> means Tun mode and the kill switch can never start, so use it only where elevation is impossible and system-proxy-only operation is acceptable. The certificate-store options serve corporate networks that run their own roots. Note the <code>Kill switch</code> row here is the same switch as in <code>Settings</code> → <code>Network</code>, and it is off by default in both places because they are one setting.</p>
 <h3 id="backup-diagnostics">Backup and Diagnostics</h3>
-<p>Backup, restore and WebDAV are covered in <a href="/RebConnect/guides/otp_backup/#backup">OTP and backup</a>. <code>Diagnostics</code> can record a performance profile of the running core and <code>Save logs</code> writes the session log, including core output, to a file for bug reports. If someone asks you for logs, this is the button they mean — reproduce the problem first, then save, so the file actually contains it.</p>
+<p>Backup, restore and WebDAV sync are covered in <a href="/RebConnect/guides/otp_backup/#backup">OTP and backup</a>. The <code>Diagnostics</code> area can record a performance profile of the running core, and <code>Save logs</code> writes the session log, core output included, to a file you can attach to a bug report. If someone asks you for logs, this button is what they mean — reproduce the problem first and save afterwards, so the file actually contains the failure.</p>
 <h2 id="tun-settings">Tun Settings</h2>
-<p>Tun mode creates a virtual network adapter and carries the whole computer's traffic. These settings tune that adapter. Most people never open this dialog, and that is fine: the defaults work. Come here when Tun mode fails to start, games misbehave, or your network is unusual.</p>
+<p>Tun mode builds a virtual network adapter and carries the whole computer's traffic through it; this dialog tunes that adapter. Most people never open it, and that is fine, because the defaults work. Come here when Tun mode refuses to start, a game misbehaves under it, or your network is unusual enough that the standard values do not fit.</p>
 <table>
 <thead>
 <tr>
@@ -981,21 +984,21 @@ Two of these deserve a sentence each. <code>Route lookup</code> answers &quot;wh
 </tr>
 </tbody>
 </table>
-<p>Plain guidance: if Tun mode will not start, try <code>Restart core</code> here first. If some local devices (printer, NAS) became unreachable, <code>Private Range Bypass</code> is the relevant list — it is on by default precisely so local traffic stays local. <code>Enable IPv6</code> only if your network and servers actually use IPv6. <code>MTU</code> changes are for specific broken networks; guessing values usually makes things worse. If you changed things and lost track, the restore-defaults buttons put the adapter addresses and bypass list back.</p>
+<p>Plain guidance, in the order you are likely to need it: if Tun mode will not start, try <code>Restart core</code> in this dialog before changing any values. If local devices such as a printer or NAS became unreachable once Tun was on, look at <code>Private Range Bypass</code> — it is on by default precisely so local traffic stays local, and its list is editable. Enable <code>Enable IPv6</code> only when your network and your servers genuinely use IPv6. Treat <code>MTU</code> as a remedy for specific broken networks, not a tuning dial; guessing values usually makes things worse. And if you have changed several things and lost track, the restore-defaults buttons return the adapter addresses and the bypass list to their original state.</p>
 <h2 id="preset-settings">Preset Settings</h2>
-<p>Presets fill profile fields left on <code>Keep default</code> or empty. A value typed in a profile always wins. Think of presets as &quot;my usual choices, applied to every profile that does not say otherwise&quot; — useful when you have many profiles from a subscription and want one behaviour everywhere without editing each.</p>
+<p>Presets supply the value for any profile field left on <code>Keep default</code> or empty; a value you typed into a profile always wins over the preset. Read that as &quot;my usual choices, applied to every profile that does not say otherwise&quot; — exactly what you want when a subscription hands you many profiles and you need one consistent behaviour without editing each of them.</p>
 <ul>
-<li><strong>Multiplex</strong>: sing-box protocol (<code>smux</code> default, <code>yamux</code>, <code>h2mux</code>), mode, max streams/connections, min streams, padding, TCP Brutal with upload/download rates, and whether mux is on by default. Xray concurrency, max connections, XUDP concurrency, UDP/443 handling and default-on.</li>
-<li><strong>TLS</strong>: fragment implementation and timing, TLS Tricks (mixed-case SNI), default uTLS fingerprint, and TLS spoof SNI with method, each with a default-on switch.</li>
-<li><strong>HTTP/2 &amp; QUIC</strong>: idle timeout, keep-alive, stream and connection receive windows, max concurrent streams, QUIC initial packet size and path MTU discovery. Empty keeps the core default. HTTP/2 values also apply to Hysteria and TUIC.</li>
+<li><strong>Multiplex</strong>: sing-box protocol (<code>smux</code> by default, or <code>yamux</code> or <code>h2mux</code>), mode, max streams/connections, min streams, padding, TCP Brutal with its upload/download rates, and whether mux is on by default. For Xray: concurrency, max connections, XUDP concurrency, UDP/443 handling and default-on.</li>
+<li><strong>TLS</strong>: fragment implementation and timing, TLS Tricks (mixed-case SNI), the default uTLS fingerprint, and TLS spoof SNI with its method, each with a default-on switch.</li>
+<li><strong>HTTP/2 &amp; QUIC</strong>: idle timeout, keep-alive, stream and connection receive windows, max concurrent streams, QUIC initial packet size and path MTU discovery. Leaving a field empty keeps the core's own default. HTTP/2 values also apply to Hysteria and TUIC.</li>
 </ul>
-<p>These are advanced knobs. The safe way to use them: change one thing, test a profile you know well, and only keep the change if it clearly helps. If profiles start failing after a preset change, undo the preset before debugging the profiles — the preset is the common factor.</p>
+<p>These are advanced knobs, so change them like an experiment: alter one thing, test a profile you know well, and keep the change only if it clearly helps. If profiles start failing right after a preset change, undo the preset before debugging the profiles — the preset is the one factor they all share.</p>
 <h2 id="integration-settings">Integration Settings</h2>
-<p>Four tabs: <code>Global Hotkeys</code> and <code>Shortcuts</code> are covered in <a href="/RebConnect/guides/shortcuts/">Shortcuts and command palette</a>.</p>
-<p><strong>RebConnect API</strong> exposes remote control for scripts: enable it, choose this-computer-only or local-network listening, port (default 9095), allowed addresses, whether LAN clients may manage, and the access key with show/copy/regenerate. <code>Copy for scripts</code> copies ready-made environment lines. The headless side is documented in <a href="/RebConnect/reference/headless/">Headless, API and web UI</a>. It is off by default in the GUI; leave it off unless you actually script RebConnect, and if you enable LAN listening, treat the access key like a password.</p>
-<p><strong>Core APIs</strong> enables the Clash API (address, port, secret) and the sing-box API with its web dashboard (loopback port and generated secret). Empty port means off. Ports must not collide with each other, the mixed inbound or the DNS server; the dialog checks. Enable these only for a dashboard or tool that asks for them.</p>
+<p>Four tabs live here. <code>Global Hotkeys</code> and <code>Shortcuts</code> are covered in <a href="/RebConnect/guides/shortcuts/">Shortcuts and command palette</a>; the other two expose APIs.</p>
+<p><strong>RebConnect API</strong> lets scripts control RebConnect remotely. You enable it, choose whether it listens only on this computer or on the local network, set the port (default <code>9095</code>), list allowed addresses, decide whether LAN clients may manage, and manage the access key with show, copy and regenerate actions. <code>Copy for scripts</code> copies ready-made environment lines — <code>REBCONNECT_ADDR</code> and <code>REBCONNECT_KEY_FILE</code> — that tools such as <code>rebctl</code> read to reach the API. The API is off by default in the GUI; leave it off unless you actually script RebConnect, and if you enable LAN listening, guard the access key like a password. The headless side, where the binary is <code>RebConnect</code> and the core <code>RebCore</code>, is documented in <a href="/RebConnect/reference/headless/">Headless, API and web UI</a>.</p>
+<p><strong>Core APIs</strong> enables the Clash API (address, port and secret) and the sing-box API together with its web dashboard (loopback port and a generated secret). An empty port means that API is off. Ports must not collide with each other, with the mixed inbound on <code>2080</code>, or with the DNS server on <code>5533</code>; the dialog checks this for you. Enable these only when a dashboard or tool you use asks for them by name.</p>
 <h2 id="safe-defaults">Safe defaults</h2>
-<p>If you are not sure about a setting, the default is almost always the right answer. The short list of things to keep off unless you have a specific reason: <code>Allow other devices to connect</code>, <code>Skip TLS certificate authentication by default</code>, <code>Ignore TLS errors in RebConnect's own requests</code>, the RebConnect API, and the Core APIs. The short list of things to keep on: <code>Enable connection statistics</code> and <code>Private Range Bypass</code>. Everything else is preference, and <strong>Ctrl+K</strong> will find it when you need it.</p>
+<p>If you are unsure about a setting, the default is almost always the right answer — defaults here are chosen so a fresh install is private and predictable: the proxy listens on <code>127.0.0.1:2080</code>, the kill switch is off, and no API is exposed. Keep these off unless you have a specific reason to change them: <code>Allow other devices to connect</code>, <code>Skip TLS certificate authentication by default</code>, <code>Ignore TLS errors in RebConnect's own requests</code>, the RebConnect API and the Core APIs. Keep these on: <code>Enable connection statistics</code> and <code>Private Range Bypass</code>. Everything else is preference, and when you need it, <strong>Ctrl+K</strong> will find it by name.</p>
 
       </div>
       

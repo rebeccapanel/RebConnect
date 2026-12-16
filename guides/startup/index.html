@@ -380,9 +380,9 @@
       <h1 class="docs-title">Start with the system</h1>
       <p class="docs-lede">Launch RebConnect at sign-in and reconnect to the last profile in the last mode.</p>
       <div class="prose">
-        <p>If RebConnect is part of your daily setup, you should not have to open it and press connect after every restart. Two switches make a restart invisible, and a third keeps the window out of your way. This page explains the combinations, because each switch alone does less than people expect.</p>
+        <p><strong>Goal:</strong> restart the computer and come back already connected, without opening RebConnect or pressing anything. That takes three separate switches, and the most common disappointment with this feature comes from expecting one of them to do another one's job. This page separates their roles, shows every combination, and walks through the fully automatic setup.</p>
 <h2 id="switches">The switches</h2>
-<p>Two switches in <code>Settings</code> → <code>Network</code> work together:</p>
+<p>Two of the switches sit side by side in <code>Settings</code> → <code>Network</code>, and they are designed to work as a pair:</p>
 <table>
 <thead>
 <tr>
@@ -401,7 +401,7 @@
 </tr>
 </tbody>
 </table>
-<p>A third switch lives in <code>Basic Settings</code> → <code>General</code>:</p>
+<p>The third switch lives elsewhere, in <code>Basic Settings</code> → <code>General</code>:</p>
 <table>
 <thead>
 <tr>
@@ -416,8 +416,9 @@
 </tr>
 </tbody>
 </table>
-<p>Note what each one does not do. <code>Start with system</code> only launches the program; by itself it connects to nothing. <code>Remember last profile</code> only acts when RebConnect launches; it does not launch anything by itself. You need both for &quot;restart and I am back online&quot;.</p>
+<p>Read those rows as three independent decisions, because that is what they are. <code>Start with system</code> only launches the program at sign-in; on its own it connects to nothing. <code>Remember last profile</code> only acts at the moment RebConnect launches; on its own it launches nothing, so with <code>Start with system</code> off it simply waits until you open RebConnect yourself. <code>Hide main window at startup</code> decides nothing about connecting at all — it only decides whether you see the window while the other two do their work. &quot;Restart and I am back online&quot; needs the first two together; the third is about tidiness.</p>
 <h2 id="combos">Combinations</h2>
+<p>Every combination of the three switches, and what you will actually experience:</p>
 <table>
 <thead>
 <tr>
@@ -467,11 +468,11 @@
 </tbody>
 </table>
 <p>With both main switches on, a restart returns you to the same config in the same mode without touching anything. Subscriptions marked <code>Update when the app starts</code> refresh a few seconds after launch, and the remembered profile reconnects with fresh data.</p>
-<p>The last row is what most daily users want. The fourth row suits people who launch RebConnect only sometimes but always to the same config.</p>
+<p>Most daily users want the last row: sign in, and RebConnect is simply there, connected, out of sight. The fourth row suits a different habit — you launch RebConnect only sometimes, but always to the same config, and would like it to remember where you left off.</p>
 <h2 id="setup">Set it up</h2>
-<p>For the fully automatic setup:</p>
+<p>For the fully automatic setup, work in this order:</p>
 <ol>
-<li>Connect once the way you like it: start the profile, set System Proxy and/or Tun Mode. This becomes the &quot;last profile, last mode&quot; that will be remembered.</li>
+<li>Connect once exactly the way you want to come back to: start the profile and set System Proxy and/or Tun Mode. This becomes the &quot;last profile, last mode&quot; that will be remembered.</li>
 <li>Open <code>Settings</code> → <code>Network</code> and turn on <code>Remember last profile</code>.</li>
 <li>In the same section, turn on <code>Start with system</code>.</li>
 <li>Optional but recommended: open <code>Basic Settings</code> → <code>General</code> and turn on <code>Hide main window at startup</code>, so sign-in stays clean.</li>
@@ -480,9 +481,9 @@
 <div class="verify">
 <p><strong>Check it worked:</strong> after signing in, the tray icon shows the connected state and a page loads through your profile, without you opening the window. If RebConnect launched but did not connect, <code>Remember last profile</code> is the switch to re-check. If it did not launch at all, re-check <code>Start with system</code>.</p>
 </div>
-<p>One expectation to set: &quot;last profile&quot; means literally the last one that ran. If you experiment with a different config in the evening, that is the one waiting for you in the morning. Connect to your usual profile last before shutting down, or accept the surprise.</p>
+<p>Set one expectation before you rely on this: &quot;last profile&quot; means literally the last one that ran. If you spend the evening experimenting with a different config, that experiment is what greets you in the morning. Either connect to your usual profile last before shutting down, or accept the surprise.</p>
 <h2 id="tray">Tray behaviour</h2>
-<p>By default, closing the RebConnect window hides it to the tray instead of quitting. The tunnel keeps running; only the window goes away. This is why <code>Hide main window at startup</code> works at all, and why &quot;I closed it but I am still connected&quot; is normal.</p>
+<p>By default, closing the RebConnect window hides it to the tray instead of quitting. The tunnel keeps running; only the window goes away. That behaviour is what makes <code>Hide main window at startup</code> possible at all, and it is why &quot;I closed it but I am still connected&quot; is normal rather than a bug.</p>
 <ul>
 <li>Click the tray icon, or use its menu's show entry, to bring the window back.</li>
 <li>The tray menu also carries the essentials without opening the window: connection status, connect/disconnect, profile and routing selectors, System Proxy and Tun Mode toggles, <code>OTP codes</code>, and Quit.</li>
@@ -490,21 +491,23 @@
 <li>A global hotkey for <code>Trigger main window</code> shows and hides it from anywhere; see <a href="/RebConnect/guides/shortcuts/#global-hotkeys">Shortcuts</a>.</li>
 <li>To really quit, use Quit in the tray menu or <code>Settings</code> → <code>About</code> → <code>Quit</code>. Quitting stops the profile and removes things like the kill-switch block.</li>
 </ul>
-<p>If you prefer the close button to mean quit, turn on <code>Disable tray</code> in <code>Basic Settings</code> → <code>General</code>. Closing the window then exits RebConnect. Know the trade-off: with the tray disabled, hiding at startup has nowhere to hide to, and an accidental close drops your tunnel.</p>
+<p>If you would rather the close button mean quit, turn on <code>Disable tray</code> in <code>Basic Settings</code> → <code>General</code>; closing the window then exits RebConnect. Weigh the trade-off first: with the tray disabled, hiding at startup has nowhere to hide to, and one accidental close drops your tunnel.</p>
 <div class="mistakes">
 <p><strong>Common mistakes:</strong></p>
 <ul>
 <li>Turning on only <code>Start with system</code> and wondering why nothing connects. Launching is not connecting; add <code>Remember last profile</code>.</li>
-<li>Closing the window and assuming RebConnect quit, then debugging a &quot;mystery proxy&quot;. It is in the tray, still running. Quit from the tray menu when you mean it.</li>
+<li>Closing the window, assuming RebConnect quit, and then debugging a &quot;mystery proxy&quot;. It is in the tray, still running. Quit from the tray menu when you mean it.</li>
 <li>Enabling <code>Disable tray</code> and <code>Hide main window at startup</code> together and expecting both to work. Pick one behaviour.</li>
 </ul>
 </div>
 <h2 id="privileges">Privileges at startup</h2>
-<div class="admonition admonition-note">
-<p class="admonition-title">Note</p>
-<p>Tun mode and the kill switch need core privileges. Once granted, startup reconnects without asking again. If privilege requests are disabled in <code>Basic Settings</code> → <code>Security</code>, Tun cannot start until you grant them another way.</p>
-</div>
-<p>In practice: the first time you enable Tun Mode or the kill switch, approve the administrator/root request. After that, automatic startup reconnects quietly. If automatic reconnect works for System Proxy but Tun Mode silently does not come back, privileges are the first suspect — check <code>Disable privilege request</code> in <code>Basic Settings</code> → <code>Security</code> and make sure it is off.</p>
+
+<aside class="callout callout--info">
+  <span class="callout-label">Note</span>
+  <p>Tun mode and the kill switch need core privileges. Once granted, startup reconnects without asking again. If privilege requests are disabled in <code>Basic Settings</code> → <code>Security</code>, Tun cannot start until you grant them another way.</p>
+
+</aside>
+<p>In practice, this means the first time you enable Tun Mode or the kill switch, you approve the administrator/root request once, and automatic startup reconnects quietly from then on. If automatic reconnect works for System Proxy but Tun Mode silently does not come back, privileges are the first suspect — check <code>Disable privilege request</code> in <code>Basic Settings</code> → <code>Security</code> and make sure it is off.</p>
 
       </div>
       

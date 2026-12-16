@@ -380,9 +380,9 @@
       <h1 class="docs-title">پروتکل‌ها</h1>
       <p class="docs-lede">هر 32 نوع پروفایل RebConnect، فیلدهایی که هر ویرایشگر نشان می‌دهد و بخش‌های مشترک انتقال، TLS و مالتی‌پلکس.</p>
       <div class="prose">
-        <p><code>Enter manually</code> تعداد 32 نوع پروفایل پیشنهاد می‌دهد. بیشترشان آماده از اشتراک و لینک اشتراکی می‌رسند؛ این صفحه برای وقتی است که دستی تایپ یا اصلاحشان می‌کنید. هر پروفایل سرور <code>Name</code>، <code>Address</code>، <code>Port</code> و دکمهٔ <code>Advanced Settings</code> مشترک دارد که در پایان توضیح داده شده‌اند.</p>
+        <p>با انتخاب <strong>Enter manually</strong> می‌توانید از میان 32 نوع پروفایل یکی را برگزینید. در عمل، بیشتر پروفایل‌ها از پیش پرشده به دست شما می‌رسند؛ یا از راه اشتراک و یا با یک لینک اشتراکی. بنابراین این صفحه بیشتر برای زمانی است که پروفایلی را دستی می‌سازید یا لازم است یکی را اصلاح کنید. هر پروفایل سرور، از هر نوعی که باشد، فیلدهای <strong>Name</strong>، <strong>Address</strong> و <strong>Port</strong> و نیز دکمهٔ <strong>Advanced Settings</strong> را دارد؛ این گزینه‌های مشترک در پایان صفحه توضیح داده شده‌اند.</p>
 <h2 id="which">واقعاً با کدام پروتکل‌ها روبه‌رو می‌شوید؟</h2>
-<p>سی‌ودو نوع زیاد به نظر می‌رسد، اما استفادهٔ روزمره فقط چندتایشان را لمس می‌کند. اگر ارائه‌دهنده اشتراک فرستاده باشد اصلاً انتخاب نمی‌کنید: نوع داخل هر کانفیگ می‌رسد. این فهرست برای شناختن چیزی است که دارید.</p>
+<p>فهرستی با 32 نوع در نگاه اول زیاد به نظر می‌رسد، اما در استفادهٔ روزمره فقط با چندتای آن‌ها سروکار دارید. اگر ارائه‌دهنده به شما اشتراک داده باشد، اصلاً خودتان انتخاب نمی‌کنید: هر کانفیگ نوعش را همراه خود دارد. از جدول زیر استفاده کنید تا بشناسید با چه چیزی روبه‌رو هستید.</p>
 <table>
 <thead>
 <tr>
@@ -393,48 +393,48 @@
 <tbody>
 <tr>
 <td><strong>VLESS</strong> (اغلب با REALITY)</td>
-<td>رایج‌ترین چیدمان مدرن. یک UUID شما را مشخص می‌کند و REALITY اتصال را شبیه بازدید TLS معمولی از سایتی واقعی پنهان می‌کند.</td>
+<td>رایج‌ترین چیدمان مدرن است. یک UUID شما را به سرور معرفی می‌کند و REALITY اتصال را شبیه بازدید TLS معمولی از یک وب‌سایت واقعی نشان می‌دهد.</td>
 </tr>
 <tr>
 <td><strong>Trojan</strong></td>
-<td>رمز روی TLS، طوری طراحی شده که شبیه ترافیک HTTPS عادی دیده شود.</td>
+<td>رمزی است که روی TLS فرستاده می‌شود و طوری طراحی شده که ترافیکش شبیه HTTPS عادی دیده شود.</td>
 </tr>
 <tr>
 <td><strong>Shadowsocks</strong></td>
-<td>پروکسی رمزگذاری‌شدهٔ قدیمی و ساده. هنوز رایج است، به‌ویژه به‌عنوان پشتیبان.</td>
+<td>پروکسی رمزگذاری‌شدهٔ قدیمی‌تر و ساده‌ای است که هنوز هم رواج دارد، به‌ویژه به‌عنوان گزینهٔ پشتیبان.</td>
 </tr>
 <tr>
 <td><strong>VMess</strong></td>
-<td>پروتکل قدیمی V2Ray. خوب کار می‌کند؛ پنل‌های تازه معمولاً VLESS را ترجیح می‌دهند.</td>
+<td>پروتکل قدیمی‌تر V2Ray است. هنوز خوب کار می‌کند، هرچند پنل‌های تازه معمولاً به‌جای آن VLESS پیشنهاد می‌دهند.</td>
 </tr>
 <tr>
 <td><strong>Hysteria 2</strong></td>
-<td>روی QUIC/UDP ساخته شده؛ روی شبکه‌های پراتلاف یا محدودشده اغلب سریع است.</td>
+<td>روی QUIC/UDP اجرا می‌شود و روی شبکه‌هایی که بسته از دست می‌دهند یا ترافیک را محدود می‌کنند، اغلب سریع است.</td>
 </tr>
 <tr>
 <td><strong>WireGuard / WARP</strong></td>
-<td>تونل VPN واقعی. WARP سرویس رایگان WireGuard کلادفلر است؛ RebConnect می‌تواند آن را بعد از کانفیگ انتخابی‌تان هم زنجیر کند.</td>
+<td>تونل VPN واقعی است. WARP سرویس رایگان WireGuard کلادفلر است و RebConnect می‌تواند آن را به‌عنوان یک گام اضافه، بعد از کانفیگ انتخابی شما هم قرار دهد.</td>
 </tr>
 <tr>
 <td><strong>OpenVPN / OpenConnect / IKEv2</strong></td>
-<td>VPNهای کلاسیک کاری و دانشگاهی. وقتی کارفرما فایل یا آدرس دروازه می‌دهد با این‌ها روبه‌رو می‌شوید، نه از پنل پروکسی.</td>
+<td>VPNهای کلاسیک محیط‌های کاری و دانشگاهی‌اند. وقتی کارفرما فایل یا آدرس یک دروازه به شما می‌دهد با آن‌ها روبه‌رو می‌شوید، نه از راه پنل‌های پروکسی.</td>
 </tr>
 <tr>
 <td><strong>Socks / HTTP</strong></td>
-<td>پروکسی‌های محلی ساده، مثلاً برنامه‌ای دیگر روی رایانه یا شبکهٔ محلی خودتان.</td>
+<td>پروکسی‌های محلی ساده‌اند؛ برای نمونه، برنامهٔ دیگری که روی رایانهٔ خودتان یا در شبکهٔ محلی شما اجرا می‌شود.</td>
 </tr>
 <tr>
 <td><strong>Auto Selector</strong></td>
-<td>اصلاً پروتکل نیست: مجموعه‌ای که سریع‌ترین کانفیگ سالم را برایتان انتخاب می‌کند. ببینید <a href="/RebConnect/fa/guides/profiles/#auto-selector">Auto Selector</a>.</td>
+<td>اصلاً پروتکل نیست، بلکه مجموعه‌ای است که سریع‌ترین کانفیگ سالم را برای شما انتخاب می‌کند. ببینید <a href="/RebConnect/fa/guides/profiles/#auto-selector">Auto Selector</a>.</td>
 </tr>
 </tbody>
 </table>
-<p>بقیه — TUIC، Naive، AnyTLS، Mieru، Snell، ShadowTLS، TrustTunnel، MASQUE، SSH، Tailscale، تونل‌های DNS (DNSTT/VayDNS و MasterDNS)، JSON سفارشی و Extra Core — برای ارائه‌دهنده‌های خاص یا شبکه‌های ویژه‌اند. اگر پنلتان از یکی استفاده کند، اشتراک آماده تحویلش می‌دهد؛ به‌ندرت دستی تایپش می‌کنید.</p>
+<p>نوع‌های باقی‌مانده — TUIC، Naive، AnyTLS، Mieru، Snell، ShadowTLS، TrustTunnel، MASQUE، SSH، Tailscale، تونل‌های DNS (یعنی DNSTT/VayDNS و MasterDNS)، JSON سفارشی و Extra Core — برای ارائه‌دهنده‌های خاص یا شبکه‌های غیرمعمول وجود دارند. هرگاه پنلی از یکی از آن‌ها استفاده کند، اشتراک آن را آمادهٔ استفاده تحویل می‌دهد و تایپ دستی چنین پروفایلی به‌ندرت پیش می‌آید.</p>
 <div class="example">
-<p><strong>مثال:</strong> گروهی زیر نام کانفیگ <code>VLESS / WEBSOCKET / TLS</code> نشان می‌دهد. از چپ به راست بخوانید: پروتکل VLESS، انتقال WebSocket، امنیت TLS. همین یک خط می‌گوید کدام بخش‌های ویرایشگر پر خواهند بود.</p>
+<p><strong>مثال:</strong> در یک گروه، زیر نام کانفیگ عبارت <code>VLESS / WEBSOCKET / TLS</code> دیده می‌شود. سه بخش را از چپ به راست بخوانید: پروتکل VLESS است، انتقال WebSocket و امنیت TLS. همین یک خط از پیش می‌گوید کدام بخش‌های ویرایشگر پر شده‌اند.</p>
 </div>
 <h2 id="reading-a-link">خواندن لینک اشتراکی</h2>
-<p>لینک اشتراکی یک پروفایل کامل را در یک خط جا می‌دهد. لازم نیست رمزگشایی‌اش کنید — چسباندن کافی است — اما دانستن بخش‌هایش وقتی لینک خراب است یا ارائه‌دهنده می‌پرسد چه گرفته‌اید کمک می‌کند.</p>
+<p>لینک اشتراکی یک پروفایل کامل را در یک خط متن جا می‌دهد. هیچ‌وقت لازم نیست آن را رمزگشایی کنید؛ چسباندنش کافی است. با این حال، شناختن بخش‌های آن وقتی لینک خراب از آب درمی‌آید، یا وقتی ارائه‌دهنده می‌پرسد دقیقاً چه چیزی گرفته‌اید، به کار می‌آید.</p>
 <pre><code class="language-text hljs">vless://&lt;uuid&gt;@&lt;server-address&gt;:&lt;port&gt;?security=reality&amp;sni=&lt;site&gt;&amp;pbk=&lt;public-key&gt;&amp;sid=&lt;short-id&gt;&amp;type=tcp&amp;flow=xtls-rprx-vision#&lt;name&gt;
 </code></pre>
 <table>
@@ -447,60 +447,65 @@
 <tbody>
 <tr>
 <td><code>vless://</code></td>
-<td>پروتکل. طرح باید با حروف کوچک باشد وگرنه لینک شناخته نمی‌شود.</td>
+<td>پروتکل است. طرح باید با حروف کوچک نوشته شود، وگرنه لینک شناخته نمی‌شود.</td>
 </tr>
 <tr>
 <td><code>&lt;uuid&gt;</code></td>
-<td>هویت شما روی آن سرور، مثل نام کاربری و رمز در یک.</td>
+<td>هویت شما روی آن سرور است؛ در عمل نام کاربری و رمز در یک مقدار جمع شده‌اند.</td>
 </tr>
 <tr>
 <td><code>&lt;server-address&gt;:&lt;port&gt;</code></td>
-<td>کجا وصل شود.</td>
+<td>مقصدی است که کلاینت به آن وصل می‌شود.</td>
 </tr>
 <tr>
 <td><code>security=reality</code></td>
-<td>حالت پنهان‌سازی؛ <code>tls</code> و خالی مقدارهای رایج دیگرند.</td>
+<td>حالت پنهان‌سازی است. دو مقدار رایج دیگر <code>tls</code> و مقدار خالی‌اند.</td>
 </tr>
 <tr>
 <td><code>sni=</code></td>
-<td>نام سایتی که هنگام دست‌دهی TLS ارائه می‌شود.</td>
+<td>نام سایتی است که هنگام دست‌دهی TLS ارائه می‌شود.</td>
 </tr>
 <tr>
 <td><code>pbk=</code> / <code>sid=</code></td>
-<td>کلید عمومی REALITY و شناسهٔ کوتاه، صادرشده از سرور.</td>
+<td>کلید عمومی REALITY و شناسهٔ کوتاه‌اند و هر دو را سرور صادر می‌کند.</td>
 </tr>
 <tr>
 <td><code>type=</code></td>
-<td>انتقال: <code>tcp</code>، <code>ws</code>، <code>grpc</code>، <code>xhttp</code> و مانندشان.</td>
+<td>انتقال است: <code>tcp</code>، <code>ws</code>، <code>grpc</code>، <code>xhttp</code> و خویشاوندانشان.</td>
 </tr>
 <tr>
 <td><code>flow=</code></td>
-<td>حالت بهینه‌سازی VLESS؛ باید با سرور یکی باشد.</td>
+<td>حالت بهینه‌سازی VLESS است و باید با چیزی که سرور انتظار دارد یکی باشد.</td>
 </tr>
 <tr>
 <td><code>#&lt;name&gt;</code></td>
-<td>نام نمایشی در فهرست شما. فقط ظاهری است.</td>
+<td>نام نمایشی در فهرست شماست و فقط جنبهٔ ظاهری دارد.</td>
 </tr>
 </tbody>
 </table>
-<p>پروتکل‌های دیگر همین شکل را با فیلدهای خودشان دنبال می‌کنند: Trojan و Shadowsocks رمز را جای UUID می‌گذارند، لینک‌های Hysteria گزینه‌های <code>sni</code> و مبهم‌سازی دارند و WireGuard معمولاً به‌جای لینک با فایل <code>.conf</code> می‌رسد.</p>
+<p>پروتکل‌های دیگر همین شکل کلی را نگه می‌دارند و فیلدهای خودشان را جایگزین می‌کنند: Trojan و Shadowsocks رمز را همان‌جایی می‌گذارند که VLESS شناسهٔ UUID را می‌گذارد، لینک‌های Hysteria گزینهٔ <code>sni</code> را همراه با گزینه‌های مبهم‌سازی حمل می‌کنند و WireGuard معمولاً به‌جای لینک، با فایل <code>.conf</code> می‌رسد.</p>
 <div class="mistakes">
 <p><strong>اشتباه‌های رایج با لینک‌ها:</strong></p>
 <ul>
-<li>ویرایش دستی لینک و خراب کردن یک نویسه از UUID یا <code>pbk</code> — کانفیگ بعد در همهٔ تست‌ها شکست می‌خورد. به‌جای تعمیر، دوباره کپی کنید.</li>
-<li>چسباندن لینک با فاصله یا شکست خط از برنامهٔ گفتگو. کلش را از پیام اصلی دوباره بچسبانید.</li>
-<li>نام بعد از <code>#</code> را مدرک مکان دانستن. فقط برچسب است؛ تست Exit IP را اجرا کنید تا کشور واقعی را ببینید.</li>
+<li>ویرایش دستی لینک و تغییر دادن حتی یک نویسه از UUID یا <code>pbk</code>. در این صورت کانفیگ در همهٔ تست‌ها شکست می‌خورد؛ به‌جای تعمیر کردن، لینک را از نو کپی کنید.</li>
+<li>چسباندن لینکی که از برنامهٔ گفتگو فاصله یا شکست خط به آن چسبیده است. به پیام اصلی برگردید و کل لینک را دوباره کپی کنید.</li>
+<li>نام بعد از <code>#</code> را مدرک مکان سرور دانستن. آن نام فقط یک برچسب است؛ برای دیدن کشور واقعی، تست Exit IP را اجرا کنید.</li>
 </ul>
 </div>
 <h2 id="manual-fields">تایپ دستی پروفایل</h2>
-<p><code>Enter manually</code> (Ctrl+N) ویرایشگر را در گروه فعلی باز می‌کند. چهار ایده تقریباً هر نوعی را پوشش می‌دهد:</p>
+<p>گزینهٔ <strong>Enter manually</strong> (با میانبر Ctrl+N) ویرایشگر را در گروه فعلی باز می‌کند. تقریباً هر نوعی به چهار چیز خلاصه می‌شود:</p>
 <ol>
-<li><strong>Name</strong> — هرچه دوست دارید. فقط در فهرست شما دیده می‌شود.</li>
-<li><strong>Address و Port</strong> — سرور، دقیقاً همان‌طور که ارائه‌دهنده داده است. دامنه اشکالی ندارد؛ RebConnect حلش می‌کند.</li>
-<li><strong>اعتبار شما</strong> — UUID (در VLESS/VMess/TUIC)، رمز (در Trojan/Shadowsocks/AnyTLS) یا کلیدها (WireGuard). کپی‌اش کنید؛ دوباره تایپ نکنید.</li>
-<li><strong>انتقال و امنیت</strong> — اتصال چطور پیچیده می‌شود. باید دقیقاً با سرور یکی باشند؛ تشخیص خودکار وجود ندارد.</li>
+<li><strong>Name</strong> — هر نامی که دوست دارید. فقط در فهرست خودتان دیده می‌شود.</li>
+<li><strong>Address</strong> و <strong>Port</strong> — نشانی سرور، دقیقاً همان‌طور که ارائه‌دهنده داده است. نام دامنه هم اشکالی ندارد؛ RebConnect آن را برایتان حل می‌کند.</li>
+<li><strong>اعتبار شما</strong> — UUID (در VLESS، VMess و TUIC)، رمز (در Trojan، Shadowsocks و AnyTLS) یا کلیدها (در WireGuard). آن را کپی کنید، نه اینکه دوباره تایپش کنید.</li>
+<li><strong>انتقال و امنیت</strong> — پوششی که اتصال در آن سفر می‌کند. این‌ها باید دقیقاً با سرور یکی باشند و تشخیص خودکاری در کار نیست.</li>
 </ol>
-<p>اگر هرکدام از این چهار تا نیست، به‌جایش از ارائه‌دهنده لینک اشتراکی یا اشتراک بخواهید. حدس زدن انتقال یا SNI تقریباً هیچ‌وقت جواب نمی‌دهد و حدس اشتباه در تست‌ها دقیقاً شبیه سرور مرده دیده می‌شود.</p>
+
+<aside class="callout callout--info">
+  <span class="callout-label">نکته</span>
+  <p>اگر هرکدام از این چهار بخش را ندارید، به‌جای اینکه خودتان جایش را پر کنید، از ارائه‌دهنده لینک اشتراکی یا اشتراک بخواهید. حدس زدن انتقال یا SNI تقریباً هیچ‌وقت جواب نمی‌دهد و در تست‌ها، حدس اشتباه دقیقاً شبیه سرور ازکارافتاده دیده می‌شود.</p>
+
+</aside>
 <h2 id="types">نوع‌ها در یک نگاه</h2>
 <table>
 <thead>
@@ -514,22 +519,22 @@
 <tr>
 <td>Auto Selector</td>
 <td>sing-box</td>
-<td>مجموعهٔ پروفایل، سریع‌ترین یا طبقه‌های اولویت</td>
+<td>مجموعه‌ای از پروفایل‌ها که سریع‌ترین را برمی‌گزیند یا طبقه‌های اولویت را به ترتیب می‌آزماید</td>
 </tr>
 <tr>
 <td>Socks</td>
 <td>sing-box</td>
-<td>SOCKS 5/4/4a و دروازهٔ شبکهٔ اختیاری</td>
+<td>SOCKS نسخه‌های 5/4/4a، با دروازهٔ شبکهٔ اختیاری</td>
 </tr>
 <tr>
 <td>HTTP</td>
 <td>sing-box</td>
-<td>پروکسی HTTP با TLS اختیاری</td>
+<td>پروکسی HTTP، با TLS اختیاری</td>
 </tr>
 <tr>
 <td>Shadowsocks</td>
 <td>sing-box</td>
-<td>18 رمز، افزونه و UDP روی TCP</td>
+<td>18 رمز، افزونه‌ها و UDP روی TCP</td>
 </tr>
 <tr>
 <td>Trojan</td>
@@ -539,12 +544,12 @@
 <tr>
 <td>VMess</td>
 <td>sing-box</td>
-<td>UUID، alterId و امنیت</td>
+<td>UUID، مقدار alterId و امنیت</td>
 </tr>
 <tr>
 <td>VLESS</td>
 <td>sing-box</td>
-<td>UUID، flow و رمزگذاری بسته</td>
+<td>UUID، مقدار flow و رمزگذاری بسته</td>
 </tr>
 <tr>
 <td>VLESS (Xray)</td>
@@ -554,7 +559,7 @@
 <tr>
 <td>Hysteria</td>
 <td>sing-box</td>
-<td>نسخهٔ 1 و 2، پرش پورت و realm</td>
+<td>نسخه‌های 1 و 2، پرش پورت و realm</td>
 </tr>
 <tr>
 <td>TUIC</td>
@@ -564,7 +569,7 @@
 <tr>
 <td>Naive</td>
 <td>sing-box</td>
-<td>NaïveProxy با گزینهٔ QUIC</td>
+<td>NaïveProxy، با گزینهٔ QUIC</td>
 </tr>
 <tr>
 <td>TrustTunnel</td>
@@ -574,12 +579,12 @@
 <tr>
 <td>AnyTLS</td>
 <td>sing-box</td>
-<td>کنترل نشست بی‌کار</td>
+<td>کنترل‌های نشست بی‌کار</td>
 </tr>
 <tr>
 <td>Mieru</td>
 <td>sing-box</td>
-<td>پیش‌تنظیم الگوی ترافیک</td>
+<td>پیش‌تنظیم‌های الگوی ترافیک</td>
 </tr>
 <tr>
 <td>Snell</td>
@@ -594,7 +599,7 @@
 <tr>
 <td>WireGuard</td>
 <td>sing-box</td>
-<td>AmneziaWG و WARP داخلش</td>
+<td>AmneziaWG و WARP در آن گنجانده شده‌اند</td>
 </tr>
 <tr>
 <td>MASQUE</td>
@@ -614,42 +619,42 @@
 <tr>
 <td>IKEv2</td>
 <td>sing-box</td>
-<td>احراز هویت PSK، EAP و گواهی</td>
+<td>احراز هویت با PSK، EAP و گواهی</td>
 </tr>
 <tr>
 <td>Tailscale</td>
 <td>sing-box</td>
-<td>کلید احراز هویت، گره خروجی و مسیرهای اعلامی</td>
+<td>کلید احراز هویت، گره خروجی و مسیرهای اعلام‌شده</td>
 </tr>
 <tr>
 <td>SSH</td>
 <td>sing-box</td>
-<td>رمز یا کلید و سنجاق کلید میزبان</td>
+<td>رمز یا کلید و سنجاق کردن کلید میزبان</td>
 </tr>
 <tr>
 <td>DNSTT / VayDNS</td>
 <td>sing-box</td>
-<td>تونل DNS با اسکن ریزالور</td>
+<td>تونل DNS با اسکن ریزالورها</td>
 </tr>
 <tr>
 <td>MasterDNS</td>
 <td>sing-box</td>
-<td>تونل DNS با راهبردهای ریزالور بسیار</td>
+<td>تونل DNS با راهبردهای فراوان برای ریزالور</td>
 </tr>
 <tr>
 <td>Direct</td>
 <td>sing-box</td>
-<td>بدون پروکسی؛ گزینه‌های اتصال در Advanced</td>
+<td>بدون پروکسی؛ گزینه‌های اتصال در بخش Advanced هستند</td>
 </tr>
 <tr>
 <td>Custom (sing-box outbound)</td>
 <td>sing-box</td>
-<td>JSON خام خروجی با اعتبارسنجی طرح</td>
+<td>JSON خام خروجی، با بررسی در برابر طرح</td>
 </tr>
 <tr>
 <td>Custom (sing-box config)</td>
 <td>sing-box</td>
-<td>کانفیگ کامل sing-box</td>
+<td>یک کانفیگ کامل sing-box</td>
 </tr>
 <tr>
 <td>Custom (Xray outbound)</td>
@@ -659,34 +664,41 @@
 <tr>
 <td>Custom (Xray config)</td>
 <td>Xray</td>
-<td>کانفیگ کامل Xray؛ RebConnect ورودی، Tun و مسیریابی را اضافه می‌کند</td>
+<td>یک کانفیگ کامل Xray؛ RebConnect ورودی، Tun و مسیریابی را اضافه می‌کند</td>
 </tr>
 <tr>
 <td>Extra Core</td>
 <td>خارجی</td>
-<td>هر برنامهٔ خارجی با پورت SOCKS</td>
+<td>هر برنامهٔ خارجی که یک پورت SOCKS ارائه می‌دهد</td>
 </tr>
 <tr>
 <td>Proxy Chain</td>
 <td>sing-box</td>
-<td>گام‌های مرتب از پروفایل‌های دیگر</td>
+<td>گام‌های مرتب از میان پروفایل‌های دیگر</td>
 </tr>
 </tbody>
 </table>
 <h2 id="shared">بخش‌های مشترک</h2>
+<p>چند ویرایشگر از قطعه‌های یکسانی ساخته شده‌اند. بخش‌های انتقال، TLS و مالتی‌پلکس در ادامه، با همان فیلدها، در پروتکل‌های sing-box دیده می‌شوند و VLESS (Xray) تنظیمات جریان خاص خودش را دارد.</p>
 <h3 id="transport">انتقال (sing-box)</h3>
-<p>انتقال پوششی است که پروتکل داخلش سفر می‌کند. <code>tcp</code> ساده اتصال مستقیم است. <code>ws</code> (WebSocket) و <code>grpc</code> داخل اتصال‌های شبیه وب سوار می‌شوند و وقتی شبکه یا CDN فقط ترافیک وب را اجازه می‌دهد کمک می‌کنند؛ <code>Path</code> یا <code>Service Name</code> اضافه می‌کنند که باید با سرور یکی باشد، به‌همراه سرآیند <code>Host</code>. <code>httpupgrade</code> و <code>http</code> پوشش‌های وب مشابه‌اند و <code>quic</code> روی UDP اجرا می‌شود. هیچ‌وقت آزادانه انتخاب نمی‌کنید: سرور تصمیم می‌گیرد و لینک اشتراکی انتخاب را حمل می‌کند.</p>
-<p>برای VLESS، VMess و Trojan: <code>Network</code> یکی از <code>tcp</code>، <code>ws</code>، <code>httpupgrade</code>، <code>http</code>، <code>grpc</code> یا <code>quic</code> است با <code>Path</code>، <code>Host</code>، <code>Headers</code>، <code>Method</code> برای http، فیلدهای دادهٔ زودهنگام برای ws و <code>Service Name</code> برای grpc. XHTTP در ویرایشگر Xray است.</p>
+<p>انتقال همان پوششی است که پروتکل درون آن سفر می‌کند. <code>tcp</code> ساده یک اتصال مستقیم است. <code>ws</code> (یعنی WebSocket) و <code>grpc</code> درون اتصال‌هایی سوار می‌شوند که شبیه ترافیک وب‌اند و همین روی شبکه‌ها یا CDNهایی که فقط ترافیک وب را راه می‌دهند کمک می‌کند؛ این دو، <strong>Path</strong> یا <strong>Service Name</strong> اضافه می‌کنند که باید با سرور یکی باشد و سرآیند <strong>Host</strong> هم همراهشان است. <code>httpupgrade</code> و <code>http</code> پوشش‌های مشابهی به سبک وب‌اند و <code>quic</code> روی UDP اجرا می‌شود. این انتخاب هیچ‌وقت آزادانه با شما نیست؛ سرور تصمیم می‌گیرد و لینک اشتراکی همان تصمیم را حمل می‌کند.</p>
+<p>در VLESS، VMess و Trojan، فیلد <strong>Network</strong> یکی از <code>tcp</code>، <code>ws</code>، <code>httpupgrade</code>، <code>http</code>، <code>grpc</code> یا <code>quic</code> است و در کنارش <strong>Path</strong>، <strong>Host</strong> و <strong>Headers</strong>، برای http فیلد <strong>Method</strong>، برای ws فیلدهای دادهٔ زودهنگام و برای grpc فیلد <strong>Service Name</strong> قرار می‌گیرند. XHTTP اینجا نیست؛ در ویرایشگر Xray قرار دارد.</p>
 <h3 id="tls">TLS (sing-box)</h3>
-<p>امنیت تعیین می‌کند اتصال چطور پنهان و رمزگذاری شود. خالی یعنی بدون پوشش TLS (کمیاب و معمولاً فقط داخل تونلی دیگر). <code>tls</code> رمزگذاری می‌کند و برای نام <code>SNI</code> گواهی ارائه می‌دهد، مثل مرورگری که از آن سایت بازدید می‌کند. <strong>REALITY</strong> یک قدم جلوتر است: سرور دست‌دهی سایتی واقعی را قرض می‌گیرد تا کاوشگرها آن سایت را ببینند، درحالی‌که کلاینت شما با کلید عمومی <code>Reality Pbk</code> و <code>Reality SID</code> خودش را ثابت می‌کند. اگر <code>pbk</code> هست، REALITY است — <code>Allow insecure</code> را هم تیک نزنید و SNI را از چیزی که ارائه‌دهنده تنظیم کرده عوض نکنید.</p>
-<p><code>Security</code> خالی یا <code>tls</code>. تنظیمات: <code>Allow insecure</code>، <code>Certificate</code>، <code>ALPN</code>، <code>SNI</code> و <code>Handshake Timeout</code>. استتار: حالت <code>Fragment</code>، <code>Fingerprint</code> مربوط به uTLS (chrome، firefox، edge، safari، ios، android، random و بیشتر)، <code>Cipher Suites</code> و <code>Reality Pbk</code> / <code>Reality SID</code>؛ کلید عمومی غیرخالی یعنی REALITY. TLS برای پروتکل‌هایی که لازمش دارند قفل روشن است.</p>
+<p>تنظیم امنیت تعیین می‌کند اتصال چگونه رمزگذاری و پنهان شود. خالی گذاشتنش یعنی اصلاً پوشش TLS در کار نیست؛ این حالت کمیاب است و معمولاً فقط درون تونلی دیگر پیش می‌آید. با <code>tls</code>، اتصال رمزگذاری می‌شود و برای نام <strong>SNI</strong> گواهی ارائه می‌دهد، درست مثل مرورگری که از آن سایت بازدید می‌کند. <strong>REALITY</strong> یک قدم جلوتر می‌رود: سرور دست‌دهی یک سایت واقعی را قرض می‌گیرد تا هرکس آن را بکاود، همان سایت را ببیند، درحالی‌که کلاینت شما با کلید عمومی <strong>Reality Pbk</strong> و مقدار <strong>Reality SID</strong> خودش را ثابت می‌کند.</p>
+<aside class="callout callout--warning">
+  <span class="callout-label">هشدار</span>
+  <p>اگر کلید عمومی وجود داشته باشد، پروفایل از REALITY استفاده می‌کند. در این حالت <strong>Allow insecure</strong> را هم تیک نزنید و SNI را از مقداری که ارائه‌دهنده تنظیم کرده است تغییر ندهید.</p>
+
+</aside>
+<p>فیلد <strong>Security</strong> یا خالی است یا <code>tls</code>. تنظیمات آن <strong>Allow insecure</strong>، <strong>Certificate</strong>، <strong>ALPN</strong>، <strong>SNI</strong> و <strong>Handshake Timeout</strong> هستند. برای استتار هم حالت <strong>Fragment</strong>، گزینهٔ <strong>Fingerprint</strong> مربوط به uTLS (با مقدارهایی چون <code>chrome</code>، <code>firefox</code>، <code>edge</code>، <code>safari</code>، <code>ios</code>، <code>android</code>، <code>random</code> و بیشتر)، <strong>Cipher Suites</strong> و <strong>Reality Pbk</strong> / <strong>Reality SID</strong> وجود دارند؛ همین کلید عمومیِ غیرخالی است که REALITY را روشن می‌کند. در پروتکل‌هایی که TLS لازم دارند، این گزینه قفل‌شده و روشن است.</p>
 <h3 id="multiplex">مالتی‌پلکس</h3>
-<p>مالتی‌پلکس اتصال‌های کوچک زیاد را داخل یک اتصال بزرگ‌تر حمل می‌کند. روی شبکه‌هایی که اتصال تازه را جریمه می‌کنند می‌تواند کمک کند و وقتی یک اتصال پراتلاف همه‌چیز را معطل می‌کند آسیب می‌زند. روی <code>Keep default</code> بگذاریدش مگر ارائه‌دهنده خلافش را بگوید؛ آن‌وقت پیش‌تنظیم <a href="/RebConnect/fa/guides/settings/#preset-settings">Preset Settings</a> تصمیم می‌گیرد.</p>
-<p>برای Shadowsocks، Trojan، VLESS و VMess: <code>Keep default</code>، <code>On</code>، <code>Off</code> یا <code>Custom</code>. سفارشی پروتکل (<code>smux</code>، <code>yamux</code>، <code>h2mux</code>)، بیشینهٔ جریان یا اتصال، کمینهٔ جریان، پدینگ و TCP Brutal با نرخ آپلود/دانلود را تنظیم می‌کند. پیش‌فرض‌ها از <a href="/RebConnect/fa/guides/settings/#preset-settings">Preset Settings</a> می‌آیند.</p>
+<p>مالتی‌پلکس اتصال‌های کوچک فراوان را درون یک اتصال بزرگ‌تر حمل می‌کند. این کار روی شبکه‌هایی که باز کردن اتصال تازه را جریمه می‌کنند می‌تواند کمک کند، اما روی دیگرش هم هست: وقتی همان یک اتصال مشترک بسته از دست بدهد، همه‌چیز درونش با هم معطل می‌ماند. این تنظیم را روی <strong>Keep default</strong> بگذارید، مگر اینکه ارائه‌دهنده خلافش را بگوید؛ در آن صورت پیش‌تنظیم موجود در <a href="/RebConnect/fa/guides/settings/#preset-settings">Preset Settings</a> تصمیم می‌گیرد.</p>
+<p>در Shadowsocks، Trojan، VLESS و VMess گزینه‌ها <strong>Keep default</strong>، <strong>On</strong>، <strong>Off</strong> و <strong>Custom</strong> هستند. چیدمان سفارشی پروتکل (<code>smux</code>، <code>yamux</code> یا <code>h2mux</code>)، بیشینهٔ جریان یا اتصال، کمینهٔ جریان، پدینگ و TCP Brutal را همراه با نرخ‌های آپلود و دانلودش تنظیم می‌کند. پیش‌فرض‌ها از <a href="/RebConnect/fa/guides/settings/#preset-settings">Preset Settings</a> می‌آیند.</p>
 <h3 id="xray-stream">جریان Xray</h3>
-<p>VLESS (Xray) بخش‌های خودش را دارد. <code>Network</code>: <code>raw</code>، <code>xhttp</code>، <code>ws</code>، <code>httpupgrade</code>، <code>grpc</code>، <code>kcp</code>، <code>xdrive</code>، <code>hysteria</code> و <code>masque</code>. <code>Security</code>: خالی، <code>tls</code> یا <code>reality</code> با SNI، اثر انگشت، ALPN، SHA256 گواهی سنجاق‌شده، ECH، مجموعه‌های رمز، کران نسخهٔ TLS و spiderX ریلیتی. <code>Finalmask</code> JSON خام فاینال‌ماسک را ویرایش می‌کند. مالتی‌پلکس هم‌زمانی، هم‌زمانی XUDP و مدیریت UDP/443 را اضافه می‌کند.</p>
-<p>حالت XHTTP یکی از <code>auto</code>، <code>packet-up</code>، <code>stream-up</code> یا <code>stream-one</code> است با پنل اضافی پدینگ، جایگذاری و تکه‌کردن آپلود، شناسهٔ نشست، سقف‌های xmux و سرور دانلود جدا. XDRIVE ترافیک را در Google Drive، S3، سرویس قالب یا فضای محلی نگه می‌دارد با فیلدهای تنظیم. KCP مقدارهای MTU، TTI، ظرفیت‌ها و پنجرهٔ ارسال را آشکار می‌کند.</p>
+<p>نوع VLESS (Xray) بخش‌های خاص خودش را دارد. فیلد <strong>Network</strong> مقدارهای <code>raw</code>، <code>xhttp</code>، <code>ws</code>، <code>httpupgrade</code>، <code>grpc</code>، <code>kcp</code>، <code>xdrive</code>، <code>hysteria</code> و <code>masque</code> را پیشنهاد می‌دهد. فیلد <strong>Security</strong> خالی، <code>tls</code> یا <code>reality</code> است و SNI، اثر انگشت، ALPN، مقدار SHA256 گواهی سنجاق‌شده، ECH، مجموعه‌های رمز، کران‌های نسخهٔ TLS و spiderX مربوط به Reality را دربر می‌گیرد. فیلد <strong>Finalmask</strong> JSON خام فاینال‌ماسک را مستقیم ویرایش می‌کند. مالتی‌پلکس در اینجا هم‌زمانی، هم‌زمانی XUDP و مدیریت UDP/443 را اضافه می‌کند.</p>
+<p>حالت XHTTP یکی از <code>auto</code>، <code>packet-up</code>، <code>stream-up</code> یا <code>stream-one</code> است و پنلی اضافه پدینگ، جای قرار گرفتن آپلودها و چگونگی تکه‌تکه شدنشان، شناسه‌های نشست، سقف‌های xmux و یک سرور دانلود جدا را پوشش می‌دهد. XDRIVE ترافیک را در Google Drive، S3، یک سرویس قالب یا فضای ذخیرهٔ محلی نگه می‌دارد و فیلدهای تنظیم خاص خودش را دارد. KCP هم مقدارهای MTU، TTI، ظرفیت‌ها و پنجرهٔ ارسال را در دسترس می‌گذارد.</p>
 <h2 id="fields">فیلدها بر اساس پروتکل</h2>
+<p>هر ویرایشگر، افزون بر <strong>Name</strong>، <strong>Address</strong> و <strong>Port</strong>، فیلدهای فهرست‌شده در اینجا را نشان می‌دهد.</p>
 <table>
 <thead>
 <tr>
@@ -697,134 +709,134 @@
 <tbody>
 <tr>
 <td>VLESS</td>
-<td>UUID، Flow (<code>xtls-rprx-vision</code>)، Packet Encoding و Traffic (tcp/udp)</td>
+<td><strong>UUID</strong>، <strong>Flow</strong> (با مقدار <code>xtls-rprx-vision</code>)، <strong>Packet Encoding</strong> و <strong>Traffic</strong> (با مقدار tcp/udp)</td>
 </tr>
 <tr>
 <td>VLESS (Xray)</td>
-<td>UUID، Encryption (پیش‌فرض <code>none</code>) و Flow از جمله <code>xtls-rprx-vision-udp443</code></td>
+<td><strong>UUID</strong>، <strong>Encryption</strong> (با پیش‌فرض <code>none</code>) و <strong>Flow</strong>، از جمله <code>xtls-rprx-vision-udp443</code></td>
 </tr>
 <tr>
 <td>VMess</td>
-<td>UUID با سازنده، Alter Id، Security، Packet Encoding و Traffic</td>
+<td><strong>UUID</strong> همراه با سازنده، <strong>Alter Id</strong>، <strong>Security</strong>، <strong>Packet Encoding</strong> و <strong>Traffic</strong></td>
 </tr>
 <tr>
 <td>Trojan</td>
-<td>Password و Traffic</td>
+<td><strong>Password</strong> و <strong>Traffic</strong></td>
 </tr>
 <tr>
 <td>Shadowsocks</td>
-<td>روش Encryption، Password، Plugin (<code>obfs-local</code>، <code>v2ray-plugin</code>)، Plugin Args و UDP over TCP</td>
+<td>روش <strong>Encryption</strong>، <strong>Password</strong>، <strong>Plugin</strong> (با مقدارهای <code>obfs-local</code> و <code>v2ray-plugin</code>)، <strong>Plugin Args</strong> و UDP روی TCP</td>
 </tr>
 <tr>
 <td>Hysteria</td>
-<td>Protocol Version 1/2، Server Ports، Up/Down Mbps؛ احراز هویت و رمز مبهم‌سازی نسخهٔ 1؛ رمز، مبهم‌سازی (<code>salamander</code>، <code>gecko</code>) با اندازهٔ بسته، realm عبور از NAT، بازهٔ پرش و پروفایل BBR نسخهٔ 2</td>
+<td><strong>Protocol Version</strong> نسخهٔ 1/2، <strong>Server Ports</strong> و <strong>Up/Down Mbps</strong>؛ در نسخهٔ 1 نوع احراز هویت و رمز مبهم‌سازی؛ در نسخهٔ 2 رمز، مبهم‌سازی (<code>salamander</code> و <code>gecko</code>) همراه با اندازهٔ بسته‌ها، realm برای عبور از NAT، بازهٔ پرش و پروفایل BBR</td>
 </tr>
 <tr>
 <td>TUIC</td>
-<td>UUID، Password، کنترل ازدحام، حالت رلهٔ UDP، UDP روی جریان، zero-RTT و ضربان</td>
+<td><strong>UUID</strong>، <strong>Password</strong>، کنترل ازدحام، حالت رلهٔ UDP، UDP روی جریان، zero-RTT و ضربان</td>
 </tr>
 <tr>
 <td>WireGuard</td>
-<td>کلیدهای خصوصی/عمومی/از پیش مشترک، Reserved، زنده نگه داشتن، آدرس محلی، MTU، کارگرها، رابط سیستم، گزینه‌های Amnezia، Generate WARP config و Find WARP endpoint</td>
+<td>کلیدهای خصوصی، عمومی و از پیش مشترک، <strong>Reserved</strong>، زنده نگه داشتن، آدرس محلی، MTU، کارگرها، رابط سیستم، گزینه‌های Amnezia، <strong>Generate WARP config</strong> و <strong>Find WARP endpoint</strong></td>
 </tr>
 <tr>
 <td>MASQUE</td>
-<td>کلید خصوصی، کلید عمومی همتا، آدرس محلی، MTU، نسخهٔ HTTP، Generate WARP identity و Find WARP endpoint</td>
+<td>کلید خصوصی، کلید عمومی همتا، آدرس محلی، MTU، نسخهٔ HTTP، <strong>Generate WARP identity</strong> و <strong>Find WARP endpoint</strong></td>
 </tr>
 <tr>
 <td>Socks</td>
-<td>Username، Password، Version 5/4/4a و دروازهٔ شبکه</td>
+<td><strong>Username</strong>، <strong>Password</strong>، <strong>Version</strong> نسخهٔ 5/4/4a و دروازهٔ شبکه</td>
 </tr>
 <tr>
 <td>HTTP</td>
-<td>Username، Password و TLS اختیاری</td>
+<td><strong>Username</strong>، <strong>Password</strong> و TLS اختیاری</td>
 </tr>
 <tr>
 <td>SSH</td>
-<td>User، Password، کلید خصوصی یا مسیرش، رمز کلید، کلید میزبان و الگوریتم‌ها و نسخهٔ مشتری</td>
+<td><strong>User</strong>، <strong>Password</strong>، کلید خصوصی یا مسیر آن، رمز کلید، کلید میزبان و الگوریتم‌ها و نسخهٔ مشتری</td>
 </tr>
 <tr>
 <td>AnyTLS</td>
-<td>Password، بررسی/تایم‌اوت نشست بی‌کار، کمینهٔ نشست بی‌کار و فرادادهٔ مشتری</td>
+<td><strong>Password</strong>، بررسی و تایم‌اوت نشست بی‌کار، کمینهٔ نشست بی‌کار و فرادادهٔ مشتری</td>
 </tr>
 <tr>
 <td>ShadowTLS</td>
-<td>Password، Version 1/2/3 و TLS با SNI به‌عنوان هدف دست‌دهی</td>
+<td><strong>Password</strong>، <strong>Version</strong> نسخهٔ 1/2/3 و TLS با SNI به‌عنوان هدف دست‌دهی</td>
 </tr>
 <tr>
 <td>Naive</td>
-<td>Username، Password، QUIC، هدرهای اضافی، هم‌زمانی ناامن، UDP روی TCP و کنترل ازدحام</td>
+<td><strong>Username</strong>، <strong>Password</strong>، QUIC، هدرهای اضافه، هم‌زمانی ناامن، UDP روی TCP و کنترل ازدحام</td>
 </tr>
 <tr>
 <td>Mieru</td>
-<td>Username، Password، Transport TCP/UDP، Server Ports، مالتی‌پلکس، دست‌دهی، MTU و الگوی ترافیک</td>
+<td><strong>Username</strong>، <strong>Password</strong>، <strong>Transport</strong> از نوع TCP/UDP، <strong>Server Ports</strong>، مالتی‌پلکس، دست‌دهی، MTU و الگوی ترافیک</td>
 </tr>
 <tr>
 <td>Snell</td>
-<td>Version 4/5/6، PSK، User Key، Network، مبهم‌سازی یا حالت نسخهٔ 6 و استفادهٔ دوباره از اتصال</td>
+<td><strong>Version</strong> نسخهٔ 4/5/6، <strong>PSK</strong>، <strong>User Key</strong>، <strong>Network</strong>، مبهم‌سازی یا حالت نسخهٔ 6 و استفادهٔ دوباره از اتصال‌ها</td>
 </tr>
 <tr>
 <td>TrustTunnel</td>
-<td>Username، Password، Custom SNI، Client Random و کلیدش، بررسی سلامت، QUIC و کنترل ازدحام</td>
+<td><strong>Username</strong>، <strong>Password</strong>، <strong>Custom SNI</strong>، <strong>Client Random</strong> و کلید آن، بررسی سلامت، QUIC و کنترل ازدحام</td>
 </tr>
 <tr>
 <td>DNSTT / VayDNS</td>
-<td>Mode، Domain، Public Key، نوع رکورد، اندازهٔ شناسهٔ مشتری، طول QNAME، بار هر پرسش، ریزالورها با راهبرد و Find resolvers، بک‌اند (SOCKS5/Shadowsocks/SSH) و تایم‌اوت‌ها</td>
+<td><strong>Mode</strong>، <strong>Domain</strong>، <strong>Public Key</strong>، نوع رکورد، اندازهٔ شناسهٔ مشتری، طول QNAME، بار هر پرسش، ریزالورها همراه با راهبرد و <strong>Find resolvers</strong>، بک‌اند (SOCKS5/Shadowsocks/SSH) و تایم‌اوت‌ها</td>
 </tr>
 <tr>
 <td>MasterDNS</td>
-<td>Domains، Mode، Encryption و Key، ریزالورها با نه راهبرد، تکثیر، فشرده‌سازی، محدوده‌های MTU و تست</td>
+<td><strong>Domains</strong>، <strong>Mode</strong>، <strong>Encryption</strong> و <strong>Key</strong>، ریزالورها با نه راهبرد، تکثیر، فشرده‌سازی، محدوده‌های MTU و تست</td>
 </tr>
 <tr>
 <td>OpenVPN</td>
-<td>Network، Username، Password، چالش ایستا، MTU، ورودی OTP، فقط مسیرهای اعلامی، Tunnel DNS، گواهی CA/مشتری و کلید، پوشش کانال کنترل و JSON پیشرفته</td>
+<td><strong>Network</strong>، <strong>Username</strong>، <strong>Password</strong>، چالش ایستا، MTU، ورودی OTP، فقط مسیرهای اعلام‌شده، <strong>Tunnel DNS</strong>، گواهی CA و گواهی و کلید مشتری، پوشش کانال کنترل و JSON پیشرفته</td>
 </tr>
 <tr>
 <td>OpenConnect</td>
-<td>Flavor، Username، Password، Auth Group، Server Path، MTU، ورودی OTP، Tunnel DNS، TLS و گزینه‌های پیشرفتهٔ نشست/توکن/انطباق/انتقال</td>
+<td><strong>Flavor</strong>، <strong>Username</strong>، <strong>Password</strong>، <strong>Auth Group</strong>، <strong>Server Path</strong>، MTU، ورودی OTP، <strong>Tunnel DNS</strong>، TLS و گزینه‌های پیشرفتهٔ نشست، توکن، انطباق و انتقال</td>
 </tr>
 <tr>
 <td>IKEv2</td>
-<td>Transport، Remote/Local ID، گواهی CA، مسیرهای اعلامی، Tunnel DNS، روش احراز هویت، پیشنهادها و عمرها</td>
+<td><strong>Transport</strong>، <strong>Remote/Local ID</strong>، گواهی CA، مسیرهای اعلام‌شده، <strong>Tunnel DNS</strong>، روش احراز هویت، پیشنهادها و عمرها</td>
 </tr>
 <tr>
 <td>Tailscale</td>
-<td>Auth key، Control URL، Hostname، پذیرش مسیرها، زودگذر، گزینه‌های گره خروجی، اعلام مسیرها و DNS سراسری</td>
+<td><strong>Auth key</strong>، <strong>Control URL</strong>، <strong>Hostname</strong>، پذیرش مسیرها، زودگذر بودن، گزینه‌های گره خروجی، اعلام مسیرها و DNS سراسری</td>
 </tr>
 <tr>
 <td>Extra Core</td>
-<td>آدرس و پورت SOCKS، مسیر هسته، آرگومان با <code>%s</code> برای مسیر کانفیگ، متن کانفیگ و بدون لاگ</td>
+<td>آدرس و پورت SOCKS، مسیر هسته، آرگومان‌هایی که در آن‌ها <code>%s</code> جای مسیر کانفیگ می‌نشیند، متن کانفیگ و بدون لاگ</td>
 </tr>
 <tr>
 <td>Proxy Chain</td>
-<td>فهرست مرتب گام‌ها و Test hops</td>
+<td>فهرست مرتب گام‌ها و <strong>Test hops</strong></td>
 </tr>
 <tr>
 <td>Auto Selector</td>
-<td>ببینید <a href="/RebConnect/fa/guides/profiles/#auto-selector">انتخاب‌گر خودکار</a></td>
+<td>ببینید <a href="/RebConnect/fa/guides/profiles/#auto-selector">Auto Selector</a></td>
 </tr>
 </tbody>
 </table>
-<p>گزینه‌های AmneziaWG داخل WireGuard شمار و اندازهٔ بستهٔ اضافی، S1 تا S4، H1 تا H4، بسته‌های امضا I1 تا I5 با سازندهٔ امضای QUIC، کلید حفاظت هدر، پدینگ، تایمرهای کلید دوباره/رد/زنده نگه داشتن، تریلر تصادفی و غیرفعال کردن کوکی را پوشش می‌دهند.</p>
+<p>گزینه‌های AmneziaWG درون WireGuard شمار و اندازهٔ بسته‌های اضافی، S1 تا S4، H1 تا H4، بسته‌های امضای I1 تا I5 همراه با سازندهٔ امضای QUIC، کلید حفاظت هدر، پدینگ، تایمرهای کلید دوباره، رد کردن و زنده نگه داشتن، تریلرهای تصادفی و غیرفعال کردن کوکی‌ها را پوشش می‌دهند.</p>
 <h2 id="advanced">Advanced Settings</h2>
-<p>دکمه روی پروفایل‌های سرور گزینه‌های شماره‌گیری و استتار را باز می‌کند:</p>
+<p>دکمهٔ روی پروفایل‌های سرور گزینه‌های شماره‌گیری و استتار را باز می‌کند:</p>
 <ul>
-<li><strong>Server Address</strong>: آدرس تایپ‌شده یا <a href="/RebConnect/fa/guides/dns_warp/#ip-lists">فهرست IP</a> به‌عنوان منبع اندپوینت.</li>
+<li><strong>Server Address</strong>: یا همان آدرسی که تایپ کرده‌اید، یا <a href="/RebConnect/fa/guides/dns_warp/#ip-lists">فهرست IP</a> به‌عنوان منبع اندپوینت.</li>
 <li><strong>Dial</strong>: استفادهٔ دوباره از آدرس، TCP Fast Open، چندمسیری TCP، تکهٔ UDP، بازکنندهٔ QUIC، تایم‌اوت اتصال، رابط اتصال و آدرس‌های اتصال IPv4/IPv6.</li>
-<li><strong>TLS</strong>: غیرفعال کردن SNI، ECH با نام پرسش/ریزالور/کانفیگ، کران نسخهٔ TLS، جعل TLS با SNI و روش، ترفندهای TLS، تأخیر پشتیبان تکه‌تکه کردن، سنجاق SHA256 گواهی و کلید عمومی و گواهی و کلید مشتری.</li>
-<li><strong>QUIC</strong> (Hysteria، TUIC، MASQUE): تایم‌اوت بی‌کاری، زنده نگه داشتن، پنجرهٔ دریافت جریان و اتصال، بیشینهٔ جریان هم‌زمان، اندازهٔ بستهٔ آغازین و کشف MTU مسیر.</li>
-<li><strong>Interface</strong> (OpenVPN، OpenConnect): رابط سیستم، نام رابط، تایم‌اوت UDP، نگاشت، فیلتر و سقف‌های NAT.</li>
+<li><strong>TLS</strong>: غیرفعال کردن SNI، گزینهٔ ECH همراه با نام پرسش، ریزالور و کانفیگ آن، کران‌های نسخهٔ TLS، جعل TLS با SNI و روش، ترفندهای TLS، تأخیر پشتیبان تکه‌تکه کردن، سنجاق‌های SHA256 گواهی و کلید عمومی و گواهی و کلید مشتری.</li>
+<li><strong>QUIC</strong> (در Hysteria، TUIC و MASQUE): تایم‌اوت بی‌کاری، زنده نگه داشتن، پنجره‌های دریافت جریان و اتصال، بیشینهٔ جریان‌های هم‌زمان، اندازهٔ بستهٔ آغازین و کشف MTU مسیر.</li>
+<li><strong>Interface</strong> (در OpenVPN و OpenConnect): رابط سیستم، نام رابط، تایم‌اوت UDP، نگاشت، فیلتر کردن و سقف‌های NAT.</li>
 </ul>
 <h2 id="choosing">اگر ارائه‌دهنده چند پروتکل پیشنهاد می‌دهد</h2>
-<p>پنل‌ها اغلب همان سرور را در سه یا چهار پروتکل می‌دهند. لازم نیست از پیش برنده انتخاب کنید:</p>
+<p>پنل‌ها اغلب همان سرور را هم‌زمان در سه یا چهار پروتکل عرضه می‌کنند. لازم نیست از پیش برنده‌ای تعیین کنید:</p>
 <ol>
 <li>اشتراک را اضافه کنید و تست URL را روی کل گروه اجرا کنید.</li>
-<li>بر اساس تأخیر مرتب کنید، بعد روی بهترین‌هایشان بررسی Exit IP و سرویس را اجرا کنید.</li>
-<li>دو یا سه نوع سالم نگه دارید. وقتی پروتکلی روی شبکه‌ای فیلتر است، دیگری معمولاً رد می‌شود.</li>
-<li>اگر می‌خواهید این کار خودکار شود، گروه را پشت <a href="/RebConnect/fa/guides/profiles/#auto-selector">Auto Selector</a> بگذارید.</li>
+<li>بر اساس تأخیر مرتب کنید، سپس روی بهترین‌هایشان بررسی Exit IP و سرویس را اجرا کنید.</li>
+<li>دو یا سه نوع سالم را نگه دارید. وقتی پروتکلی روی شبکه‌ای خاص فیلتر است، پروتکل دیگری معمولاً رد می‌شود.</li>
+<li>اگر ترجیح می‌دهید این کار برایتان انجام شود، گروه را پشت یک <a href="/RebConnect/fa/guides/profiles/#auto-selector">Auto Selector</a> بگذارید.</li>
 </ol>
 <div class="verify">
-<p><strong>بررسی کنید درست شد:</strong> پروفایل تست URL را رد می‌کند، تست Exit IP کشور مورد انتظار را نشان می‌دهد و صفحه‌ای واقعی با پروفایل در حال اجرا بارگذاری می‌شود. تأخیر سبز به‌تنهایی مدرک این نیست که خروجی همان‌جایی است که فکر می‌کنید.</p>
+<p><strong>بررسی کنید درست شد:</strong> پروفایل تست URL را با موفقیت می‌گذراند، تست Exit IP کشور مورد انتظار را نشان می‌دهد و صفحه‌ای واقعی، درحالی‌که پروفایل در حال اجراست، بارگذاری می‌شود. عدد سبز تأخیر به‌تنهایی ثابت نمی‌کند که خروجی همان‌جایی است که فکر می‌کنید.</p>
 </div>
 
       </div>

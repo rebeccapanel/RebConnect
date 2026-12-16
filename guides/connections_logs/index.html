@@ -380,9 +380,9 @@
       <h1 class="docs-title">Connections, logs and traffic</h1>
       <p class="docs-lede">Live connections with rerouting, log filtering, traffic graph and statistics, and runtime stats.</p>
       <div class="prose">
-        <p>When something behaves strangely — a site loads direct when it should be proxied, an app ignores the tunnel, speeds collapse — this page is how you find out what actually happened, instead of guessing. Three views, three questions: <code>Connections</code> answers &quot;where is this going right now?&quot;, <code>Logs</code> answers &quot;what did the core say?&quot;, and traffic statistics answer &quot;what used my bandwidth?&quot;.</p>
+        <p>Use this page when you need evidence rather than a guess: a site that should go through the proxy appears to go direct, an application seems to bypass the tunnel, or everything suddenly feels slow. Each view answers a different question. <code>Connections</code> shows where traffic is going right now, <code>Logs</code> shows what the application and the core reported, and the traffic views show how much data moved and which profile or program moved it. Start with the view that matches your question, then use the others to confirm what you found.</p>
 <h2 id="connections">Connections</h2>
-<p>The <code>Connections</code> page lists live connections grouped by program, refreshed every second. Unattributed traffic groups under <code>System</code>, and identical connections collapse into one row with a count.</p>
+<p>Open <code>Connections</code> to watch live traffic, grouped by program and refreshed every second. Traffic that cannot be attributed to a program is grouped under <code>System</code>. When several connections are identical, they are collapsed into a single row with a count, so a busy program does not bury the rest of the list.</p>
 <figure class="shot">
   <img src="../../images/screens/connections.webp" alt="The Connections page" loading="lazy">
   <figcaption>Connections groups live traffic by process, with protocol, outbound, traffic and speed.</figcaption>
@@ -425,88 +425,89 @@
 </tr>
 </tbody>
 </table>
-<p>Filter per column with the funnel button, sort by clicking headers, and close one connection, all for a program, or everything listed with the header button. Closing respects the active filter.</p>
-<p>Right-click a connection to reroute it: <code>Direct</code>, <code>Proxy</code>, <code>Block</code>, or a <code>Specific profile</code>. You choose what the new rule matches: the domain and sub-domains, broader suffixes, a keyword, the IP, or the whole process. Entries already routed are pre-checked and annotated, so you can see and undo existing rules from here. This is the fastest way to fix one site or app without opening the rule editor.</p>
-<p>The page needs <code>Enable connection statistics</code> in <code>Basic Settings</code> → <code>Core</code>, which is on by default. If the page is empty while traffic clearly flows, check that switch first, and check that a profile is actually running.</p>
+<p>To narrow a long list, use the funnel button on a column to filter by that column, and click a column header to sort. You can close a single connection, every connection belonging to one program, or everything currently listed, using the header button. Closing respects the active filter, so what you see is what gets closed.</p>
+<p>Right-clicking a connection lets you reroute it without opening the rule editor. Choose <code>Direct</code>, <code>Proxy</code>, <code>Block</code>, or a <code>Specific profile</code>, then choose how much the new rule should cover: the domain together with its sub-domains, a broader suffix, a keyword, the IP address, or the whole process. Destinations that are already routed appear pre-checked and annotated, which means you can also review and undo existing rules from this page. For fixing one misbehaving site or application, this is usually the shortest path.</p>
+<p>This page depends on <code>Enable connection statistics</code> under <code>Basic Settings</code> → <code>Core</code>, which is switched on by default. If traffic is clearly flowing but the page stays empty, check that switch first, and then confirm that a profile is actually running.</p>
 <h3 id="reading-connections">Reading the page calmly</h3>
-<p>A busy computer makes hundreds of connections; that is normal, not a leak. Read it like this:</p>
+<p>Hundreds of connections on a busy computer are normal; a long list is not, by itself, a sign of a leak. Read the page in this order:</p>
 <ul>
-<li><strong>Group first.</strong> Find the program you care about; ignore everything else.</li>
-<li><strong>Outbound is the verdict.</strong> It names the profile carrying the connection, or direct. Hover it to see which routing rule matched.</li>
-<li><strong>Speed shows life.</strong> A connection with traffic totals but zero speed is idle, not stuck.</li>
-<li><strong><code>System</code> is not suspicious by itself.</strong> It is traffic the core could not attribute to a program, which happens with system services.</li>
+<li><strong>Find the group first.</strong> Locate the program you are investigating and ignore the rest until you have your answer.</li>
+<li><strong>Treat <code>Outbound</code> as the verdict.</strong> It names the profile carrying the connection, or shows that it goes direct. Hover over it to see which routing rule matched.</li>
+<li><strong>Use speed to tell idle from stuck.</strong> A connection with traffic totals but a speed of zero is idle, not frozen.</li>
+<li><strong>Do not panic over <code>System</code>.</strong> That group holds traffic the core could not attribute to a program, which happens with system services.</li>
 </ul>
 <h2 id="logs">Logs</h2>
-<p>The <code>Logs</code> page has three tabs: <code>Logs</code>, <code>Traffic Graph</code> and <code>Runtime Stats</code>.</p>
-<p>Log lines from the app, tests, sing-box, Xray, system and API share one stream, with category tabs that appear as lines arrive. The filter toolbar searches text, with match-case and regular-expression toggles, and level chips for Errors, Warnings, Info and Debug with live counts. Matches are highlighted and a counter shows matched over total.</p>
-<p>The view follows new lines while you are at the bottom. Scroll up to read history; a <code>Jump to latest</code> button shows how many lines arrived meanwhile. Right-click clears the view. To save logs to a file, use <code>Basic Settings</code> → <code>Diagnostics</code> → <code>Save logs</code>. Retention and levels are in <code>Basic Settings</code> → <code>Logs</code>.</p>
+<p>Open <code>Logs</code> when you need the application's own account of what happened. The page has three tabs: <code>Logs</code>, <code>Traffic Graph</code>, and <code>Runtime Stats</code>. This section covers the <code>Logs</code> tab; the other two have their own sections below.</p>
+<p>Lines from the application, tests, sing-box, Xray, the system, and the API all arrive in one stream. Category tabs appear as lines of each kind arrive, so you can look at one source at a time. The filter toolbar searches the text, with toggles for matching case and for regular expressions. Level chips for Errors, Warnings, Info, and Debug show live counts, matches are highlighted in the stream, and a counter shows how many lines match out of the total.</p>
+<p>While you are scrolled to the bottom, the view follows new lines as they arrive. Scroll up to read earlier lines without the view moving; a <code>Jump to latest</code> button then shows how many lines arrived while you were reading, and takes you back to the end. Right-click clears the view. To keep a copy, go to <code>Basic Settings</code> → <code>Diagnostics</code> → <code>Save logs</code> and save the logs to a file. How long logs are retained and which levels are recorded are set under <code>Basic Settings</code> → <code>Logs</code>.</p>
 <h3 id="reading-logs">Reading logs without panic</h3>
-<p>Logs look alarming even on a healthy system. A calmer way to read them:</p>
+<p>Even a healthy system produces log lines that look alarming out of context. Work through them in a deliberate order:</p>
 <ol>
-<li>Start with the level chips. Turn on <code>Errors</code> only. If nothing is there, the core is probably fine and your problem is routing or the server, not a crash.</li>
-<li>Add <code>Warnings</code>. Some warnings are routine — a connection that timed out, a DNS answer that arrived late. Look for the same warning repeating in a tight loop; repetition is the signal, a single line usually is not.</li>
-<li>Search for the destination or profile name you care about instead of reading the whole stream.</li>
-<li>Note the time. Correlate lines with what you did: pressed Connect, opened the site, switched profile. Lines from before that moment explain a different problem.</li>
-<li>If you ask for help, reproduce the problem, then <code>Save logs</code> and share the file. A saved file with the failure inside beats a screenshot of three lines.</li>
+<li>Start with the level chips and switch on <code>Errors</code> only. If nothing appears, the core is probably fine, and the problem is more likely routing or the server than a crash.</li>
+<li>Add <code>Warnings</code>. Some warnings are routine, such as a connection that timed out or a DNS answer that arrived late. The signal to look for is the same warning repeating in a tight loop; a single line usually means little.</li>
+<li>Search for the destination or profile name you care about instead of reading the whole stream from the top.</li>
+<li>Pay attention to the time. Match lines against what you just did — pressing Connect, opening the site, switching profile. Lines from before that moment describe a different problem.</li>
+<li>If you are going to ask for help, reproduce the problem first, then use <code>Save logs</code> and share the file. A saved file that contains the failure is far more useful than a screenshot of three lines.</li>
 </ol>
 <div class="mistakes">
 <p><strong>Common mistakes:</strong></p>
 <ul>
-<li>Treating every red or yellow line as &quot;the proxy is broken&quot;. Tests against dead servers produce errors by design; that is the test working.</li>
-<li>Clearing the view, then reproducing nothing, then saving an empty log for a bug report. Reproduce first, save second, clear last.</li>
-<li>Raising the log level to <code>trace</code> and drowning. More lines is not more clarity; filter first, raise levels only when the filtered view is empty.</li>
+<li>Reading every red or yellow line as proof that the proxy is broken. Tests against dead servers produce errors by design; that is the test doing its job.</li>
+<li>Clearing the view, failing to reproduce anything, and then saving an empty log for a bug report. Reproduce first, save second, clear last.</li>
+<li>Raising the log level to <code>trace</code> and drowning in output. More lines do not mean more clarity: filter first, and raise the level only when the filtered view is empty.</li>
 </ul>
 </div>
 <h2 id="traffic-graph">Traffic graph</h2>
-<p>A live chart of Proxy and Direct upload/download rates, one point per second. Click legend entries to show or hide lines. Options set the time range (1, 2, 5 or 10 minutes), show other outbounds, smooth lines, clear history, or open Traffic Statistics.</p>
-<p>The graph's real use is comparison: if you start a download and the Direct line moves while Proxy stays flat, that download is not using your tunnel, whatever the app claims. If both lines move, some traffic is proxied and some is direct — normal with routing rules, suspicious without them.</p>
+<p>The <code>Traffic Graph</code> tab is a live chart of Proxy and Direct upload and download rates, with one point per second. Click an entry in the legend to show or hide its line. The options let you set the time range (1, 2, 5, or 10 minutes), show other outbounds, smooth the lines, clear the history, or open Traffic Statistics.</p>
+<p>The graph earns its keep when you compare the lines. Start a download: if the Direct line moves while the Proxy line stays flat, that download is not using your tunnel, whatever the application claims. If both lines move, some traffic is proxied and some is direct — expected when routing rules split traffic, and worth investigating when you have no such rules.</p>
 <h2 id="traffic-statistics">Traffic statistics</h2>
-<p><code>Settings</code> → <code>Tools</code> → <code>Traffic Statistics</code> shows recorded usage for the last 24 hours, 7, 30 or 90 days: download, upload and total tiles, a stacked bar chart, and breakdowns by profile and by app. History is kept for 90 days. Recording can be turned off in <code>Basic Settings</code> → <code>Core</code> → <code>Disable traffic statistics</code>, which also hides this dialog.</p>
+<p>Go to <code>Settings</code> → <code>Tools</code> → <code>Traffic Statistics</code> to see recorded usage over the last 24 hours, or the last 7, 30, or 90 days. The dialog shows download, upload, and total tiles, a stacked bar chart, and breakdowns by profile and by app. History is kept for 90 days. If you do not want this recording at all, turn it off with <code>Disable traffic statistics</code> under <code>Basic Settings</code> → <code>Core</code>; doing so also hides this dialog.</p>
 <h3 id="reading-stats">Reading your usage</h3>
 <ul>
-<li><strong>Start with the period.</strong> &quot;Last 24 hours&quot; answers &quot;what ate my data today?&quot;; 30 days answers &quot;is this subscription big enough?&quot;.</li>
-<li><strong>By app</strong> finds the culprit: a sync client, a game update, a browser tab you forgot. The top entries are almost always the whole story.</li>
-<li><strong>By profile</strong> shows which exit carried the traffic. If a profile you thought was idle has gigabytes, something is routed through it — check the <code>Connections</code> page while it happens.</li>
-<li><strong>Upload matters too.</strong> A large upload you do not recognise deserves a look at which app did it.</li>
+<li><strong>Choose the period to match the question.</strong> The last 24 hours answers &quot;what used my data today?&quot;, while 30 days answers &quot;is this subscription big enough?&quot;.</li>
+<li><strong>Look by app to find the culprit.</strong> A sync client, a game update, or a browser tab you forgot — the top entries are almost always the whole story.</li>
+<li><strong>Look by profile to see which exit carried the traffic.</strong> If a profile you believed was idle shows gigabytes, something is being routed through it; watch the <code>Connections</code> page while it happens.</li>
+<li><strong>Check upload as well as download.</strong> A large upload you do not recognise is worth tracing to the app that produced it.</li>
 </ul>
 <div class="example">
-<p><strong>Example:</strong> your subscription quota dropped fast this week. Open Traffic Statistics, choose 7 days, look at By app. If one program dominates, you have your answer and can decide: route it direct, limit it, or accept it. No guessing, no blaming the provider.</p>
+<p><strong>Example:</strong> your subscription quota dropped much faster than usual this week. Open Traffic Statistics, select 7 days, and look at the breakdown by app. If one program dominates, you have your answer, and the decision becomes practical: route it direct, limit it, or accept the usage. No guessing, and no blaming the provider without evidence.</p>
 </div>
 <h2 id="runtime-stats">Runtime stats</h2>
-<p>The <code>Runtime Stats</code> tab shows CPU and memory for RebConnect and the core, the running config and routing profile, exit country and IP, ping and service status with a re-check button, VPN endpoint states, active connection counts, proxy and direct speeds, database size, uptime, and when the next subscription and remote routing updates are due.</p>
-<p>Use it as the one-screen health check: is the right profile running, is the exit where you expect, is the core eating CPU, and is a subscription update overdue? When reporting a problem, this tab plus saved logs answer most follow-up questions before they are asked.</p>
+<p>The <code>Runtime Stats</code> tab gathers the current state in one place: CPU and memory use for RebConnect and the core, the running config and routing profile, the exit country and IP, ping and service status with a re-check button, VPN endpoint states, active connection counts, proxy and direct speeds, database size, uptime, and when the next subscription and remote routing updates are due.</p>
+<p>Treat it as a one-screen health check. Is the right profile running? Is the exit where you expect it to be? Is the core consuming unusual amounts of CPU? Is a subscription update overdue? When you report a problem, this tab together with saved logs answers most follow-up questions before they are asked.</p>
 <h2 id="diagnose">Diagnose it yourself</h2>
+<p>The four checks below combine the views above into a routine for the most common questions.</p>
 <h3 id="which-exit">Which exit did this app or site use?</h3>
 <ol>
-<li>Start the profile and open the app or site.</li>
-<li>Open <code>Connections</code> and find the program's group.</li>
-<li>Read the <code>Outbound</code> column: that is the exit carrying it.</li>
-<li>Hover the outbound to see the routing rule that matched.</li>
+<li>Start the profile, then open the app or site.</li>
+<li>Open <code>Connections</code> and find that program's group.</li>
+<li>Read the <code>Outbound</code> column: that is the exit carrying its traffic.</li>
+<li>Hover over the outbound to see which routing rule matched.</li>
 </ol>
-<p>If the program does not appear at all, its traffic is not reaching RebConnect — with only System Proxy on, programs that ignore proxy settings bypass it. Tun mode catches those; see <a href="/RebConnect/guides/proxy_modes/">Proxy modes</a>.</p>
+<p>If the program never appears at all, its traffic is not reaching RebConnect. With only System Proxy on, programs that ignore proxy settings bypass it entirely. Tun mode catches those programs instead; see <a href="/RebConnect/guides/proxy_modes/">Proxy modes</a>.</p>
 <h3 id="why-direct">Why is this site going direct?</h3>
 <ol>
 <li>Open the site, then find its connection on the <code>Connections</code> page.</li>
-<li>If <code>Outbound</code> says direct, hover it: the matched rule is shown. A direct rule for local domains, a ready-made profile's domestic list, or a rule you added from this very page are the usual causes.</li>
-<li>To change it, right-click the connection and reroute it to <code>Proxy</code> or a <code>Specific profile</code>, choosing how broadly the new rule matches.</li>
-<li>Reload the site and confirm the outbound changed.</li>
+<li>If <code>Outbound</code> shows direct, hover over it to see the rule that matched. The usual causes are a direct rule for local domains, the domestic list in a ready-made routing profile, or a rule you added earlier from this very page.</li>
+<li>To change the outcome, right-click the connection and reroute it to <code>Proxy</code> or a <code>Specific profile</code>, choosing how broadly the new rule should match.</li>
+<li>Reload the site and confirm that the outbound has changed.</li>
 </ol>
 <div class="verify">
-<p><strong>Check it worked:</strong> after rerouting and reloading, the connection's <code>Outbound</code> shows the proxy profile, and hovering shows your new rule. Existing connections keep their old path until they reconnect, which is why the reload matters.</p>
+<p><strong>Check it worked:</strong> after rerouting and reloading, the connection's <code>Outbound</code> shows the proxy profile, and hovering over it shows your new rule. Connections that were already open keep their old path until they reconnect, which is why reloading matters.</p>
 </div>
 <h3 id="slow">Everything is slow — is it me or the server?</h3>
 <ol>
-<li>Run a URL test on the running profile. A healthy latency with slow browsing points away from the server.</li>
+<li>Run a URL test on the running profile. Healthy latency alongside slow browsing points away from the server.</li>
 <li>Watch the <code>Traffic Graph</code> during the slow moment. Flat lines mean nothing is actually transferring; a busy Direct line means the traffic is not in the tunnel.</li>
-<li>Check <code>Runtime Stats</code> for core CPU. A core pinned at high CPU can throttle everything.</li>
-<li>Test another profile in the same group. If only one server is slow, it is the server. If all are slow, suspect your local network or the mode you are in.</li>
+<li>Check <code>Runtime Stats</code> for core CPU use. A core pinned at high CPU can throttle everything passing through it.</li>
+<li>Test another profile in the same group. If only one server is slow, the server is the problem. If all of them are slow, suspect your local network or the mode you are running in.</li>
 </ol>
 <h3 id="ignores-proxy">A program ignores the proxy completely</h3>
 <ol>
 <li>With System Proxy on, open the program and look for it in <code>Connections</code>.</li>
-<li>If it never appears, it ignores system proxy settings. This is common for games and command-line tools.</li>
-<li>Turn on Tun Mode, which carries the whole computer's traffic, and check again.</li>
-<li>If it appears now, routing rules decide its exit like everything else.</li>
+<li>If it never appears, it is ignoring the system proxy settings. This is common for games and command-line tools.</li>
+<li>Turn on Tun Mode, which carries the whole computer's traffic, and check the page again.</li>
+<li>If the program appears now, routing rules decide its exit just like everything else.</li>
 </ol>
 
       </div>

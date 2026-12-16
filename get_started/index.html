@@ -381,29 +381,42 @@
       <p class="docs-lede">What RebConnect is, how traffic flows through it, and where to begin.</p>
       <div class="prose">
         <h2 id="what-is-rebconnect">What is RebConnect</h2>
-<p>RebConnect is a free, open-source desktop proxy client for Windows, Linux and macOS. In plain words: it is the program on your computer that takes the connections your browser and apps make, and sends each one out through a server you choose, instead of straight from your own network. That is how a site that is blocked or slow from your network can load normally, and how your real address stays hidden from the sites you visit.</p>
-<p>It is powered by two cores, <a href="https://github.com/SagerNet/sing-box">sing-box</a> and <a href="https://github.com/xtls/xray-core">Xray-core</a>. You do not need to know what a core is to use the app: the core is simply the engine under the hood that speaks the proxy protocols. RebConnect works with subscription links and share links from any provider or panel, including <a href="https://github.com/rebeccapanel/Rebecca">Rebecca</a>. You are not locked to one seller: if a provider gives you a link, RebConnect can almost certainly import it.</p>
-<p>You add servers once, as single links or as a subscription that updates itself. A routing profile then decides, for every site and every app, whether traffic goes through the proxy, goes direct, leaves through a second config or WARP, or is blocked. You connect either as a system proxy or in Tun mode, which carries the whole computer.</p>
+<p><strong>Goal of this page:</strong> by the end of it you will know what RebConnect does, what it deliberately does not do, how a connection travels through it, and which words the rest of the documentation uses. No settings are changed here; this is the map you read before the first journey.</p>
+<p>RebConnect is a free, open-source desktop proxy client for Windows, Linux and macOS, built with Qt. It is a fork of Throne, and it runs two proxy cores, <a href="https://github.com/SagerNet/sing-box">sing-box</a> and <a href="https://github.com/xtls/xray-core">Xray-core</a>. A core is the engine underneath the window: it is the part that actually speaks the proxy protocols and moves your traffic. You choose servers and rules in the interface; the core carries them out.</p>
+<p>In everyday terms, RebConnect sits between your programs and the network. When your browser, a game or a terminal tool opens a connection, RebConnect can take that connection and send it out through a server you have chosen, instead of letting it leave directly from your own network. The site at the other end then sees the server's address rather than yours, and a site that is blocked or painfully slow from your network may load normally through the server.</p>
+<p>The servers themselves come from outside the app. A provider or a panel gives you either a single share link for one server, or a subscription link that returns a whole list of servers and can be refreshed later. RebConnect accepts links from any provider or panel, including <a href="https://github.com/rebeccapanel/Rebecca">Rebecca</a>, so you are not tied to one seller. You add the link once; after that, your job is only to pick a working server, decide how traffic reaches the app, and — when you want finer control — write routing rules that treat different sites and programs differently.</p>
 <figure class="shot">
   <img src="../images/screens/home.webp" alt="The RebConnect home screen" loading="lazy">
   <figcaption>Home: the connect card on top, your groups and configs below, status at the bottom of the sidebar.</figcaption>
 </figure>
 <h3 id="what-it-is-not">What RebConnect is not</h3>
+<p>Knowing the boundaries saves the most common disappointments:</p>
 <ul>
-<li>It is not a VPN service and it sells no servers. It is the client; the servers come from your provider, your panel, or your own machine.</li>
-<li>It needs no account and no sign-up. Nothing about your configs is sent anywhere by the app itself.</li>
-<li>It is a desktop program. There is no phone version in this project; the same subscription link usually works in a mobile client your provider recommends.</li>
+<li><strong>It is not a server or a subscription service.</strong> RebConnect sells nothing and provides no servers of its own. Without a link from a provider, a panel, or a server you run yourself, there is nothing for it to connect to.</li>
+<li><strong>It needs no account.</strong> There is no sign-up inside the app, and your configs are not uploaded anywhere by RebConnect itself. Your provider still knows the servers it gave you, of course, because they are theirs.</li>
+<li><strong>It is not a phone app.</strong> This project is for desktop computers. The same subscription link will usually work in a mobile client, but that client is a different program, often the one your provider recommends.</li>
+<li><strong>It does not decide for you which server is &quot;best&quot; in the abstract.</strong> It can measure your servers from your network and show the results; the final choice — fastest, a particular country, a particular provider — stays yours.</li>
 </ul>
-<div class="example">
-<p><strong>Example:</strong> your provider sends you one subscription link. You paste it into RebConnect once. A group appears with, say, 20 configs in different countries. You press one test button, the app shows which configs are fast and which country each one exits from, you pick the fastest, turn on <code>Tun Mode</code>, and from that moment every program on the computer goes through that server — except the local sites your routing profile keeps direct.</p>
-</div>
+
+<aside class="callout callout--info">
+  <span class="callout-label">Note</span>
+  <p><strong>Example:</strong> your provider sends one subscription link. You paste it into RebConnect once, and a group appears containing, say, twenty configs in different countries. You run a test, see which configs answer quickly and which country each one exits from, select the fastest, switch on <strong>Tun Mode</strong>, and from that moment every program on the computer goes through that server — except anything your routing rules deliberately keep direct. The rest of this page explains each piece of that sentence.</p>
+
+</aside>
 <h2 id="how-traffic-flows">How traffic flows</h2>
-<p>Everything you connect runs in <strong>one core</strong>. There is no second process to start when you want two servers at once: a routing rule simply sends the chosen traffic through the second config.</p>
-<p>Think of it as a sorting office. Connections arrive from your apps. Before anything leaves the computer, RebConnect looks at the destination — the site name, the address, or the program that asked — and checks your routing rules from top to bottom. The first rule that matches decides the exit. If no rule matches, the connection uses the config you selected, which is the normal case.</p>
+<p>Everything you connect runs in <strong>one core</strong>. Even when two different servers are involved at the same time, there is no second process to start and babysit: one core holds the selected profile and the second config together, and routing decides which connections use which.</p>
+<p>Picture a sorting office with a single clerk and a written instruction sheet. The model has four steps:</p>
+<ol>
+<li><strong>A connection arrives.</strong> One of your programs wants to reach a site or a service, and the connection is handed to RebConnect (the next subsection explains the two doors it can arrive through).</li>
+<li><strong>The rules are read from top to bottom.</strong> RebConnect compares the destination — the site name, the address range, or the program that asked — against your routing rules in order.</li>
+<li><strong>The first matching rule chooses the exit.</strong> Later rules are not consulted for that connection, which is why rule order matters.</li>
+<li><strong>If nothing matches, the selected profile is used.</strong> This is the normal, everyday case: most connections match no special rule and simply leave through the server you picked.</li>
+</ol>
 <figure class="shot">
   <img src="../images/diagrams/traffic-flow.webp" alt="Diagram: apps enter RebConnect, routing rules send traffic to proxy, second config, direct, WARP or block" loading="lazy">
   <figcaption>The five exits. Routing rules pick one for every connection; everything else uses the selected config.</figcaption>
 </figure>
+<p>There are exactly five exits, and every connection leaves through one of them:</p>
 <table>
 <thead>
 <tr>
@@ -414,42 +427,43 @@
 </thead>
 <tbody>
 <tr>
-<td>Proxy</td>
-<td>Through the config you selected and started</td>
-<td>The default for everything</td>
+<td><strong>Proxy</strong></td>
+<td>Out through the profile you selected and started</td>
+<td>The default for everything that matches no rule</td>
 </tr>
 <tr>
-<td>Second config</td>
-<td>Chosen sites, address ranges or apps leave through another config in the same core</td>
-<td>One app or site needs a different country than the rest</td>
+<td><strong>Second config</strong></td>
+<td>Out through a different config, inside the same core</td>
+<td>One site or program needs another country while the rest stay put</td>
 </tr>
 <tr>
-<td>Direct</td>
-<td>No proxy; the connection leaves from your own network</td>
-<td>Local sites that are fast at home and slow or blocked from abroad</td>
+<td><strong>Direct</strong></td>
+<td>No proxy at all; out through your own network</td>
+<td>Local sites that are fast at home but slow or blocked from abroad</td>
 </tr>
 <tr>
-<td>WARP</td>
-<td>Through the selected config first, then out through Cloudflare WARP</td>
-<td>A site rejects your server&#39;s address but accepts Cloudflare</td>
+<td><strong>WARP</strong></td>
+<td>First through the selected profile, then onward through Cloudflare WARP</td>
+<td>A site rejects your server&#39;s address but accepts Cloudflare&#39;s</td>
 </tr>
 <tr>
-<td>Block</td>
-<td>The connection is rejected</td>
-<td>Ads, trackers, or anything you list</td>
+<td><strong>Block</strong></td>
+<td>The connection is refused and goes nowhere</td>
+<td>Ads, trackers, or anything else you choose to list</td>
 </tr>
 </tbody>
 </table>
-<p>You do not have to set any of this up on day one. The built-in <code>Default</code> routing profile has no rules, so everything goes through the proxy, which is exactly what most people want first. Routing becomes useful later, when you notice local sites loading slowly through a foreign server, or one service insisting on a specific country. When that day comes, <a href="/RebConnect/guides/routing/">Routing</a> and the ready-made profiles for China, Iran and Russia are waiting.</p>
+<p>Two of these exits are easy to misunderstand. <strong>Second config</strong> is not a second copy of the app: both configs live in the same core, so a rule can send, for example, one program through a server in one country while everything else uses your main server in another. <strong>WARP</strong> is not a free standalone connection and it is not a way around your server: it is chained <em>after</em> the selected profile, so traffic travels through your chosen server first and only then enters WARP. If the selected profile is down, the WARP exit has nothing to chain from.</p>
+<p>You do not need any of this on day one. The built-in <strong>Default</strong> routing profile contains no rules, so every connection takes the <strong>Proxy</strong> exit through your selected profile — exactly what most people want for their first connection. Routing earns its place later, the first time a local site crawls through a foreign server, or one service insists on a specific country. When that day comes, <a href="/RebConnect/guides/routing/">Routing</a> explains the rules in depth, including ready-made profiles for China, Iran and Russia.</p>
 <h3 id="two-ways-in">Two ways traffic gets in</h3>
-<p>Before routing can decide anything, traffic has to reach RebConnect. There are two doors, and they can both be open at once:</p>
+<p>Routing can only judge connections that actually reach RebConnect, and there are two doors in. They are independent switches, and both may be open at the same time:</p>
 <ul>
-<li><code>System Proxy</code> tells the operating system &quot;send proxy-aware programs to RebConnect&quot;. Browsers follow it; some games and terminal tools ignore it. It needs no administrator rights, so it is the gentlest first step.</li>
-<li><code>Tun Mode</code> creates a virtual network adapter and carries the whole computer: games, terminal tools, DNS, everything. It asks for administrator or root rights once.</li>
+<li><strong>System Proxy</strong> tells the operating system: &quot;programs that respect the system proxy setting should send their traffic to RebConnect.&quot; Browsers follow this instruction; some games and terminal tools ignore it completely. It needs no administrator rights, which makes it the gentlest first step and a good way to confirm that a config works at all.</li>
+<li><strong>Tun Mode</strong> creates a virtual network adapter and takes over the whole computer's traffic: browsers, games, terminal tools, DNS lookups, everything. Because it changes how the machine routes traffic, it asks for administrator or root rights once.</li>
 </ul>
-<p>If a program still connects directly while you expected it proxied, the usual reason is that only <code>System Proxy</code> is on and that program ignores the system proxy. Turning on <code>Tun Mode</code> is the fix. The comparison, with a &quot;which one for me&quot; table, is in <a href="/RebConnect/guides/proxy_modes/">System Proxy and Tun mode</a>.</p>
+<p>This distinction explains the most confusing beginner symptom: &quot;the proxy is on, but this one program still connects directly.&quot; Almost always, only <strong>System Proxy</strong> is on and that program ignores the system proxy. The fix is <strong>Tun Mode</strong>, not a different server. The full comparison, with a &quot;which one for me&quot; table, is in <a href="/RebConnect/guides/proxy_modes/">System Proxy and Tun mode</a>.</p>
 <h2 id="window">The window</h2>
-<p>The sidebar has six pages. There is no menu bar; everything lives in these pages, in right-click menus, and in the command palette (<strong>Ctrl+K</strong>). If you ever cannot find an option, press <strong>Ctrl+K</strong> and type its name — that searches every command and every labelled setting in the app.</p>
+<p>The window is organised around a sidebar with six pages: <strong>Home</strong>, <strong>Routing</strong>, <strong>Subscriptions</strong>, <strong>Logs</strong>, <strong>Connections</strong> and <strong>Settings</strong>. There is no top menu bar. Everything lives in these six pages, in right-click menus on the items themselves, and in the command palette, which you open with <strong>Ctrl+K</strong>. The command palette is worth remembering from the first minute: if you cannot find an option, press <strong>Ctrl+K</strong>, type part of its name, and jump straight to it instead of hunting through pages.</p>
 <table>
 <thead>
 <tr>
@@ -460,55 +474,59 @@
 </thead>
 <tbody>
 <tr>
-<td>Home</td>
-<td>Connect, switch System Proxy and Tun Mode, pick a config, test latency</td>
+<td><strong>Home</strong></td>
+<td>Connect and disconnect, switch <strong>System Proxy</strong> and <strong>Tun Mode</strong>, pick a config, test latency</td>
 <td>Every day; this is the main screen</td>
 </tr>
 <tr>
-<td>Routing</td>
-<td>Routing profiles, per-config rules, ad blocking, WARP and the exit</td>
+<td><strong>Routing</strong></td>
+<td>Routing profiles, per-config rules, ad blocking, WARP and the exit settings</td>
 <td>When some sites should go direct, or through another config</td>
 </tr>
 <tr>
-<td>Subscriptions</td>
-<td>Subscription groups, updates, traffic and expiry</td>
-<td>When you add or renew a subscription</td>
+<td><strong>Subscriptions</strong></td>
+<td>Subscription groups, updates, remaining traffic and expiry</td>
+<td>When you add a subscription or check whether it is still valid</td>
 </tr>
 <tr>
-<td>Logs</td>
-<td>Core and app logs, traffic graph, runtime stats</td>
-<td>When something does not work and you need evidence</td>
+<td><strong>Logs</strong></td>
+<td>Core and app logs, the traffic graph and runtime statistics</td>
+<td>When something does not work and you need evidence, not guesses</td>
 </tr>
 <tr>
-<td>Connections</td>
+<td><strong>Connections</strong></td>
 <td>Live connections per program, with the rule each one matched</td>
 <td>To see what a program is really doing right now</td>
 </tr>
 <tr>
-<td>Settings</td>
-<td>Appearance, network switches, and every detailed option</td>
-<td>Once at the start, then rarely</td>
+<td><strong>Settings</strong></td>
+<td>Appearance, network switches and every detailed option</td>
+<td>Once at the start, then only rarely</td>
 </tr>
 </tbody>
 </table>
-<p>The full tour, including the status area at the bottom of the sidebar and the tray menu, is in <a href="/RebConnect/get_started/interface/">The window</a>.</p>
+<p>A useful habit: start on <strong>Home</strong>, and only leave it when you have a specific question. &quot;Which rule did that connection match?&quot; is a <strong>Connections</strong> question. &quot;Why did the core refuse to start?&quot; is a <strong>Logs</strong> question. &quot;Is my subscription about to expire?&quot; belongs to <strong>Subscriptions</strong>. The full tour, including the status area at the bottom of the sidebar and the tray menu, is in <a href="/RebConnect/get_started/interface/">The window</a>.</p>
 <h2 id="what-you-need">What you need</h2>
+<p>Before installing, gather three things:</p>
 <ul>
-<li>A subscription link or a share link from your provider, or the details of your own server. Without one of these there is nothing to connect to — RebConnect itself provides no servers.</li>
-<li>For Tun mode and the kill switch, administrator (Windows) or root (Linux, macOS) rights, asked for once. If you only use <code>System Proxy</code>, you never need them.</li>
-<li>Five minutes. Installing is one download; the first connection is paste, test, connect.</li>
+<li><strong>A way in:</strong> a subscription link or a share link from your provider, or the details of a server you run yourself. This is the one item RebConnect cannot supply for you.</li>
+<li><strong>Permission, if you want the whole computer covered:</strong> administrator rights on Windows, or root on Linux and macOS, asked for once, for <strong>Tun Mode</strong> and the kill switch. If you only ever use <strong>System Proxy</strong>, you never need them.</li>
+<li><strong>A few minutes:</strong> installing is a single download, and the first connection is paste, test, connect.</li>
 </ul>
-<p>Nothing else. No account, no sign-up, no payment inside the app.</p>
-<div class="mistakes">
-<p><strong>Common beginner mistakes:</strong></p>
+<p>Nothing else is required — no account, no sign-up, and no payment inside the app.</p>
+<aside class="callout callout--warning">
+  <span class="callout-label">Warning</span>
+  <p><strong>Common beginner mistakes:</strong></p>
 <ul>
-<li><strong>Expecting servers inside the app.</strong> RebConnect is the client, not the service. You still need a subscription or link from a provider or panel.</li>
-<li><strong>Turning on the connect switch but no mode.</strong> If the status says <code>Local proxy only</code>, the core is running but neither <code>System Proxy</code> nor <code>Tun Mode</code> is on, so your browser still goes direct.</li>
-<li><strong>Testing with a ping tool.</strong> There is no separate ping test; <code>URL test</code> measures real latency through the config, which is the number that matters.</li>
+<li><strong>Expecting servers inside the app.</strong> RebConnect is the client, not the service. A subscription or link from a provider or panel is still required.</li>
+<li><strong>Starting the core but opening no door.</strong> If the status reads <strong>Local proxy only</strong>, the core is running but neither <strong>System Proxy</strong> nor <strong>Tun Mode</strong> is on, so your browser still goes direct. The core being alive is not the same as your traffic using it.</li>
+<li><strong>Judging a server by ping.</strong> There is no separate ping test, and a ping would only measure the road to the server, not through it. <strong>URL test</strong> measures real latency through the profile, which is the number that predicts how pages will feel.</li>
+<li><strong>Treating WARP as a free extra server.</strong> WARP is chained after the selected profile; it changes the final exit, but your traffic still passes through your chosen server first.</li>
 </ul>
-</div>
+
+</aside>
 <h2 id="glossary">Words we use</h2>
-<p>The documentation and the app share a small vocabulary. These words cover almost everything:</p>
+<p>The app and this documentation share a small vocabulary. Learn these seven words and almost every page becomes easy to read:</p>
 <table>
 <thead>
 <tr>
@@ -518,47 +536,50 @@
 </thead>
 <tbody>
 <tr>
-<td>Profile</td>
-<td>One config: a server, chain or auto selector. &quot;Config&quot; and &quot;profile&quot; mean the same thing</td>
+<td><strong>Profile</strong></td>
+<td>One config: a server, a chain, or an auto selector. &quot;Config&quot; and &quot;profile&quot; mean the same thing</td>
 </tr>
 <tr>
-<td>Group</td>
-<td>A folder of profiles; a subscription is a self-updating group</td>
+<td><strong>Group</strong></td>
+<td>A folder of profiles. A subscription is stored as a group that updates itself</td>
 </tr>
 <tr>
-<td>Subscription</td>
-<td>A link that returns configs, stored as a group and refreshed on a schedule</td>
+<td><strong>Subscription</strong></td>
+<td>A link that returns a list of configs, kept as a group and refreshed on a schedule</td>
 </tr>
 <tr>
-<td>Routing profile</td>
-<td>The rule list deciding where traffic goes; not a server, just rules</td>
+<td><strong>Routing profile</strong></td>
+<td>The ordered rule list that decides where traffic goes. It is not a server, only rules</td>
 </tr>
 <tr>
-<td>Exit</td>
-<td>Where a connection leaves: Proxy, Second config, Direct, WARP or Block</td>
+<td><strong>Exit</strong></td>
+<td>Where a connection leaves: <strong>Proxy</strong>, <strong>Second config</strong>, <strong>Direct</strong>, <strong>WARP</strong> or <strong>Block</strong></td>
 </tr>
 <tr>
-<td>Inbound</td>
-<td>A local door into the core, by default <code>127.0.0.1:2080</code>, that other programs can use as a proxy</td>
+<td><strong>Inbound</strong></td>
+<td>A local door into the core — by default <code>127.0.0.1:2080</code> — that other programs can use as a proxy address</td>
 </tr>
 <tr>
-<td>Core</td>
-<td>sing-box or Xray, the engine running your profiles</td>
+<td><strong>Core</strong></td>
+<td>sing-box or Xray, the engine that runs your profiles</td>
 </tr>
 </tbody>
 </table>
-<p>Screenshots show the desktop app in its dark theme. Interface labels are quoted in English exactly as the app shows them, in both languages of this documentation, so what you read here matches what you click there.</p>
+<p>Two naming notes prevent needless confusion later. First, interface labels are quoted in English, exactly as the app shows them and in bold, in both languages of this documentation, so the word you read here is the word you click there. Screenshots show the desktop app in its dark theme. Second, because RebConnect is a fork of Throne, the operational names match the app name: the process and core names RebConnect and RebCore, the <code>rebctl</code> command, <code>REBCONNECT_*</code> environment variables, <code>rebconnect://</code> links and the <code>rebconnect.db</code> database file. Earlier versions used the Throne name for these; the current names above are the ones the software actually uses, so the documentation uses them too.</p>
 <h2 id="next">Next</h2>
 <p>Follow the pages in order; each one ends where the next begins.</p>
 <ol>
-<li><a href="/RebConnect/get_started/installation/">Install RebConnect</a> — download, install, first launch.</li>
-<li><a href="/RebConnect/get_started/configuration/">Quick start: add a config and connect</a> — paste a subscription, test, connect.</li>
-<li><a href="/RebConnect/get_started/interface/">The window</a> — what every part of the screen means.</li>
-<li><a href="/RebConnect/guides/subscriptions/">Subscriptions</a> and <a href="/RebConnect/guides/routing/">Routing</a> — the two ideas that run the whole app, in depth.</li>
+<li><a href="/RebConnect/get_started/installation/">Install RebConnect</a> — download it for your system, install it, and launch it for the first time.</li>
+<li><a href="/RebConnect/get_started/configuration/">Quick start: add a config and connect</a> — paste a subscription, run <strong>URL test</strong>, and make your first connection.</li>
+<li><a href="/RebConnect/get_started/interface/">The window</a> — a guided tour of every part of the screen.</li>
+<li><a href="/RebConnect/guides/subscriptions/">Subscriptions</a> and <a href="/RebConnect/guides/routing/">Routing</a> — the two ideas that run the whole app, explained in depth.</li>
 </ol>
-<div class="verify">
-<p><strong>Check it worked:</strong> you can say, in your own words, what a profile, a group and a routing profile are, and you know whether you will start with <code>System Proxy</code> or <code>Tun Mode</code>. If not, re-read the glossary above — everything after this page builds on those words.</p>
-</div>
+
+<aside class="callout callout--info">
+  <span class="callout-label">Note</span>
+  <p><strong>Check it worked:</strong> you can say, in your own words, what a profile, a group and a routing profile are; you can name the five exits; and you know whether you will start with <strong>System Proxy</strong> or <strong>Tun Mode</strong>. If any of those is fuzzy, re-read the glossary above — every following page builds on those words.</p>
+
+</aside>
 
       </div>
       <ul class="section-list">

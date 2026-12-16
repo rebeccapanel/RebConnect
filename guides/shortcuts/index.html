@@ -380,9 +380,9 @@
       <h1 class="docs-title">Shortcuts and command palette</h1>
       <p class="docs-lede">Ctrl+K command palette, global hotkeys, and every in-app shortcut with its default.</p>
       <div class="prose">
-        <p>You do not need to memorise anything to use RebConnect well. One shortcut, <strong>Ctrl+K</strong>, finds every command and every setting by name. Everything else on this page is a speed-up for things you do often.</p>
+        <p>You can use RebConnect well without memorising a single key. One shortcut, <strong>Ctrl+K</strong>, finds every command and every setting by name; learn that one and you can reach anything. The rest of this page is for speed: the handful of shortcuts worth learning first, hotkeys that work while RebConnect sits in the background, and a complete reference of the defaults.</p>
 <h2 id="palette">Command palette</h2>
-<p>Press <strong>Ctrl+K</strong> anywhere in the window. The palette searches every command and every labelled setting across Basic, Routing, Tun, Preset and Integration settings.</p>
+<p>Goal: run a command or open a setting without knowing where it lives. Press <strong>Ctrl+K</strong> anywhere in the window and start typing. The palette searches every command and every labelled setting across the Basic, Routing, Tun, Preset and Integration settings, narrowing the list as you type.</p>
 <figure class="shot">
   <img src="../../images/screens/palette.webp" alt="The command palette" loading="lazy">
   <figcaption>The command palette (Ctrl+K): type to find a command or a setting, Enter runs it.</figcaption>
@@ -392,22 +392,22 @@
 <li><strong>Results</strong>: each command with its shortcut; arrow keys move, Enter runs, Esc closes.</li>
 </ol>
 <ul>
-<li>Type words to filter; all words must match.</li>
-<li><code>&gt;</code> searches commands only, <code>@</code> settings only. With <code>@</code> and no text you can browse all settings.</li>
-<li><code>Enter</code> runs the command, or opens the setting's dialog with the field highlighted.</li>
-<li>Checkable commands show their on/off state, and rows show their shortcut.</li>
+<li>Type words to filter the list; every word you type must match, so adding a word only ever narrows the results.</li>
+<li>Begin with <code>&gt;</code> to search commands only, or <code>@</code> to search settings only. Typing <code>@</code> with nothing after it lets you browse all settings, which is a good way to discover what exists.</li>
+<li>Press <code>Enter</code> to run the highlighted command, or to open the highlighted setting's dialog with its field already highlighted, ready to change.</li>
+<li>Commands that toggle something show their current on/off state in the list, and rows display their keyboard shortcut when they have one.</li>
 </ul>
-<p>If a dialog is already open, entries that need it closed say so instead of failing silently.</p>
+<p>If a dialog is already open and an entry needs it closed first, the palette says so instead of failing silently — close the dialog and try again.</p>
 <h3 id="palette-walkthrough">Palette walkthrough</h3>
-<p>Say you want to turn on the kill switch but cannot remember where it lives:</p>
+<p>Suppose you want the kill switch on, but you cannot remember which section holds it. You do not need to remember:</p>
 <ol>
-<li>Press <strong>Ctrl+K</strong>. The search box opens, ready for typing.</li>
-<li>Type <code>kill</code>. Matching commands and settings narrow down as you type.</li>
-<li>Use the arrow keys to highlight the entry you want.</li>
-<li>Press <code>Enter</code>. If it is a command, it runs. If it is a setting, its dialog opens with the field highlighted, so you can change it immediately.</li>
-<li>Press <code>Esc</code> instead if you only wanted to look.</li>
+<li>Press <strong>Ctrl+K</strong>. A search box opens, already focused and ready for typing.</li>
+<li>Type <code>kill</code>. The list narrows to matching commands and settings with each keystroke.</li>
+<li>Move through the results with the arrow keys until the entry you want is highlighted.</li>
+<li>Press <code>Enter</code>. A command runs immediately; a setting opens its dialog with the field highlighted, so you can change it on the spot.</li>
+<li>If you only wanted to look, press <code>Esc</code> instead and nothing changes.</li>
 </ol>
-<p>Things worth trying in the palette:</p>
+<p>A few searches worth trying, to get a feel for what the palette can do:</p>
 <table>
 <thead>
 <tr>
@@ -443,10 +443,10 @@
 </tbody>
 </table>
 <div class="example">
-<p><strong>Example:</strong> a friend says &quot;turn on Remember last profile&quot;. Instead of asking where, press <strong>Ctrl+K</strong>, type <code>remember</code>, press <code>Enter</code>, flip the switch. The palette is also the fastest answer to &quot;where is X&quot; for anything in <a href="/RebConnect/guides/settings/#finder">Settings</a>.</p>
+<p><strong>Example:</strong> a friend tells you to &quot;turn on Remember last profile&quot;. Instead of asking where that lives, press <strong>Ctrl+K</strong>, type <code>remember</code>, press <code>Enter</code>, and flip the switch in the dialog that opens. The palette is also the fastest answer to &quot;where is X?&quot; for anything listed in <a href="/RebConnect/guides/settings/#finder">Settings</a>.</p>
 </div>
 <h2 id="learn-first">Learn these five first</h2>
-<p>If you learn only a handful, learn these. They cover the daily loop: add, test, connect, fix.</p>
+<p>If you learn only a handful of shortcuts, make it these five. Together they cover the daily loop: bring something in, check what is alive, connect, and stop a test that is dragging.</p>
 <table>
 <thead>
 <tr>
@@ -477,9 +477,9 @@
 </tr>
 </tbody>
 </table>
-<p>Everything below is reference. Come back when a specific action starts feeling repetitive.</p>
+<p>Everything below this section is reference material. Come back to it when a particular action starts feeling repetitive, rather than trying to absorb it all now.</p>
 <h2 id="global-hotkeys">Global hotkeys</h2>
-<p>Global hotkeys work while RebConnect is in the background — even when the window is hidden in the tray and another program has focus. All start unbound, so nothing is taken from your other programs until you choose it. Set them in <code>Settings</code> → <code>General</code> → <code>Integration Settings</code> → <code>Global Hotkeys</code>.</p>
+<p>Global hotkeys work while RebConnect is in the background — even with its window hidden in the tray and another program focused. That power is opt-in: every hotkey starts unbound, so nothing is taken away from your other programs until you assign a chord yourself. Assign them in <code>Settings</code> → <code>General</code> → <code>Integration Settings</code> → <code>Global Hotkeys</code>.</p>
 <figure class="shot">
   <img src="../../images/screens/integration-settings.webp" alt="Global hotkeys settings" loading="lazy">
   <figcaption>Integration Settings, Global Hotkeys: assign system-wide keys for the main window, proxy mode and Tun mode.</figcaption>
@@ -522,30 +522,30 @@
 </tr>
 </tbody>
 </table>
-<p>A hotkey is a single chord and must include Ctrl, Alt or Meta, unless it is an F-key. Duplicates, against global or in-app shortcuts, are rejected. Support depends on the session: Windows, macOS, Linux X11 and KDE/Wayland work; other Wayland sessions may not, and the tab says so.</p>
+<p>Each hotkey is a single chord, and it must include Ctrl, Alt or Meta — unless it is an F-key, which may stand alone. A chord already used by another global or in-app shortcut is rejected rather than silently stolen. Whether global hotkeys work at all depends on your session: Windows, macOS, Linux X11 and KDE/Wayland support them, while other Wayland sessions may not, and the tab tells you when that is the case.</p>
 <h3 id="set-hotkey">Set a global hotkey, step by step</h3>
-<p>A good first hotkey is <code>Trigger main window</code>: one chord brings RebConnect forward from anywhere, the same chord hides it again.</p>
+<p>Goal: one chord that summons RebConnect from anywhere and hides it again. <code>Trigger main window</code> is the best first hotkey to set.</p>
 <ol>
-<li>Open <code>Settings</code> → <code>General</code> → <code>Integration Settings</code> and select the <code>Global Hotkeys</code> tab.</li>
+<li>Open <code>Settings</code> → <code>General</code> → <code>Integration Settings</code> and select the <code>Global Hotkeys</code> tab. You see the list of actions, each with an empty binding field.</li>
 <li>Find the <code>Trigger main window</code> row and click its binding field.</li>
-<li>Press the chord you want, for example <strong>Ctrl+Alt+R</strong>. It must include Ctrl, Alt or Meta, unless it is an F-key.</li>
-<li>If the chord is already used by another global or in-app shortcut, it is rejected — pick a different one rather than fighting over it.</li>
-<li>Confirm the dialog to apply.</li>
-<li>Switch to another program and press your chord. The RebConnect window should appear. Press it again to hide it.</li>
+<li>Press the chord you want, for example <strong>Ctrl+Alt+R</strong>. It must include Ctrl, Alt or Meta, unless you choose an F-key.</li>
+<li>If the chord is already taken by another global or in-app shortcut, RebConnect rejects it. Pick a different chord instead of fighting over the same keys.</li>
+<li>Confirm the dialog to apply the binding.</li>
+<li>Switch to another program and press your chord: the RebConnect window should come forward. Press the same chord again to hide it.</li>
 </ol>
 <div class="verify">
-<p><strong>Check it worked:</strong> with another program focused, your chord shows and hides the RebConnect window. If nothing happens on Linux, check the note on the tab: some Wayland sessions do not allow global hotkeys at all, and no binding will fix that.</p>
+<p><strong>Check it worked:</strong> with a different program focused, your chord shows the RebConnect window, and pressing it again hides it. If nothing happens on Linux, read the note on the <code>Global Hotkeys</code> tab: some Wayland sessions do not permit global hotkeys at all, and no binding can fix that.</p>
 </div>
 <div class="mistakes">
 <p><strong>Common mistakes:</strong></p>
 <ul>
-<li>Picking a chord another program owns, like a screenshot or clipboard shortcut. The first program to grab it wins, and the loser looks broken.</li>
-<li>Expecting a plain letter or <strong>Ctrl+R</strong>-style chord without enough modifiers to be accepted everywhere. Use Ctrl+Alt or an F-key for global hotkeys; they collide far less.</li>
-<li>Setting <code>Toggle Tun mode</code> or <code>Start/Stop Profile</code> to something you might hit by accident. A tunnel toggling silently is confusing; choose chords you press on purpose.</li>
+<li>Choosing a chord another program already owns, such as a screenshot or clipboard shortcut. Whichever program grabs it first wins, and the other looks broken.</li>
+<li>Expecting a plain letter, or a light chord in the style of <strong>Ctrl+R</strong>, to be accepted everywhere. For global hotkeys, prefer Ctrl+Alt combinations or an F-key; they collide far less with everyday typing and application shortcuts.</li>
+<li>Binding <code>Toggle Tun mode</code> or <code>Start/Stop Profile</code> to keys you might hit by accident. A tunnel toggling silently is genuinely confusing, so choose chords you only ever press on purpose.</li>
 </ul>
 </div>
 <h2 id="in-app">In-app shortcuts</h2>
-<p>These work while the RebConnect window has focus. Defaults below; almost all can be rebound or cleared in Integration Settings → <code>Shortcuts</code>. Clearing a binding unbinds it.</p>
+<p>These shortcuts work while the RebConnect window has focus. The tables below give the defaults; almost all of them can be rebound or cleared in Integration Settings → <code>Shortcuts</code>, and clearing a binding simply unbinds that action.</p>
 <figure class="shot">
   <img src="../../images/screens/shortcuts-page.webp" alt="Keyboard shortcuts settings" loading="lazy">
   <figcaption>Integration Settings, Shortcuts tab: every in-app action and its current keys.</figcaption>
@@ -555,6 +555,7 @@
 <li><strong>Shortcut list</strong>: every in-app action and its keys; click a row to rebind it.</li>
 </ol>
 <h3 id="everyday">Everyday actions</h3>
+<p>The keys for the actions you perform constantly: importing, starting, stopping and tidying the window.</p>
 <table>
 <thead>
 <tr>
@@ -606,6 +607,7 @@
 </tbody>
 </table>
 <h3 id="program-profiles">Working with profiles</h3>
+<p>Once profiles exist, these act on the ones you have selected — cloning, copying links out, resetting counters, deleting.</p>
 <table>
 <thead>
 <tr>
@@ -645,6 +647,7 @@
 </tbody>
 </table>
 <h3 id="groups-tests">Groups and tests</h3>
+<p>Updating subscriptions and measuring what works, from a single profile up to a whole group.</p>
 <table>
 <thead>
 <tr>
@@ -692,6 +695,7 @@
 </tbody>
 </table>
 <h3 id="cleanup">Cleaning up</h3>
+<p>Housekeeping for lists that have grown stale: duplicates, dead entries, invalid profiles and unresolved domains.</p>
 <table>
 <thead>
 <tr>
@@ -718,15 +722,16 @@
 </tr>
 </tbody>
 </table>
-<p>Settings dialogs, group actions, OTP Manager, Traffic Statistics, the web dashboard, route lookup, restart core, update rule-sets, Block ads and Toggle WARP have no default binding and can be given one.</p>
+<p>Some actions ship with no default binding at all: the settings dialogs, group actions, OTP Manager, Traffic Statistics, the web dashboard, route lookup, restart core, update rule-sets, Block ads and Toggle WARP. Any of them can be given a shortcut if you use it often.</p>
 <h3 id="rebind">Rebind a shortcut</h3>
+<p>Goal: move an action to keys that suit your hands, or remove its binding entirely.</p>
 <ol>
-<li>Open <code>Settings</code> → <code>General</code> → <code>Keyboard shortcuts</code>. This opens Integration Settings on the <code>Shortcuts</code> tab.</li>
-<li>Find the action in the list. There are many; think of the action's name, not the keys.</li>
-<li>Click its binding and press the new chord. To remove a binding entirely, clear it — the action stays available in menus and the palette.</li>
-<li>Confirm the dialog, then try the new chord in the main window.</li>
+<li>Open <code>Settings</code> → <code>General</code> → <code>Keyboard shortcuts</code>. Integration Settings opens on the <code>Shortcuts</code> tab, listing every in-app action with its current keys.</li>
+<li>Find the action by name. The list is long, so think of what the action is called rather than the keys it currently uses.</li>
+<li>Click its binding and press the new chord. To remove a binding entirely, clear it instead — the action itself stays available in the menus and in the command palette.</li>
+<li>Confirm the dialog, then return to the main window and try the new chord to make sure it does what you expect.</li>
 </ol>
-<p>If a chord is rejected, it conflicts with an existing global or in-app shortcut. Either free the other binding first or choose a different chord. When in doubt, leave defaults alone: documentation, screenshots and other people's advice all assume them.</p>
+<p>If RebConnect rejects a chord, it conflicts with an existing global or in-app shortcut: either free the other binding first, or choose different keys. When in doubt, leave the defaults alone — this documentation, the screenshots and other people's advice all assume them, and <strong>Ctrl+K</strong> reaches everything anyway.</p>
 
       </div>
       

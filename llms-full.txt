@@ -15,7 +15,7 @@ Language: en
 <!-- no blank lines inside a section: CommonMark ends an HTML block at the first blank line -->
 <section class="hero hero-tilt">
   <div class="hero-sentinel" aria-hidden="true"></div>
-  <div class="tilt-bg" aria-hidden="true"><div class="tilt-grid"><img src="./images/screens/routing.webp" alt="" loading="eager"><img src="./images/screens/settings.webp" alt="" loading="eager"><img src="./images/screens/subscriptions.webp" alt="" loading="eager"><img src="./images/screens/home.webp" alt="" loading="eager"><img src="./images/screens/settings.webp" alt="" loading="eager"><img src="./images/screens/routing.webp" alt="" loading="eager"><img src="./images/screens/home.webp" alt="" loading="eager"><img src="./images/screens/subscriptions.webp" alt="" loading="eager"><img src="./images/screens/routing.webp" alt="" loading="eager"></div></div>
+  <div class="tilt-bg" aria-hidden="true"><div class="tilt-grid"><img src="./images/screens/routing.webp" alt="" loading="eager" decoding="async" fetchpriority="low"><img src="./images/screens/settings.webp" alt="" loading="eager" decoding="async" fetchpriority="low"><img src="./images/screens/subscriptions.webp" alt="" loading="eager" decoding="async" fetchpriority="low"><img src="./images/screens/home.webp" alt="" loading="eager" decoding="async" fetchpriority="low"><img src="./images/screens/settings.webp" alt="" loading="eager" decoding="async" fetchpriority="low"><img src="./images/screens/routing.webp" alt="" loading="eager" decoding="async" fetchpriority="low"><img src="./images/screens/home.webp" alt="" loading="eager" decoding="async" fetchpriority="low"><img src="./images/screens/subscriptions.webp" alt="" loading="eager" decoding="async" fetchpriority="low"><img src="./images/screens/routing.webp" alt="" loading="eager" decoding="async" fetchpriority="low"></div></div>
   <div class="hero-inner hero-center">
     <div class="hero-copy">
       <span class="hero-eyebrow">Open-source · Windows · Linux · macOS</span>
@@ -27,7 +27,7 @@ Language: en
       </div>
       <p class="hero-note">Free under <b>GPL-3.0</b> · Works with <b>any provider or panel</b>, including Rebecca</p>
     </div>
-    <div class="tilt-front"><img src="./images/screens/home.webp" alt="The RebConnect home screen with the connect card and a group of configs" width="1040" height="720" loading="eager"></div>
+    <div class="tilt-front"><img src="./images/screens/home.webp" alt="The RebConnect home screen with the connect card and a group of configs" width="1040" height="720" loading="eager" fetchpriority="high"></div>
   </div>
   <div class="route-strip" aria-label="Where traffic can go">
     <div class="route-line"></div>
@@ -132,7 +132,7 @@ Language: fa
 <!-- no blank lines inside a section: CommonMark ends an HTML block at the first blank line -->
 <section class="hero hero-tilt">
   <div class="hero-sentinel" aria-hidden="true"></div>
-  <div class="tilt-bg" aria-hidden="true"><div class="tilt-grid"><img src="../images/screens/routing.webp" alt="" loading="eager"><img src="../images/screens/settings.webp" alt="" loading="eager"><img src="../images/screens/subscriptions.webp" alt="" loading="eager"><img src="../images/screens/home.webp" alt="" loading="eager"><img src="../images/screens/settings.webp" alt="" loading="eager"><img src="../images/screens/routing.webp" alt="" loading="eager"><img src="../images/screens/home.webp" alt="" loading="eager"><img src="../images/screens/subscriptions.webp" alt="" loading="eager"><img src="../images/screens/routing.webp" alt="" loading="eager"></div></div>
+  <div class="tilt-bg" aria-hidden="true"><div class="tilt-grid"><img src="../images/screens/routing.webp" alt="" loading="eager" decoding="async" fetchpriority="low"><img src="../images/screens/settings.webp" alt="" loading="eager" decoding="async" fetchpriority="low"><img src="../images/screens/subscriptions.webp" alt="" loading="eager" decoding="async" fetchpriority="low"><img src="../images/screens/home.webp" alt="" loading="eager" decoding="async" fetchpriority="low"><img src="../images/screens/settings.webp" alt="" loading="eager" decoding="async" fetchpriority="low"><img src="../images/screens/routing.webp" alt="" loading="eager" decoding="async" fetchpriority="low"><img src="../images/screens/home.webp" alt="" loading="eager" decoding="async" fetchpriority="low"><img src="../images/screens/subscriptions.webp" alt="" loading="eager" decoding="async" fetchpriority="low"><img src="../images/screens/routing.webp" alt="" loading="eager" decoding="async" fetchpriority="low"></div></div>
   <div class="hero-inner hero-center">
     <div class="hero-copy">
       <span class="hero-eyebrow">متن‌باز · Windows · Linux · macOS</span>
@@ -144,7 +144,7 @@ Language: fa
       </div>
       <p class="hero-note">رایگان تحت مجوز <b>GPL-3.0</b> · با <b>هر ارائه‌دهنده و پنلی</b> کار می‌کند، از جمله Rebecca</p>
     </div>
-    <div class="tilt-front"><img src="../images/screens/home.webp" alt="صفحهٔ اصلی RebConnect با کارت اتصال و گروه کانفیگ‌ها" width="1040" height="720" loading="eager"></div>
+    <div class="tilt-front"><img src="../images/screens/home.webp" alt="صفحهٔ اصلی RebConnect با کارت اتصال و گروه کانفیگ‌ها" width="1040" height="720" loading="eager" fetchpriority="high"></div>
   </div>
   <div class="route-strip" aria-label="ترافیک کجا می‌تواند برود">
     <div class="route-line"></div>
@@ -392,7 +392,7 @@ Language: fa
 بیشتر ارائه‌دهنده‌ها یک لینک اشتراک می‌دهند و همان لینک ساده‌ترین نقطهٔ شروع است. RebConnect آن را می‌گیرد و محتوایش را به گروهی از کانفیگ‌ها در **Home** تبدیل می‌کند تا سرورها را یکی‌یکی اضافه نکنید. هر گروه اشتراک دقیقاً یک نشانی اشتراک دارد؛ اگر از ارائه‌دهندهٔ دومی خرید می‌کنید، لینک دوم گروه خودش را می‌گیرد و آن دو مستقل از هم گرفته و به‌روز می‌شوند.
 
 <figure class="shot">
-  <img src="../../images/screens/add-menu.webp" alt="منوی افزودن در خانه" loading="lazy">
+  <img src="../../../images/screens/add-menu.webp" alt="منوی افزودن در خانه" loading="lazy">
   <figcaption>منوی +: چسباندن، واردکردن دستی، واردکردن از فایل، اسکن QR، افزودن اشتراک یا گروه تازه.</figcaption>
 </figure>
 
@@ -762,7 +762,7 @@ RebConnect را باز کنید و کنار این صفحه نگه دارید. �
 تصویر زیر بخش‌هایی از **Home** را که بیشتر از همه با آن‌ها سر و کار دارید شماره‌گذاری کرده است. پیش از ادامهٔ خواندن، هر شماره را در پنجرهٔ خودتان پیدا کنید؛ فهرست زیر تصویر آن‌ها را به‌ترتیب نام می‌برد.
 
 <figure class="shot">
-  <img src="../../images/screens/home-annotated.webp" alt="پنجرهٔ RebConnect با شماره‌گذاری" loading="lazy">
+  <img src="../../../images/screens/home-annotated.webp" alt="پنجرهٔ RebConnect با شماره‌گذاری" loading="lazy">
   <figcaption>پنجرهٔ RebConnect با شماره‌گذاری</figcaption>
 </figure>
 
@@ -5179,7 +5179,7 @@ Before you begin, have one of these ready: a subscription link from your provide
 Most providers hand out one subscription link, and that link is the easiest starting point. RebConnect fetches it and turns its contents into a group of configs on **Home**, so you do not add servers one by one. Each subscription group holds exactly one subscription URL; if you buy from a second provider, that second link gets its own group, and the two are fetched and updated independently.
 
 <figure class="shot">
-  <img src="../images/screens/add-menu.webp" alt="The Add menu on Home" loading="lazy">
+  <img src="../../images/screens/add-menu.webp" alt="The Add menu on Home" loading="lazy">
   <figcaption>The + menu: paste, enter manually, import, scan QR, add a subscription or a new group.</figcaption>
 </figure>
 
@@ -5549,7 +5549,7 @@ Now look at the header above the page. It carries the QR scan button, the search
 The screenshot below numbers the parts of **Home** you will touch most. Find each number in your own window before reading on; the list under the figure names them in order.
 
 <figure class="shot">
-  <img src="../images/screens/home-annotated.webp" alt="The RebConnect window, numbered" loading="lazy">
+  <img src="../../images/screens/home-annotated.webp" alt="The RebConnect window, numbered" loading="lazy">
   <figcaption>The RebConnect window, numbered</figcaption>
 </figure>
 

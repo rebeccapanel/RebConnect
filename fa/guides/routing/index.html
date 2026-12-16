@@ -385,6 +385,51 @@
   <img src="../../../images/screens/routing.webp" alt="صفحهٔ مسیریابی" loading="lazy">
   <figcaption>Routing: پروفایل‌ها، دانلود آماده، قانون‌های کانفیگ دوم، گزینه‌ها و خروجی.</figcaption>
 </figure>
+<h2 id="five-exits">پنج خروجی، به زبان ساده</h2>
+<p>هر اتصالی که وارد RebConnect شود دقیقاً از یک خروجی بیرون می‌رود. قانون‌ها از بالا به پایین بررسی می‌شوند و اولین قانونی که جور شود خروجی را انتخاب می‌کند. اگر هیچ قانونی جور نشد، <strong>Final Exit</strong> پروفایل اعمال می‌شود؛ پیش‌فرض <code>Proxy</code> است مگر عوضش کنید.</p>
+<table>
+<thead>
+<tr>
+<th>خروجی</th>
+<th>چه اتفاقی می‌افتد</th>
+<th>کاربرد معمول</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Proxy</strong></td>
+<td>از کانفیگی که انتخاب کرده‌اید بیرون می‌رود</td>
+<td>سایت‌های خارجی یا سانسورشده</td>
+</tr>
+<tr>
+<td><strong>کانفیگ دوم</strong></td>
+<td>از کانفیگ مشخص دیگری که در قانون نام برده‌اید بیرون می‌رود</td>
+<td>یک برنامه یا سایت کشور دیگری می‌خواهد</td>
+</tr>
+<tr>
+<td><strong>Direct</strong></td>
+<td>از شبکهٔ خودتان، بدون پروکسی</td>
+<td>سایت‌های داخلی، بانک، سرویس‌های محلی</td>
+</tr>
+<tr>
+<td><strong>WARP</strong></td>
+<td>از کانفیگ انتخاب‌شده و بعد از Cloudflare WARP بیرون می‌رود</td>
+<td>سایت‌هایی که آدرس سرورتان را دوست ندارند</td>
+</tr>
+<tr>
+<td><strong>Block</strong></td>
+<td>اتصال رد می‌شود</td>
+<td>تبلیغات، ردیاب‌ها، هر چیز ناخواسته</td>
+</tr>
+</tbody>
+</table>
+<h3 id="journeys">سه درخواست، سه سفر</h3>
+<div class="example">
+<p><strong>سایت بانک داخلی</strong> با پروفایل آمادهٔ ایران فعال: درخواست وارد RebConnect می‌شود، قانون rule-set با دامنهٔ داخلی جور می‌شود، خروجی <strong>Direct</strong>. بانک آدرس واقعی شما را می‌بیند، همان که می‌خواهد، و اتصال به سرعت خط خودتان است.</p>
+<p><strong>سایت ویدیو</strong> با همان پروفایل: هیچ قانون داخلی جور نمی‌شود، پس Final Exit اعمال می‌شود، خروجی <strong>Proxy</strong>. سایت کشور خروجی کانفیگ شما را می‌بیند.</p>
+<p><strong>دامنهٔ تبلیغاتی</strong> با <code>Block ads</code> روشن: rule-set تبلیغات پیش از قانون‌های دیگر جور می‌شود، خروجی <strong>Block</strong>. درخواست اصلاً از رایانه بیرون نمی‌رود و تبلیغ بار نمی‌شود.</p>
+</div>
+<p>شبیه‌ساز پایین می‌گذارد این مدل را با قانون‌های نمونه امتحان کنید، پیش از دست زدن به پروفایل واقعی‌تان.</p>
 <h2 id="profiles">پروفایل‌ها</h2>
 <p>روی پروفایل بزنید تا فعال شود. مداد قانون‌هایش را ویرایش می‌کند؛ <code>More</code> تکثیر، کپی لینک اشتراکی <code>throne://route/…</code> یا حذف می‌کند. دست‌کم یک پروفایل مسیریابی باید وجود داشته باشد. پروفایل <strong>Default</strong> آماده هیچ قانونی ندارد و همه‌چیز را از پروکسی می‌فرستد.</p>
 <p><code>New</code> پروفایل را چهار جور می‌سازد:</p>
@@ -421,6 +466,19 @@
 <h2 id="ready-made">پروفایل‌های آماده</h2>
 <p><code>Download a ready-made profile</code> گزینه‌های <strong>Iran</strong>، <strong>China</strong> و <strong>Russia</strong> را پیشنهاد می‌دهد. هر کدام پروفایل راه‌دور نگه‌داری‌شده‌ای دانلود می‌کند که rule-setهایش سایت‌ها و آدرس‌های داخلی را مستقیم می‌فرستند و ترافیک سانسورشده و خارجی از پروکسی می‌رود. ورود را تأیید می‌کنید، به‌روزرسانی خودکار پیش‌فرض روشن است و پروفایل بعد مثل هر پروفایل راه‌دوری خودش تازه می‌شود.</p>
 <p>برای بیشتر آدم‌ها این سریع‌ترین چیدمان درست است: پروفایل کشورتان را دانلود کنید، فعالش کنید و وصل شوید.</p>
+<h3 id="iran-walkthrough">قدم‌به‌قدم: پروفایل ایران</h3>
+<ol>
+<li><code>Routing</code> را باز و <code>Download a ready-made profile</code> را پیدا کنید.</li>
+<li><strong>Iran</strong> را انتخاب و ورود را تأیید کنید. پروفایل مسیریابی راه‌دور تازه‌ای در فهرست ظاهر می‌شود و به‌روزرسانی خودکارش روشن است.</li>
+<li>روی پروفایل ایران بزنید تا فعال شود. نشان <code>Active</code> روی آن می‌نشیند.</li>
+<li>به <code>Home</code> بروید، کانفیگی اجرا و <code>System Proxy</code> یا <code>Tun Mode</code> را روشن کنید.</li>
+<li>یک سایت داخلی و یک سایت خارجی باز کنید. داخلی باید مستقیم و سریع بار شود؛ خارجی از کانفیگ شما.</li>
+</ol>
+<p>لازم نیست قانون‌هایش را بخوانید تا استفاده‌اش کنید. اگر سایتی راه اشتباه رفت، قانون خودتان را برایش اضافه کنید؛ قانون‌های شما هنگام به‌روزرسانی پروفایل راه‌دور می‌مانند. برای بررسی دامنهٔ مشخص پیش از اتصال، <a href="#route-lookup">Route lookup</a> را ببینید.</p>
+<div class="mistakes">
+<p><strong>«پروفایل را دانلود کردم ولی چیزی عوض نشد.»</strong> دانلود کردن فعال کردن نیست: روی پروفایل بزنید تا نشان <code>Active</code> رویش باشد و مطمئن شوید کانفیگی واقعاً در حال اجراست.</p>
+<p><strong>«سایت داخلی کند است یا کشور اشتباه نشان می‌دهد.»</strong> شاید از پروکسی می‌رود. در Route lookup تستش کنید؛ اگر با قانون مستقیم جور نمی‌شود، در ویرایشگر پروفایل به Direct list خودتان اضافه‌اش کنید.</p>
+</div>
 <h2 id="second-config">از کانفیگ‌های دیگر</h2>
 <p><code>Send traffic through another config</code> قانونی به پروفایل فعال اضافه می‌کند: انتخاب کنید چه چیزی جور شود، مقدار را تایپ کنید و کانفیگ را انتخاب کنید. بقیه همچنان از کانفیگ انتخاب‌شده می‌روند. هر دو کانفیگ در یک هسته اجرا می‌شوند و اتصال دومی برای مدیریت نیست.</p>
 <table>
@@ -454,6 +512,20 @@
 </tbody>
 </table>
 <p>قانون‌های موجود کانفیگ دوم بالای دکمه با عمل حذف فهرست شده‌اند. ویرایشگر کامل قانون همین را به‌علاوهٔ پورت، برنامه، rule-set و بیشتر پیشنهاد می‌دهد؛ ببینید <a href="/RebConnect/fa/guides/routing_rules/">قانون‌های مسیریابی</a>.</p>
+<h3 id="second-walkthrough">قدم‌به‌قدم: تلگرام از کانفیگ دوم</h3>
+<p>فرض کنید کانفیگ اصلی‌تان از یک کشور بیرون می‌رود ولی می‌خواهید تلگرام از کانفیگ دیگری برود؛ شاید برای پیام‌رسانی سریع‌تر یا پایدارتر.</p>
+<ol>
+<li>مطمئن شوید هر دو کانفیگ در گروه‌هایتان هستند. دومی لازم نیست جدا اجرا شود؛ وقتی قانونی به آن اشاره کند RebConnect در همان هسته اجرایش می‌کند.</li>
+<li><code>Routing</code> را باز و پروفایلی را که استفاده می‌کنید فعال کنید.</li>
+<li><code>Send traffic through another config</code> را انتخاب کنید.</li>
+<li>جور شدن را <strong>App name</strong> و مقدار را <code>telegram.exe</code> بگذارید (نام واقعی برنامه در سیستم‌تان).</li>
+<li>کانفیگ دوم را انتخاب و تأیید کنید. قانون تازه در فهرست بالای دکمه ظاهر می‌شود.</li>
+<li>مثل همیشه وصل شوید. ترافیک تلگرام حالا از کانفیگ دوم بیرون می‌رود؛ مرورگر و بقیه همچنان از کانفیگ انتخاب‌شده می‌روند.</li>
+</ol>
+<p>همین الگو برای سایت هم کار می‌کند: <strong>Domain and its sub-domains</strong>، مقدار <code>example.com</code>، کانفیگ را انتخاب کنید؛ فقط همان سایت خروجی عوض می‌کند.</p>
+<div class="verify">
+<p><strong>بررسی کنید درست شد:</strong> وقتی تلگرام فعال است <a href="/RebConnect/fa/guides/connections_logs/#connections">اتصال‌ها</a> را باز کنید. ردیف‌هایش کانفیگ دوم را خروجی نشان می‌دهند و ردیف‌های مرورگر پروفایل انتخاب‌شده را.</p>
+</div>
 <aside class="callout callout--warning">
   <span class="callout-label">هشدار</span>
   
@@ -474,6 +546,18 @@
 <script>
 (function(){var dest="example.ir";var rules={default:{},iran:{"example.ir":["direct","با rule-set ایران جور شد: سایت‌های داخلی مستقیم می‌روند."]},second:{"telegram.exe":["second","با قانون برنامه جور شد: تلگرام از کانفیگ دوم می‌رود."]},warp:{"ads.example.com":["block","پیش از قانون‌های دیگر با Block ads جور شد."]}};function run(){var p=document.getElementById("simProfile").value;var r=(rules[p]||{})[dest];var exit=r?r[0]:(p==="warp"?"warp":"proxy");var why=r?r[1]:(p==="warp"?"هیچ قانونی جور نشد، پس Final Exit اعمال می‌شود: پروکسی و بعد خروج از WARP.":"هیچ قانونی جور نشد، پس Final Exit اعمال می‌شود: پروکسی.");document.querySelectorAll("#routeSim .sim-exit").forEach(function(e){e.classList.toggle("on",e.dataset.exit===exit)});document.getElementById("simResult").textContent=dest+" ← "+why}document.querySelectorAll("#routeSim [data-dest]").forEach(function(b){b.addEventListener("click",function(){dest=b.dataset.dest;document.querySelectorAll("#routeSim [data-dest]").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});run()})});document.getElementById("simProfile").addEventListener("change",run);run()})();
 </script>
+<h2 id="route-lookup">Route lookup: پیش از اتصال بپرسید</h2>
+<p><code>Route lookup</code> برای یک مقصد جواب می‌دهد «این کجا می‌رود؟»، بدون اتصال. سریع‌ترین راه فهمیدن و اشکال‌زدایی پروفایل مسیریابی است.</p>
+<h3 id="route-lookup-walkthrough">قدم‌به‌قدم</h3>
+<ol>
+<li><code>Routing</code> ← <code>Route lookup</code> را باز کنید. وقتی پروفایلی در حال اجراست کانفیگ زنده را تست می‌کند و می‌گوید؛ وگرنه پروفایل مسیریابی مورد تست را انتخاب می‌کنید.</li>
+<li>دامنه‌ای تایپ کنید، مثلاً سایت داخلی‌ای که انتظار دارید مستقیم برود. برای وب‌سایت معمولی پورت <code>443</code> و شبکهٔ TCP را بگذارید.</li>
+<li><code>Test</code> را بزنید. نتیجه قانون جورشده و خروجی را نام می‌برد، یا می‌گوید هیچ قانونی جور نشد و Final Exit اعمال می‌شود.</li>
+<li>همین را با دامنهٔ خارجی و بعد با نام برنامه‌ای مثل <code>telegram.exe</code> امتحان کنید.</li>
+</ol>
+<div class="example">
+<p><strong>خواندن نتیجه:</strong> «قانون جورشده ← Direct» یعنی قانونی تصمیم گرفته است. «هیچ قانونی جور نشد، Final Exit: Proxy» یعنی هیچ چیز در پروفایل آن مقصد را نگرفته و پیش‌فرض برده‌اش. اگر جواب غافلگیرتان کرد، احتمالاً قانون زودتری اول جور می‌شود؛ قانون‌ها از بالا به پایین ارزیابی می‌شوند و اولین جورشده برنده است.</p>
+</div>
 <h2 id="options">گزینه‌ها</h2>
 <figure class="shot">
   <img src="../../../images/screens/routing-options.webp" alt="گزینه‌های مسیریابی: Block ads، Toggle WARP، Route lookup، Update rule-sets و DNS, WARP and IP lists" loading="lazy">
@@ -509,6 +593,8 @@
 </tr>
 </tbody>
 </table>
+<h3 id="block-ads">Block ads</h3>
+<p><code>Block ads</code> را روشن کنید تا اتصال‌های جور با rule-set نگه‌داری‌شدهٔ تبلیغات و ردیاب، پیش از اجرای قانون‌های دیگرتان رد شوند. صفحه‌ها بدون اینکه آن درخواست‌ها اصلاً از رایانه بیرون بروند بار می‌شوند. این rule-set است نه جادو: دامنهٔ تبلیغاتی تازه‌ای که در فهرست نیست همچنان بار می‌شود، و اگر سایتی چون چیزی که لازم دارد در فهرست است خراب شد، <code>Block ads</code> را خاموش کنید تا مطمئن شوید علتش همین است، بعد تصمیم بگیرید.</p>
 <h2 id="exit">خروج از</h2>
 <table>
 <thead>
@@ -529,11 +615,14 @@
 </tbody>
 </table>
 <p>WARP اول هویت ساخته‌شده می‌خواهد: <code>DNS, WARP and IP lists</code> ← <code>Exit</code> ← <code>Generate WARP config</code>. حالت‌ها، یافتن اندپوینت و فیلدهای پیشرفته در <a href="/RebConnect/fa/guides/dns_warp/#warp">DNS، WARP و فهرست‌های IP</a> هستند.</p>
+<p>توجه کنید WARP اینجا چیست: یک پرش اضافه <em>بعد از</em> کانفیگ انتخاب‌شده‌تان، نه جایگزین آن و نه سرور رایگان مستقل. کانفیگ شما همچنان ترافیک را می‌برد؛ Cloudflare فقط قدم آخری است که سایت‌ها می‌بینند.</p>
 <p>قانون‌ها می‌توانند <strong>Bypass WARP</strong> هم باشند: مثل پروکسی، اما وقتی WARP روشن است از آن می‌گذرند؛ برای سایت‌هایی که آدرس Cloudflare را دوست ندارند.</p>
 <h2 id="per-group">مسیریابی هر گروه</h2>
 <p>در ویرایشگر گروه، <code>Routing Profile</code> برای هر کانفیگ آن گروه جای پروفایل سراسری را می‌گیرد. وقتی یک اشتراک قانون‌های متفاوتی می‌خواهد استفاده کنید، یا بگذارید اشتراک با <code>Use the subscription's routing profile</code> مسیریابی خودش را بیاورد؛ ببینید <a href="/RebConnect/fa/guides/subscriptions/#subscription-routing">اشتراک‌ها</a>.</p>
 <h2 id="check-it-worked">بررسی کنید درست شد</h2>
-<div class="verify"><p><b>بررسی کنید درست شد:</b> Route lookup برای دامنهٔ داخلی و خارجی با قصد شما موافق است و بعد Connections همان قانون و خروجی را برای ترافیک زنده نشان می‌دهد. جستجوی درست اما زندهٔ اشتباه یعنی پروفایل گروه یا قانون زودتری برنده می‌شود.</p></div>
+<div class="verify">
+<p><strong>بررسی کنید درست شد:</strong> Route lookup برای دامنهٔ داخلی و خارجی با قصد شما موافق است و بعد Connections همان قانون و خروجی را برای ترافیک زنده نشان می‌دهد. جستجوی درست اما زندهٔ اشتباه یعنی پروفایل گروه یا قانون زودتری برنده می‌شود.</p>
+</div>
 
       </div>
       
@@ -572,7 +661,7 @@
     <svg class="ic" aria-hidden="true"><use href="#i-list"/></svg>
     در این صفحه
   </p>
-  <ul><li><a href="#profiles">پروفایل‌ها</a></li><li><a href="#ready-made">پروفایل‌های آماده</a></li><li><a href="#second-config">از کانفیگ‌های دیگر</a></li><li><a href="#simulator">امتحان کنید: این کجا می‌رود؟</a></li><li><a href="#options">گزینه‌ها</a></li><li><a href="#exit">خروج از</a></li><li><a href="#per-group">مسیریابی هر گروه</a></li><li><a href="#check-it-worked">بررسی کنید درست شد</a></li></ul>
+  <ul><li><a href="#five-exits">پنج خروجی، به زبان ساده</a><ul><li><a href="#journeys">سه درخواست، سه سفر</a></li></ul></li><li><a href="#profiles">پروفایل‌ها</a></li><li><a href="#ready-made">پروفایل‌های آماده</a><ul><li><a href="#iran-walkthrough">قدم‌به‌قدم: پروفایل ایران</a></li></ul></li><li><a href="#second-config">از کانفیگ‌های دیگر</a><ul><li><a href="#second-walkthrough">قدم‌به‌قدم: تلگرام از کانفیگ دوم</a></li></ul></li><li><a href="#simulator">امتحان کنید: این کجا می‌رود؟</a></li><li><a href="#route-lookup">Route lookup: پیش از اتصال بپرسید</a><ul><li><a href="#route-lookup-walkthrough">قدم‌به‌قدم</a></li></ul></li><li><a href="#options">گزینه‌ها</a><ul><li><a href="#block-ads">Block ads</a></li></ul></li><li><a href="#exit">خروج از</a></li><li><a href="#per-group">مسیریابی هر گروه</a></li><li><a href="#check-it-worked">بررسی کنید درست شد</a></li></ul>
 </nav>
 
     </main>

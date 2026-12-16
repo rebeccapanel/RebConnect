@@ -382,19 +382,70 @@
       <div class="prose">
         <h2 id="ladder">Start with the ladder</h2>
 <p>Most problems locate themselves in six checks, in order. Each step has an expected result; the first one that fails is your problem area.</p>
-<ol>
-<li><strong>Status area</strong> — is a profile running, in the mode you expect?</li>
-<li><strong>URL test</strong> — does the profile answer at all?</li>
-<li><strong>Exit IP and service check</strong> — is the exit country and service access right?</li>
-<li><strong>Route lookup</strong> — does the destination match the rule you intended?</li>
-<li><strong>Connections</strong> — which rule and outbound did the live app actually use?</li>
-<li><strong>Logs and Runtime Stats</strong> — what did the core say, and when is the next update due?</li>
-</ol>
+<p>Work down the ladder and stop at the first step that surprises you. Each step rules out a whole family of causes, so skipping ahead usually wastes time.</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Where</th>
+<th>Healthy looks like</th>
+<th>If it fails, it tells you</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. <strong>Status area</strong></td>
+<td>Bottom of the sidebar</td>
+<td><code>[group] profile</code> running, subtitle naming <code>Tun mode</code>, <code>System proxy</code> or <code>Local proxy only</code> as you intended</td>
+<td>Nothing is started, or the mode is not the coverage you expected. Half of all &quot;broken&quot; reports end here.</td>
+</tr>
+<tr>
+<td>2. <strong>URL test</strong></td>
+<td>Right-click a profile → Test</td>
+<td>A millisecond number, ideally green</td>
+<td>The profile cannot reach the internet at all: dead server, expired subscription, or your own network. Routing is not the problem yet.</td>
+</tr>
+<tr>
+<td>3. <strong>Exit IP and service check</strong></td>
+<td>Same Test menu</td>
+<td>Exit country and services match what the config name promises</td>
+<td>The tunnel works but exits somewhere else, or the service rejects that exit. Pick another config; do not debug rules.</td>
+</tr>
+<tr>
+<td>4. <strong>Route lookup</strong></td>
+<td>Routing page → <code>Route lookup</code></td>
+<td>The destination matches the rule and exit you intended</td>
+<td>Your rules say something different from what you meant: an earlier rule wins, or a per-group profile overrides the global one.</td>
+</tr>
+<tr>
+<td>5. <strong>Connections</strong></td>
+<td>Connections page, while the app misbehaves</td>
+<td>The live connection shows the expected outbound and matched rule</td>
+<td>Reality differs from lookup: the app uses another domain, ignores the system proxy, or bypasses by private range. Reroute from its right-click menu.</td>
+</tr>
+<tr>
+<td>6. <strong>Logs and Runtime Stats</strong></td>
+<td>Logs page</td>
+<td>No repeating errors; next subscription update time is sane</td>
+<td>The core is complaining about something specific — read the exact message, then find it in <a href="/RebConnect/help/troubleshooting/">Troubleshooting</a>.</td>
+</tr>
+</tbody>
+</table>
+<p>Two examples of reading the ladder. &quot;Browser works, game does not&quot; fails at step 1 or 5: System Proxy coverage, not a dead config. &quot;Everything shows Unavailable&quot; fails at step 2: check your own network and subscription expiry before touching routing.</p>
 <h2 id="pages">Pages</h2>
 <ul>
 <li><a href="/RebConnect/help/faq/">FAQ</a> — common questions, short answers</li>
 <li><a href="/RebConnect/help/troubleshooting/">Troubleshooting</a> — entries named by the exact message or symptom you see</li>
 </ul>
+<h2 id="before-report">Before you report</h2>
+<p>Five minutes of gathering saves days of guessing:</p>
+<ol>
+<li>Note the exact message or result word on screen — <code>Unavailable</code>, <code>Unknown</code>, <code>Local proxy only</code>. Troubleshooting entries are named by these words.</li>
+<li>Run the ladder above and note the first step that fails.</li>
+<li>Copy your version info from <code>Settings</code> → <code>About</code> → <code>Copy version info</code>.</li>
+<li>Save the session log from <code>Basic Settings</code> → <code>Diagnostics</code> → <code>Save logs</code>, and read it before attaching: remove server addresses and subscription links.</li>
+<li>Write what you expected, what happened, and the smallest steps that reproduce it. &quot;Tun on, profile X running, site Y loads direct&quot; beats &quot;internet broken&quot;.</li>
+</ol>
 <h2 id="report">Report a problem</h2>
 <p>Report on <a href="https://github.com/rebeccapanel/RebConnect/issues">GitHub Issues</a>. A useful report has: your system and RebConnect version (<code>Settings</code> → <code>About</code> → <code>Copy version info</code>), what you expected, what happened, and the session log from <code>Basic Settings</code> → <code>Diagnostics</code> → <code>Save logs</code>.</p>
 <div class="admonition admonition-warning">
@@ -444,7 +495,7 @@
     <svg class="ic" aria-hidden="true"><use href="#i-list"/></svg>
     On this page
   </p>
-  <ul><li><a href="#ladder">Start with the ladder</a></li><li><a href="#pages">Pages</a></li><li><a href="#report">Report a problem</a></li></ul>
+  <ul><li><a href="#ladder">Start with the ladder</a></li><li><a href="#pages">Pages</a></li><li><a href="#before-report">Before you report</a></li><li><a href="#report">Report a problem</a></li></ul>
 </nav>
 
     </main>

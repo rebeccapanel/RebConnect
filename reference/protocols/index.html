@@ -381,6 +381,126 @@
       <p class="docs-lede">All 32 profile types in RebConnect, the fields each editor shows, and shared transport, TLS and multiplex sections.</p>
       <div class="prose">
         <p><code>Enter manually</code> offers 32 profile types. Most arrive ready-made through subscriptions and share links; this page is for when you type or fix one by hand. Every server profile shares <code>Name</code>, <code>Address</code>, <code>Port</code> and an <code>Advanced Settings</code> button, described at the end.</p>
+<h2 id="which">Which protocols will you actually meet?</h2>
+<p>Thirty-two types sounds like a lot, but everyday use touches only a handful. If a provider sent you a subscription, you never choose: the type arrives inside each config. This list is for recognising what you have.</p>
+<table>
+<thead>
+<tr>
+<th>You will meet</th>
+<th>What it is, in plain words</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>VLESS</strong> (often with REALITY)</td>
+<td>The most common modern setup. A UUID identifies you; REALITY camouflages the connection as an ordinary TLS visit to a real site.</td>
+</tr>
+<tr>
+<td><strong>Trojan</strong></td>
+<td>A password over TLS, designed to look like normal HTTPS traffic.</td>
+</tr>
+<tr>
+<td><strong>Shadowsocks</strong></td>
+<td>An older, simple encrypted proxy. Still common, especially as a fallback.</td>
+</tr>
+<tr>
+<td><strong>VMess</strong></td>
+<td>The older V2Ray protocol. Works fine; new panels usually prefer VLESS.</td>
+</tr>
+<tr>
+<td><strong>Hysteria 2</strong></td>
+<td>Built on QUIC/UDP; often fast on lossy or throttled networks.</td>
+</tr>
+<tr>
+<td><strong>WireGuard / WARP</strong></td>
+<td>A real VPN tunnel. WARP is Cloudflare&#39;s free WireGuard service; RebConnect can also chain it after your selected config.</td>
+</tr>
+<tr>
+<td><strong>OpenVPN / OpenConnect / IKEv2</strong></td>
+<td>Classic work and university VPNs. You meet these when an employer gives you a file or a gateway address, not from proxy panels.</td>
+</tr>
+<tr>
+<td><strong>Socks / HTTP</strong></td>
+<td>Plain local proxies, for example another program on your own machine or LAN.</td>
+</tr>
+<tr>
+<td><strong>Auto Selector</strong></td>
+<td>Not a protocol at all: a pool that picks the fastest working config for you. See <a href="/RebConnect/guides/profiles/#auto-selector">Auto Selector</a>.</td>
+</tr>
+</tbody>
+</table>
+<p>Everything else — TUIC, Naive, AnyTLS, Mieru, Snell, ShadowTLS, TrustTunnel, MASQUE, SSH, Tailscale, the DNS tunnels (DNSTT/VayDNS, MasterDNS), custom JSON and Extra Core — is for specific providers or special networks. If your panel uses one, the subscription delivers it ready-made; you rarely type it by hand.</p>
+<div class="example">
+<p><strong>Example:</strong> a group shows <code>VLESS / WEBSOCKET / TLS</code> under a config name. Read it left to right: protocol VLESS, transport WebSocket, security TLS. That one line already tells you which editor sections will be filled in.</p>
+</div>
+<h2 id="reading-a-link">Reading a share link</h2>
+<p>A share link packs one whole profile into a single line. You do not need to decode it — pasting is enough — but knowing the parts helps when a link is broken or a provider asks what you received.</p>
+<pre><code class="language-text hljs">vless://&lt;uuid&gt;@&lt;server-address&gt;:&lt;port&gt;?security=reality&amp;sni=&lt;site&gt;&amp;pbk=&lt;public-key&gt;&amp;sid=&lt;short-id&gt;&amp;type=tcp&amp;flow=xtls-rprx-vision#&lt;name&gt;
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>vless://</code></td>
+<td>The protocol. The scheme must be lowercase, or the link is not recognised.</td>
+</tr>
+<tr>
+<td><code>&lt;uuid&gt;</code></td>
+<td>Your identity on that server, like a username and password combined.</td>
+</tr>
+<tr>
+<td><code>&lt;server-address&gt;:&lt;port&gt;</code></td>
+<td>Where to connect.</td>
+</tr>
+<tr>
+<td><code>security=reality</code></td>
+<td>Camouflage mode; <code>tls</code> and blank are the other common values.</td>
+</tr>
+<tr>
+<td><code>sni=</code></td>
+<td>The site name presented during the TLS handshake.</td>
+</tr>
+<tr>
+<td><code>pbk=</code> / <code>sid=</code></td>
+<td>REALITY public key and short ID, issued by the server.</td>
+</tr>
+<tr>
+<td><code>type=</code></td>
+<td>Transport: <code>tcp</code>, <code>ws</code>, <code>grpc</code>, <code>xhttp</code> and friends.</td>
+</tr>
+<tr>
+<td><code>flow=</code></td>
+<td>A VLESS optimisation mode; must match the server.</td>
+</tr>
+<tr>
+<td><code>#&lt;name&gt;</code></td>
+<td>The display name you see in the list. Cosmetic only.</td>
+</tr>
+</tbody>
+</table>
+<p>Other protocols follow the same shape with their own fields: Trojan and Shadowsocks put a password where the UUID is, Hysteria links carry <code>sni</code> and obfuscation options, and WireGuard usually arrives as a <code>.conf</code> file instead of a link.</p>
+<div class="mistakes">
+<p><strong>Common mistakes with links:</strong></p>
+<ul>
+<li>Editing a link by hand and breaking one character of the UUID or <code>pbk</code> — the config then fails every test. Re-copy instead of repairing.</li>
+<li>Pasting a link with spaces or line breaks from a chat app. Paste the whole thing again from the original message.</li>
+<li>Treating the name after <code>#</code> as proof of location. It is just a label; run the Exit IP test to see the real country.</li>
+</ul>
+</div>
+<h2 id="manual-fields">Typing a profile by hand</h2>
+<p><code>Enter manually</code> (Ctrl+N) opens the editor in the current group. Four ideas cover almost every type:</p>
+<ol>
+<li><strong>Name</strong> — anything you like. It is only shown in your list.</li>
+<li><strong>Address and Port</strong> — the server, exactly as the provider gave it. A domain is fine; RebConnect resolves it.</li>
+<li><strong>Your credential</strong> — a UUID (VLESS/VMess/TUIC), a password (Trojan/Shadowsocks/AnyTLS), or keys (WireGuard). Copy it; do not retype it.</li>
+<li><strong>Transport and security</strong> — how the connection is wrapped. These must match the server exactly; there is no auto-detect.</li>
+</ol>
+<p>If any of the four is missing, ask the provider for a share link or subscription instead. Guessing a transport or SNI almost never works, and a wrong guess looks exactly like a dead server in tests.</p>
 <h2 id="types">Types at a glance</h2>
 <table>
 <thead>
@@ -555,10 +675,13 @@
 </table>
 <h2 id="shared">Shared sections</h2>
 <h3 id="transport">Transport (sing-box)</h3>
+<p>The transport is the wrapping the protocol travels inside. Plain <code>tcp</code> is a direct connection. <code>ws</code> (WebSocket) and <code>grpc</code> ride inside web-like connections, which helps when a network or CDN only allows web traffic; they add a <code>Path</code> or <code>Service Name</code> that must match the server, plus a <code>Host</code> header. <code>httpupgrade</code> and <code>http</code> are similar web wrappings, and <code>quic</code> runs over UDP. You never choose freely: the server decides, and the share link carries the choice.</p>
 <p>For VLESS, VMess and Trojan: <code>Network</code> is <code>tcp</code>, <code>ws</code>, <code>httpupgrade</code>, <code>http</code>, <code>grpc</code> or <code>quic</code>, with <code>Path</code>, <code>Host</code>, <code>Headers</code>, <code>Method</code> for http, early-data fields for ws, and <code>Service Name</code> for grpc. XHTTP lives in the Xray editor.</p>
 <h3 id="tls">TLS (sing-box)</h3>
+<p>Security decides how the connection is disguised and encrypted. Blank means no TLS wrapping (rare, and usually only inside another tunnel). <code>tls</code> encrypts and presents a certificate for the <code>SNI</code> name, like a browser visiting that site. <strong>REALITY</strong> goes one step further: the server borrows the handshake of a real site, so probes see that site, while your client proves itself with the <code>Reality Pbk</code> public key and <code>Reality SID</code>. If <code>pbk</code> is present, it is REALITY — do not also tick <code>Allow insecure</code>, and do not change the SNI away from what the provider set.</p>
 <p><code>Security</code> blank or <code>tls</code>. Settings: <code>Allow insecure</code>, <code>Certificate</code>, <code>ALPN</code>, <code>SNI</code>, <code>Handshake Timeout</code>. Camouflage: <code>Fragment</code> mode, uTLS <code>Fingerprint</code> (chrome, firefox, edge, safari, ios, android, random and more), <code>Cipher Suites</code>, and <code>Reality Pbk</code> / <code>Reality SID</code>; a non-empty public key means REALITY. TLS is locked on for protocols that require it.</p>
 <h3 id="multiplex">Multiplex</h3>
+<p>Multiplexing carries many small connections inside one bigger one. It can help on networks that penalise new connections, and hurt when one lossy connection stalls everything. Leave it on <code>Keep default</code> unless the provider tells you otherwise; the preset in <a href="/RebConnect/guides/settings/#preset-settings">Preset Settings</a> then decides.</p>
 <p>For Shadowsocks, Trojan, VLESS and VMess: <code>Keep default</code>, <code>On</code>, <code>Off</code> or <code>Custom</code>. Custom sets protocol (<code>smux</code>, <code>yamux</code>, <code>h2mux</code>), max streams or connections, min streams, padding, and TCP Brutal with upload/download rates. Defaults come from <a href="/RebConnect/guides/settings/#preset-settings">Preset Settings</a>.</p>
 <h3 id="xray-stream">Xray stream</h3>
 <p>VLESS (Xray) has its own sections. <code>Network</code>: <code>raw</code>, <code>xhttp</code>, <code>ws</code>, <code>httpupgrade</code>, <code>grpc</code>, <code>kcp</code>, <code>xdrive</code>, <code>hysteria</code>, <code>masque</code>. <code>Security</code>: blank, <code>tls</code> or <code>reality</code>, with SNI, fingerprint, ALPN, pinned certificate SHA256, ECH, cipher suites, TLS version bounds and Reality spiderX. <code>Finalmask</code> edits the raw finalmask JSON. Multiplex adds concurrency, XUDP concurrency and UDP/443 handling.</p>
@@ -692,6 +815,17 @@
 <li><strong>QUIC</strong> (Hysteria, TUIC, MASQUE): idle timeout, keep-alive, stream and connection receive windows, max concurrent streams, initial packet size, path MTU discovery.</li>
 <li><strong>Interface</strong> (OpenVPN, OpenConnect): system interface, interface name, UDP timeout, mapping, filtering and NAT limits.</li>
 </ul>
+<h2 id="choosing">If the provider offers several protocols</h2>
+<p>Panels often give the same server in three or four protocols. You do not need to pick a winner in advance:</p>
+<ol>
+<li>Add the subscription and run the URL test on the whole group.</li>
+<li>Sort by latency, then run the Exit IP and service checks on the best few.</li>
+<li>Keep two or three working types. When one protocol is filtered on a given network, another usually passes.</li>
+<li>If you want this done for you, put the group behind an <a href="/RebConnect/guides/profiles/#auto-selector">Auto Selector</a>.</li>
+</ol>
+<div class="verify">
+<p><strong>Check it worked:</strong> the profile passes the URL test, the Exit IP test shows the expected country, and a real page loads with the profile running. A green latency alone is not proof the exit is where you think it is.</p>
+</div>
 
       </div>
       
@@ -730,7 +864,7 @@
     <svg class="ic" aria-hidden="true"><use href="#i-list"/></svg>
     On this page
   </p>
-  <ul><li><a href="#types">Types at a glance</a></li><li><a href="#shared">Shared sections</a><ul><li><a href="#transport">Transport (sing-box)</a></li><li><a href="#tls">TLS (sing-box)</a></li><li><a href="#multiplex">Multiplex</a></li><li><a href="#xray-stream">Xray stream</a></li></ul></li><li><a href="#fields">Fields by protocol</a></li><li><a href="#advanced">Advanced Settings</a></li></ul>
+  <ul><li><a href="#which">Which protocols will you actually meet?</a></li><li><a href="#reading-a-link">Reading a share link</a></li><li><a href="#manual-fields">Typing a profile by hand</a></li><li><a href="#types">Types at a glance</a></li><li><a href="#shared">Shared sections</a><ul><li><a href="#transport">Transport (sing-box)</a></li><li><a href="#tls">TLS (sing-box)</a></li><li><a href="#multiplex">Multiplex</a></li><li><a href="#xray-stream">Xray stream</a></li></ul></li><li><a href="#fields">Fields by protocol</a></li><li><a href="#advanced">Advanced Settings</a></li><li><a href="#choosing">If the provider offers several protocols</a></li></ul>
 </nav>
 
     </main>

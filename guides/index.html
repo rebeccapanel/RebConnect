@@ -382,22 +382,92 @@
       <div class="prose">
         <h2 id="start-here">Start here</h2>
 <p>Two ideas run the whole app. A <strong>subscription</strong> is a group of configs that updates itself from a link. A <strong>routing profile</strong> decides where each connection goes. Learn those two and the rest is detail.</p>
-<ul>
-<li><a href="/RebConnect/guides/subscriptions/">Subscriptions</a> — add, update, filter and read the card</li>
-<li><a href="/RebConnect/guides/profiles/">Profiles and testing</a> — add, import, test, share, auto-select</li>
-<li><a href="/RebConnect/guides/proxy_modes/">System Proxy and Tun mode</a> — how traffic gets in</li>
-<li><a href="/RebConnect/guides/routing/">Routing</a> — profiles, second configs, WARP, ad blocking</li>
-</ul>
+<p>If you have not connected yet, do not start here: finish <a href="/RebConnect/get_started/">Get Started</a> and the <a href="/RebConnect/get_started/configuration/">Quick Start</a> first, then come back. These guides assume you have at least one working config and know what the connect card does. After that, read in this order — each guide builds on the previous one, and you can stop as soon as your problem is solved:</p>
+<ol>
+<li><a href="/RebConnect/guides/subscriptions/">Subscriptions</a> — add, update, filter and read the card. This is where your configs come from and how they stay fresh.</li>
+<li><a href="/RebConnect/guides/profiles/">Profiles and testing</a> — add, import, test, share, auto-select. How to tell a good config from a dead one, and let the app keep the fastest.</li>
+<li><a href="/RebConnect/guides/proxy_modes/">System Proxy and Tun mode</a> — how traffic gets in, and which door your programs need.</li>
+<li><a href="/RebConnect/guides/routing/">Routing</a> — profiles, second configs, WARP, ad blocking. How some traffic goes direct or elsewhere while the rest is proxied.</li>
+</ol>
+<h3 id="by-goal">Pick by goal instead</h3>
+<p>Most people arrive with a goal, not a reading plan. Find yours:</p>
+<table>
+<thead>
+<tr>
+<th>You want to…</th>
+<th>Read</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Add a subscription and keep it updated</td>
+<td><a href="/RebConnect/guides/subscriptions/">Subscriptions</a></td>
+</tr>
+<tr>
+<td>Find the fastest config, or check a service works</td>
+<td><a href="/RebConnect/guides/profiles/">Profiles and testing</a></td>
+</tr>
+<tr>
+<td>Cover a game or terminal tool that ignores the proxy</td>
+<td><a href="/RebConnect/guides/proxy_modes/">System Proxy and Tun mode</a></td>
+</tr>
+<tr>
+<td>Keep local sites direct, send one app elsewhere</td>
+<td><a href="/RebConnect/guides/routing/">Routing</a>, then <a href="/RebConnect/guides/recipes/">Recipes</a></td>
+</tr>
+<tr>
+<td>Write your own rules, quick lists or raw JSON</td>
+<td><a href="/RebConnect/guides/routing_rules/">Routing rules</a></td>
+</tr>
+<tr>
+<td>Fix DNS leaks or use WARP as an exit</td>
+<td><a href="/RebConnect/guides/dns_warp/">DNS, WARP and IP lists</a></td>
+</tr>
+<tr>
+<td>Never leak when the tunnel drops</td>
+<td><a href="/RebConnect/guides/kill_switch/">Kill switch</a></td>
+</tr>
+<tr>
+<td>See what a program is connecting to</td>
+<td><a href="/RebConnect/guides/connections_logs/">Connections, logs and traffic</a></td>
+</tr>
+<tr>
+<td>Move everything to a new computer</td>
+<td><a href="/RebConnect/guides/otp_backup/">OTP and backup</a></td>
+</tr>
+<tr>
+<td>Connect automatically when you log in</td>
+<td><a href="/RebConnect/guides/startup/">Start with the system</a></td>
+</tr>
+</tbody>
+</table>
+<div class="example">
+<p><strong>Example journey:</strong> you connect fine, but local banking sites are slow through the foreign server. That is a routing goal, so you open <a href="/RebConnect/guides/routing/">Routing</a>, pick the ready-made profile for your country, and local sites go direct while everything else stays proxied. A week later one streaming service wants a different country than the rest; the second-config recipe in <a href="/RebConnect/guides/recipes/">Recipes</a> covers exactly that. You never needed the DNS or raw JSON guides — and that is normal.</p>
+</div>
 <h2 id="go-deeper">Go deeper</h2>
+<p>These are reference-depth guides. Open them when a specific question sends you there, not cover to cover:</p>
 <ul>
-<li><a href="/RebConnect/guides/routing_rules/">Routing rules</a> — quick lists, the rule editor, DNS tab, raw JSON, route lookup</li>
-<li><a href="/RebConnect/guides/dns_warp/">DNS, WARP and IP lists</a> — resolvers, FakeIP, WARP modes, endpoint finder</li>
-<li><a href="/RebConnect/guides/settings/">Settings</a> — every switch and field, explained</li>
-<li><a href="/RebConnect/guides/shortcuts/">Shortcuts and command palette</a></li>
-<li><a href="/RebConnect/guides/connections_logs/">Connections, logs and traffic</a></li>
-<li><a href="/RebConnect/guides/otp_backup/">OTP and backup</a></li>
-<li><a href="/RebConnect/guides/kill_switch/">Kill switch</a> and <a href="/RebConnect/guides/startup/">Start with the system</a></li>
+<li><a href="/RebConnect/guides/routing_rules/">Routing rules</a> — quick lists, the rule editor, DNS tab, raw JSON, route lookup. For when the ready-made profiles are almost right.</li>
+<li><a href="/RebConnect/guides/dns_warp/">DNS, WARP and IP lists</a> — resolvers, FakeIP, WARP modes, endpoint finder. For DNS questions and WARP exits.</li>
+<li><a href="/RebConnect/guides/settings/">Settings</a> — every switch and field, explained. Or press <strong>Ctrl+K</strong> in the app and type the option's name.</li>
+<li><a href="/RebConnect/guides/shortcuts/">Shortcuts and command palette</a> — keyboard control, global hotkeys, rebinding.</li>
+<li><a href="/RebConnect/guides/connections_logs/">Connections, logs and traffic</a> — live connections per program, logs, traffic statistics. Your first stop when something misbehaves.</li>
+<li><a href="/RebConnect/guides/otp_backup/">OTP and backup</a> — the built-in authenticator, backups and WebDAV sync.</li>
+<li><a href="/RebConnect/guides/kill_switch/">Kill switch</a> and <a href="/RebConnect/guides/startup/">Start with the system</a> — always-on protection and automatic connection.</li>
 </ul>
+<h3 id="how-written">How the guides are written</h3>
+<p>Every guide follows the same shape, so you always know where to look: what the feature is and why you would use it, numbered steps with the exact button names, what you should see after each step, a worked example, the common mistakes, and a <strong>Check it worked</strong> box at the end. Interface labels are quoted in English exactly as the app shows them. If a step says click <code>URL test</code> and you cannot find it, right-click a config or group first — most actions live in right-click menus.</p>
+<div class="mistakes">
+<p><strong>Common guide-reading mistakes:</strong></p>
+<ul>
+<li><strong>Starting with raw JSON or DNS.</strong> Almost nobody needs them. Subscriptions, testing and routing solve most real problems.</li>
+<li><strong>Changing five settings at once.</strong> Change one thing, check it worked, then continue. Otherwise you cannot tell which change helped or hurt.</li>
+<li><strong>Skipping the verify box.</strong> It takes ten seconds and catches the classic half-finished setup, like a profile running with no mode on.</li>
+</ul>
+</div>
+<div class="verify">
+<p><strong>Check it worked:</strong> you can name the one guide that matches your current goal from the table above. Start there; the rest of this section will still be here when the next goal shows up.</p>
+</div>
 
       </div>
       <ul class="section-list">
@@ -452,7 +522,7 @@
     <svg class="ic" aria-hidden="true"><use href="#i-list"/></svg>
     On this page
   </p>
-  <ul><li><a href="#start-here">Start here</a></li><li><a href="#go-deeper">Go deeper</a></li></ul>
+  <ul><li><a href="#start-here">Start here</a><ul><li><a href="#by-goal">Pick by goal instead</a></li></ul></li><li><a href="#go-deeper">Go deeper</a><ul><li><a href="#how-written">How the guides are written</a></li></ul></li></ul>
 </nav>
 
     </main>

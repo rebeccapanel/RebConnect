@@ -380,59 +380,155 @@
       <h1 class="docs-title">Recipes</h1>
       <p class="docs-lede">Goal-first setups: local sites direct, one app through a second config, service-ready configs, sharing, no leaks, moving machines.</p>
       <div class="prose">
-        <p>Each recipe is a goal, the steps, and how to verify it worked. The feature pages linked inside explain every option.</p>
+        <p>Each recipe is a goal, what you need before starting, the steps, and how to verify it worked — plus how to undo it. The feature pages linked inside explain every option in full. You do not need to read them first; follow the recipe, and dive deeper only if a step surprises you.</p>
 <h2 id="local-direct">Local sites direct, everything else proxied</h2>
+<p><strong>Goal:</strong> domestic sites and services load directly at full speed, while everything else goes through your config. This is the setup most people want day to day.</p>
+<p><strong>You need:</strong> one working config, and a country with a ready-made profile (Iran, China or Russia).</p>
 <ol>
-<li><code>Routing</code> → <code>Download a ready-made profile</code> → your country (Iran, China or Russia). Confirm the import.</li>
+<li><code>Routing</code> → <code>Download a ready-made profile</code> → your country. Confirm the import.</li>
 <li>Click the downloaded profile to make it active, or pick it in the Home connect card's <code>Routing</code> row.</li>
-<li>Connect with System Proxy or Tun Mode.</li>
+<li>Start your config and connect with System Proxy or Tun Mode.</li>
 </ol>
-<p><strong>Check it worked:</strong> <code>Routing</code> → <code>Route lookup</code> for a local domain says Direct, for a foreign one Proxy. In <code>Connections</code>, local sites show the direct outbound.</p>
+<div class="example">
+<p><strong>Example values:</strong> with the Iran profile active, a local bank site opens directly (the bank sees your real address, as it expects), while a foreign site exits through your config. If the bank still complains, it may be seeing the proxy because a per-group routing profile overrides the global one — check the group's <code>Routing Profile</code> option in the <a href="/RebConnect/guides/subscriptions/#group-options">subscriptions guide</a>.</p>
+</div>
+<div class="verify">
+<p><strong>Check it worked:</strong> <code>Routing</code> → <code>Route lookup</code> for a local domain says Direct, for a foreign one Proxy. In <code>Connections</code>, local sites show the direct outbound. <strong>Undo:</strong> pick the <code>Default</code> routing profile again; nothing else changes.</p>
+</div>
 <h2 id="second-config">One app or site through a second config</h2>
-<p>You have a fast config for browsing and a clean one for a specific service or game.</p>
+<p><strong>Goal:</strong> most traffic uses your fast config, but one app or site uses a different config — a clean exit for a service, a nearby server for a game — at the same time, in the same core.</p>
+<p><strong>You need:</strong> two working configs. The second one does not need to be started separately.</p>
 <ol>
-<li>Make sure both configs are in your groups; the second one does not need to be started separately.</li>
-<li><code>Routing</code> → <code>Send traffic through another config</code>. Match <code>App name</code> or <code>Domain and its sub-domains</code>, type the value, choose the second config.</li>
+<li>Make sure both configs are in your groups and each passes a URL test on its own.</li>
+<li><code>Routing</code> → <code>Send traffic through another config</code>.</li>
+<li>Choose what to match: <code>App name</code> for a program, or <code>Domain and its sub-domains</code> for a site. Type the value, for example the app's executable name or <code>example.com</code>.</li>
+<li>Choose the second config as the target and save the rule.</li>
 <li>Start your main config and connect.</li>
 </ol>
-<p><strong>Check it worked:</strong> in <code>Connections</code>, that app or site shows the second config as its outbound and the rule you just made when you hover. Everything else shows the main config. To undo, remove the rule from the Routing page list.</p>
+<div class="verify">
+<p><strong>Check it worked:</strong> open the app or site, then look at <code>Connections</code>: that traffic shows the second config as its outbound, and hovering shows the rule you just made. Everything else shows the main config. <strong>Undo:</strong> remove the rule from the Routing page list; the configs themselves are untouched.</p>
+</div>
+<div class="mistakes">
+<p><strong>Common mistake:</strong> matching the app by its display name when the rule wants the executable name. If <code>Connections</code> shows the app under a different name than you typed, copy that exact name into the rule.</p>
+</div>
 <h2 id="service-ready">Find a config that works for a service</h2>
+<p><strong>Goal:</strong> one config that a specific service — Gemini, Netflix, ChatGPT — actually accepts, in the right country.</p>
+<p><strong>You need:</strong> a group with several configs; a subscription group is ideal.</p>
 <ol>
-<li>Right-click the group → <code>Test</code> → <code>URL test</code>. Dead configs show <code>Timeout</code>.</li>
-<li>Select the survivors → <code>Test</code> → <code>Service check</code>. Icons show which services work from each exit, and the tooltip gives regions.</li>
-<li>In the table layout, filter the Exit IP column, for example <code>gemini+US</code> for Gemini seeing the US, or <code>!netflix</code> for exits Netflix refuses.</li>
-<li>For a full pipeline, <code>Test</code> → <code>Compound test</code>: URL test, then service check, then speed, each step only on survivors.</li>
+<li>Right-click the group → <code>Test</code> → <code>URL test</code>. Dead configs show <code>Unavailable</code>; working ones get latency numbers and exit-country flags.</li>
+<li>Select the survivors (Ctrl or Shift click) → <code>Test</code> → <code>Service check</code>. Icons show which services work from each exit, and the tooltip gives regions.</li>
+<li>In the table layout, filter the Exit IP column to narrow down, for example <code>gemini+US</code> for Gemini seeing the US, or <code>!netflix</code> for exits Netflix refuses.</li>
+<li>For the full pipeline in one go, use <code>Test</code> → <code>Compound test</code>: URL test, then service check, then speed, each step only on survivors.</li>
+<li>Start the winner and pin it (<code>Pin to top</code>) so it survives subscription updates at the top of the list.</li>
 </ol>
-<p><strong>Check it worked:</strong> the chosen config shows a latency, a flag, and green service icons before you ever connect to it.</p>
+<div class="example">
+<p><strong>Example:</strong> the fastest config overall is 45 ms but exits where Gemini refuses service. Filtering with <code>gemini+US</code> leaves three configs; the best is 160 ms with a green Gemini icon. That 160 ms config is the right pick — for this goal, the service's opinion beats raw latency. More on reading results in <a href="/RebConnect/guides/profiles/#reading-results">Profiles and testing</a>.</p>
+</div>
+<div class="verify">
+<p><strong>Check it worked:</strong> the chosen config shows a latency, a flag, and green service icons before you ever connect to it — and the service opens without a region complaint once connected. <strong>Undo:</strong> nothing to undo; tests never change your connection.</p>
+</div>
 <h2 id="always-fastest">Always the fastest working config</h2>
+<p><strong>Goal:</strong> stop choosing configs by hand. When a server dies or slows down, you are moved to a good one automatically.</p>
+<p><strong>You need:</strong> a group with several working configs.</p>
 <ol>
-<li><code>+</code> → <code>Enter manually</code>, type <strong>Auto Selector</strong>.</li>
-<li>Tick the groups to pool, optionally restrict <code>Only countries</code>, and leave <code>Choose</code> on <code>Fastest</code>.</li>
-<li>Start the selector like any profile, with System Proxy or Tun Mode.</li>
+<li><code>+</code> → <code>Enter manually</code> (Ctrl+N), and leave the type as <strong>Auto Selector</strong>. Name it &quot;Auto — fastest&quot;.</li>
+<li>Tick the groups to pool in <code>Profiles from</code>. The summary line confirms how many profiles qualify.</li>
+<li>Optionally restrict <code>Only countries</code>, for example <code>DE,NL</code>, if exits must stay in certain countries. Run a group URL test first so exit countries are known; untested profiles are skipped by this filter.</li>
+<li>Leave <code>Choose</code> on <code>Fastest</code> and the other defaults as they are.</li>
+<li>Save, then start the selector like any profile, with System Proxy or Tun Mode.</li>
 </ol>
-<p><strong>Check it worked:</strong> <code>Settings</code> → <code>Tools</code> → <code>Auto Selector Stats</code> shows the member carrying traffic, standbys ready, and the last switch reason. If one config must win for a while, pin it there with <code>Use this profile</code>.</p>
+<div class="verify">
+<p><strong>Check it worked:</strong> <code>Settings</code> → <code>Tools</code> → <code>Auto Selector Stats</code> shows the member carrying traffic, standbys ready, and the last switch reason. If one config must win for a while, pin it there with <code>Use this profile</code>, and release it with <code>Back to automatic</code>. <strong>Undo:</strong> stop the selector and start a normal profile; delete the selector whenever you like — the pooled profiles are unaffected.</p>
+</div>
 <h2 id="share">Share the connection with a phone or console</h2>
+<p><strong>Goal:</strong> devices that cannot run RebConnect — a console, a TV, a phone on the same Wi-Fi — use this computer's tunnel.</p>
+<p><strong>You need:</strong> this computer connected first, and both devices on the same local network.</p>
 <ol>
-<li>Connect this computer first.</li>
-<li><code>Settings</code> → <code>Network</code> → <code>Allow other devices to connect</code>.</li>
-<li><code>Basic Settings</code> → <code>Connection</code> → turn on <code>Enable authorization</code> and set a username and password.</li>
-<li>On the phone or console, set the proxy to this computer's LAN address, port <code>2080</code>, with those credentials.</li>
+<li>Connect this computer and confirm pages load through the tunnel.</li>
+<li><code>Settings</code> → <code>Network</code> → turn on <code>Allow other devices to connect</code>.</li>
+<li><code>Basic Settings</code> → <code>Connection</code> → turn on <code>Enable authorization</code> and set a username and password. Do not skip this on any network you do not fully control.</li>
+<li>Find this computer's LAN address (the sidebar status shows it once sharing is on).</li>
+<li>On the phone or console, set the proxy to that LAN address, port <code>2080</code>, with the username and password from step 3.</li>
 </ol>
-<p><strong>Check it worked:</strong> the sidebar status shows the LAN address instead of <code>127.0.0.1</code>, and the other device appears as a source in <code>Connections</code>. Turn sharing off when you are done, especially on shared networks.</p>
+<div class="example">
+<p><strong>Example values:</strong> if the status area shows the LAN address <code>192.168.1.50</code>, the phone's proxy is host <code>192.168.1.50</code>, port <code>2080</code>, plus your chosen username and password. If the phone cannot connect, check that both devices are really on the same Wi-Fi and that the computer's firewall is not blocking RebConnect.</p>
+</div>
+<div class="verify">
+<p><strong>Check it worked:</strong> the sidebar status shows the LAN address instead of <code>127.0.0.1</code>, the other device appears as a source in <code>Connections</code>, and its traffic exits through your config. <strong>Undo:</strong> turn off <code>Allow other devices to connect</code> when you are done, especially on shared networks.</p>
+</div>
 <h2 id="no-leaks">Nothing leaks if the tunnel drops</h2>
+<p><strong>Goal:</strong> if the tunnel fails, traffic stops instead of silently going direct and exposing your real address.</p>
+<p><strong>You need:</strong> a working config and Tun Mode (the kill switch guards the whole machine, so Tun is the right pairing).</p>
 <ol>
-<li>Connect with <code>Tun Mode</code>.</li>
+<li>Connect with <code>Tun Mode</code> and confirm it works normally first.</li>
 <li><code>Settings</code> → <code>Network</code> → turn on <code>Kill switch</code>.</li>
-<li>Optionally turn on <code>Remember last profile</code> and <code>Start with system</code> so a restart returns to the same state.</li>
+<li>Optionally turn on <code>Remember last profile</code> and <code>Start with system</code> so a restart returns to the same protected state.</li>
 </ol>
-<p><strong>Check it worked:</strong> stop the profile. Pages should fail to load instead of loading directly. Start the profile again and they load through the tunnel. Do this check with a harmless site, not a sensitive account.</p>
-<h2 id="move">Move to a new computer</h2>
+<div class="verify">
+<p><strong>Check it worked:</strong> stop the profile. Pages should fail to load instead of loading directly. Start the profile again and they load through the tunnel. Do this check with a harmless site, not a sensitive account. <strong>Undo:</strong> turn <code>Kill switch</code> off — but only while you understand that a dropped tunnel then means direct traffic. Details in the <a href="/RebConnect/guides/kill_switch/">kill switch guide</a>.</p>
+</div>
+<div class="mistakes">
+<p><strong>Common mistake:</strong> testing the kill switch by unplugging the network. That tests your Wi-Fi, not the kill switch. Stopping the profile while the network stays up is the honest test.</p>
+</div>
+<h2 id="block-ads">Block ads everywhere</h2>
+<p><strong>Goal:</strong> ad and tracker domains never connect, in every app, without a browser extension.</p>
+<p><strong>You need:</strong> any working setup; this is one routing option.</p>
 <ol>
-<li>Old machine: <code>Basic Settings</code> → <code>Backup</code>, tick the parts you want, <code>Create backup</code>. Or upload to your WebDAV.</li>
-<li>New machine: install RebConnect, then <code>Restore from backup</code> or <code>Restore from WebDAV</code> and pick the same parts.</li>
-<li>Review host-level settings after restore: API key, kill switch and inbound authentication come with the Settings part.</li>
+<li>Open <code>Routing</code>.</li>
+<li>In <code>Options</code>, turn on <code>Block ads</code>.</li>
+<li>Connect as usual. The option applies to the active routing profile's traffic immediately.</li>
 </ol>
-<p><strong>Check it worked:</strong> groups, routing profiles and OTP entries are present, and a URL test on a known config returns a latency. Remember the backup file is not encrypted; move it through a channel you trust and delete stray copies.</p>
+<div class="verify">
+<p><strong>Check it worked:</strong> open a page you know carries ads; the ad slots stay empty, and <code>Connections</code> shows those domains hitting the block outbound. <strong>Undo:</strong> turn <code>Block ads</code> off. If a site breaks because it serves its own content from an ad domain, that is the trade-off — turn it off, or route that one site direct with a rule from the <a href="/RebConnect/guides/routing_rules/">routing rules guide</a>.</p>
+</div>
+<h2 id="warp-exit">Exit through WARP instead of your server</h2>
+<p><strong>Goal:</strong> your traffic still travels through your config, but the final exit the internet sees is Cloudflare WARP. Useful when a service distrusts your server's address range but accepts WARP.</p>
+<p><strong>You need:</strong> a working config. No WARP account or license is involved.</p>
+<ol>
+<li><code>Routing</code> → <code>Exit through</code> → choose <code>Cloudflare WARP</code>.</li>
+<li>If RebConnect asks to generate a WARP identity, confirm; it registers an anonymous device with Cloudflare. See <a href="/RebConnect/guides/dns_warp/">DNS, WARP and IP lists</a> for the identity options.</li>
+<li>Connect with your usual config.</li>
+</ol>
+<div class="verify">
+<p><strong>Check it worked:</strong> an exit-IP check (profile menu → <code>Test</code> → <code>Exit IP</code>, or any &quot;what is my IP&quot; page while connected) shows a Cloudflare address instead of your server's. <strong>Undo:</strong> set <code>Exit through</code> back to <code>Selected profile</code>. Note the order: WARP is chained <strong>after</strong> your selected profile, so your config must still work — WARP here is an exit, not a replacement server.</p>
+</div>
+<h2 id="send-config">Send one config to your phone</h2>
+<p><strong>Goal:</strong> move a single working config to another device without retyping anything.</p>
+<p><strong>You need:</strong> the config in RebConnect, and the other device able to scan a QR code or receive a link.</p>
+<ol>
+<li>Right-click the profile → <code>Share</code> → <code>QR code and link</code>.</li>
+<li>Scan the QR code with the other device's app, or copy the link and send it to yourself.</li>
+<li>On the other device, import it the way that app expects. If the other device also runs RebConnect, <code>Copy deep link</code> gives a <code>throne://add/…</code> link that imports in one click.</li>
+</ol>
+<div class="verify">
+<p><strong>Check it worked:</strong> the profile appears on the other device with the same name and passes its own test there. <strong>Undo:</strong> delete it on the other device. Remember a share link is a credential — send it through a channel you trust, and never post it publicly.</p>
+</div>
+<h2 id="tidy-group">Tidy a huge group</h2>
+<p><strong>Goal:</strong> a subscription with hundreds of configs becomes a short list of ones that work, and stays that way.</p>
+<p><strong>You need:</strong> the group, and five minutes.</p>
+<ol>
+<li>Right-click the group → <code>Test</code> → <code>URL test</code>, and let it finish.</li>
+<li>Right-click the group → <code>Clean up</code> → <code>Remove unavailable</code>, then <code>Remove duplicates</code>.</li>
+<li>Make it permanent with filters instead of repeating cleanup: group editor → <code>Advanced</code> → <code>Filter</code>. For example <code>Countries</code> = <code>DE,NL</code> to keep only those exits, or <code>Remove matching</code> = <code>expire|traffic</code> to drop display-only entries. See <a href="/RebConnect/guides/subscriptions/#filter">filter examples</a>.</li>
+<li>Optionally, in the same Advanced dialog, enable <code>Run URL test</code> after each update with sorting by latency, so new servers arrive tested and ranked.</li>
+<li>Press <code>Update now</code> and read the change report to confirm the group shrank the way you intended.</li>
+</ol>
+<div class="verify">
+<p><strong>Check it worked:</strong> the group holds only working configs, the fastest is near the top, and the next automatic update keeps it that way. <strong>Undo:</strong> clear the filter fields and update again — the provider's full list comes back, because filters never change what the provider sends.</p>
+</div>
+<h2 id="move">Move to a new computer</h2>
+<p><strong>Goal:</strong> groups, routing, settings and OTP entries arrive on the new machine exactly as they were.</p>
+<p><strong>You need:</strong> RebConnect installed on both machines, and a channel you trust for the backup file.</p>
+<ol>
+<li>Old machine: <code>Basic Settings</code> → <code>Backup</code>, tick the parts you want, <code>Create backup</code>. Or upload to your WebDAV if you use it.</li>
+<li>Move the backup file to the new machine through a channel you trust.</li>
+<li>New machine: <code>Restore from backup</code> (or <code>Restore from WebDAV</code>) and pick the same parts.</li>
+<li>Review host-level settings after restore: API key, kill switch and inbound authentication come with the Settings part, and they may not suit the new machine or network.</li>
+<li>Run a URL test on a known config before relying on the setup.</li>
+</ol>
+<div class="verify">
+<p><strong>Check it worked:</strong> groups, routing profiles and OTP entries are present, and a URL test on a known config returns a latency. <strong>Undo:</strong> restore again from an older backup, or delete the imported groups. Remember the backup file is not encrypted; delete stray copies once the move is done. Full detail in <a href="/RebConnect/guides/otp_backup/#backup">OTP and backup</a>.</p>
+</div>
 
       </div>
       
@@ -471,7 +567,7 @@
     <svg class="ic" aria-hidden="true"><use href="#i-list"/></svg>
     On this page
   </p>
-  <ul><li><a href="#local-direct">Local sites direct, everything else proxied</a></li><li><a href="#second-config">One app or site through a second config</a></li><li><a href="#service-ready">Find a config that works for a service</a></li><li><a href="#always-fastest">Always the fastest working config</a></li><li><a href="#share">Share the connection with a phone or console</a></li><li><a href="#no-leaks">Nothing leaks if the tunnel drops</a></li><li><a href="#move">Move to a new computer</a></li></ul>
+  <ul><li><a href="#local-direct">Local sites direct, everything else proxied</a></li><li><a href="#second-config">One app or site through a second config</a></li><li><a href="#service-ready">Find a config that works for a service</a></li><li><a href="#always-fastest">Always the fastest working config</a></li><li><a href="#share">Share the connection with a phone or console</a></li><li><a href="#no-leaks">Nothing leaks if the tunnel drops</a></li><li><a href="#block-ads">Block ads everywhere</a></li><li><a href="#warp-exit">Exit through WARP instead of your server</a></li><li><a href="#send-config">Send one config to your phone</a></li><li><a href="#tidy-group">Tidy a huge group</a></li><li><a href="#move">Move to a new computer</a></li></ul>
 </nav>
 
     </main>

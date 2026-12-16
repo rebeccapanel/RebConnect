@@ -404,6 +404,46 @@
 <p>Create a backup, or upload to your WebDAV, then restore on the new machine. The file is not encrypted, so move it privately. Recipe: <a href="/RebConnect/guides/recipes/#move">Move to a new computer</a>.</p>
 <h2 id="languages">Which languages does the interface speak?</h2>
 <p>English, فارسی, العربية, Русский and 简体中文, following your system by default. Change in <code>Basic Settings</code> → <code>General</code> → <code>Language</code>; restart to apply.</p>
+<h2 id="add-subscription">How do I add a subscription?</h2>
+<p>Copy the link, then paste it anywhere in the window, or use <code>+</code> → <code>Add subscription</code>. A bare subscription link pasted alone becomes a group automatically. Then test the group before connecting. Walkthrough: <a href="/RebConnect/get_started/configuration/#add-subscription">Quick start</a>.</p>
+<h2 id="local-direct">How do I keep local sites direct?</h2>
+<p>Use a ready-made routing profile for your country, or add the sites to the Direct quick list. Domestic sites then skip the proxy and stay fast, everything else is proxied. Recipe: <a href="/RebConnect/guides/recipes/#local-direct">Local sites direct</a>.</p>
+<h2 id="block-ads">How do I block ads?</h2>
+<p>Turn on <code>Block ads</code> in the Routing page options, or add ad domains to the Block quick list in your routing profile. Blocked traffic never leaves the computer at all. See <a href="/RebConnect/guides/routing/#options">Routing</a>.</p>
+<h2 id="share-phone">Can I share the connection with my phone?</h2>
+<p>Yes. Allow other devices in Settings, then point the phone at your computer's address and port <code>2080</code> as a manual proxy. The computer must stay on and connected. Recipe: <a href="/RebConnect/guides/recipes/#share">Share with a phone or console</a>.</p>
+<h2 id="fastest">How do I always get the fastest config?</h2>
+<p>Make an Auto Selector over the group. It tests members, keeps the best ready, and switches when one fails, so you stop re-testing by hand. See <a href="/RebConnect/guides/profiles/#auto-selector">Auto Selector</a> and the <a href="/RebConnect/guides/recipes/#always-fastest">recipe</a>.</p>
+<h2 id="warp-free">Is WARP a free server I can use alone?</h2>
+<p>WARP is Cloudflare's free WireGuard/MASQUE service. In RebConnect it works as an exit chained after your selected config, or as a WARP profile you generate. It changes where traffic appears to come from; it is not a substitute for a provider when you need specific countries. See <a href="/RebConnect/guides/dns_warp/#warp">DNS and WARP</a>.</p>
+<h2 id="exit-country">Why does the exit country differ from the config name?</h2>
+<p>The name is a label the provider typed. The Exit IP test measures the real exit, and its flag replaces the name's flag in the list. Trust the test, and rename or filter by tested country if names mislead. See <a href="/RebConnect/guides/profiles/#testing">Profiles and testing</a>.</p>
+<h2 id="service-blocked">A service still blocks me. What now?</h2>
+<p>Run the service check to see which services accept the exit, then try another config or country. Some services reject datacenter and Cloudflare addresses regardless of country; a Bypass WARP rule or a different provider exit is the fix, not a setting. Recipe: <a href="/RebConnect/guides/recipes/#service-ready">Find a config that works for a service</a>.</p>
+<h2 id="speed-traffic">Does the speed test use my traffic quota?</h2>
+<p>Yes, it downloads and uploads real data through the profile, so it counts against provider quotas. The URL test is tiny by comparison. Use speed tests on a few finalists, not the whole group daily.</p>
+<h2 id="duplicates">Why are there duplicate configs?</h2>
+<p>Plain import does not deduplicate, and providers sometimes send the same server twice. Group menu → <code>Clean up</code> → remove duplicates, unavailable or invalid profiles. See <a href="/RebConnect/guides/profiles/#menu">Profiles</a>.</p>
+<h2 id="several-subs">Can I have several subscriptions?</h2>
+<p>Yes, each becomes its own group with its own update schedule, filters and routing profile. One group holds one subscription URL; add a second group for a second URL. See <a href="/RebConnect/guides/subscriptions/">Subscriptions</a>.</p>
+<h2 id="per-group-routing">Why did my routing change for one group only?</h2>
+<p>A group can carry its own routing profile, and it wins over the global one while that group's profile runs. Check the group's edit dialog if rules seem to change when you switch groups. See <a href="/RebConnect/guides/routing/#per-group">Routing</a>.</p>
+<h2 id="otp">What is the OTP Manager for?</h2>
+<p>It is a built-in authenticator for TOTP/HOTP codes, so work VPNs that ask for a one-time code can fill it from the profile instead of your phone. Entries live in the same database and travel in backups — which is one more reason backups are sensitive. See <a href="/RebConnect/guides/otp_backup/#otp">OTP and backup</a>.</p>
+<h2 id="backup-encrypted">Is my backup encrypted?</h2>
+<p>No. <code>.thrbackup</code> files contain credentials and OTP secrets in readable form and there is no backup password. Encrypt the file yourself before shared or cloud storage. See <a href="/RebConnect/reference/trust/#backups">Data, ports and privacy</a>.</p>
+<h2 id="close-tray">Why does closing the window not quit?</h2>
+<p>By default the window hides to the tray so the connection keeps running. Quit from the tray menu, or disable the tray in <code>Basic Settings</code> → <code>General</code> if you want close to mean quit. See <a href="/RebConnect/get_started/interface/#tray">Interface</a>.</p>
+<h2 id="start-system">How do I start RebConnect with the system?</h2>
+<p>Turn on <code>Start with system</code> in Settings, and <code>Remember last profile</code> if it should reconnect by itself. Together they restore the profile and mode after a reboot. See <a href="/RebConnect/guides/startup/">Startup</a>.</p>
+<h2 id="import-file">Can I import a file or QR code instead of a link?</h2>
+<p>Yes: <code>+</code> → <code>Import from file</code> accepts link lists, sing-box/Xray JSON, Clash YAML, WireGuard and OpenVPN files and QR images; <code>Scan QR code</code> reads codes from your screen. See <a href="/RebConnect/guides/profiles/#adding">Profiles</a>.</p>
+<h2 id="chain">What is a proxy chain?</h2>
+<p>An ordered list of hops: traffic enters the first profile, exits through the next, and so on. It trades speed for a path no single server sees whole. Most users never need one; a second-config routing rule covers the common case. See <a href="/RebConnect/guides/profiles/#chains">Proxy chains</a>.</p>
+<h2 id="update-app">How do I update RebConnect itself?</h2>
+<p><code>Settings</code> → <code>About</code> → <code>Check for updates</code> checks GitHub releases. Download only from the official repository; a proxy client from an unknown mirror is a real risk. See <a href="/RebConnect/get_started/downloads/#verify">Downloads</a>.</p>
+<h2 id="files">Where are my files, and can I delete them?</h2>
+<p>In the data folder (<code>Settings</code> → <code>Tools</code> → <code>Open config folder</code>): <code>throne.db</code> is everything important, <code>throne_stats.db</code> is only traffic history. Deleting the folder resets the app completely, credentials included. See <a href="/RebConnect/reference/trust/#on-device">Data, ports and privacy</a>.</p>
 
       </div>
       
@@ -442,7 +482,7 @@
     <svg class="ic" aria-hidden="true"><use href="#i-list"/></svg>
     On this page
   </p>
-  <ul><li><a href="#free">Is RebConnect free?</a></li><li><a href="#panels">Which panels and providers does it work with?</a></li><li><a href="#two-configs">Can two configs run at the same time?</a></li><li><a href="#which-mode">System Proxy or Tun Mode?</a></li><li><a href="#no-ping">Why is there no ping test?</a></li><li><a href="#http-link">Why did my HTTP proxy link become a subscription?</a></li><li><a href="#update-removed">Where did my configs go after an update?</a></li><li><a href="#hwid">Does the subscription see my device?</a></li><li><a href="#headless">Can I use it on a server or router?</a></li><li><a href="#throne-names">Why do files and links say Throne?</a></li><li><a href="#move">How do I move to a new computer?</a></li><li><a href="#languages">Which languages does the interface speak?</a></li></ul>
+  <ul><li><a href="#free">Is RebConnect free?</a></li><li><a href="#panels">Which panels and providers does it work with?</a></li><li><a href="#two-configs">Can two configs run at the same time?</a></li><li><a href="#which-mode">System Proxy or Tun Mode?</a></li><li><a href="#no-ping">Why is there no ping test?</a></li><li><a href="#http-link">Why did my HTTP proxy link become a subscription?</a></li><li><a href="#update-removed">Where did my configs go after an update?</a></li><li><a href="#hwid">Does the subscription see my device?</a></li><li><a href="#headless">Can I use it on a server or router?</a></li><li><a href="#throne-names">Why do files and links say Throne?</a></li><li><a href="#move">How do I move to a new computer?</a></li><li><a href="#languages">Which languages does the interface speak?</a></li><li><a href="#add-subscription">How do I add a subscription?</a></li><li><a href="#local-direct">How do I keep local sites direct?</a></li><li><a href="#block-ads">How do I block ads?</a></li><li><a href="#share-phone">Can I share the connection with my phone?</a></li><li><a href="#fastest">How do I always get the fastest config?</a></li><li><a href="#warp-free">Is WARP a free server I can use alone?</a></li><li><a href="#exit-country">Why does the exit country differ from the config name?</a></li><li><a href="#service-blocked">A service still blocks me. What now?</a></li><li><a href="#speed-traffic">Does the speed test use my traffic quota?</a></li><li><a href="#duplicates">Why are there duplicate configs?</a></li><li><a href="#several-subs">Can I have several subscriptions?</a></li><li><a href="#per-group-routing">Why did my routing change for one group only?</a></li><li><a href="#otp">What is the OTP Manager for?</a></li><li><a href="#backup-encrypted">Is my backup encrypted?</a></li><li><a href="#close-tray">Why does closing the window not quit?</a></li><li><a href="#start-system">How do I start RebConnect with the system?</a></li><li><a href="#import-file">Can I import a file or QR code instead of a link?</a></li><li><a href="#chain">What is a proxy chain?</a></li><li><a href="#update-app">How do I update RebConnect itself?</a></li><li><a href="#files">Where are my files, and can I delete them?</a></li></ul>
 </nav>
 
     </main>

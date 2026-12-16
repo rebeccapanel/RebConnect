@@ -380,40 +380,75 @@
       <h1 class="docs-title">Downloads</h1>
       <p class="docs-lede">Where to get RebConnect for Windows, Linux and macOS.</p>
       <div class="prose">
-        <p>Installers and portable packages for every release are on <a href="https://github.com/rebeccapanel/RebConnect/releases">GitHub Releases</a>. Pick your system, then follow <a href="/RebConnect/get_started/installation/">Installation</a>.</p>
+        <p>Installers and portable packages for every release are on <a href="https://github.com/rebeccapanel/RebConnect/releases">GitHub Releases</a>. That page is the only official source. This page helps you pick the right file on it; then follow <a href="/RebConnect/get_started/installation/">Installation</a> for the steps on your system.</p>
 <h2 id="which-package">Which package</h2>
+<p>First find your system, then decide between installing and portable. Installed is the normal choice for your own computer: shortcuts, updates and data in your user profile. Portable needs no installation and keeps everything in one folder — good for a USB stick, a computer where you cannot install software, or trying the app before deciding.</p>
 <table>
 <thead>
 <tr>
 <th>System</th>
 <th>Choose</th>
+<th>Pick portable instead when</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Windows</td>
-<td>The installer for a normal setup, or the portable ZIP if you want no installation</td>
+<td>The installer for a normal setup</td>
+<td>You cannot install software, or want it on a USB stick: the portable ZIP</td>
 </tr>
 <tr>
 <td>Linux</td>
-<td>The package for your distribution (deb, rpm, AUR), or the portable archive</td>
+<td>The package for your distribution (deb, rpm, AUR)</td>
+<td>Your distribution has no matching package: the portable archive</td>
 </tr>
 <tr>
 <td>macOS</td>
 <td>The app bundle; move it to <code>/Applications</code> before the first launch</td>
+<td>—</td>
 </tr>
 </tbody>
 </table>
-<p>The portable packages keep all data in a <code>config</code> folder next to the program, which makes them easy to carry or delete. Installed packages keep data in your user profile.</p>
+<p>The portable packages keep all data in a <code>config</code> folder next to the program, which makes them easy to carry or delete. Installed packages keep data in your user profile. Either way the app itself is identical; only where the files live changes, and you can switch later by taking a <a href="/RebConnect/guides/otp_backup/#backup">backup</a> and restoring it in the other build.</p>
+<div class="example">
+<p><strong>Example:</strong> you use a Windows laptop that is yours, so you take the installer. Your friend wants to try RebConnect on a work laptop where installing is blocked, so they take the portable ZIP, unzip it in their user folder, and run it from there. Both of you paste the same kind of subscription link and follow the same Quick Start.</p>
+</div>
+<h3 id="releases-steps">Step by step on the Releases page</h3>
+<ol>
+<li>Open <a href="https://github.com/rebeccapanel/RebConnect/releases">GitHub Releases</a>. The newest release is at the top.</li>
+<li>Read its notes quickly; they say what changed and whether anything needs your attention.</li>
+<li>In the assets list, find the file for your system and your choice above — installer or portable.</li>
+<li>Download it, then continue with <a href="/RebConnect/get_started/installation/">Installation</a> for your system.</li>
+</ol>
+<p>If the assets list looks empty, expand it: GitHub sometimes folds long asset lists behind a small toggle. If there is genuinely no file for your system, do not grab a random build from a search result — see the next section.</p>
 <h2 id="verify">Verify what you downloaded</h2>
-<p>Only download RebConnect from the GitHub repository above. A proxy client sees all your traffic, so a copy from an unknown mirror is a real risk, not a formality. If a site offers you a &quot;premium&quot; or &quot;unlocked&quot; build, it is not RebConnect.</p>
+<p>Only download RebConnect from the GitHub repository above. A proxy client sees all your traffic, so a copy from an unknown mirror is a real risk, not a formality. A modified client could quietly send your traffic somewhere else, and you would have no way to notice from the interface.</p>
+<p>Practical checks before you run anything:</p>
+<ul>
+<li>The address bar really says <code>github.com/rebeccapanel/RebConnect</code> — not a look-alike name.</li>
+<li>The file came from the Releases page of that repository, not from a forum attachment, a chat file, or a &quot;download accelerator&quot; site.</li>
+<li>If a site offers you a &quot;premium&quot; or &quot;unlocked&quot; build, it is not RebConnect. The real app is free and open-source; there is nothing to unlock.</li>
+</ul>
 <h2 id="building">Building from source</h2>
-<p>RebConnect needs Qt 6, CMake, Ninja and a C++20 compiler; the Go core is built from <code>core/</code>.</p>
+<p>Most people never need this. Building is for developers, for systems with no package, or for checking the code yourself. RebConnect needs Qt 6, CMake, Ninja and a C++20 compiler; the Go core is built from <code>core/</code>.</p>
 <pre><code class="language-bash hljs">cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=RelWithDebInfo -DCMAKE_PREFIX_PATH=/path/to/Qt/6.x/gcc_64
 cmake --build build
 </code></pre>
+<p>Replace <code>/path/to/Qt/6.x/gcc_64</code> with the real path of your Qt 6 installation. If CMake cannot find Qt, that path is almost always the reason. A build you made yourself behaves like the portable package: keep its data folder safe if you rebuild over it.</p>
 <h2 id="older-versions">Older versions</h2>
-<p>Every release stays on the Releases page. Downgrading is possible, but a newer database may not open in an older build, so take a <a href="/RebConnect/guides/otp_backup/#backup">backup</a> before you go back.</p>
+<p>Every release stays on the Releases page, so you can go back if a new version misbehaves on your machine. Downgrading is possible, but a newer database may not open in an older build, so take a <a href="/RebConnect/guides/otp_backup/#backup">backup</a> before you go back. With a backup you can return to the new version and restore everything; without one, a failed downgrade can mean re-adding your subscriptions by hand.</p>
+<div class="mistakes">
+<p><strong>Common download mistakes:</strong></p>
+<ul>
+<li><strong>Downloading from a mirror or a chat file.</strong> Only the official GitHub Releases page is trustworthy for a program that sees all your traffic.</li>
+<li><strong>Picking the portable ZIP and unzipping it into a protected folder.</strong> Use a folder you can write to, or settings will not save.</li>
+<li><strong>Grabbing an old version &quot;because it worked&quot;.</strong> Old versions miss fixes. Try the newest first, and downgrade only with a backup in hand.</li>
+<li><strong>Looking for a phone version here.</strong> This project is desktop only; your subscription link is what carries over to mobile clients.</li>
+</ul>
+</div>
+<div class="verify">
+<p><strong>Check it worked:</strong> you have one file, downloaded from <code>github.com/rebeccapanel/RebConnect/releases</code>, matching your system, and you know whether it is the installer or the portable package. Next: <a href="/RebConnect/get_started/installation/">Installation</a>.</p>
+</div>
 
       </div>
       
@@ -452,7 +487,7 @@ cmake --build build
     <svg class="ic" aria-hidden="true"><use href="#i-list"/></svg>
     On this page
   </p>
-  <ul><li><a href="#which-package">Which package</a></li><li><a href="#verify">Verify what you downloaded</a></li><li><a href="#building">Building from source</a></li><li><a href="#older-versions">Older versions</a></li></ul>
+  <ul><li><a href="#which-package">Which package</a><ul><li><a href="#releases-steps">Step by step on the Releases page</a></li></ul></li><li><a href="#verify">Verify what you downloaded</a></li><li><a href="#building">Building from source</a></li><li><a href="#older-versions">Older versions</a></li></ul>
 </nav>
 
     </main>

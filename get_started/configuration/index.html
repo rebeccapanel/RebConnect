@@ -380,65 +380,85 @@
       <h1 class="docs-title">Quick Start</h1>
       <p class="docs-lede">Add your first subscription or config, test it, and connect.</p>
       <div class="prose">
-        <p>You need a subscription link or a share link from your provider, or the details of your own server. Five minutes from here you are connected.</p>
+        <p>You need a subscription link or a share link from your provider, or the details of your own server. Five minutes from here you are connected. The order matters, and it is always the same: <strong>add</strong> configs, <strong>test</strong> them, <strong>pick</strong> one, <strong>connect</strong>, then choose how traffic gets in. If you skip the test, you are guessing which server is fast; if you skip the mode, nothing actually goes through the proxy.</p>
 <h2 id="add-subscription">Add a subscription</h2>
-<p>A subscription is the normal way in: one link becomes a group of configs that updates itself.</p>
+<p>A subscription is the normal way in: one link becomes a group of configs that updates itself. When your provider changes servers, adds countries or your traffic renews, the group follows on its own — you never paste the link again.</p>
 <ol>
-<li>Open <code>Subscriptions</code> in the sidebar and click <code>Add</code>, or use <code>+</code> on Home and choose <code>Add subscription</code>.</li>
-<li>Paste the subscription link and confirm.</li>
-<li>The group appears on <code>Home</code> with all its configs. Traffic, expiry and the provider announcement show on the group card.</li>
+<li>Copy the subscription link from your provider's panel, bot or message. It is one long <code>https://</code> link; copy all of it, with nothing before or after.</li>
+<li>In RebConnect, open <code>Subscriptions</code> in the sidebar and click <code>Add</code>, or use <code>+</code> on Home and choose <code>Add subscription</code>. Both open the same dialog.</li>
+<li>Paste the link and confirm.</li>
+<li>Wait a few seconds while the app fetches it. The group then appears on <code>Home</code> with all its configs. Traffic, expiry and the provider announcement show on the group card.</li>
 </ol>
+<p>You should now see a card with your provider's name (or the name from the subscription) and a list of configs under it, each with a name and a type such as <code>VLESS / WEBSOCKET / TLS</code>. If the group is empty or an error appears, the link was probably cut short when copying, or it is a share link for one config rather than a subscription — try pasting it again, or add it as a single config below. The full story, including filters and update settings, is in <a href="/RebConnect/guides/subscriptions/">Subscriptions</a>.</p>
 <figure class="shot">
   <img src="../../images/diagrams/subscription-flow.webp" alt="Diagram: subscription link becomes a group, updates itself, reports changes, then you test and connect" loading="lazy">
   <figcaption>The subscription life cycle. Details and filters are in the <a href="../../guides/subscriptions/">subscriptions guide</a>.</figcaption>
 </figure>
 <h2 id="add-single">Or add a single config</h2>
-<p>Click <code>+</code> at the top of <code>Home</code>:</p>
+<p>No subscription? A single share link, a file, or a QR code works too. Click <code>+</code> at the top of <code>Home</code>:</p>
 <table>
 <thead>
 <tr>
 <th>Action</th>
 <th>What it does</th>
+<th>Use it when</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Paste from clipboard</td>
 <td>Imports share links, a subscription link, or JSON from the clipboard (Ctrl+V)</td>
+<td>Someone sent you one link in a chat</td>
 </tr>
 <tr>
 <td>Enter manually</td>
 <td>Opens the profile editor; pick the protocol and type the details (Ctrl+N)</td>
+<td>You have server details, not a link</td>
 </tr>
 <tr>
 <td>Import from file</td>
 <td>Share-link lists, sing-box / Xray JSON, Clash YAML, WireGuard and OpenVPN files, QR images (Ctrl+O)</td>
+<td>Your provider gave you a file</td>
 </tr>
 <tr>
 <td>Scan QR code</td>
 <td>Hides the window, captures the screen and imports any QR code it finds</td>
+<td>The QR code is on your screen right now</td>
 </tr>
 <tr>
 <td>Add subscription</td>
 <td>A new subscription group, as above</td>
+<td>You have a subscription link</td>
 </tr>
 <tr>
 <td>New group</td>
 <td>An empty local group for your own configs</td>
+<td>You want to organise configs by hand</td>
 </tr>
 </tbody>
 </table>
-<p>You can also drag files or links onto the window. Every import format and link scheme is listed in <a href="/RebConnect/guides/profiles/#adding">Profiles and testing</a>.</p>
+<p>The fastest path for one link: copy it, click anywhere in the RebConnect window, press <strong>Ctrl+V</strong>. The config appears in a group, ready to test. You can also drag files or links onto the window. Every import format and link scheme is listed in <a href="/RebConnect/guides/profiles/#adding">Profiles and testing</a>.</p>
+<div class="example">
+<p><strong>Example:</strong> a friend sends you one share link in a chat. You copy it, open RebConnect, press <strong>Ctrl+V</strong>, and one config appears. You test it (next section), it answers in 180 ms with a flag, you double-click it and turn on <code>System Proxy</code>. Your browser is now going through that server. Total time: under a minute.</p>
+</div>
 <h2 id="test">Test before you connect</h2>
-<p>Right-click a group (or select configs and right-click) and choose <code>Test</code> → <code>URL test</code>. RebConnect measures real latency through each profile, then looks up the exit IP and country, shown as a flag. Green is fast, orange is slow, <code>Timeout</code> means unreachable. <code>Test</code> → <code>Service check</code> also reports whether services like ChatGPT or Netflix work from that exit.</p>
+<p>Testing answers two questions before you commit: does this config work at all, and how fast is it from your network? A config can be perfectly valid and still be slow or blocked from where you sit, so the test is not optional decoration.</p>
+<ol>
+<li>Right-click the group header to test everything in it, or select some configs first (Ctrl+click for several) and right-click one of them.</li>
+<li>Choose <code>Test</code> → <code>URL test</code>.</li>
+<li>Watch the status area at the bottom of the sidebar: it shows progress and how many passed so far. A big group takes a little while; you can stop the test there if you already see a winner.</li>
+<li>Read the results on each row. A number in milliseconds is the real latency through that profile; green is fast, orange is slow. A flag shows the exit country the app looked up after the test. <code>Timeout</code> or <code>Unavailable</code> means that config did not answer — pick another one, it is not a problem with your computer.</li>
+</ol>
+<p>This is not a ping. There is no separate ping test in RebConnect: <code>URL test</code> makes a real request through the config, so the number includes everything your browser will also experience. Lower is better; under about 300 ms feels snappy for browsing, and anything green is a safe pick.</p>
+<p>Two more tests are worth knowing. <code>Test</code> → <code>Service check</code> reports whether services like ChatGPT or Netflix work from that exit, which matters when a service blocks certain countries or server addresses. And if every config in a fresh subscription times out, update the subscription first (the refresh icon on the group card) and test again — providers rotate servers, and your copy may be stale.</p>
 <h2 id="connect">Connect</h2>
 <ol>
-<li>Click a config to select it. In the card list, double-click starts it directly.</li>
-<li>Turn on the connect switch at the top of <code>Home</code>. The row shows the running profile and mode.</li>
-<li>Choose how traffic gets in:
+<li>Click a config to select it — choose a green, low-latency one from the test. In the card list, double-click starts it directly; a dot marks the running profile.</li>
+<li>Turn on the connect switch at the top of <code>Home</code>. The row changes from <code>Not Connected</code> to the profile name, with the mode under it. If it falls back to <code>Not Connected</code>, that config failed to start; test again and pick another.</li>
+<li>Choose how traffic gets in — this is the step people forget:
 <ul>
-<li><code>System Proxy</code> sets the operating system proxy. Browsers and programs that follow it go through RebConnect. No administrator rights needed.</li>
-<li><code>Tun Mode</code> carries the whole computer, including games, terminal tools and DNS. It asks for administrator or root rights once.</li>
+<li><code>System Proxy</code> sets the operating system proxy. Browsers and programs that follow it go through RebConnect. No administrator rights needed. Start here if you mainly browse.</li>
+<li><code>Tun Mode</code> carries the whole computer, including games, terminal tools and DNS. It asks for administrator or root rights once. Choose this if some program ignores the system proxy, or you want everything covered.</li>
 </ul>
 </li>
 </ol>
@@ -446,17 +466,31 @@
   <img src="../../images/screens/home-connect.webp" alt="The connect card: profile switch, System Proxy, Tun Mode and Routing" loading="lazy">
   <figcaption>The connect card. The Routing row picks the active routing profile.</figcaption>
 </figure>
-<p>Both modes can be on together. Which one you want is explained in <a href="/RebConnect/guides/proxy_modes/">System Proxy and Tun mode</a>.</p>
+<p>Both modes can be on together, and many people leave both on: <code>Tun Mode</code> catches everything, <code>System Proxy</code> helps programs that prefer it. Which one you want is explained in <a href="/RebConnect/guides/proxy_modes/">System Proxy and Tun mode</a>.</p>
+<p>Now open a site that was blocked or slow before. It should load, and the <code>Proxy:</code> speed line in the status area should move while it does. If the site still behaves as before, check the status line: <code>Local proxy only</code> means neither mode is on yet, and <code>Not Running</code> means the profile itself is not started.</p>
 <h2 id="appearance">Make it yours</h2>
-<p><code>Settings</code> → <code>Appearance</code> has the theme and the <code>Home layout</code>: <code>Cards</code>, the default group list, or <code>Table</code>, which adds sorting, filters and choosable columns. Two switches in <code>Settings</code> → <code>Network</code> are worth knowing early: <code>Start with system</code> and <code>Remember last profile</code> together bring you back to the same config in the same mode after a restart.</p>
+<p>Two small things make daily use nicer. <code>Settings</code> → <code>Appearance</code> has the theme and the <code>Home layout</code>: <code>Cards</code>, the default group list, or <code>Table</code>, which adds sorting, filters and choosable columns — worth it once a subscription has dozens of configs. And two switches in <code>Settings</code> → <code>Network</code> are worth knowing early: <code>Start with system</code> and <code>Remember last profile</code> together bring you back to the same config in the same mode after a restart, so connecting becomes something that just happens when you log in.</p>
 <h2 id="next">Next steps</h2>
+<p>You are connected; these are the natural next moves, in the order most people want them:</p>
 <ul>
 <li>Send local sites direct and keep the rest proxied: <a href="/RebConnect/guides/routing/">Routing</a></li>
-<li>Keep the fastest config automatically: <a href="/RebConnect/guides/profiles/#auto-selector">Auto Selector</a></li>
-<li>Block everything outside the tunnel: <a href="/RebConnect/guides/kill_switch/">Kill switch</a></li>
+<li>Keep the fastest config automatically, without re-testing by hand: <a href="/RebConnect/guides/profiles/#auto-selector">Auto Selector</a></li>
+<li>Block everything outside the tunnel, so a dropped connection never leaks: <a href="/RebConnect/guides/kill_switch/">Kill switch</a></li>
+<li>Understand every part of the window: <a href="/RebConnect/get_started/interface/">The window</a></li>
 </ul>
+<div class="mistakes">
+<p><strong>Common first-connection mistakes:</strong></p>
+<ul>
+<li><strong>Connecting without testing, then blaming the app for slowness.</strong> Test the group and pick a green config; the difference is often ten times the latency.</li>
+<li><strong>Starting a profile but no mode.</strong> The status says <code>Local proxy only</code> and your browser goes direct. Turn on <code>System Proxy</code> or <code>Tun Mode</code>.</li>
+<li><strong>Pasting half a subscription link.</strong> If the group comes up empty, copy the link again, completely, with nothing added before or after it.</li>
+<li><strong>Expecting a game or terminal tool to follow System Proxy.</strong> Many ignore it. That is what <code>Tun Mode</code> is for.</li>
+</ul>
+</div>
 <h2 id="check-it-worked">Check it worked</h2>
-<div class="verify"><p><b>Check it worked:</b> the sidebar status shows <code>[group] profile</code> with <code>Tun mode</code> or <code>System proxy</code> under it, the config row shows a flag and a latency in milliseconds, and a site that was blocked now loads. If the status says <code>Local proxy only</code>, no mode is on yet.</p></div>
+<div class="verify">
+<p><strong>Check it worked:</strong> the sidebar status shows <code>[group] profile</code> with <code>Tun mode</code> or <code>System proxy</code> under it, the config row shows a flag and a latency in milliseconds, the <code>Proxy:</code> speed line moves while a page loads, and a site that was blocked now loads. If the status says <code>Local proxy only</code>, no mode is on yet; if it says <code>Not Running</code>, the profile is not started.</p>
+</div>
 
       </div>
       

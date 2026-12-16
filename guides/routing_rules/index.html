@@ -384,6 +384,19 @@
 <h2 id="editor">The editor</h2>
 <p>Every structured profile has a <code>Name</code>, a <code>Final Exit</code> for traffic no rule matched (<code>Proxy</code> by default, or <code>Direct</code>, <code>Block</code>, <code>Bypass WARP</code>), and tabs: <code>Quick lists</code>, <code>Rules</code>, <code>Endpoints</code> when relevant, and <code>DNS</code>. Unsaved changes are confirmed before closing.</p>
 <p>A <strong>remote profile</strong> adds a URL section: <code>Preview</code> fetches without applying, <code>Fetch now</code> replaces the rules that came from the URL. Rules you add yourself are kept across updates, and <code>Auto update</code> re-fetches when subscriptions auto-update.</p>
+<h2 id="build-from-scratch">Build a profile from scratch</h2>
+<p>Goal for this example: domestic sites direct, one video site through the proxy, ads blocked, everything else through the proxy.</p>
+<ol>
+<li>Open <code>Routing</code>, choose <code>New</code> → <code>Rule list</code>.</li>
+<li>Name it something you will recognise, for example <code>Mine</code>.</li>
+<li>Leave <code>Final Exit</code> on <code>Proxy</code>. Anything no rule claims will use the proxy — that covers the video site and everything else foreign.</li>
+<li>In the <code>Direct list</code> quick list, add your domestic domains, one entry at a time, for example <code>example.ir</code>. Each entry also covers its sub-domains.</li>
+<li>In the <code>Block list</code>, add ad domains you want gone, for example <code>ads.example.com</code>.</li>
+<li>Save, then click the new profile on the Routing page to make it active.</li>
+<li>Before connecting, test three destinations in <a href="#route-lookup">Route lookup</a>: the domestic domain should say Direct, the ad domain Block, and a foreign domain should fall through to the Final Exit, Proxy.</li>
+<li>Connect and confirm the same in <a href="/RebConnect/guides/connections_logs/#connections">Connections</a>.</li>
+</ol>
+<p>That is a complete working profile. Everything below is how to go further: more entry kinds, custom rules with several conditions, and actions beyond the four lists.</p>
 <h2 id="quick-lists">Quick lists</h2>
 <p>Four lists, one per action: <code>Direct list</code>, <code>Proxy list</code>, <code>Block list</code> and <code>Bypass WARP list</code>. Type an entry and press <code>Add</code>; the kind is detected for you.</p>
 <table>
@@ -428,9 +441,57 @@
 </tr>
 </tbody>
 </table>
+<h3 id="quick-list-examples">What each entry really matches</h3>
+<table>
+<thead>
+<tr>
+<th>You type</th>
+<th>Matches</th>
+<th>Does not match</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>example.com</code></td>
+<td><code>example.com</code>, <code>www.example.com</code>, <code>api.example.com</code></td>
+<td><code>notexample.com</code>, <code>example.org</code></td>
+</tr>
+<tr>
+<td><code>domain:example.com</code></td>
+<td>Only <code>example.com</code> itself</td>
+<td><code>www.example.com</code></td>
+</tr>
+<tr>
+<td><code>keyword:video</code></td>
+<td><code>video.example.com</code>, <code>myvideo.net</code></td>
+<td><code>example.com</code></td>
+</tr>
+<tr>
+<td><code>203.0.113.0/24</code></td>
+<td><code>203.0.113.7</code>, <code>203.0.113.200</code></td>
+<td><code>203.0.114.7</code></td>
+</tr>
+<tr>
+<td><code>telegram.exe</code></td>
+<td>That program&#39;s connections</td>
+<td>Other programs, even to the same site</td>
+</tr>
+<tr>
+<td><code>ruleset:geosite-ir</code></td>
+<td>Every domain in that maintained rule-set</td>
+<td>Domains the rule-set does not list</td>
+</tr>
+</tbody>
+</table>
+<p>When in doubt, the plain domain form is the friendly one: it covers the site and everything under it. Reach for <code>domain:</code> only when a sub-domain must go a different way than the main site.</p>
 <p>Bulk paste works, including Clash-style <code>DOMAIN-SUFFIX,</code> lines and hosts-file lines. <code>Edit as text</code> switches a list to one entry per line. A list can be switched off on the Rules tab: entries stay in the profile but leave the generated config. Empty lists are dropped when you save.</p>
 <h2 id="rules">Rules</h2>
 <p>The Rules tab is the ordered list the core evaluates top to bottom; the first match wins, and <code>Everything else</code> at the bottom is the Final Exit. Drag rows or use Alt+arrow keys to reorder. The checkbox enables or disables a rule without deleting it. <code>Filter rules</code> narrows the list by name, domain or app. Quick lists appear as single collapsible rows in their rule position.</p>
+<h3 id="ordering">Order matters: an example</h3>
+<div class="example">
+<p>Suppose your Direct list contains <code>example.com</code> and, below it, a custom rule sends <code>video.example.com</code> through the proxy. A visit to <code>video.example.com</code> matches the Direct list first — the plain entry covers sub-domains — so it goes direct and the custom rule never runs. Drag the custom rule above the Direct list and the same visit goes through the proxy, while the rest of <code>example.com</code> still goes direct.</p>
+<p>Rule of thumb: specific exceptions go above broad lists.</p>
+</div>
 <h2 id="conditions">Custom rule conditions</h2>
 <p><code>New rule</code> opens the condition editor. Conditions combine with AND across groups; destination fields together form an OR group, as in sing-box. <code>Invert</code> matches everything the rule would not.</p>
 <table>
@@ -467,6 +528,16 @@
 </tr>
 </tbody>
 </table>
+<h3 id="custom-rule-example">A custom rule, built step by step</h3>
+<p>Goal: send one program's traffic direct, but only on your home Wi-Fi.</p>
+<ol>
+<li>On the <code>Rules</code> tab choose <code>New rule</code>.</li>
+<li>Add a <strong>Process name</strong> condition and pick the program from the running-programs picker, so the name is exact.</li>
+<li>Add a <strong>Wi-Fi name (SSID)</strong> condition with your home network's name. Conditions from different groups combine with AND, so both must hold.</li>
+<li>Set <code>Then</code> to <code>Direct</code> and save.</li>
+<li>Drag the rule above any broad list that would claim the same traffic first, then test it in Route lookup with that process name.</li>
+</ol>
+<p>At a café the Wi-Fi name differs, the rule does not match, and the program follows the rest of the profile as usual.</p>
 <p>There are no separate geosite/geoip fields: use a <strong>Rule-set</strong> entry such as <code>geosite-google</code> or <code>geoip-ir</code>, or an <code>http(s)</code> rule-set URL in <code>.srs</code> or <code>.json</code> form. Values are chips; paste several at once and each is filed by shape, so an IP typed under Domain moves to IP range. A rule with no conditions cannot be saved, because it would catch all traffic.</p>
 <h2 id="then">Then: what a rule does</h2>
 <table>
@@ -511,16 +582,29 @@
 </tr>
 </tbody>
 </table>
+<h3 id="then-examples">Then actions with examples</h3>
+<ul>
+<li><strong>Proxy</strong> — <code>video.example.com</code> → Proxy: that site always uses your selected config, even if a domestic rule below would have sent it direct.</li>
+<li><strong>Direct</strong> — your bank's domain → Direct: the bank sees your real address and stops complaining about foreign logins.</li>
+<li><strong>A specific profile</strong> — <code>telegram.exe</code> → your second config: only Telegram changes exit; see <a href="/RebConnect/guides/routing/#second-config">Through other configs</a>.</li>
+<li><strong>Block</strong> — <code>ads.example.com</code> → Block: the request is rejected on your computer and never reaches the ad server.</li>
+<li><strong>Bypass WARP</strong> — a site that blocks Cloudflare addresses → Bypass WARP: it still uses your config, just without the WARP hop after it.</li>
+<li><strong>Resolve / Set route options</strong> — non-final steps: they adjust how the connection is made, then later rules still decide the exit. Most people never need them.</li>
+</ul>
 <p>Route-like actions can carry <strong>Connection options</strong>: override the destination address or port, fragment the TLS handshake, or spoof the SNI with a chosen method. The editor shows a live read-only preview of the generated sing-box JSON for the rule.</p>
 <h2 id="endpoints">Endpoints</h2>
 <p>OpenVPN, OpenConnect and IKEv2 profiles can start together with a routing profile as <strong>endpoints</strong>. Each adds a movable rule that sends traffic for the networks the endpoint advertises into its tunnel. <code>Allow routing to inner hops</code> also routes to VPN hops behind the endpoint. Endpoint rules can be reordered but not edited or disabled; remove the endpoint to remove its rules.</p>
 <h2 id="dns-tab">Per-profile DNS</h2>
 <p>The <code>DNS</code> tab either follows the global DNS settings (default) or carries its own: remote and direct server lists, IPv6 switches, the default server, DNS routing and FakeIP. The fields are the same as global DNS and are explained in <a href="/RebConnect/guides/dns_warp/#dns">DNS, WARP and IP lists</a>. The resolver for DNS server names, hosts file and predefined answers always come from the global settings.</p>
+<p>In plain words: DNS is the phone book that turns a site name into an address. This tab decides <em>which phone book</em> this profile uses. Leave it on the global default unless this profile needs different answers — for example a profile for a network where the usual remote resolver is blocked, while your other profiles keep the normal one. Changing DNS here does not change where traffic exits; it changes who is asked for addresses, and therefore who can see the names you look up.</p>
 <h2 id="raw-json">Raw JSON profiles</h2>
 <p>A raw profile is a hand-written sing-box <code>route</code> object, with a <code>DNS</code> tab beside it. <code>Prevent modifications</code> uses the object exactly as written, without RebConnect's DNS and Xray additions. The editor validates against the sing-box schema, completes outbound names after <code>&quot;outbound&quot;:</code> and <code>&quot;final&quot;:</code> (<code>proxy</code>, <code>direct</code>, <code>warp-bypass</code>, or any profile by name), and formats JSON. Saving with schema problems asks first.</p>
 <h2 id="route-lookup">Route lookup</h2>
 <p><code>Routing</code> → <code>Route lookup</code> answers &quot;where would this go&quot; without connecting. Give a process, domain or IP, plus port, network and sniffed protocol, and it shows the matched rule, the outbound chain, or that no rule matched and the default applies. While a profile is running it tests the live configuration and says so; otherwise you pick the routing profile to test.</p>
 <p>The same lookup runs from a live connection: right-click in <a href="/RebConnect/guides/connections_logs/#connections">Connections</a> to see the matched rule and reroute that destination or program.</p>
+<div class="verify">
+<p><strong>Check it worked:</strong> after editing, run Route lookup for one destination per rule you changed, plus one that should fall through to the Final Exit. All four answers matching your intent means the profile does what you think it does.</p>
+</div>
 
       </div>
       
@@ -559,7 +643,7 @@
     <svg class="ic" aria-hidden="true"><use href="#i-list"/></svg>
     On this page
   </p>
-  <ul><li><a href="#editor">The editor</a></li><li><a href="#quick-lists">Quick lists</a></li><li><a href="#rules">Rules</a></li><li><a href="#conditions">Custom rule conditions</a></li><li><a href="#then">Then: what a rule does</a></li><li><a href="#endpoints">Endpoints</a></li><li><a href="#dns-tab">Per-profile DNS</a></li><li><a href="#raw-json">Raw JSON profiles</a></li><li><a href="#route-lookup">Route lookup</a></li></ul>
+  <ul><li><a href="#editor">The editor</a></li><li><a href="#build-from-scratch">Build a profile from scratch</a></li><li><a href="#quick-lists">Quick lists</a><ul><li><a href="#quick-list-examples">What each entry really matches</a></li></ul></li><li><a href="#rules">Rules</a><ul><li><a href="#ordering">Order matters: an example</a></li></ul></li><li><a href="#conditions">Custom rule conditions</a><ul><li><a href="#custom-rule-example">A custom rule, built step by step</a></li></ul></li><li><a href="#then">Then: what a rule does</a><ul><li><a href="#then-examples">Then actions with examples</a></li></ul></li><li><a href="#endpoints">Endpoints</a></li><li><a href="#dns-tab">Per-profile DNS</a></li><li><a href="#raw-json">Raw JSON profiles</a></li><li><a href="#route-lookup">Route lookup</a></li></ul>
 </nav>
 
     </main>

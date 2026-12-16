@@ -380,33 +380,45 @@
       <h1 class="docs-title">The window</h1>
       <p class="docs-lede">A tour of the RebConnect window: sidebar, Home layouts, status area, tray and command palette.</p>
       <div class="prose">
-        <p>RebConnect has no menu bar. Navigation is the sidebar, actions live in right-click menus and page headers, and <strong>Ctrl+K</strong> finds every command and setting by name.</p>
+        <p>RebConnect has no menu bar. Navigation is the sidebar, actions live in right-click menus and page headers, and <strong>Ctrl+K</strong> finds every command and setting by name. This page is a guided tour: read it once with the app open next to it, clicking along, and the window will stop being a wall of switches and start being six places you know.</p>
 <h2 id="sidebar">Sidebar and header</h2>
-<p>The sidebar lists <code>Home</code>, <code>Routing</code>, <code>Subscriptions</code>, <code>Logs</code>, <code>Connections</code> and <code>Settings</code>. On a narrow window it collapses to icons. The header holds the QR scan button, search (card layout), the <code>+</code> add button, and the window controls.</p>
-<p>At the bottom of the sidebar is the status area:</p>
+<p>The sidebar lists <code>Home</code>, <code>Routing</code>, <code>Subscriptions</code>, <code>Logs</code>, <code>Connections</code> and <code>Settings</code>. On a narrow window it collapses to icons, so do not panic if the labels disappear when you shrink the window — widen it and they return. The header holds the QR scan button, search (card layout), the <code>+</code> add button, and the window controls.</p>
+<p>A quick way to learn the sidebar: <code>Home</code> is where you connect, <code>Subscriptions</code> is where your configs come from, <code>Routing</code> decides where traffic goes, <code>Connections</code> and <code>Logs</code> are for looking at what is happening, and <code>Settings</code> is everything else. Day to day you will live on <code>Home</code>.</p>
+<h3 id="status-area">The status area</h3>
+<p>At the bottom of the sidebar is the status area. It is the most honest part of the window: whatever the switches say, this is what is actually happening. Learn to read it and most &quot;is it working?&quot; questions answer themselves.</p>
 <table>
 <thead>
 <tr>
 <th>Line</th>
 <th>Meaning</th>
+<th>What to do</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Running profile, or <code>Not Running</code></td>
 <td>What is connected right now, with its group</td>
+<td><code>Not Running</code> means nothing is started; pick a config on <code>Home</code></td>
+</tr>
+<tr>
+<td>Mode under the profile</td>
+<td><code>Tun mode</code>, <code>System proxy</code>, or <code>Local proxy only</code></td>
+<td><code>Local proxy only</code> means no mode is on; your browser still goes direct</td>
 </tr>
 <tr>
 <td><code>Mixed: 127.0.0.1:2080</code></td>
 <td>The local mixed SOCKS+HTTP inbound other programs can use</td>
+<td>Point a program that wants a proxy address here</td>
 </tr>
 <tr>
 <td><code>Proxy:</code> / <code>Direct:</code> speeds</td>
 <td>Live upload and download rates for each path</td>
+<td>Load a page and watch which line moves</td>
 </tr>
 <tr>
 <td>Test progress</td>
 <td>While testing: progress, how many passed, and a Stop button</td>
+<td>Stop early once you see a good config</td>
 </tr>
 </tbody>
 </table>
@@ -414,109 +426,161 @@
   <img src="../../images/screens/home.webp" alt="The full RebConnect window" loading="lazy">
   <figcaption>Home in the default card layout, with the status area at the bottom left.</figcaption>
 </figure>
+<figure class="shot">
+  <img src="../../images/screens/home-status.webp" alt="The status area at the bottom of the sidebar" loading="lazy">
+  <figcaption>The status area: running profile, mode, local inbound and live speeds.</figcaption>
+</figure>
 <h2 id="cards">Home: card layout</h2>
-<p>The default layout is a list of group cards. Click a group header to expand or collapse it. Subscription groups show traffic and expiry in the subtitle, a refresh icon to update now, and an info button for provider details; a red dot on it means an unread announcement.</p>
-<p>Each config row shows a flag (the tested exit country, or the flag in its name), the name, its type such as <code>VLESS / WEBSOCKET / TLS</code>, and the latency result. A dot marks the running or last-used profile. Click selects, double-click starts, right-click opens the profile menu, and the info icon edits.</p>
-<p>The search button filters configs by name, address, type or exit IP as you type; a country code matches exactly. <code>Esc</code> closes the search.</p>
+<p>The default layout is a list of group cards. Each card is one group: a subscription, or a local group you made. Click a group header to expand or collapse it; the app remembers which groups were open. Subscription groups show traffic and expiry in the subtitle, a refresh icon to update now, and an info button for provider details; a red dot on it means an unread announcement — open it once and the dot clears.</p>
+<p>Each config row shows a flag (the tested exit country, or the flag in its name), the name, its type such as <code>VLESS / WEBSOCKET / TLS</code>, and the latency result. A dot marks the running or last-used profile. The gestures are worth memorising, because you will use them constantly:</p>
+<ul>
+<li><strong>Click</strong> selects a config. Nothing connects yet.</li>
+<li><strong>Double-click</strong> starts it directly.</li>
+<li><strong>Right-click</strong> opens the profile menu: test, edit, share, clone, move, delete.</li>
+<li><strong>Info icon</strong> at the end of the row edits the profile.</li>
+<li><strong>Ctrl+click / Shift+click</strong> selects several configs, so one right-click tests or deletes them together.</li>
+</ul>
+<figure class="shot">
+  <img src="../../images/screens/home-profiles.webp" alt="Group cards with config rows, flags and latency" loading="lazy">
+  <figcaption>Group cards. Each row: flag, name, type and latency. The dot marks the running profile.</figcaption>
+</figure>
+<p>The search button filters configs by name, address, type or exit IP as you type; a country code matches exactly, so typing a two-letter code shows only exits from that country. <code>Esc</code> closes the search and brings the full list back. If configs seem to have vanished, a forgotten search filter is the usual culprit.</p>
 <h2 id="table">Home: table layout</h2>
-<p>Switch in <code>Settings</code> → <code>Appearance</code> → <code>Home layout</code> → <code>Table</code>. Groups become tabs you can drag to reorder, and configs become a table with sorting, per-column filters (<strong>Ctrl+F</strong>) and choosable columns.</p>
+<p>Cards are friendly; the table is for power. Switch in <code>Settings</code> → <code>Appearance</code> → <code>Home layout</code> → <code>Table</code>. Groups become tabs you can drag to reorder, and configs become a table with sorting, per-column filters (<strong>Ctrl+F</strong>) and choosable columns. Switch back to <code>Cards</code> any time; nothing about your configs changes, only how they are shown.</p>
 <table>
 <thead>
 <tr>
 <th>Column</th>
 <th>Shows</th>
+<th>Handy for</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Type</td>
 <td>Protocol, optionally with its security</td>
+<td>Finding, say, only one protocol</td>
 </tr>
 <tr>
 <td>Address</td>
 <td>Server host and port</td>
+<td>Spotting duplicate servers</td>
 </tr>
 <tr>
 <td>Name</td>
 <td>Profile name</td>
+<td>Searching by the provider&#39;s naming</td>
 </tr>
 <tr>
 <td>Latency</td>
 <td>URL test result, colour-graded</td>
+<td>Sorting fastest first</td>
 </tr>
 <tr>
 <td>Exit IP</td>
 <td>Flag, exit address and service-check icons</td>
+<td>Picking a country or a working service</td>
 </tr>
 <tr>
 <td>Speed</td>
 <td>Download and upload from the speed test</td>
+<td>Choosing for big downloads</td>
 </tr>
 <tr>
 <td>Traffic</td>
 <td>Cumulative upload and download for the profile</td>
+<td>Seeing which config you actually use</td>
 </tr>
 </tbody>
 </table>
-<p>Right-click a column header to show or hide columns, reorder them, restore the original order, or run that column's test. In the table, double-click edits and <code>Enter</code> starts. Pinned profiles stay on top regardless of sorting.</p>
+<p>Right-click a column header to show or hide columns, reorder them, restore the original order, or run that column's test. Click a header to sort by it; click again to reverse. In the table, double-click edits and <code>Enter</code> starts — the opposite of the card layout, and the one thing that trips people up after switching. Pinned profiles stay on top regardless of sorting, which is where your two or three favourites belong.</p>
+<div class="example">
+<p><strong>Example:</strong> your subscription has 60 configs and you want the fastest German exit. Switch to <code>Table</code>, run <code>Test</code> → <code>URL test</code> on the group, filter the <code>Exit IP</code> column to Germany, and click the <code>Latency</code> header to sort. The top row is your answer. Pin it, and it stays on top next time.</p>
+</div>
 <h2 id="connect-card">The connect card</h2>
-<p>The card at the top of Home has four rows: the connect switch (which shows the running profile and mode), <code>System Proxy</code>, <code>Tun Mode</code>, and <code>Routing</code>, which opens the list of routing profiles. In the table layout the card stays pinned while configs scroll.</p>
+<p>The card at the top of Home has four rows: the connect switch (which shows the running profile and mode), <code>System Proxy</code>, <code>Tun Mode</code>, and <code>Routing</code>, which opens the list of routing profiles. In the table layout the card stays pinned while configs scroll, so connecting never means scrolling back to the top.</p>
+<p>Read the card top to bottom as a sentence: &quot;this profile, entering this way, routed by these rules&quot;. The connect switch starts and stops the selected profile. <code>System Proxy</code> and <code>Tun Mode</code> decide how traffic gets in, and both can be on. <code>Routing</code> shows the active routing profile; click it to switch, for example from <code>Default</code> (everything proxied) to a ready-made profile that keeps local sites direct.</p>
 <figure class="shot">
   <img src="../../images/screens/home-connect.webp" alt="The connect card" loading="lazy">
   <figcaption>Connect, System Proxy, Tun Mode, Routing.</figcaption>
 </figure>
 <h2 id="tray">Tray</h2>
-<p>Closing the window hides RebConnect to the tray instead of quitting, unless you turn that off in <code>Basic Settings</code> → <code>General</code> → <code>Disable tray</code>. The tray menu connects and disconnects, switches profile and routing profile, toggles System Proxy and Tun Mode, and opens your OTP codes. Its icon and tooltip reflect the current state, including the kill switch.</p>
+<p>Closing the window hides RebConnect to the tray instead of quitting, unless you turn that off in <code>Basic Settings</code> → <code>General</code> → <code>Disable tray</code>. This surprises people the first time — the window is gone but the connection stays up, which is exactly the point: a proxy client should keep working while you do other things. Click the tray icon to bring the window back.</p>
+<p>The tray menu connects and disconnects, switches profile and routing profile, toggles System Proxy and Tun Mode, and opens your OTP codes. Its icon and tooltip reflect the current state, including the kill switch, so a glance at the tray answers &quot;am I connected, and how?&quot; without opening anything. To quit for real, use <code>Quit</code> in the tray menu.</p>
 <h2 id="palette">Command palette</h2>
-<p>Press <strong>Ctrl+K</strong> anywhere. Type to search every command and every labelled setting; <code>Enter</code> runs it, and a setting opens its dialog with the field highlighted. Prefix with <code>&gt;</code> for commands only or <code>@</code> for settings only. This is the fastest way to find an option whose home you have forgotten.</p>
+<p>Press <strong>Ctrl+K</strong> anywhere. Type to search every command and every labelled setting; <code>Enter</code> runs it, and a setting opens its dialog with the field highlighted. Prefix with <code>&gt;</code> for commands only or <code>@</code> for settings only. This is the fastest way to find an option whose home you have forgotten — faster than remembering which dialog owns which switch.</p>
+<p>Try it now: press <strong>Ctrl+K</strong>, type <code>kill</code>, and watch the kill switch setting appear. Press <code>Esc</code> to close without changing anything. Once this is a habit, the Settings page becomes a place you visit rarely, because the palette takes you straight to the one field you want.</p>
 <h2 id="keyboard">Keyboard basics</h2>
+<p>You do not need shortcuts, but these nine cover most of daily use:</p>
 <table>
 <thead>
 <tr>
 <th>Key</th>
 <th>Action</th>
+<th>When</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Ctrl+K</td>
 <td>Command palette / search settings</td>
+<td>Finding any option</td>
 </tr>
 <tr>
 <td>Ctrl+N</td>
 <td>New profile</td>
+<td>Adding a config by hand</td>
 </tr>
 <tr>
 <td>Ctrl+V</td>
 <td>Paste and import from clipboard</td>
+<td>A link someone sent you</td>
 </tr>
 <tr>
 <td>Ctrl+O</td>
 <td>Import from file</td>
+<td>A config file from your provider</td>
 </tr>
 <tr>
 <td>Ctrl+Shift+Q</td>
 <td>Scan QR code from screen</td>
+<td>A QR code on your screen</td>
 </tr>
 <tr>
 <td>Ctrl+U</td>
 <td>Update subscription</td>
+<td>Configs look stale</td>
 </tr>
 <tr>
 <td>Enter</td>
 <td>Start the selected profile</td>
+<td>In the table layout</td>
 </tr>
 <tr>
 <td>Del</td>
 <td>Delete selected profiles</td>
+<td>Cleaning up</td>
 </tr>
 <tr>
 <td>Ctrl+H</td>
 <td>Hide window</td>
+<td>Sending the app to the tray</td>
 </tr>
 </tbody>
 </table>
 <p>Every shortcut can be rebound, and global hotkeys can be added, in <a href="/RebConnect/guides/shortcuts/">Shortcuts and command palette</a>.</p>
+<div class="mistakes">
+<p><strong>Common window mistakes:</strong></p>
+<ul>
+<li><strong>Closing the window and thinking you disconnected.</strong> You hid it to the tray; the connection is still up. Check the tray icon, or use <code>Quit</code> there to really exit.</li>
+<li><strong>Double-clicking in the table and editing instead of starting.</strong> In <code>Table</code>, double-click edits and <code>Enter</code> starts. In <code>Cards</code>, double-click starts.</li>
+<li><strong>Thinking configs disappeared.</strong> A search filter or a collapsed group is hiding them. Press <code>Esc</code>, expand the group.</li>
+<li><strong>Hunting through Settings dialogs.</strong> Press <strong>Ctrl+K</strong> and type the option's name instead.</li>
+</ul>
+</div>
+<div class="verify">
+<p><strong>Check it worked:</strong> without looking, you can point to the connect card, the status area and the <code>+</code> button, say what <code>Local proxy only</code> means, and open the command palette with <strong>Ctrl+K</strong> and close it with <code>Esc</code>. If yes, the window is yours; everything else is detail you can look up.</p>
+</div>
 
       </div>
       
@@ -555,7 +619,7 @@
     <svg class="ic" aria-hidden="true"><use href="#i-list"/></svg>
     On this page
   </p>
-  <ul><li><a href="#sidebar">Sidebar and header</a></li><li><a href="#cards">Home: card layout</a></li><li><a href="#table">Home: table layout</a></li><li><a href="#connect-card">The connect card</a></li><li><a href="#tray">Tray</a></li><li><a href="#palette">Command palette</a></li><li><a href="#keyboard">Keyboard basics</a></li></ul>
+  <ul><li><a href="#sidebar">Sidebar and header</a><ul><li><a href="#status-area">The status area</a></li></ul></li><li><a href="#cards">Home: card layout</a></li><li><a href="#table">Home: table layout</a></li><li><a href="#connect-card">The connect card</a></li><li><a href="#tray">Tray</a></li><li><a href="#palette">Command palette</a></li><li><a href="#keyboard">Keyboard basics</a></li></ul>
 </nav>
 
     </main>

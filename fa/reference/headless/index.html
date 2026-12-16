@@ -455,10 +455,48 @@
 </tbody>
 </table>
 <p>پرچم‌های رابط گرافیکی شامل <code>-appdata [DIR]</code>، <code>-tray</code>، <code>-many</code> برای چند نمونه و <code>-debug</code> است.</p>
+<h2 id="first-run">اجرای اول روی Linux، گام‌به‌گام</h2>
+<p>لازم است برنامه طوری نصب شده باشد که <code>Throne</code> و <code>thronectl</code> در مسیرتان باشند (بسته‌های Linux و Docker هر دو را می‌دهند) و لینک اشتراک یا پشتیبانی از برنامهٔ دسکتاپ داشته باشید. بعد:</p>
+<ol>
+<li><strong>اول برنامهٔ دسکتاپ را ببندید.</strong> یک پوشهٔ داده یا به رابط گرافیکی خدمت می‌دهد یا به نمونهٔ بدون رابط، هرگز هر دو. اگر قرار است بدون رابط دائمی اجرا شود، با <code>--data-dir</code> پوشهٔ خودش را بدهید.</li>
+<li><strong>بررسی کنید فایل اجرایی جواب می‌دهد:</strong></li>
+</ol>
+<pre><code class="language-bash hljs">Throne --version
+Throne --check
+</code></pre>
+<p><code>--version</code> با اینکه فایل اجرایی <code>Throne</code> نام دارد <code>RebConnect &lt;version&gt;</code> چاپ می‌کند. <code>--check</code> بررسی‌های پیش‌پرواز را اجرا می‌کند و خارج می‌شود؛ هرچه گزارش کرد پیش از ادامه اصلاح کنید.</p>
+<ol start="3">
+<li><strong>یک بار در پیش‌زمینه اجراش کنید</strong> تا لاگ را با چشم خودتان ببینید:</li>
+</ol>
+<pre><code class="language-bash hljs">Throne --headless --data-dir /var/lib/throne
+</code></pre>
+<p>در اجرای اول پوشهٔ داده را می‌سازد، کلید API را در <code>config/api.key</code> داخلش تولید می‌کند و روی <code>127.0.0.1:9095</code> منتظر مشتری‌های API می‌نشیند. ورودی پروکسی محلی <code>127.0.0.1:2080</code> است، مثل دسکتاپ.</p>
+<ol start="4">
+<li><strong>اشتراکتان را اضافه کنید</strong> از رابط وب (بخش‌های بعدی) یا پشتیبان دسکتاپ را بازیابی کنید. نصب تازهٔ بدون رابط تا یکی از این‌ها را نکنید هیچ پروفایلی ندارد؛ هیچ‌چیز جادویی وصل نمی‌شود.</li>
+<li><strong>از ترمینالی دیگر راستی‌آزمایی کنید:</strong></li>
+</ol>
+<pre><code class="language-bash hljs">Throne --health
+curl -x socks5h://127.0.0.1:2080 https://example.com -o /dev/null -w '%{http_code}\n'
+</code></pre>
+<p><code>--health</code> مقدار JSON چاپ می‌کند و خارج می‌شود. خط <code>curl</code> فقط وقتی موفق می‌شود که پروفایلی واقعاً در حال اجرا و مسیریابی ترافیک باشد؛ رد شدن اتصال یعنی هنوز پروفایلی بالا نیست، نه اینکه بدون رابط خراب است.</p>
+<ol start="6">
+<li><strong>بعد دائمی‌اش کنید</strong> با واحد systemd یا Docker پایین، به‌جای باز گذاشتن ترمینال. <code>--no-resume</code> را برای سرورها در ذهن داشته باشید: بدون آن آخرین پروفایل هنگام بوت دوباره راه می‌افتد که معمولاً همان چیزی است که سرور می‌خواهد.</li>
+</ol>
+<div class="mistakes">
+<p><strong>اشتباه‌های رایج اجرای اول:</strong></p>
+<ul>
+<li>اجرای بدون رابط درحالی‌که رابط گرافیکی همان پوشهٔ داده را نگه داشته است. یکی باید بایستد یا از مقدارهای جدا <code>--data-dir</code> استفاده کنید.</li>
+<li>انتظار API روی شبکه. پیش‌فرض فقط لوپ‌بک است؛ دسترسی LAN انتخاب صریح است (<code>--api-admin-lan</code> و <code>--api-allow</code>).</li>
+<li>دنبال دستور <code>rebconnect</code> گشتن. فایل اجرایی، خط فرمان، واحدها و متغیرها همه Throne می‌گویند: <code>Throne</code>، <code>thronectl</code>، <code>throne.service</code> و <code>THRONE_*</code>.</li>
+</ul>
+</div>
 <h2 id="api">API</h2>
 <p>کنترل راه‌دور پروتکل رمزگذاری‌شدهٔ سفارشی استفاده می‌کند، نه HTTP ساده، پیش‌فرض روی پورت <strong>9095</strong>. در رابط گرافیکی تا در Integration Settings فعال نشود خاموش است؛ بدون رابط پیش‌فرض روی <code>127.0.0.1:9095</code> گوش می‌دهد با کلیدی ساخته‌شده در <code>&lt;data dir&gt;/config/api.key</code> با مجوز فقط مالک. <code>--api-listen off</code> غیرفعالش می‌کند.</p>
 <p>اندپوینت‌ها وضعیت، گروه‌ها، پروفایل‌ها، مسیرها، آمار ترافیک زنده و تاریخی، تنظیمات، لاگ‌ها، رویدادها، اتصال‌ها و WARP را پوشش می‌دهند، به‌علاوهٔ عمل‌ها: اتصال/قطع، حالت‌ها، تست‌ها، ورود، پشتیبان و بازیابی، به‌روزرسانی rule-set و دارایی جغرافیایی، ری‌استارت و خاموشی. عمل‌های مدیریت از LAN به <code>--api-admin-lan</code> یا سوییچ متناظر رابط گرافیکی نیاز دارند.</p>
-<p>اسکریپت‌ها با <code>thronectl</code> یا کتابخانهٔ API وصل می‌شوند؛ <code>Copy for scripts</code> در Integration Settings و <code>--print-connection</code> آدرس و ارجاع کلید را به دستتان می‌دهند.</p>
+<p>اسکریپت‌ها با <code>thronectl</code> یا کتابخانهٔ API وصل می‌شوند؛ <code>Copy for scripts</code> در Integration Settings و <code>--print-connection</code> آدرس و ارجاع کلید را به دستتان می‌دهند:</p>
+<pre><code class="language-bash hljs">Throne --headless --data-dir /var/lib/throne --print-connection
+</code></pre>
+<p>خط‌های <code>THRONE_ADDR</code> و <code>THRONE_KEY_FILE</code> را چاپ می‌کند تا در محیط اسکریپت بچسبانید. فایل کلید را به کلید خام ترجیح دهید: فایل روی دیسک فقط‌مالک می‌ماند، درحالی‌که کلید چسبانده‌شده در تاریخچهٔ پوسته، فایل واحد یا لاگ گفتگو برای همیشه کپی می‌شود.</p>
 <h2 id="web-ui">thronectl و رابط وب</h2>
 <p>در بسته‌های Linux و Docker، <code>thronectl</code> مشتری خط فرمان است. <code>thronectl web</code> رابط وب رمزدار برای پروفایل‌ها، گروه‌ها و اشتراک‌ها، ترافیک و لاگ، تنظیمات و پشتیبان/بازیابی ارائه می‌دهد.</p>
 <table>
@@ -503,8 +541,38 @@
 </tbody>
 </table>
 <p>رمز وب بار اول ساخته و یک بار لاگ می‌شود؛ در رابط یا با <code>thronectl web passwd</code> عوضش کنید. رابط را روی لوپ‌بک یا پشت TLS و رمز قوی نگه دارید؛ می‌تواند همه‌چیز را دوباره پیکربندی کند.</p>
+<h3 id="web-ui-walkthrough">گشت در رابط وب</h3>
+<ol>
+<li>بدون رابط را اجرا کنید، بعد رابط وب را با <code>thronectl web</code> راه بیندازید (یا بگذارید Docker/systemd راهش بیندازد). باید به API برسد، پس اگر پیش‌فرض‌ها با چیدمانتان جور نیست <code>THRONE_ADDR</code> و <code>THRONE_KEY_FILE</code> را تنظیم کنید.</li>
+<li>رمز ساخته‌شده را از خط لاگ اجرای اول بخوانید. یک بار نشان داده می‌شود؛ اگر از دستش دادید به‌جای گشتن در لاگ‌های قدیمی با <code>thronectl web passwd</code> بازنشانی‌اش کنید.</li>
+<li><code>http://127.0.0.1:9096</code> را روی همان ماشین باز کنید یا با SSH به آن تونل بزنید. وارد شوید و رمز را فوراً عوض کنید.</li>
+<li>اشتراک اضافه کنید یا پشتیبان بازیابی کنید، پروفایل انتخاب کنید و وصل شوید — همان اشیای برنامهٔ دسکتاپ، در مرورگر.</li>
+<li>ترافیک و لاگ را در رابط بررسی کنید، بعد از پوسته با <code>Throne --health</code> و تست پروکسی <code>curl</code> بالا تأیید کنید.</li>
+</ol>
 <h2 id="docker">Docker</h2>
 <p>تصویر بدون رابط اجرا می‌شود، داده در حجم <code>/var/lib/throne</code> و وقتی <code>THRONE_WEB_LISTEN</code> تنظیم باشد رابط وب را راه می‌اندازد. حالت Tun داخل کانتینر به <code>NET_ADMIN</code> و دستگاه <code>/dev/net/tun</code> نیاز دارد، مثل فایل compose همراه که پورت پروکسی محلی 2080 را هم منتشر می‌کند. بررسی سلامت <code>Throne --health</code> را اجرا می‌کند.</p>
+<p>فایل compose کمینه چنین است. نام تصویر را با تصویری که ساخته‌اید یا به شما داده‌اند جایگزین کنید؛ بقیه همان شکلی است که مهم است:</p>
+<pre><code class="language-yaml hljs">services:
+  rebconnect:
+    image: &lt;your-rebconnect-image&gt;
+    container_name: rebconnect
+    restart: unless-stopped
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    environment:
+      # Web UI inside the container; published to loopback only below.
+      THRONE_WEB_LISTEN: &quot;0.0.0.0:9096&quot;
+    ports:
+      - &quot;127.0.0.1:2080:2080&quot;
+      - &quot;127.0.0.1:9096:9096&quot;
+    volumes:
+      - rebconnect-data:/var/lib/throne
+volumes:
+  rebconnect-data:
+</code></pre>
+<p>خط‌به‌خط بخوانیدش: <code>NET_ADMIN</code> و دستگاه TUN فقط برای حالت Tun لازم‌اند — اگر کانتینر فقط پروکسی محلی را ارائه می‌دهد هر دو را حذف کنید. پورت‌ها روی <code>127.0.0.1</code> میزبان منتشر می‌شوند، پس پروکسی و رابط وب در معرض شبکه‌تان نیستند تا وقتی عمداً عوضش کنید. حجم نام‌دار پروفایل‌ها، اشتراک‌ها و کلید API را میان جایگزینی‌های کانتینر نگه می‌دارد؛ حذف حجم یعنی حذف چیدمان.</p>
 <h2 id="services">سرویس‌ها</h2>
 <p>بسته‌های Linux واحدهای systemd می‌فرستند که هرگز خودکار فعال نمی‌شوند: <code>throne.service</code> برای بدون رابط، <code>throne-web.service</code> برای رابط وب و واحد کاربر. قابلیت‌های محیطی می‌توانند جای root را برای بدون رابط بگیرند، به هزینهٔ کیل‌سوییچ. macOS فهرست launchd برای بدون رابط دارد و Windows سرویسی به نام <code>Throne</code> نصب می‌کند.</p>
 <h2 id="data-folders">پوشه‌های داده</h2>
@@ -532,6 +600,18 @@
 </tbody>
 </table>
 <p>پشتیبان داده را تمیز میان رابط گرافیکی و بدون رابط جابه‌جا می‌کند؛ ببینید <a href="/RebConnect/fa/guides/otp_backup/#backup">OTP و پشتیبان‌گیری</a>. بازیابی API آرشیوهای دارای پروفایل هستهٔ اضافی یا فایل محلی را رد می‌کند.</p>
+<h2 id="api-safety">کلید API را امن نگه دارید</h2>
+<p>کلید API کنترل کامل است: هرکس داشته باشدش می‌تواند پروفایل‌ها را بخواند، مسیریابی را عوض کند، پشتیبان بازیابی کند و برنامه را خاموش کند. مثل رمز root برای همین یک برنامه با آن رفتار کنید.</p>
+<ul>
+<li>API را روی لوپ‌بک (<code>127.0.0.1:9095</code>) نگه دارید مگر واقعاً به کنترل LAN نیاز داشته باشید. اگر دسترسی LAN را فعال می‌کنید، <code>--api-allow</code> را هم روی آدرس‌های مشخص مجاز تنظیم کنید و یادتان باشد مدیریت از LAN علاوه بر آن به <code>--api-admin-lan</code> نیاز دارد.</li>
+<li>کلید را با فایل ارجاع دهید (<code>THRONE_KEY_FILE</code> و <code>--api-key-file</code>) به‌جای چسباندن مقدارش در اسکریپت‌ها، فایل‌های واحد یا خروجی محیط.</li>
+<li>فایل کلید ساخته‌شده فقط‌مالک است (<code>config/api.key</code> در پوشهٔ داده). برای راه افتادن اسکریپت مجوزهايش را باز نکنید؛ به‌جایش اسکریپت را با کاربر درست اجرا کنید.</li>
+<li>رمز رابط وب راز دومی جدا است. عوض کردن یکی دیگری را عوض نمی‌کند.</li>
+<li>اگر کلیدی ممکن است لو رفته باشد، نمونه را متوقف کنید، <code>config/api.key</code> را حذف کنید و دوباره اجرا کنید تا کلید تازه ساخته شود؛ بعد اسکریپت‌هایتان را به فایل کلید تازه به‌روز کنید.</li>
+</ul>
+<div class="verify">
+<p><strong>بررسی کنید درست شد:</strong> <code>Throne --health</code> مقدار JSON برمی‌گرداند، <code>curl</code> از راه <code>127.0.0.1:2080</code> با پروفایل در حال اجرا موفق می‌شود و رابط وب بعد از ورود روی <code>127.0.0.1:9096</code> بارگذاری می‌شود. از ماشین دیگری روی شبکه، هر دو پورت باید اتصال را رد کنند مگر عمداً بازشان کرده باشید.</p>
+</div>
 
       </div>
       
@@ -570,7 +650,7 @@
     <svg class="ic" aria-hidden="true"><use href="#i-list"/></svg>
     در این صفحه
   </p>
-  <ul><li><a href="#start">شروع بدون رابط</a></li><li><a href="#api">API</a></li><li><a href="#web-ui">thronectl و رابط وب</a></li><li><a href="#docker">Docker</a></li><li><a href="#services">سرویس‌ها</a></li><li><a href="#data-folders">پوشه‌های داده</a></li></ul>
+  <ul><li><a href="#start">شروع بدون رابط</a></li><li><a href="#first-run">اجرای اول روی Linux، گام‌به‌گام</a></li><li><a href="#api">API</a></li><li><a href="#web-ui">thronectl و رابط وب</a><ul><li><a href="#web-ui-walkthrough">گشت در رابط وب</a></li></ul></li><li><a href="#docker">Docker</a></li><li><a href="#services">سرویس‌ها</a></li><li><a href="#data-folders">پوشه‌های داده</a></li><li><a href="#api-safety">کلید API را امن نگه دارید</a></li></ul>
 </nav>
 
     </main>

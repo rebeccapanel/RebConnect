@@ -380,7 +380,9 @@
       <h1 class="docs-title">اجرا همراه سیستم</h1>
       <p class="docs-lede">RebConnect را هنگام ورود اجرا کنید و به آخرین پروفایل در آخرین حالت وصل شوید.</p>
       <div class="prose">
-        <p>دو سوییچ در <code>Settings</code> ← <code>Network</code> با هم کار می‌کنند:</p>
+        <p>اگر RebConnect بخشی از چیدمان روزانه‌تان است، نباید بعد از هر ری‌استارت بازش کنید و اتصال بزنید. دو سوییچ ری‌استارت را نامرئی می‌کنند و سومی پنجره را از سر راهتان برمی‌دارد. این صفحه ترکیب‌ها را توضیح می‌دهد، چون هر سوییچ تنها کمتر از انتظار مردم می‌کند.</p>
+<h2 id="switches">سوییچ‌ها</h2>
+<p>دو سوییچ در <code>Settings</code> ← <code>Network</code> با هم کار می‌کنند:</p>
 <table>
 <thead>
 <tr>
@@ -399,12 +401,105 @@
 </tr>
 </tbody>
 </table>
-<p>با هر دو روشن، ری‌استارت بدون دست‌کاری شما را به همان کانفیگ در همان حالت برمی‌گرداند. اشتراک‌های علامت‌خورده با <code>Update when the app starts</code> چند ثانیه بعد از اجرا تازه می‌شوند و پروفایل به‌یادمانده با دادهٔ تازه وصل می‌شود.</p>
-<p>همراه‌های مفید در <code>Basic Settings</code> ← <code>General</code>:</p>
+<p>سوییچ سوم در <code>Basic Settings</code> ← <code>General</code> زندگی می‌کند:</p>
+<table>
+<thead>
+<tr>
+<th>سوییچ</th>
+<th>اثر</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hide main window at startup</td>
+<td>RebConnect در سینی شروع می‌کند، پنجره پنهان</td>
+</tr>
+</tbody>
+</table>
+<p>توجه کنید هر کدام چه نمی‌کند. <code>Start with system</code> فقط برنامه را اجرا می‌کند؛ به‌تنهایی به هیچ وصل نمی‌شود. <code>Remember last profile</code> فقط وقتی RebConnect اجرا می‌شود عمل می‌کند؛ به‌تنهایی چیزی اجرا نمی‌کند. برای «ری‌استارت و برگشتم آنلاین» هر دو را لازم دارید.</p>
+<h2 id="combos">ترکیب‌ها</h2>
+<table>
+<thead>
+<tr>
+<th>Start with system</th>
+<th>Remember last profile</th>
+<th>پنهان هنگام اجرا</th>
+<th>نتیجه</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>خاموش</td>
+<td>خاموش</td>
+<td>—</td>
+<td>کاملاً دستی. هنگام ورود هیچ نمی‌شود</td>
+</tr>
+<tr>
+<td>روشن</td>
+<td>خاموش</td>
+<td>خاموش</td>
+<td>RebConnect هنگام ورود باز می‌شود و منتظر اتصال شما می‌ماند</td>
+</tr>
+<tr>
+<td>روشن</td>
+<td>خاموش</td>
+<td>روشن</td>
+<td>RebConnect در سینی منتظر می‌ماند؛ وقتی خواستید وصل شوید بازش کنید</td>
+</tr>
+<tr>
+<td>خاموش</td>
+<td>روشن</td>
+<td>—</td>
+<td>هنگام ورود هیچ، ولی هر وقت خودتان RebConnect را اجرا کنید به آخرین پروفایل و حالت وصل می‌شود</td>
+</tr>
+<tr>
+<td>روشن</td>
+<td>روشن</td>
+<td>خاموش</td>
+<td>خودکار اجرا و وصل می‌شود؛ پنجره دیدنی</td>
+</tr>
+<tr>
+<td>روشن</td>
+<td>روشن</td>
+<td>روشن</td>
+<td>اجرا می‌شود، وصل می‌شود، در سینی می‌ماند. چیدمان کاملاً نامرئی</td>
+</tr>
+</tbody>
+</table>
+<p>با هر دو سوییچ اصلی روشن، ری‌استارت بدون دست‌کاری شما را به همان کانفیگ در همان حالت برمی‌گرداند. اشتراک‌های علامت‌خورده با <code>Update when the app starts</code> چند ثانیه بعد از اجرا تازه می‌شوند و پروفایل به‌یادمانده با دادهٔ تازه وصل می‌شود.</p>
+<p>ردیف آخر همان است که بیشتر کاربران روزانه می‌خواهند. ردیف چهارم به کسانی می‌خورد که RebConnect را فقط گاهی اجرا می‌کنند ولی همیشه به همان کانفیگ.</p>
+<h2 id="setup">راهش بیندازید</h2>
+<p>برای چیدمان کاملاً خودکار:</p>
+<ol>
+<li>یک بار همان‌طور که دوست دارید وصل شوید: پروفایل را اجرا کنید، System Proxy و/یا Tun Mode را تنظیم کنید. این «آخرین پروفایل، آخرین حالت» می‌شود که به یاد سپرده خواهد شد.</li>
+<li><code>Settings</code> ← <code>Network</code> را باز و <code>Remember last profile</code> را روشن کنید.</li>
+<li>در همان بخش <code>Start with system</code> را روشن کنید.</li>
+<li>اختیاری ولی پیشنهادشده: <code>Basic Settings</code> ← <code>General</code> را باز و <code>Hide main window at startup</code> را روشن کنید تا ورود تمیز بماند.</li>
+<li>رایانه را ری‌استارت کنید، یا خارج و دوباره وارد شوید و تماشا کنید: RebConnect باید در سینی پدیدار و خودش وصل شود.</li>
+</ol>
+<div class="verify">
+<p><strong>بررسی کنید درست شد:</strong> بعد از ورود، آیکون سینی حالت متصل را نشان می‌دهد و صفحه‌ای از پروفایلتان بارگذاری می‌شود، بدون باز کردن پنجره. اگر RebConnect اجرا شد ولی وصل نشد، <code>Remember last profile</code> سوییچی است که دوباره بررسی کنید. اگر اصلاً اجرا نشد، <code>Start with system</code> را دوباره بررسی کنید.</p>
+</div>
+<p>انتظاری برای تنظیم: «آخرین پروفایل» یعنی لفظاً آخرین اجراشده. اگر عصر با کانفیگ دیگری آزمایش کنید، همان صبح منتظرتان است. پیش از خاموش کردن آخر به پروفایل معمولتان وصل شوید، یا غافلگیری را بپذیرید.</p>
+<h2 id="tray">رفتار سینی</h2>
+<p>پیش‌فرض بستن پنجرهٔ RebConnect آن را به سینی پنهان می‌کند به‌جای خروج. تونل در حال اجرا می‌ماند؛ فقط پنجره می‌رود. برای همین <code>Hide main window at startup</code> اصلاً کار می‌کند و چرا «بستمش ولی هنوز وصلم» عادی است.</p>
 <ul>
-<li><code>Hide main window at startup</code> در سینی سیستم شروع می‌کند.</li>
-<li>هات‌کی سراسری <code>Trigger main window</code> برش می‌گرداند؛ ببینید <a href="/RebConnect/fa/guides/shortcuts/#global-hotkeys">شورتکات‌ها</a>.</li>
+<li>روی آیکون سینی کلیک کنید، یا از ورودی نمایش منویش استفاده کنید، تا پنجره برگردد.</li>
+<li>منوی سینی ملزومات را بدون باز کردن پنجره هم دارد: وضعیت اتصال، اتصال/قطع، انتخاب‌گرهای پروفایل و مسیریابی، جابه‌جایی‌های System Proxy و Tun Mode، <code>OTP codes</code> و Quit.</li>
+<li><strong>Ctrl+H</strong> پنجره را از صفحه‌کلید پنهان می‌کند.</li>
+<li>هات‌کی سراسری <code>Trigger main window</code> آن را از هر جا نشان و پنهان می‌کند؛ ببینید <a href="/RebConnect/fa/guides/shortcuts/#global-hotkeys">شورتکات‌ها</a>.</li>
+<li>برای خروج واقعی از Quit در منوی سینی یا <code>Settings</code> ← <code>About</code> ← <code>Quit</code> استفاده کنید. خروج پروفایل را متوقف و چیزهایی مثل مسدودیت کیل‌سوییچ را برمی‌دارد.</li>
 </ul>
+<p>اگر ترجیح می‌دهید دکمهٔ بستن یعنی خروج، <code>Disable tray</code> را در <code>Basic Settings</code> ← <code>General</code> روشن کنید. آن‌وقت بستن پنجره از RebConnect خارج می‌شود. بده‌بستان را بدانید: با سینی غیرفعال، پنهان شدن هنگام اجرا جایی برای پنهان شدن ندارد و بستن اتفاقی تونلتان را می‌اندازد.</p>
+<div class="mistakes">
+<p><strong>اشتباه‌های رایج:</strong></p>
+<ul>
+<li>روشن کردن فقط <code>Start with system</code> و تعجب چرا هیچ وصل نمی‌شود. اجرا کردن اتصال نیست؛ <code>Remember last profile</code> را اضافه کنید.</li>
+<li>بستن پنجره و فرض خروج RebConnect، بعد عیب‌یابی «پروکسی اسرارآمیز». در سینی است، هنوز در حال اجرا. وقتی منظورتان است از منوی سینی خارج شوید.</li>
+<li>فعال کردن <code>Disable tray</code> و <code>Hide main window at startup</code> با هم و انتظار کار کردن هر دو. یک رفتار انتخاب کنید.</li>
+</ul>
+</div>
+<h2 id="privileges">امتیازها هنگام اجرا</h2>
 
 <aside class="callout callout--info">
   <span class="callout-label">نکته</span>
@@ -412,6 +507,7 @@
 </aside>
 <p>حالت Tun و کیل‌سوییچ به امتیاز هسته نیاز دارند. بعد از اعطا، اتصال هنگام اجرا بدون پرسش دوباره انجام می‌شود. اگر درخواست امتیاز در <code>Basic Settings</code> ← <code>Security</code> غیرفعال باشد، Tun تا وقتی امتیاز را جور دیگری بدهید اجرا نمی‌شود.
 {% end %}</p>
+<p>در عمل: اولین بار که Tun Mode یا کیل‌سوییچ را فعال می‌کنید درخواست ادمین/root را تأیید کنید. بعد از آن اتصال خودکار هنگام اجرا بی‌صدا وصل می‌شود. اگر اتصال خودکار برای System Proxy کار می‌کند ولی Tun Mode بی‌صدا برنمی‌گردد، امتیازها اولین مظنون‌اند — <code>Disable privilege request</code> را در <code>Basic Settings</code> ← <code>Security</code> بررسی کنید و مطمئن شوید خاموش است.</p>
 
       </div>
       
@@ -445,7 +541,13 @@
     </article>
   </main>
   
-<div></div>
+<nav class="docs-toc" aria-label="در این صفحه">
+  <p class="docs-toc-title">
+    <svg class="ic" aria-hidden="true"><use href="#i-list"/></svg>
+    در این صفحه
+  </p>
+  <ul><li><a href="#switches">سوییچ‌ها</a></li><li><a href="#combos">ترکیب‌ها</a></li><li><a href="#setup">راهش بیندازید</a></li><li><a href="#tray">رفتار سینی</a></li><li><a href="#privileges">امتیازها هنگام اجرا</a></li></ul>
+</nav>
 
     </main>
   </div>

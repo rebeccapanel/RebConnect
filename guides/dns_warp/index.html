@@ -382,6 +382,7 @@
       <div class="prose">
         <p>Open these from <code>Routing</code> → <code>DNS, WARP and IP lists</code>. The window is called Routing Settings and has three tabs: <code>Routing</code>, <code>DNS</code> and <code>Exit</code>.</p>
 <h2 id="dns">DNS</h2>
+<p>DNS is the phone book that turns a site name into an address. Whoever answers can see which names you look up, and a wrong answer sends you to the wrong place — so <em>where</em> names are resolved matters almost as much as where traffic exits.</p>
 <p>RebConnect resolves names in two places: <strong>Remote DNS</strong> for proxied traffic, queried through the proxy so your network never sees the question, and <strong>Direct DNS</strong> for direct traffic, which also resolves your proxy servers' own addresses.</p>
 <table>
 <thead>
@@ -444,6 +445,13 @@
 </tr>
 </tbody>
 </table>
+<h3 id="choosing-servers">Choosing servers, in plain words</h3>
+<ul>
+<li><strong>Leave the defaults</strong> unless something is actually broken. Remote <code>https://8.8.8.8/dns-query</code> is encrypted DNS-over-HTTPS asked through your proxy, so your local network sees neither the question nor the answer. Direct <code>localhost</code> uses your system's resolver for direct traffic and for finding your proxy servers themselves.</li>
+<li><strong>Add a second Remote server</strong> if name lookups sometimes stall: both are asked together and the fastest answer wins.</li>
+<li><strong>Change Direct DNS</strong> only if your system resolver returns wrong answers for domestic sites; a plain address there is asked over your own network, in the open.</li>
+<li><strong>Disable IPv6</strong> on a side when sites break trying IPv6 addresses your network or config cannot really carry. It is a fix for a symptom, not a speed switch.</li>
+</ul>
 <p>Each list can hold several servers. They are queried together and the fastest answer wins, so adding a second resolver is a reliability improvement, not a fallback chain. Drag to reorder, double-click to edit.</p>
 <p>Server address forms:</p>
 <table>
@@ -484,12 +492,28 @@
 </tr>
 </tbody>
 </table>
+<h3 id="fakeip">FakeIP: when and why</h3>
+<p>With <code>Enable FakeIP</code> on, RebConnect answers name lookups itself with placeholder addresses from a reserved range and remembers which name each placeholder stands for. When a program then connects to a placeholder, the core knows the original name and can apply domain rules exactly, instead of guessing from the address.</p>
+<p>Turn it on when domain rules seem to miss in Tun Mode — for example a site that should go direct keeps going through the proxy because the core only saw an address. Leave it off otherwise: some programs dislike placeholder addresses, and normal routing does not need it.</p>
 <h3 id="advanced-dns">Advanced DNS</h3>
 <p><code>Advanced DNS Settings</code> holds cache capacity (default 65536), query timeout (default 10s), optimistic cache with its timeout, and switches to disable the cache, disable expiry, save the cache to file, and reverse mapping. <code>Use custom DNS object</code> replaces the generated DNS with a raw sing-box DNS JSON object; the simple fields then stop applying.</p>
 <p>A routing profile can carry its own DNS on its <code>DNS</code> tab; see <a href="/RebConnect/guides/routing_rules/#dns-tab">Routing rules</a>. Sharing DNS with other devices is separate: <code>Basic Settings</code> → <code>Connection</code> → DNS server, port 5533.</p>
 <h2 id="warp">WARP</h2>
 <p>The <code>Exit</code> tab chooses between <code>Selected profile</code> and <code>Cloudflare WARP</code>. With WARP, proxied traffic leaves through your selected config first and then through Cloudflare, so sites see a Cloudflare address instead of your server's. Rules can skip it per site with the Bypass WARP action.</p>
 <p><code>Generate WARP config</code> registers a new anonymous Cloudflare device, after asking you to accept the WARP terms, and fills the endpoint, interface addresses and keys. There is no WARP+ licence field; the built-in WARP is the free tier.</p>
+<h3 id="warp-setup">WARP setup, step by step</h3>
+<ol>
+<li>Start a working config first. WARP is chained <em>after</em> your selected profile, so the profile must already carry traffic.</li>
+<li>Open <code>Routing</code> → <code>DNS, WARP and IP lists</code> → <code>Exit</code> tab.</li>
+<li>Choose <code>Generate WARP config</code> and accept the WARP terms. The endpoint, interface addresses and keys fill in by themselves.</li>
+<li>Set the exit to <code>Cloudflare WARP</code> (or use <code>Toggle WARP</code> on the Routing page).</li>
+<li>Browse. Sites now see a Cloudflare address instead of your server's, while your config still carries the traffic to Cloudflare.</li>
+</ol>
+<div class="verify">
+<p><strong>Check it worked:</strong> open a site that shows your IP. Before WARP it showed your config's exit address; now it shows a Cloudflare address, usually in a nearby country. Turn the exit back to <code>Selected profile</code> and the address returns to your server's — that difference is WARP working.</p>
+</div>
+<h3 id="bypass-warp">When a site dislikes WARP: Bypass WARP</h3>
+<p>Some sites block or challenge Cloudflare addresses. Instead of turning WARP off for everything, add a rule for that site with the <strong>Bypass WARP</strong> action: it still goes through your selected config, just without the WARP hop after it. Everything else keeps the WARP exit. See <a href="/RebConnect/guides/routing_rules/#then-examples">Then actions</a>.</p>
 <table>
 <thead>
 <tr>
@@ -537,13 +561,31 @@
 </tbody>
 </table>
 <h3 id="warp-endpoint">Find WARP endpoint</h3>
-<p>When WARP is slow or blocked, right-click a WARP profile (or use the button in its editor) and choose <code>Find WARP endpoint</code>. RebConnect scans Cloudflare endpoint ranges and lists working endpoints with node, latency and loss. Filter nodes by code, for example <code>FRA</code> or <code>!DME</code>, then <code>Use endpoint</code>. If plain WireGuard is blocked it suggests AmneziaWG junk; if HTTP/3 is blocked, the HTTP/2 fallback.</p>
+<p>When WARP is slow or blocked, a different Cloudflare endpoint often fixes it:</p>
+<ol>
+<li>Right-click a WARP profile (or use the button in its editor) and choose <code>Find WARP endpoint</code>.</li>
+<li>Let the scan run. RebConnect tests Cloudflare endpoint ranges and lists the ones that answer, with node, latency and loss.</li>
+<li>Prefer low latency <em>and</em> low loss; a fast endpoint that drops packets feels worse than a slightly slower steady one.</li>
+<li>Filter nodes by code if you want a region, for example <code>FRA</code> to keep only that node or <code>!DME</code> to exclude one.</li>
+<li>Select a row and choose <code>Use endpoint</code>. It is applied to the profile, keeping the hostname as SNI.</li>
+<li>Reconnect and check the exit address and a few sites again.</li>
+</ol>
+<p>If plain WireGuard is blocked it suggests AmneziaWG junk; if HTTP/3 is blocked, the HTTP/2 fallback.</p>
 <h2 id="ip-lists">IP lists</h2>
 <p>An <strong>IP list</strong> is a named set of addresses, ranges and optional ports. Lists feed profile endpoint sources, DNS-tunnel resolvers, group address sources and the WARP finder. Manage them from Routing Settings → <code>Routing</code> → <code>Manage IP lists</code>.</p>
 <p>Seeded lists include the Cloudflare WARP ranges for WireGuard and MASQUE, an Iran DNS resolver list, and a Russia DNS resolver list. <code>Import</code> adds lists from text, file or URL, or restores the defaults. A URL list can auto-update on an interval. Entries accept single IPs, CIDR ranges, <code>ip:port</code>, <code>[ipv6]:port</code>, ranges like <code>1.2.3.1-1.2.3.9</code>, comments and CSV; duplicates are removed.</p>
 <p>To use a list as a profile's endpoint source, open the profile's <code>Advanced Settings</code> and set <code>Server Address</code> to <code>IP list</code>. The core then tries addresses from the list instead of the single typed address.</p>
+<div class="example">
+<p><strong>Example use:</strong> your provider's server is reachable at several addresses and the one you typed gets blocked. Put the addresses in an IP list, point the profile's <code>Server Address</code> at that list, and the core tries them instead of betting everything on the single typed address. The seeded Iran and Russia resolver lists exist for the same reason: many candidate addresses, kept in one named place, reused by DNS-tunnel profiles and scans.</p>
+</div>
 <h2 id="find-resolvers">Find resolvers</h2>
 <p>DNS-tunnel profiles (DNSTT, MasterDNS) need working DNS resolvers. In the profile editor, <code>Find resolvers</code> scans a base IP list for resolvers that actually answer, with concurrency, a result limit, and latency/loss per result. <code>Use as resolvers</code> writes them into the profile; <code>Save as IP list</code> keeps them for reuse.</p>
+<ol>
+<li>Open the DNS-tunnel profile's editor and choose <code>Find resolvers</code>.</li>
+<li>Pick the base IP list to scan — the seeded Iran or Russia resolver list, or one of your own.</li>
+<li>Set how many results are enough and start the scan. Each result shows address, port, loss and latency.</li>
+<li>Choose <code>Use as resolvers</code> to write the working ones into this profile, or <code>Save as IP list</code> to keep them for other profiles too.</li>
+</ol>
 <h2 id="routing-tab">Routing tab extras</h2>
 <table>
 <thead>
@@ -576,6 +618,10 @@
 </tr>
 </tbody>
 </table>
+<h2 id="check-it-worked">Check it worked</h2>
+<div class="verify">
+<p><strong>Check it worked:</strong> with a config running, domestic and foreign sites both load, a site that shows your IP reports the expected exit (your server, or Cloudflare with WARP on), and <a href="/RebConnect/guides/connections_logs/#connections">Connections</a> shows DNS going where your settings say. If names fail while addresses work, the problem is DNS; if names resolve but nothing connects, look at the profile and routing instead.</p>
+</div>
 
       </div>
       
@@ -614,7 +660,7 @@
     <svg class="ic" aria-hidden="true"><use href="#i-list"/></svg>
     On this page
   </p>
-  <ul><li><a href="#dns">DNS</a><ul><li><a href="#advanced-dns">Advanced DNS</a></li></ul></li><li><a href="#warp">WARP</a><ul><li><a href="#warp-endpoint">Find WARP endpoint</a></li></ul></li><li><a href="#ip-lists">IP lists</a></li><li><a href="#find-resolvers">Find resolvers</a></li><li><a href="#routing-tab">Routing tab extras</a></li></ul>
+  <ul><li><a href="#dns">DNS</a><ul><li><a href="#choosing-servers">Choosing servers, in plain words</a></li><li><a href="#fakeip">FakeIP: when and why</a></li><li><a href="#advanced-dns">Advanced DNS</a></li></ul></li><li><a href="#warp">WARP</a><ul><li><a href="#warp-setup">WARP setup, step by step</a></li><li><a href="#bypass-warp">When a site dislikes WARP: Bypass WARP</a></li><li><a href="#warp-endpoint">Find WARP endpoint</a></li></ul></li><li><a href="#ip-lists">IP lists</a></li><li><a href="#find-resolvers">Find resolvers</a></li><li><a href="#routing-tab">Routing tab extras</a></li><li><a href="#check-it-worked">Check it worked</a></li></ul>
 </nav>
 
     </main>

@@ -384,6 +384,19 @@
 <h2 id="editor">ویرایشگر</h2>
 <p>هر پروفایل ساخت‌یافته <code>Name</code>، یک <code>Final Exit</code> برای ترافیکی که هیچ قانونی با آن جور نشد (پیش‌فرض <code>Proxy</code>، یا <code>Direct</code>، <code>Block</code>، <code>Bypass WARP</code>) و تب‌های <code>Quick lists</code>، <code>Rules</code>، <code>Endpoints</code> در صورت نیاز و <code>DNS</code> دارد. تغییرات ذخیره‌نشده پیش از بستن تأیید می‌شوند.</p>
 <p><strong>پروفایل راه‌دور</strong> بخش آدرس اضافه می‌کند: <code>Preview</code> بدون اعمال می‌گیرد و <code>Fetch now</code> قانون‌هایی را که از آدرس آمده‌اند جایگزین می‌کند. قانون‌هایی که خودتان اضافه کنید در به‌روزرسانی‌ها می‌مانند و <code>Auto update</code> هنگام به‌روزرسانی خودکار اشتراک‌ها دوباره می‌گیرد.</p>
+<h2 id="build-from-scratch">ساخت پروفایل از صفر</h2>
+<p>هدف این مثال: سایت‌های داخلی مستقیم، یک سایت ویدیو از پروکسی، تبلیغات مسدود و بقیه از پروکسی.</p>
+<ol>
+<li><code>Routing</code> را باز و <code>New</code> ← <code>Rule list</code> را انتخاب کنید.</li>
+<li>نامی بگذارید که بشناسیدش، مثلاً <code>Mine</code>.</li>
+<li><code>Final Exit</code> را روی <code>Proxy</code> بگذارید. هر چه هیچ قانونی نگیرد از پروکسی می‌رود؛ سایت ویدیو و بقیهٔ خارجی‌ها را همین پوشش می‌دهد.</li>
+<li>در فهرست سریع <code>Direct list</code> دامنه‌های داخلی‌تان را یکی‌یکی اضافه کنید، مثلاً <code>example.ir</code>. هر ورودی زیر دامنه‌هایش را هم پوشش می‌دهد.</li>
+<li>در <code>Block list</code> دامنه‌های تبلیغاتی‌ای را که نمی‌خواهید اضافه کنید، مثلاً <code>ads.example.com</code>.</li>
+<li>ذخیره کنید و در صفحهٔ Routing روی پروفایل تازه بزنید تا فعال شود.</li>
+<li>پیش از اتصال سه مقصد را در <a href="#route-lookup">Route lookup</a> تست کنید: دامنهٔ داخلی باید Direct بگوید، تبلیغاتی Block و دامنهٔ خارجی باید به Final Exit یعنی Proxy بیفتد.</li>
+<li>وصل شوید و همان را در <a href="/RebConnect/fa/guides/connections_logs/#connections">اتصال‌ها</a> تأیید کنید.</li>
+</ol>
+<p>این یک پروفایل کامل و کارآمد است. بقیهٔ این صفحه راه جلوتر رفتن است: نوع‌های ورودی بیشتر، قانون سفارشی با چند شرط و عمل‌هایی فراتر از چهار فهرست.</p>
 <h2 id="quick-lists">فهرست‌های سریع</h2>
 <p>چهار فهرست، یکی برای هر عمل: <code>Direct list</code>، <code>Proxy list</code>، <code>Block list</code> و <code>Bypass WARP list</code>. ورودی را تایپ کنید و <code>Add</code> را بزنید؛ نوعش برایتان تشخیص داده می‌شود.</p>
 <table>
@@ -428,9 +441,57 @@
 </tr>
 </tbody>
 </table>
+<h3 id="quick-list-examples">هر ورودی واقعاً با چه جور می‌شود</h3>
+<table>
+<thead>
+<tr>
+<th>تایپ می‌کنید</th>
+<th>جور می‌شود با</th>
+<th>جور نمی‌شود با</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>example.com</code></td>
+<td><code>example.com</code>، <code>www.example.com</code>، <code>api.example.com</code></td>
+<td><code>notexample.com</code>، <code>example.org</code></td>
+</tr>
+<tr>
+<td><code>domain:example.com</code></td>
+<td>فقط خود <code>example.com</code></td>
+<td><code>www.example.com</code></td>
+</tr>
+<tr>
+<td><code>keyword:video</code></td>
+<td><code>video.example.com</code>، <code>myvideo.net</code></td>
+<td><code>example.com</code></td>
+</tr>
+<tr>
+<td><code>203.0.113.0/24</code></td>
+<td><code>203.0.113.7</code>، <code>203.0.113.200</code></td>
+<td><code>203.0.114.7</code></td>
+</tr>
+<tr>
+<td><code>telegram.exe</code></td>
+<td>اتصال‌های همان برنامه</td>
+<td>برنامه‌های دیگر، حتی به همان سایت</td>
+</tr>
+<tr>
+<td><code>ruleset:geosite-ir</code></td>
+<td>هر دامنه در آن rule-set نگه‌داری‌شده</td>
+<td>دامنه‌هایی که rule-set فهرست نکرده</td>
+</tr>
+</tbody>
+</table>
+<p>وقتی شک دارید شکل سادهٔ دامنه همان دوستانه است: سایت و هر چه زیرش است را پوشش می‌دهد. سراغ <code>domain:</code> فقط وقتی بروید که زیر دامنه‌ای باید راهی جدا از سایت اصلی برود.</p>
 <p>چسباندن گروهی کار می‌کند، از جمله خط‌های سبک Clash مثل <code>DOMAIN-SUFFIX,</code> و خط‌های فایل hosts. <code>Edit as text</code> فهرست را به یک ورودی در هر خط تبدیل می‌کند. فهرست را در تب Rules می‌شود خاموش کرد: ورودی‌ها در پروفایل می‌مانند اما از کانفیگ ساخته‌شده بیرون می‌روند. فهرست خالی هنگام ذخیره حذف می‌شود.</p>
 <h2 id="rules">قانون‌ها</h2>
 <p>تب Rules فهرست مرتبی است که هسته از بالا به پایین ارزیابی می‌کند؛ اولین جور برنده است و <code>Everything else</code> در پایین Final Exit است. ردیف‌ها را بکشید یا با Alt و کلیدهای جهت‌دار جابه‌جا کنید. چک‌باکس قانون را بدون حذف فعال یا غیرفعال می‌کند. <code>Filter rules</code> فهرست را با نام، دامنه یا برنامه باریک می‌کند. فهرست‌های سریع به‌صورت ردیف‌های تکی جمع‌شدنی در جای قانونشان دیده می‌شوند.</p>
+<h3 id="ordering">ترتیب مهم است: یک مثال</h3>
+<div class="example">
+<p>فرض کنید Direct list شما <code>example.com</code> دارد و زیرش قانونی سفارشی <code>video.example.com</code> را از پروکسی می‌فرستد. بازدید از <code>video.example.com</code> اول با Direct list جور می‌شود — ورودی ساده زیر دامنه‌ها را پوشش می‌دهد — پس مستقیم می‌رود و قانون سفارشی اصلاً اجرا نمی‌شود. قانون سفارشی را بالای Direct list بکشید؛ همان بازدید از پروکسی می‌رود و بقیهٔ <code>example.com</code> همچنان مستقیم.</p>
+<p>قاعدهٔ سرانگشتی: استثناهای خاص بالای فهرست‌های گسترده.</p>
+</div>
 <h2 id="conditions">شرط‌های قانون سفارشی</h2>
 <p><code>New rule</code> ویرایشگر شرط را باز می‌کند. شرط‌ها میان گروه‌ها با AND ترکیب می‌شوند؛ فیلدهای مقصد با هم گروه OR می‌سازند، مثل sing-box. <code>Invert</code> با هر چه قانون جور نمی‌شد جور می‌شود.</p>
 <table>
@@ -467,6 +528,16 @@
 </tr>
 </tbody>
 </table>
+<h3 id="custom-rule-example">قانون سفارشی، قدم‌به‌قدم</h3>
+<p>هدف: ترافیک یک برنامه مستقیم برود، اما فقط روی Wi-Fi خانه.</p>
+<ol>
+<li>در تب <code>Rules</code> گزینهٔ <code>New rule</code> را انتخاب کنید.</li>
+<li>شرط <strong>Process name</strong> اضافه و برنامه را از انتخاب‌گر برنامه‌های در حال اجرا انتخاب کنید تا نام دقیق باشد.</li>
+<li>شرط <strong>Wi-Fi name (SSID)</strong> با نام شبکهٔ خانه‌تان اضافه کنید. شرط‌های گروه‌های متفاوت با AND ترکیب می‌شوند، پس هر دو باید برقرار باشند.</li>
+<li><code>Then</code> را <code>Direct</code> بگذارید و ذخیره کنید.</li>
+<li>قانون را بالای هر فهرست گسترده‌ای که همان ترافیک را اول می‌گرفت بکشید و با همان نام برنامه در Route lookup تستش کنید.</li>
+</ol>
+<p>در کافه نام Wi-Fi فرق دارد، قانون جور نمی‌شود و برنامه مثل همیشه از بقیهٔ پروفایل پیروی می‌کند.</p>
 <p>فیلد جدا geosite/geoip نیست: از ورودی <strong>Rule-set</strong> مثل <code>geosite-google</code> یا <code>geoip-ir</code> یا آدرس rule-set با <code>http(s)</code> و قالب <code>.srs</code> یا <code>.json</code> استفاده کنید. مقدارها چیپ‌اند؛ چند تا را با هم بچسبانید و هر کدام بر اساس شکلش فایل می‌شود، پس IP تایپ‌شده زیر Domain به IP range می‌رود. قانون بدون شرط ذخیره نمی‌شود، چون همهٔ ترافیک را می‌گیرد.</p>
 <h2 id="then">Then: قانون چه می‌کند</h2>
 <table>
@@ -511,16 +582,29 @@
 </tr>
 </tbody>
 </table>
+<h3 id="then-examples">عمل‌های Then با مثال</h3>
+<ul>
+<li><strong>Proxy</strong> — <code>video.example.com</code> ← Proxy: آن سایت همیشه از کانفیگ انتخاب‌شده‌تان می‌رود، حتی اگر قانون داخلی پایین‌تر مستقیم می‌فرستادش.</li>
+<li><strong>Direct</strong> — دامنهٔ بانکتان ← Direct: بانک آدرس واقعی شما را می‌بیند و دیگر از ورود خارجی شکایت نمی‌کند.</li>
+<li><strong>پروفایل مشخص</strong> — <code>telegram.exe</code> ← کانفیگ دومتان: فقط تلگرام خروجی عوض می‌کند؛ ببینید <a href="/RebConnect/fa/guides/routing/#second-config">از کانفیگ‌های دیگر</a>.</li>
+<li><strong>Block</strong> — <code>ads.example.com</code> ← Block: درخواست روی رایانهٔ شما رد می‌شود و هرگز به سرور تبلیغ نمی‌رسد.</li>
+<li><strong>Bypass WARP</strong> — سایتی که آدرس‌های Cloudflare را مسدود می‌کند ← Bypass WARP: همچنان از کانفیگ شما می‌رود، فقط بدون پرش WARP بعدش.</li>
+<li><strong>Resolve / Set route options</strong> — قدم‌های غیرنهایی: نحوهٔ ساخت اتصال را تنظیم می‌کنند و قانون‌های بعدی همچنان خروجی را تعیین می‌کنند. بیشتر آدم‌ها هرگز لازمشان ندارند.</li>
+</ul>
 <p>عمل‌های مسیری می‌توانند <strong>Connection options</strong> داشته باشند: بازنویسی آدرس یا پورت مقصد، تکه‌تکه کردن دست‌دهی TLS یا جعل SNI با روش انتخابی. ویرایشگر پیش‌نمایش زندهٔ فقط‌خواندنی JSON ساخته‌شدهٔ sing-box برای قانون را نشان می‌دهد.</p>
 <h2 id="endpoints">اندپوینت‌ها</h2>
 <p>پروفایل‌های OpenVPN، OpenConnect و IKEv2 می‌توانند همراه پروفایل مسیریابی به‌عنوان <strong>اندپوینت</strong> اجرا شوند. هر کدام قانون جابه‌جاشدنی اضافه می‌کند که ترافیک شبکه‌هایی را که اندپوینت اعلام می‌کند به تونلش می‌فرستد. <code>Allow routing to inner hops</code> به گام‌های VPN پشت اندپوینت هم مسیر می‌دهد. قانون اندپوینت جابه‌جا می‌شود اما ویرایش یا غیرفعال نمی‌شود؛ برای حذف قانون‌هایش اندپوینت را حذف کنید.</p>
 <h2 id="dns-tab">DNS هر پروفایل</h2>
 <p>تب <code>DNS</code> یا از تنظیمات DNS سراسری پیروی می‌کند (پیش‌فرض) یا مال خودش را دارد: فهرست سرور راه‌دور و مستقیم، سوییچ‌های IPv6، سرور پیش‌فرض، مسیریابی DNS و FakeIP. فیلدها همان DNS سراسری‌اند و در <a href="/RebConnect/fa/guides/dns_warp/#dns">DNS، WARP و فهرست‌های IP</a> توضیح داده شده‌اند. ریزالور نام سرورهای DNS، فایل hosts و پاسخ‌های از پیش تعریف‌شده همیشه از تنظیمات سراسری می‌آیند.</p>
+<p>به زبان ساده: DNS دفتر تلفنی است که نام سایت را به آدرس تبدیل می‌کند. این تب تعیین می‌کند این پروفایل از <em>کدام دفتر تلفن</em> استفاده کند. روی پیش‌فرض سراسری بگذاریدش مگر این پروفایل پاسخ متفاوتی بخواهد؛ مثلاً پروفایلی برای شبکه‌ای که ریزالور راه‌دور معمول در آن مسدود است، در حالی که بقیهٔ پروفایل‌هایتان همان معمولی را نگه می‌دارند. عوض کردن DNS اینجا خروجی ترافیک را عوض نمی‌کند؛ عوض می‌کند از چه کسی آدرس پرسیده شود و در نتیجه چه کسی نام‌هایی را که جستجو می‌کنید ببیند.</p>
 <h2 id="raw-json">پروفایل JSON خام</h2>
 <p>پروفایل خام شیء <code>route</code> دست‌نویس sing-box است و تب <code>DNS</code> کنارش. <code>Prevent modifications</code> شیء را دقیقاً همان‌طور که نوشته شده استفاده می‌کند، بدون افزوده‌های DNS و Xray مربوط به RebConnect. ویرایشگر با طرح sing-box اعتبارسنجی می‌کند، نام خروجی‌ها را بعد از <code>&quot;outbound&quot;:</code> و <code>&quot;final&quot;:</code> کامل می‌کند (<code>proxy</code>، <code>direct</code>، <code>warp-bypass</code> یا هر پروفایل با نام) و JSON را قالب‌بندی می‌کند. ذخیره با مشکل طرح اول می‌پرسد.</p>
 <h2 id="route-lookup">Route lookup</h2>
 <p><code>Routing</code> ← <code>Route lookup</code> بدون اتصال جواب «این کجا می‌رود» را می‌دهد. برنامه، دامنه یا IP بدهید، به‌علاوهٔ پورت، شبکه و پروتکل شنودشده، تا قانون جورشده، زنجیرهٔ خروجی یا اینکه هیچ قانونی جور نشد و پیش‌فرض اعمال می‌شود را نشان دهد. وقتی پروفایلی در حال اجراست کانفیگ زنده را تست می‌کند و همین را می‌گوید؛ وگرنه پروفایل مسیریابی برای تست را انتخاب می‌کنید.</p>
 <p>همین جستجو از اتصال زنده هم اجرا می‌شود: در <a href="/RebConnect/fa/guides/connections_logs/#connections">اتصال‌ها</a> راست‌کلیک کنید تا قانون جورشده را ببینید و آن مقصد یا برنامه را دوباره مسیر دهید.</p>
+<div class="verify">
+<p><strong>بررسی کنید درست شد:</strong> بعد از ویرایش، برای هر قانونی که عوض کردید یک مقصد و یکی هم که باید به Final Exit بیفتد در Route lookup اجرا کنید. هر چهار جواب اگر با قصدتان جور بود، پروفایل همان کاری را می‌کند که فکر می‌کنید.</p>
+</div>
 
       </div>
       
@@ -559,7 +643,7 @@
     <svg class="ic" aria-hidden="true"><use href="#i-list"/></svg>
     در این صفحه
   </p>
-  <ul><li><a href="#editor">ویرایشگر</a></li><li><a href="#quick-lists">فهرست‌های سریع</a></li><li><a href="#rules">قانون‌ها</a></li><li><a href="#conditions">شرط‌های قانون سفارشی</a></li><li><a href="#then">Then: قانون چه می‌کند</a></li><li><a href="#endpoints">اندپوینت‌ها</a></li><li><a href="#dns-tab">DNS هر پروفایل</a></li><li><a href="#raw-json">پروفایل JSON خام</a></li><li><a href="#route-lookup">Route lookup</a></li></ul>
+  <ul><li><a href="#editor">ویرایشگر</a></li><li><a href="#build-from-scratch">ساخت پروفایل از صفر</a></li><li><a href="#quick-lists">فهرست‌های سریع</a><ul><li><a href="#quick-list-examples">هر ورودی واقعاً با چه جور می‌شود</a></li></ul></li><li><a href="#rules">قانون‌ها</a><ul><li><a href="#ordering">ترتیب مهم است: یک مثال</a></li></ul></li><li><a href="#conditions">شرط‌های قانون سفارشی</a><ul><li><a href="#custom-rule-example">قانون سفارشی، قدم‌به‌قدم</a></li></ul></li><li><a href="#then">Then: قانون چه می‌کند</a><ul><li><a href="#then-examples">عمل‌های Then با مثال</a></li></ul></li><li><a href="#endpoints">اندپوینت‌ها</a></li><li><a href="#dns-tab">DNS هر پروفایل</a></li><li><a href="#raw-json">پروفایل JSON خام</a></li><li><a href="#route-lookup">Route lookup</a></li></ul>
 </nav>
 
     </main>

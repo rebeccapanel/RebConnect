@@ -385,6 +385,51 @@
   <img src="../../images/screens/routing.webp" alt="The Routing page" loading="lazy">
   <figcaption>Routing: profiles, ready-made downloads, second-config rules, options and the exit.</figcaption>
 </figure>
+<h2 id="five-exits">The five exits, in plain words</h2>
+<p>Every connection that enters RebConnect leaves through exactly one exit. Rules are checked top to bottom; the first rule that matches picks the exit. If no rule matches, the profile's <strong>Final Exit</strong> applies — <code>Proxy</code> unless you change it.</p>
+<table>
+<thead>
+<tr>
+<th>Exit</th>
+<th>What happens</th>
+<th>Typical use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Proxy</strong></td>
+<td>Out through the config you selected</td>
+<td>Foreign or censored sites</td>
+</tr>
+<tr>
+<td><strong>Second config</strong></td>
+<td>Out through another specific config you named in a rule</td>
+<td>One app or site needs a different country</td>
+</tr>
+<tr>
+<td><strong>Direct</strong></td>
+<td>Out of your own network, no proxy</td>
+<td>Domestic sites, banking, local services</td>
+</tr>
+<tr>
+<td><strong>WARP</strong></td>
+<td>Through the selected config, then out through Cloudflare WARP</td>
+<td>Sites that dislike your server&#39;s address</td>
+</tr>
+<tr>
+<td><strong>Block</strong></td>
+<td>The connection is rejected</td>
+<td>Ads, trackers, anything unwanted</td>
+</tr>
+</tbody>
+</table>
+<h3 id="journeys">Three requests, three journeys</h3>
+<div class="example">
+<p><strong>A domestic bank site</strong> with the Iran ready-made profile active: the request enters RebConnect, a rule-set rule matches the domestic domain, exit <strong>Direct</strong>. The bank sees your real address, which is what it wants, and the connection is as fast as your own line.</p>
+<p><strong>A video site</strong> with the same profile: no domestic rule matches, so the Final Exit applies, exit <strong>Proxy</strong>. The site sees your config's exit country.</p>
+<p><strong>An ad domain</strong> with <code>Block ads</code> on: the ad rule-set matches before your other rules, exit <strong>Block</strong>. The request never leaves the computer, so the ad simply does not load.</p>
+</div>
+<p>The simulator below lets you try this model with sample rules before touching your real profile.</p>
 <h2 id="profiles">Profiles</h2>
 <p>Click a profile to make it active. The pencil edits its rules; <code>More</code> duplicates it, copies a <code>throne://route/…</code> share link, or deletes it. At least one routing profile must exist. The seeded <strong>Default</strong> profile has no rules and sends everything through the proxy.</p>
 <p><code>New</code> creates a profile four ways:</p>
@@ -421,6 +466,19 @@
 <h2 id="ready-made">Ready-made profiles</h2>
 <p><code>Download a ready-made profile</code> offers <strong>Iran</strong>, <strong>China</strong> and <strong>Russia</strong>. Each downloads a maintained remote profile whose rule-sets send domestic sites and addresses direct while censored and foreign traffic goes through the proxy. You confirm the import, auto-update is on by default, and the profile then refreshes itself like any remote profile.</p>
 <p>This is the fastest sane setup for most people: download your country's profile, make it active, connect.</p>
+<h3 id="iran-walkthrough">Walkthrough: the Iran profile</h3>
+<ol>
+<li>Open <code>Routing</code> and find <code>Download a ready-made profile</code>.</li>
+<li>Choose <strong>Iran</strong> and confirm the import. A new remote routing profile appears in the list, with auto-update on.</li>
+<li>Click the Iran profile to make it active. The <code>Active</code> badge moves to it.</li>
+<li>Go to <code>Home</code>, start a config, and turn on <code>System Proxy</code> or <code>Tun Mode</code>.</li>
+<li>Open a domestic site and a foreign site. The domestic one should load direct and fast; the foreign one through your config.</li>
+</ol>
+<p>You do not need to read its rules to use it. If one site goes the wrong way, add your own rule for it — your rules are kept when the remote profile updates. To check a specific domain before connecting, use <a href="#route-lookup">Route lookup</a>.</p>
+<div class="mistakes">
+<p><strong>&quot;I downloaded the profile but nothing changed.&quot;</strong> Downloading is not activating: click the profile so the <code>Active</code> badge is on it, and make sure a config is actually running.</p>
+<p><strong>&quot;A domestic site is slow or shows the wrong country.&quot;</strong> It may be going through the proxy. Test it in Route lookup; if it does not match a direct rule, add it to your own Direct list in the profile editor.</p>
+</div>
 <h2 id="second-config">Through other configs</h2>
 <p><code>Send traffic through another config</code> adds a rule to the active profile: pick what to match, type the value, choose the config. Everything else keeps using the selected one. Both configs run in the same core, so there is no second connection to manage.</p>
 <table>
@@ -454,6 +512,20 @@
 </tbody>
 </table>
 <p>Existing second-config rules are listed above the button with a remove action. The full rule editor offers the same thing plus ports, processes, rule-sets and more; see <a href="/RebConnect/guides/routing_rules/">Routing rules</a>.</p>
+<h3 id="second-walkthrough">Walkthrough: Telegram through a second config</h3>
+<p>Say your main config exits in one country, but you want Telegram to exit through a different config — perhaps a faster or more stable one for messaging.</p>
+<ol>
+<li>Make sure both configs exist in your groups. The second one does not need to be started separately; RebConnect runs it in the same core when a rule points at it.</li>
+<li>Open <code>Routing</code> and make the profile you use active.</li>
+<li>Choose <code>Send traffic through another config</code>.</li>
+<li>Set the match to <strong>App name</strong> and the value to <code>telegram.exe</code> (use the program's real name on your system).</li>
+<li>Choose the second config and confirm. The new rule appears in the list above the button.</li>
+<li>Connect as usual. Telegram's traffic now exits through the second config; your browser and everything else keep using the selected one.</li>
+</ol>
+<p>The same pattern works for a site: match <strong>Domain and its sub-domains</strong>, value <code>example.com</code>, pick the config, and only that site changes exit.</p>
+<div class="verify">
+<p><strong>Check it worked:</strong> open <a href="/RebConnect/guides/connections_logs/#connections">Connections</a> while Telegram is active. Its rows show the second config as the outbound; browser rows show the selected profile.</p>
+</div>
 <div class="admonition admonition-warning">
 <p class="admonition-title">Warning</p>
 <p>A rule points at a specific profile. If you delete that profile, the rule breaks the configuration until you remove or retarget it. RebConnect warns when a running config references a missing profile.</p>
@@ -472,6 +544,18 @@
 <script>
 (function(){var dest="example.ir";var rules={default:{},iran:{"example.ir":["direct","Matched the Iran rule-set: domestic sites go direct."]},second:{"telegram.exe":["second","Matched the app rule: Telegram goes through the second config."]},warp:{"ads.example.com":["block","Matched Block ads before the other rules."]}};function run(){var p=document.getElementById("simProfile").value;var r=(rules[p]||{})[dest];var exit=r?r[0]:(p==="warp"?"warp":"proxy");var why=r?r[1]:(p==="warp"?"No rule matched, so the Final Exit applies: proxy, then out through WARP.":"No rule matched, so the Final Exit applies: Proxy.");document.querySelectorAll("#routeSim .sim-exit").forEach(function(e){e.classList.toggle("on",e.dataset.exit===exit)});document.getElementById("simResult").textContent=dest+" → "+why}document.querySelectorAll("#routeSim [data-dest]").forEach(function(b){b.addEventListener("click",function(){dest=b.dataset.dest;document.querySelectorAll("#routeSim [data-dest]").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});run()})});document.getElementById("simProfile").addEventListener("change",run);run()})();
 </script>
+<h2 id="route-lookup">Route lookup: ask before you connect</h2>
+<p><code>Route lookup</code> answers &quot;where would this go?&quot; for one destination, without connecting. It is the fastest way to understand — and debug — a routing profile.</p>
+<h3 id="route-lookup-walkthrough">Walkthrough</h3>
+<ol>
+<li>Open <code>Routing</code> → <code>Route lookup</code>. While a profile is running it tests the live configuration and says so; otherwise pick the routing profile to test.</li>
+<li>Type a domain, for example a domestic site you expect to go direct. Leave port <code>443</code> and network TCP for a normal website.</li>
+<li>Press <code>Test</code>. The result names the matched rule and the exit, or says no rule matched and the Final Exit applies.</li>
+<li>Try the same with a foreign domain, then with a process name such as <code>telegram.exe</code>.</li>
+</ol>
+<div class="example">
+<p><strong>Reading the result:</strong> &quot;matched rule … → Direct&quot; means a rule decided. &quot;No rule matched, Final Exit: Proxy&quot; means nothing in the profile claimed that destination, so the default carried it. If the answer surprises you, an earlier rule is probably matching first — rules are evaluated top to bottom and the first match wins.</p>
+</div>
 <h2 id="options">Options</h2>
 <figure class="shot">
   <img src="../../images/screens/routing-options.webp" alt="Routing options: Block ads, Toggle WARP, Route lookup, Update rule-sets, DNS WARP and IP lists" loading="lazy">
@@ -507,6 +591,8 @@
 </tr>
 </tbody>
 </table>
+<h3 id="block-ads">Block ads</h3>
+<p>Turn on <code>Block ads</code> and connections matching a maintained ad and tracker rule-set are rejected before your other rules run. Pages load without those requests ever leaving the computer. It is a rule-set, not magic: a new ad domain not in the list still loads, and if a site breaks because something it needs is listed, turn <code>Block ads</code> off to confirm that is the cause, then decide.</p>
 <h2 id="exit">Exit through</h2>
 <table>
 <thead>
@@ -527,11 +613,14 @@
 </tbody>
 </table>
 <p>WARP needs a generated identity first: <code>DNS, WARP and IP lists</code> → <code>Exit</code> → <code>Generate WARP config</code>. Modes, endpoint finding and the advanced fields are in <a href="/RebConnect/guides/dns_warp/#warp">DNS, WARP and IP lists</a>.</p>
+<p>Note what WARP is here: an extra hop <em>after</em> your selected config, not a replacement for it and not a free server on its own. Your config still carries the traffic; Cloudflare is only the last step sites see.</p>
 <p>Rules can also use <strong>Bypass WARP</strong>: like Proxy, but skipping WARP while it is on, for sites that dislike Cloudflare addresses.</p>
 <h2 id="per-group">Per-group routing</h2>
 <p>In a group's editor, <code>Routing Profile</code> overrides the global profile for every config in that group. Use it when one subscription needs different rules, or let the subscription bring its own routing with <code>Use the subscription's routing profile</code>; see <a href="/RebConnect/guides/subscriptions/#subscription-routing">Subscriptions</a>.</p>
 <h2 id="check-it-worked">Check it worked</h2>
-<div class="verify"><p><b>Check it worked:</b> Route lookup agrees with your intent for a local and a foreign domain, then Connections shows the same rule and outbound for live traffic. Lookup right but live wrong means a per-group profile or an earlier rule is winning.</p></div>
+<div class="verify">
+<p><strong>Check it worked:</strong> Route lookup agrees with your intent for a local and a foreign domain, then Connections shows the same rule and outbound for live traffic. Lookup right but live wrong means a per-group profile or an earlier rule is winning.</p>
+</div>
 
       </div>
       
@@ -570,7 +659,7 @@
     <svg class="ic" aria-hidden="true"><use href="#i-list"/></svg>
     On this page
   </p>
-  <ul><li><a href="#profiles">Profiles</a></li><li><a href="#ready-made">Ready-made profiles</a></li><li><a href="#second-config">Through other configs</a></li><li><a href="#simulator">Try it: where will this go?</a></li><li><a href="#options">Options</a></li><li><a href="#exit">Exit through</a></li><li><a href="#per-group">Per-group routing</a></li><li><a href="#check-it-worked">Check it worked</a></li></ul>
+  <ul><li><a href="#five-exits">The five exits, in plain words</a><ul><li><a href="#journeys">Three requests, three journeys</a></li></ul></li><li><a href="#profiles">Profiles</a></li><li><a href="#ready-made">Ready-made profiles</a><ul><li><a href="#iran-walkthrough">Walkthrough: the Iran profile</a></li></ul></li><li><a href="#second-config">Through other configs</a><ul><li><a href="#second-walkthrough">Walkthrough: Telegram through a second config</a></li></ul></li><li><a href="#simulator">Try it: where will this go?</a></li><li><a href="#route-lookup">Route lookup: ask before you connect</a><ul><li><a href="#route-lookup-walkthrough">Walkthrough</a></li></ul></li><li><a href="#options">Options</a><ul><li><a href="#block-ads">Block ads</a></li></ul></li><li><a href="#exit">Exit through</a></li><li><a href="#per-group">Per-group routing</a></li><li><a href="#check-it-worked">Check it worked</a></li></ul>
 </nav>
 
     </main>

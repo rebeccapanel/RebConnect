@@ -380,17 +380,98 @@
       <h1 class="docs-title">شورتکات‌ها و پالت فرمان</h1>
       <p class="docs-lede">پالت فرمان Ctrl+K، هات‌کی‌های سراسری و همهٔ شورتکات‌های داخلی با پیش‌فرضشان.</p>
       <div class="prose">
-        <h2 id="palette">پالت فرمان</h2>
-<p>هر جای پنجره <strong>Ctrl+K</strong> را بزنید. پالت هر فرمان و هر تنظیم برچسب‌داری را در تنظیمات Basic، Routing، Tun، Preset و Integration جستجو می‌کند.</p>
+        <p>برای خوب استفاده کردن از RebConnect لازم نیست چیزی حفظ کنید. یک شورتکات، <strong>Ctrl+K</strong>، هر فرمان و هر تنظیم را با نام پیدا می‌کند. بقیهٔ این صفحه سرعت‌بخش کارهایی است که زیاد انجام می‌دهید.</p>
+<h2 id="palette">پالت فرمان</h2>
+<p>هر جای پنجره <strong>Ctrl+K</strong> را بزنید. پالت هر فرمان و هر تنظیم برچسب‌دار را میان تنظیمات Basic، Routing، Tun، Preset و Integration جستجو می‌کند.</p>
 <ul>
-<li>کلمه تایپ کنید تا فیلتر شود؛ همهٔ کلمه‌ها باید جور شوند.</li>
-<li><code>&gt;</code> فقط فرمان‌ها و <code>@</code> فقط تنظیمات را جستجو می‌کند. با <code>@</code> و بدون متن می‌توانید همهٔ تنظیمات را بگردید.</li>
+<li>برای فیلتر واژه تایپ کنید؛ همهٔ واژه‌ها باید جور شوند.</li>
+<li><code>&gt;</code> فقط فرمان‌ها و <code>@</code> فقط تنظیمات را جستجو می‌کند. با <code>@</code> و بدون متن می‌توانید همهٔ تنظیمات را مرور کنید.</li>
 <li><code>Enter</code> فرمان را اجرا می‌کند یا دیالوگ تنظیم را با فیلد برجسته باز می‌کند.</li>
-<li>فرمان‌های چک‌کردنی وضعیت روشن/خاموششان را نشان می‌دهند و ردیف‌ها شورتکاتشان را.</li>
+<li>فرمان‌های قابل تیک وضعیت روشن/خاموششان را نشان می‌دهند و ردیف‌ها شورتکاتشان را نشان می‌دهند.</li>
 </ul>
-<p>اگر دیالوگی از قبل باز است، ورودی‌هایی که بسته بودنش را لازم دارند همین را می‌گویند، نه اینکه بی‌صدا شکست بخورند.</p>
+<p>اگر دیالوگی از پیش باز باشد، ورودی‌هایی که بسته بودنش را لازم دارند به‌جای شکست بی‌صدا همین را می‌گویند.</p>
+<h3 id="palette-walkthrough">آموزش پالت فرمان</h3>
+<p>فرض کنید می‌خواهید کیل‌سوییچ را روشن کنید ولی یادتان نیست کجا زندگی می‌کند:</p>
+<ol>
+<li><strong>Ctrl+K</strong> را بزنید. جعبهٔ جستجو آمادهٔ تایپ باز می‌شود.</li>
+<li><code>kill</code> تایپ کنید. فرمان‌ها و تنظیمات جور همان‌طور که تایپ می‌کنید باریک می‌شوند.</li>
+<li>با کلیدهای جهت‌دار ورودی دلخواه را برجسته کنید.</li>
+<li><code>Enter</code> بزنید. اگر فرمان است اجرا می‌شود. اگر تنظیم است دیالوگش با فیلد برجسته باز می‌شود تا همان‌جا عوضش کنید.</li>
+<li>اگر فقط می‌خواستید نگاه کنید به‌جای آن <code>Esc</code> بزنید.</li>
+</ol>
+<p>چیزهایی که در پالت ارزش امتحان دارند:</p>
+<table>
+<thead>
+<tr>
+<th>این را تایپ کنید</th>
+<th>چه می‌شود</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>language</code></td>
+<td>تنظیم Language را پیدا می‌کند؛ Enter آن را در Basic Settings برجسته باز می‌کند</td>
+</tr>
+<tr>
+<td><code>@</code> بعد هیچ</td>
+<td>همهٔ تنظیمات را گروه‌بندی‌شده مرور می‌کند — راه خوبی برای کشف آنچه هست</td>
+</tr>
+<tr>
+<td><code>@port</code></td>
+<td>فقط تنظیمات جور با «port»: پورت گوش دادن، پورت DNS، پورت‌های API</td>
+</tr>
+<tr>
+<td><code>&gt;</code> بعد یک واژه</td>
+<td>فقط فرمان‌ها، بدون تنظیم در نتیجه‌ها</td>
+</tr>
+<tr>
+<td><code>tun</code></td>
+<td>همه‌چیز مربوط به Tun: جابه‌جایی حالت، فیلدهای Tun Settings</td>
+</tr>
+<tr>
+<td><code>backup</code></td>
+<td>ورودی‌های پشتیبان و بازیابی بدون باز کردن اول Basic Settings</td>
+</tr>
+</tbody>
+</table>
+<div class="example">
+<p><strong>مثال:</strong> دوستی می‌گوید «Remember last profile را روشن کن». به‌جای پرسیدن کجا، <strong>Ctrl+K</strong> بزنید، <code>remember</code> تایپ کنید، <code>Enter</code> بزنید و سوییچ را بزنید. پالت همچنین سریع‌ترین جواب به «X کجاست» برای هر چیز در <a href="/RebConnect/fa/guides/settings/#finder">تنظیمات</a> است.</p>
+</div>
+<h2 id="learn-first">اول این پنج‌تا را یاد بگیرید</h2>
+<p>اگر فقط چندتایی یاد می‌گیرید، این‌ها باشند. چرخهٔ روزانه را پوشش می‌دهند: اضافه کن، تست کن، وصل شو، درست کن.</p>
+<table>
+<thead>
+<tr>
+<th>شورتکات</th>
+<th>چرا جایش را می‌ارزد</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ctrl+K</td>
+<td>هر فرمان یا تنظیم را با نام پیدا کنید</td>
+</tr>
+<tr>
+<td>Ctrl+V</td>
+<td>لینک کانفیگ یا اشتراک را بچسبانید و وارد کنید</td>
+</tr>
+<tr>
+<td>Enter</td>
+<td>پروفایل انتخاب‌شده را اجرا کنید</td>
+</tr>
+<tr>
+<td>Ctrl+Shift+G</td>
+<td>کل گروه را تست URL کنید تا ببینید چه زنده است</td>
+</tr>
+<tr>
+<td>Ctrl+.</td>
+<td>تستی را که زیادی طول می‌کشد متوقف کنید</td>
+</tr>
+</tbody>
+</table>
+<p>بقیهٔ پایین مرجع است. وقتی کار مشخصی تکراری شد برگردید.</p>
 <h2 id="global-hotkeys">هات‌کی‌های سراسری</h2>
-<p>هات‌کی سراسری وقتی RebConnect در پس‌زمینه است هم کار می‌کند. همه بدون پیوند شروع می‌شوند؛ در <code>Settings</code> ← <code>General</code> ← <code>Integration Settings</code> ← <code>Global Hotkeys</code> تنظیمشان کنید.</p>
+<p>هات‌کی‌های سراسری وقتی RebConnect در پس‌زمینه است کار می‌کنند — حتی وقتی پنجره در سینی پنهان است و برنامهٔ دیگری فوکوس دارد. همه بدون اتصال شروع می‌شوند، پس تا وقتی انتخاب نکنید چیزی از برنامه‌های دیگرتان گرفته نمی‌شود. در <code>Settings</code> ← <code>General</code> ← <code>Integration Settings</code> ← <code>Global Hotkeys</code> تنظیمشان کنید.</p>
 <table>
 <thead>
 <tr>
@@ -405,7 +486,7 @@
 </tr>
 <tr>
 <td>Manage groups</td>
-<td>باز کردن مدیر گروه‌ها</td>
+<td>باز کردن مدیر گروه</td>
 </tr>
 <tr>
 <td>Open Routing Settings</td>
@@ -413,7 +494,7 @@
 </tr>
 <tr>
 <td>Proxy mode</td>
-<td>باز کردن منوی System Proxy / Tun Mode</td>
+<td>منوی System Proxy / Tun Mode را باز کنید</td>
 </tr>
 <tr>
 <td>Toggle system proxy</td>
@@ -429,10 +510,31 @@
 </tr>
 </tbody>
 </table>
-<p>هات‌کی یک ترکیب تکی است و باید Ctrl، Alt یا Meta داشته باشد، مگر کلید F باشد. تکراری‌ها، در برابر هات‌کی سراسری یا شورتکات داخلی، رد می‌شوند. پشتیبانی به نشست بستگی دارد: Windows، macOS، Linux X11 و KDE/Wayland کار می‌کنند؛ نشست‌های Wayland دیگر شاید نکنند و تب همین را می‌گوید.</p>
+<p>هات‌کی یک آکورد است و باید Ctrl، Alt یا Meta داشته باشد، مگر کلید F باشد. تکراری‌ها، در برابر شورتکات سراسری یا داخلی، رد می‌شوند. پشتیبانی به نشست بستگی دارد: Windows، macOS، Linux X11 و KDE/Wayland کار می‌کنند؛ نشست‌های Wayland دیگر شاید نه و تب همین را می‌گوید.</p>
+<h3 id="set-hotkey">تنظیم هات‌کی سراسری، گام‌به‌گام</h3>
+<p>اولین هات‌کی خوب <code>Trigger main window</code> است: یک آکورد RebConnect را از هر جا جلو می‌آورد و همان آکورد دوباره پنهانش می‌کند.</p>
+<ol>
+<li><code>Settings</code> ← <code>General</code> ← <code>Integration Settings</code> را باز و تب <code>Global Hotkeys</code> را انتخاب کنید.</li>
+<li>ردیف <code>Trigger main window</code> را پیدا و روی فیلد اتصالش کلیک کنید.</li>
+<li>آکورد دلخواه را بزنید، مثلاً <strong>Ctrl+Alt+R</strong>. باید Ctrl، Alt یا Meta داشته باشد، مگر کلید F باشد.</li>
+<li>اگر آکورد را شورتکات سراسری یا داخلی دیگری گرفته باشد رد می‌شود — به‌جای جنگیدن سرش، دیگری انتخاب کنید.</li>
+<li>دیالوگ را برای اعمال تأیید کنید.</li>
+<li>به برنامهٔ دیگری بروید و آکوردتان را بزنید. پنجرهٔ RebConnect باید بیاید. دوباره بزنید تا پنهان شود.</li>
+</ol>
+<div class="verify">
+<p><strong>بررسی کنید درست شد:</strong> با برنامهٔ دیگری در فوکوس، آکوردتان پنجرهٔ RebConnect را نشان و پنهان می‌کند. اگر در Linux هیچ نمی‌شود، یادداشت روی تب را بررسی کنید: بعضی نشست‌های Wayland اصلاً هات‌کی سراسری اجازه نمی‌دهند و هیچ اتصالی درستش نمی‌کند.</p>
+</div>
+<div class="mistakes">
+<p><strong>اشتباه‌های رایج:</strong></p>
+<ul>
+<li>انتخاب آکوردی که برنامهٔ دیگری صاحبش است، مثل شورتکات اسکرین‌شات یا کلیپ‌بورد. اولین برنامه‌ای که بگیردش برنده است و بازنده خراب به نظر می‌رسد.</li>
+<li>انتظار پذیرفته شدن حرف ساده یا آکورد سبک <strong>Ctrl+R</strong> همه‌جا. برای هات‌کی سراسری از Ctrl+Alt یا کلید F استفاده کنید؛ خیلی کمتر برخورد می‌کنند.</li>
+<li>گذاشتن <code>Toggle Tun mode</code> یا <code>Start/Stop Profile</code> روی چیزی که شاید اتفاقی بزنید. تونلی که بی‌صدا جابه‌جا شود گیج‌کننده است؛ آکوردهایی انتخاب کنید که عمدی می‌زنید.</li>
+</ul>
+</div>
 <h2 id="in-app">شورتکات‌های داخلی</h2>
-<p>پیش‌فرض‌ها پایین‌اند؛ تقریباً همه در Integration Settings ← <code>Shortcuts</code> قابل تغییر یا پاک کردن‌اند. پاک کردن پیوند آن را برمی‌دارد.</p>
-<h3 id="program-profiles">برنامه و پروفایل‌ها</h3>
+<p>این‌ها وقتی پنجرهٔ RebConnect فوکوس دارد کار می‌کنند. پیش‌فرض‌ها پایین‌اند؛ تقریباً همه را می‌توان در Integration Settings ← <code>Shortcuts</code> دوباره بست یا پاک کرد. پاک کردن اتصال آن را باز می‌کند.</p>
+<h3 id="everyday">کارهای روزمره</h3>
 <table>
 <thead>
 <tr>
@@ -441,6 +543,10 @@
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>Ctrl+K</td>
+<td>پالت فرمان</td>
+</tr>
 <tr>
 <td>Ctrl+N</td>
 <td>پروفایل تازه</td>
@@ -455,11 +561,7 @@
 </tr>
 <tr>
 <td>Ctrl+Shift+Q</td>
-<td>اسکن QR</td>
-</tr>
-<tr>
-<td>Ctrl+H</td>
-<td>پنهان کردن پنجره</td>
+<td>اسکن کد QR</td>
 </tr>
 <tr>
 <td>Enter</td>
@@ -470,12 +572,35 @@
 <td>توقف پروفایل</td>
 </tr>
 <tr>
+<td>Ctrl+H</td>
+<td>پنهان کردن پنجره</td>
+</tr>
+<tr>
+<td>Ctrl+F</td>
+<td>جابه‌جایی فیلتر جدول</td>
+</tr>
+<tr>
+<td>Esc</td>
+<td>بستن جستجو، فیلتر یا حالت انتخاب</td>
+</tr>
+</tbody>
+</table>
+<h3 id="program-profiles">کار با پروفایل‌ها</h3>
+<table>
+<thead>
+<tr>
+<th>شورتکات</th>
+<th>عمل</th>
+</tr>
+</thead>
+<tbody>
+<tr>
 <td>Ctrl+D</td>
-<td>تکثیر پروفایل</td>
+<td>کلون پروفایل</td>
 </tr>
 <tr>
 <td>Ctrl+R</td>
-<td>صفر کردن ترافیک</td>
+<td>بازنشانی ترافیک</td>
 </tr>
 <tr>
 <td>Ctrl+E</td>
@@ -483,7 +608,7 @@
 </tr>
 <tr>
 <td>Ctrl+C</td>
-<td>کپی لینک اشتراکی</td>
+<td>کپی لینک اشتراک‌گذاری</td>
 </tr>
 <tr>
 <td>Ctrl+Alt+C</td>
@@ -496,14 +621,6 @@
 <tr>
 <td>Ctrl+A</td>
 <td>انتخاب همه</td>
-</tr>
-<tr>
-<td>Ctrl+F</td>
-<td>جابه‌جایی فیلتر جدول</td>
-</tr>
-<tr>
-<td>Esc</td>
-<td>بستن جستجو، فیلتر یا حالت انتخاب</td>
 </tr>
 </tbody>
 </table>
@@ -526,19 +643,19 @@
 </tr>
 <tr>
 <td>Ctrl+Shift+G</td>
-<td>تست URL کل گروه</td>
+<td>تست URL، کل گروه</td>
 </tr>
 <tr>
 <td>Ctrl+Alt+P</td>
-<td>تست سرعت کل گروه</td>
+<td>تست سرعت، کل گروه</td>
 </tr>
 <tr>
 <td>Ctrl+Shift+S</td>
-<td>تست URL پروفایل‌های انتخاب‌شده</td>
+<td>تست URL، پروفایل‌های انتخاب‌شده</td>
 </tr>
 <tr>
 <td>Ctrl+Shift+P</td>
-<td>تست سرعت پروفایل‌های انتخاب‌شده</td>
+<td>تست سرعت، پروفایل‌های انتخاب‌شده</td>
 </tr>
 <tr>
 <td>F6</td>
@@ -552,13 +669,24 @@
 <td>Ctrl+Shift+C</td>
 <td>پاک کردن نتیجهٔ تست‌ها</td>
 </tr>
+</tbody>
+</table>
+<h3 id="cleanup">پاک‌سازی</h3>
+<table>
+<thead>
+<tr>
+<th>شورتکات</th>
+<th>عمل</th>
+</tr>
+</thead>
+<tbody>
 <tr>
 <td>Ctrl+Shift+D</td>
 <td>حذف تکراری‌ها</td>
 </tr>
 <tr>
 <td>Ctrl+Shift+R</td>
-<td>حذف دسترس‌ناپذیرها</td>
+<td>حذف در دسترس‌نبودن‌ها</td>
 </tr>
 <tr>
 <td>Ctrl+Alt+I</td>
@@ -570,7 +698,15 @@
 </tr>
 </tbody>
 </table>
-<p>دیالوگ‌های تنظیمات، عمل‌های گروه، OTP Manager، Traffic Statistics، داشبورد وب، Route lookup، ری‌استارت هسته، به‌روزرسانی rule-setها، Block ads و Toggle WARP پیوند پیش‌فرض ندارند و می‌شود به آن‌ها پیوند داد.</p>
+<p>دیالوگ‌های تنظیمات، عمل‌های گروه، OTP Manager، Traffic Statistics، داشبورد وب، route lookup، ری‌استارت هسته، به‌روزرسانی rule-setها، Block ads و Toggle WARP اتصال پیش‌فرض ندارند و می‌توان به آن‌ها داد.</p>
+<h3 id="rebind">دوباره بستن شورتکات</h3>
+<ol>
+<li><code>Settings</code> ← <code>General</code> ← <code>Keyboard shortcuts</code> را باز کنید. Integration Settings را روی تب <code>Shortcuts</code> باز می‌کند.</li>
+<li>عمل را در فهرست پیدا کنید. زیادند؛ به نام عمل فکر کنید، نه کلیدها.</li>
+<li>روی اتصالش کلیک و آکورد تازه را بزنید. برای حذف کامل اتصال پاکش کنید — عمل در منوها و پالت در دسترس می‌ماند.</li>
+<li>دیالوگ را تأیید کنید، بعد آکورد تازه را در پنجرهٔ اصلی امتحان کنید.</li>
+</ol>
+<p>اگر آکوردی رد شد، با شورتکات سراسری یا داخلی موجود برخورد دارد. یا اول اتصال دیگر را آزاد کنید یا آکورد دیگری انتخاب کنید. در تردید پیش‌فرض‌ها را دست‌نخورده بگذارید: مستندات، اسکرین‌شات‌ها و توصیهٔ دیگران همه فرضشان می‌گیرند.</p>
 
       </div>
       
@@ -595,7 +731,7 @@
   
   <a class="prevnext-next" href="https://rebeccapanel.github.io/RebConnect/fa/guides/connections_logs/">
     <span class="prevnext-dir">بعدی</span>
-    اتصال‌ها، لاگ و ترافیک
+    اتصال‌ها، لاگ‌ها و ترافیک
   </a>
   
 </nav>
@@ -609,7 +745,7 @@
     <svg class="ic" aria-hidden="true"><use href="#i-list"/></svg>
     در این صفحه
   </p>
-  <ul><li><a href="#palette">پالت فرمان</a></li><li><a href="#global-hotkeys">هات‌کی‌های سراسری</a></li><li><a href="#in-app">شورتکات‌های داخلی</a><ul><li><a href="#program-profiles">برنامه و پروفایل‌ها</a></li><li><a href="#groups-tests">گروه‌ها و تست‌ها</a></li></ul></li></ul>
+  <ul><li><a href="#palette">پالت فرمان</a><ul><li><a href="#palette-walkthrough">آموزش پالت فرمان</a></li></ul></li><li><a href="#learn-first">اول این پنج‌تا را یاد بگیرید</a></li><li><a href="#global-hotkeys">هات‌کی‌های سراسری</a><ul><li><a href="#set-hotkey">تنظیم هات‌کی سراسری، گام‌به‌گام</a></li></ul></li><li><a href="#in-app">شورتکات‌های داخلی</a><ul><li><a href="#everyday">کارهای روزمره</a></li><li><a href="#program-profiles">کار با پروفایل‌ها</a></li><li><a href="#groups-tests">گروه‌ها و تست‌ها</a></li><li><a href="#cleanup">پاک‌سازی</a></li><li><a href="#rebind">دوباره بستن شورتکات</a></li></ul></li></ul>
 </nav>
 
     </main>

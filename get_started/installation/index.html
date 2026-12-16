@@ -380,24 +380,78 @@
       <h1 class="docs-title">Installation</h1>
       <p class="docs-lede">Install RebConnect on Windows, Linux and macOS, and keep it updated.</p>
       <div class="prose">
-        <p>Get the files from <a href="/RebConnect/get_started/downloads/">Downloads</a>. Every release offers an installer and a portable package; the portable one needs no installation and keeps its data next to the program.</p>
+        <p>Get the files from <a href="/RebConnect/get_started/downloads/">Downloads</a>. Every release offers an installer and a portable package; the portable one needs no installation and keeps its data next to the program. Not sure which to pick? The installer is the normal choice for your own computer. The portable package is for a USB stick, a work computer where you cannot install software, or simply trying the app before committing — delete the folder and every trace is gone.</p>
+<p>One idea runs through this page: RebConnect itself always runs as your normal user. Only the core — the engine that creates the virtual adapter in Tun mode and enforces the kill switch — needs administrator or root rights, and the app asks for those once, the first time you use either feature. If you only ever use <code>System Proxy</code>, you will never see that prompt.</p>
 <h2 id="windows">Windows</h2>
-<p>Run the installer, or unzip the portable package anywhere and start the program. Tun mode and the kill switch need administrator rights for the core only: RebConnect asks once to grant them, and after that the program itself runs as a normal user.</p>
+<h3 id="windows-installer">With the installer</h3>
+<ol>
+<li>Download the installer from <a href="/RebConnect/get_started/downloads/">Downloads</a> and run it.</li>
+<li>Follow the wizard; the defaults are fine. When it finishes, start RebConnect from the Start menu or the desktop shortcut.</li>
+<li>You should see the main window with an empty <strong>Default</strong> group on <code>Home</code>. That is the whole installation — go to the <a href="/RebConnect/get_started/configuration/">Quick Start</a>.</li>
+</ol>
+<p>If Windows shows a blue &quot;Windows protected your PC&quot; screen, that is SmartScreen reacting to an unsigned program, which is common for open-source software. Click <code>More info</code>, then <code>Run anyway</code>, but only if you downloaded the file from the official GitHub Releases page.</p>
+<h3 id="windows-portable">Portable, without installing</h3>
+<ol>
+<li>Download the portable ZIP and unzip it anywhere you can write to — your user folder or a USB stick, not <code>Program Files</code>.</li>
+<li>Start the program inside the unzipped folder.</li>
+<li>Your data appears in a <code>config</code> folder next to the program. Moving the folder moves your configs with it.</li>
+</ol>
+<p>Tun mode and the kill switch need administrator rights for the core only: RebConnect asks once to grant them, and after that the program itself runs as a normal user. If you decline that prompt, everything else still works; only <code>Tun Mode</code> and the kill switch stay unavailable until you allow it.</p>
 <h2 id="linux">Linux</h2>
-<p>Install the package for your distribution, or unpack the portable archive and run the binary. Tun mode and the kill switch need the core to run with root rights or capabilities; RebConnect asks to set that up the first time you use either.</p>
-<p>Global hotkeys work on X11 and on KDE/Wayland. On other Wayland sessions they may be unavailable, and the app says so in Integration Settings.</p>
+<h3 id="linux-package">With a package</h3>
+<ol>
+<li>Download the package for your distribution (deb, rpm, or AUR) from <a href="/RebConnect/get_started/downloads/">Downloads</a>.</li>
+<li>Install it with your package manager, the same way you install any other program.</li>
+<li>Start RebConnect from your applications menu. You should land on <code>Home</code> with an empty <strong>Default</strong> group.</li>
+</ol>
+<h3 id="linux-portable">Portable archive</h3>
+<ol>
+<li>Download and unpack the portable archive in a folder you own.</li>
+<li>Run the binary inside it.</li>
+<li>Data is kept in a <code>config</code> folder next to the program, so the whole setup is one folder you can copy or delete.</li>
+</ol>
+<p>Tun mode and the kill switch need the core to run with root rights or capabilities; RebConnect asks to set that up the first time you use either. Declining is safe: <code>System Proxy</code> and everything else keep working, and you can allow it later by simply trying <code>Tun Mode</code> again.</p>
+<p>Global hotkeys work on X11 and on KDE/Wayland. On other Wayland sessions they may be unavailable, and the app says so in Integration Settings. That only affects system-wide hotkeys; shortcuts inside the window always work.</p>
 <h2 id="macos">macOS</h2>
-<p>Apple blocks apps without a signed certificate, so remove the quarantine flag once:</p>
+<p>macOS needs two extra steps because Apple blocks apps without a signed certificate. Do them in this order:</p>
+<ol>
+<li>Move the app to <code>/Applications</code> <strong>before</strong> the first launch. Do not run it from <code>~/Downloads</code>: the built-in privilege escalation opens Terminal to make the core setuid-root, and that step can fail while the app is still inside <code>~/Downloads</code>.</li>
+<li>Open <code>Terminal</code> and remove the quarantine flag once:</li>
+</ol>
 <pre><code class="language-text hljs">xattr -d com.apple.quarantine /Applications/RebConnect.app
 </code></pre>
-<p>Move the app to <code>/Applications</code> before the first launch. The built-in privilege escalation opens Terminal to make the core setuid-root, and that step can fail while the app is still inside <code>~/Downloads</code>.</p>
+<ol start="3">
+<li>Start RebConnect from <code>/Applications</code> or Launchpad. You should see <code>Home</code> with an empty <strong>Default</strong> group.</li>
+</ol>
+<p>If macOS still says the app &quot;is damaged&quot; or &quot;cannot be opened&quot;, the quarantine flag is still there — usually because the command was run before moving the app, or with a different path. Move the app to <code>/Applications</code> first, then run the command exactly as written.</p>
 <h2 id="first-launch">First launch</h2>
-<p>On first launch you get an empty <strong>Default</strong> group and a <strong>Default</strong> routing profile with no rules, which sends everything through the proxy. Add a subscription or a link from the <code>+</code> button on Home, run a latency test, and connect. The <a href="/RebConnect/get_started/configuration/">Quick Start</a> walks through it.</p>
-<p>The interface language follows your system by default. Change it in <code>Settings</code> → <code>Basic Settings</code> → <code>General</code> → <code>Language</code>; it takes effect after a restart. English, فارسی, العربية, Русский and 简体中文 are included.</p>
+<p>On first launch you get an empty <strong>Default</strong> group and a <strong>Default</strong> routing profile with no rules, which sends everything through the proxy. Nothing is connected yet, and that is expected: the app has no servers until you add some. Add a subscription or a link from the <code>+</code> button on Home, run a latency test, and connect. The <a href="/RebConnect/get_started/configuration/">Quick Start</a> walks through it step by step.</p>
+<figure class="shot">
+  <img src="../../images/screens/home.webp" alt="RebConnect on first launch: empty Default group" loading="lazy">
+  <figcaption>First launch. The Default group is empty until you add a subscription or a link with the + button.</figcaption>
+</figure>
+<p>The interface language follows your system by default. Change it in <code>Settings</code> → <code>Basic Settings</code> → <code>General</code> → <code>Language</code>; it takes effect after a restart. English, فارسی, العربية, Русский and 简体中文 are included. If the window looks mirrored after switching to a right-to-left language, that is correct — the whole layout follows the language direction.</p>
+<div class="example">
+<p><strong>Example, start to finish on Windows:</strong> you download the installer, run it, and open RebConnect. <code>Home</code> shows the empty <strong>Default</strong> group and the status area says <code>Not Running</code>. You paste your subscription link (next page), configs appear, you test them, pick one, and turn on <code>Tun Mode</code>. Windows asks once for administrator rights for the core; you allow it. The status now shows your profile and <code>Tun mode</code>. Every later launch skips the prompt.</p>
+</div>
 <h2 id="updates">Updates</h2>
-<p><code>Settings</code> → <code>About</code> → <code>Check for updates</code> checks the latest RebConnect release and shows its release notes. To also receive beta versions, turn on <code>Allow updating to beta versions</code> in <code>Basic Settings</code> → <code>General</code>.</p>
+<p><code>Settings</code> → <code>About</code> → <code>Check for updates</code> checks the latest RebConnect release and shows its release notes. Read the notes before updating if you rely on a specific behaviour; they say what changed in plain language. To also receive beta versions, turn on <code>Allow updating to beta versions</code> in <code>Basic Settings</code> → <code>General</code>. Leave that off if you want only stable releases — beta builds can contain unfinished changes.</p>
+<p>Updating never deletes your configs: profiles, subscriptions and settings live in the data folder, separate from the program files. With the portable package, replace the program files but keep the <code>config</code> folder, or your setup goes with it.</p>
 <h2 id="data">Where your data lives</h2>
-<p>Profiles, subscriptions, routing profiles, settings and OTP entries live in a local database in the data folder. <code>Settings</code> → <code>Tools</code> → <code>Open config folder</code> opens it. Portable builds keep it in a <code>config</code> folder next to the program; installed builds use the per-user application data folder. To move to another computer, use a <a href="/RebConnect/guides/otp_backup/#backup">backup</a> instead of copying files by hand.</p>
+<p>Profiles, subscriptions, routing profiles, settings and OTP entries live in a local database in the data folder. <code>Settings</code> → <code>Tools</code> → <code>Open config folder</code> opens it — use that instead of hunting through system folders, because the exact path differs per system and install type. Portable builds keep it in a <code>config</code> folder next to the program; installed builds use the per-user application data folder.</p>
+<p>To move to another computer, use a <a href="/RebConnect/guides/otp_backup/#backup">backup</a> instead of copying files by hand. A backup is one file you can carry over and restore, and it knows which parts belong together; copying database files while the app is running can produce a broken copy.</p>
+<div class="mistakes">
+<p><strong>Common installation mistakes:</strong></p>
+<ul>
+<li><strong>Running the macOS app from Downloads.</strong> Move it to <code>/Applications</code> first, then remove the quarantine flag, then launch.</li>
+<li><strong>Unzipping the portable build into a protected folder.</strong> If the program cannot write its <code>config</code> folder, settings will not save. Use a folder you own.</li>
+<li><strong>Declining the administrator prompt and expecting Tun mode.</strong> The prompt is only for the core, only once, and only <code>Tun Mode</code> and the kill switch need it. <code>System Proxy</code> works without it.</li>
+<li><strong>Deleting the portable folder to &quot;reinstall&quot;.</strong> That deletes your configs too, because they live inside it. Back up first.</li>
+</ul>
+</div>
+<div class="verify">
+<p><strong>Check it worked:</strong> RebConnect opens to <code>Home</code>, the sidebar shows <code>Home</code>, <code>Routing</code>, <code>Subscriptions</code>, <code>Logs</code>, <code>Connections</code> and <code>Settings</code>, the <strong>Default</strong> group is there (empty is fine), and the status area at the bottom of the sidebar says <code>Not Running</code>. If you see that, installation is done — the next page adds your first configs.</p>
+</div>
 
       </div>
       
@@ -436,7 +490,7 @@
     <svg class="ic" aria-hidden="true"><use href="#i-list"/></svg>
     On this page
   </p>
-  <ul><li><a href="#windows">Windows</a></li><li><a href="#linux">Linux</a></li><li><a href="#macos">macOS</a></li><li><a href="#first-launch">First launch</a></li><li><a href="#updates">Updates</a></li><li><a href="#data">Where your data lives</a></li></ul>
+  <ul><li><a href="#windows">Windows</a><ul><li><a href="#windows-installer">With the installer</a></li><li><a href="#windows-portable">Portable, without installing</a></li></ul></li><li><a href="#linux">Linux</a><ul><li><a href="#linux-package">With a package</a></li><li><a href="#linux-portable">Portable archive</a></li></ul></li><li><a href="#macos">macOS</a></li><li><a href="#first-launch">First launch</a></li><li><a href="#updates">Updates</a></li><li><a href="#data">Where your data lives</a></li></ul>
 </nav>
 
     </main>

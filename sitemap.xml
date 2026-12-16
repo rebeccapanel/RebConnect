@@ -49,6 +49,54 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://rebeccapanel.github.io/RebConnect/fa/get_started/interface/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rebeccapanel.github.io/RebConnect/get_started/interface/" />
+    <xhtml:link rel="alternate" hreflang="fa" href="https://rebeccapanel.github.io/RebConnect/fa/get_started/interface/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rebeccapanel.github.io/RebConnect/get_started/interface/" />
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://rebeccapanel.github.io/RebConnect/get_started/interface/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rebeccapanel.github.io/RebConnect/get_started/interface/" />
+    <xhtml:link rel="alternate" hreflang="fa" href="https://rebeccapanel.github.io/RebConnect/fa/get_started/interface/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rebeccapanel.github.io/RebConnect/get_started/interface/" />
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://rebeccapanel.github.io/RebConnect/fa/guides/connections_logs/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rebeccapanel.github.io/RebConnect/guides/connections_logs/" />
+    <xhtml:link rel="alternate" hreflang="fa" href="https://rebeccapanel.github.io/RebConnect/fa/guides/connections_logs/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rebeccapanel.github.io/RebConnect/guides/connections_logs/" />
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://rebeccapanel.github.io/RebConnect/guides/connections_logs/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rebeccapanel.github.io/RebConnect/guides/connections_logs/" />
+    <xhtml:link rel="alternate" hreflang="fa" href="https://rebeccapanel.github.io/RebConnect/fa/guides/connections_logs/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rebeccapanel.github.io/RebConnect/guides/connections_logs/" />
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://rebeccapanel.github.io/RebConnect/fa/guides/dns_warp/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rebeccapanel.github.io/RebConnect/guides/dns_warp/" />
+    <xhtml:link rel="alternate" hreflang="fa" href="https://rebeccapanel.github.io/RebConnect/fa/guides/dns_warp/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rebeccapanel.github.io/RebConnect/guides/dns_warp/" />
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://rebeccapanel.github.io/RebConnect/guides/dns_warp/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rebeccapanel.github.io/RebConnect/guides/dns_warp/" />
+    <xhtml:link rel="alternate" hreflang="fa" href="https://rebeccapanel.github.io/RebConnect/fa/guides/dns_warp/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rebeccapanel.github.io/RebConnect/guides/dns_warp/" />
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://rebeccapanel.github.io/RebConnect/fa/guides/kill_switch/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://rebeccapanel.github.io/RebConnect/guides/kill_switch/" />
     <xhtml:link rel="alternate" hreflang="fa" href="https://rebeccapanel.github.io/RebConnect/fa/guides/kill_switch/" />
@@ -61,6 +109,38 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://rebeccapanel.github.io/RebConnect/guides/kill_switch/" />
     <xhtml:link rel="alternate" hreflang="fa" href="https://rebeccapanel.github.io/RebConnect/fa/guides/kill_switch/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rebeccapanel.github.io/RebConnect/guides/kill_switch/" />
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://rebeccapanel.github.io/RebConnect/fa/guides/otp_backup/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rebeccapanel.github.io/RebConnect/guides/otp_backup/" />
+    <xhtml:link rel="alternate" hreflang="fa" href="https://rebeccapanel.github.io/RebConnect/fa/guides/otp_backup/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rebeccapanel.github.io/RebConnect/guides/otp_backup/" />
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://rebeccapanel.github.io/RebConnect/guides/otp_backup/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rebeccapanel.github.io/RebConnect/guides/otp_backup/" />
+    <xhtml:link rel="alternate" hreflang="fa" href="https://rebeccapanel.github.io/RebConnect/fa/guides/otp_backup/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rebeccapanel.github.io/RebConnect/guides/otp_backup/" />
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://rebeccapanel.github.io/RebConnect/fa/guides/profiles/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rebeccapanel.github.io/RebConnect/guides/profiles/" />
+    <xhtml:link rel="alternate" hreflang="fa" href="https://rebeccapanel.github.io/RebConnect/fa/guides/profiles/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rebeccapanel.github.io/RebConnect/guides/profiles/" />
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://rebeccapanel.github.io/RebConnect/guides/profiles/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rebeccapanel.github.io/RebConnect/guides/profiles/" />
+    <xhtml:link rel="alternate" hreflang="fa" href="https://rebeccapanel.github.io/RebConnect/fa/guides/profiles/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rebeccapanel.github.io/RebConnect/guides/profiles/" />
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -81,6 +161,22 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://rebeccapanel.github.io/RebConnect/fa/guides/recipes/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rebeccapanel.github.io/RebConnect/guides/recipes/" />
+    <xhtml:link rel="alternate" hreflang="fa" href="https://rebeccapanel.github.io/RebConnect/fa/guides/recipes/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rebeccapanel.github.io/RebConnect/guides/recipes/" />
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://rebeccapanel.github.io/RebConnect/guides/recipes/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rebeccapanel.github.io/RebConnect/guides/recipes/" />
+    <xhtml:link rel="alternate" hreflang="fa" href="https://rebeccapanel.github.io/RebConnect/fa/guides/recipes/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rebeccapanel.github.io/RebConnect/guides/recipes/" />
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://rebeccapanel.github.io/RebConnect/fa/guides/routing/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://rebeccapanel.github.io/RebConnect/guides/routing/" />
     <xhtml:link rel="alternate" hreflang="fa" href="https://rebeccapanel.github.io/RebConnect/fa/guides/routing/" />
@@ -93,6 +189,54 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://rebeccapanel.github.io/RebConnect/guides/routing/" />
     <xhtml:link rel="alternate" hreflang="fa" href="https://rebeccapanel.github.io/RebConnect/fa/guides/routing/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rebeccapanel.github.io/RebConnect/guides/routing/" />
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://rebeccapanel.github.io/RebConnect/fa/guides/routing_rules/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rebeccapanel.github.io/RebConnect/guides/routing_rules/" />
+    <xhtml:link rel="alternate" hreflang="fa" href="https://rebeccapanel.github.io/RebConnect/fa/guides/routing_rules/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rebeccapanel.github.io/RebConnect/guides/routing_rules/" />
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://rebeccapanel.github.io/RebConnect/guides/routing_rules/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rebeccapanel.github.io/RebConnect/guides/routing_rules/" />
+    <xhtml:link rel="alternate" hreflang="fa" href="https://rebeccapanel.github.io/RebConnect/fa/guides/routing_rules/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rebeccapanel.github.io/RebConnect/guides/routing_rules/" />
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://rebeccapanel.github.io/RebConnect/fa/guides/settings/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rebeccapanel.github.io/RebConnect/guides/settings/" />
+    <xhtml:link rel="alternate" hreflang="fa" href="https://rebeccapanel.github.io/RebConnect/fa/guides/settings/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rebeccapanel.github.io/RebConnect/guides/settings/" />
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://rebeccapanel.github.io/RebConnect/guides/settings/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rebeccapanel.github.io/RebConnect/guides/settings/" />
+    <xhtml:link rel="alternate" hreflang="fa" href="https://rebeccapanel.github.io/RebConnect/fa/guides/settings/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rebeccapanel.github.io/RebConnect/guides/settings/" />
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://rebeccapanel.github.io/RebConnect/fa/guides/shortcuts/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rebeccapanel.github.io/RebConnect/guides/shortcuts/" />
+    <xhtml:link rel="alternate" hreflang="fa" href="https://rebeccapanel.github.io/RebConnect/fa/guides/shortcuts/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rebeccapanel.github.io/RebConnect/guides/shortcuts/" />
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://rebeccapanel.github.io/RebConnect/guides/shortcuts/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rebeccapanel.github.io/RebConnect/guides/shortcuts/" />
+    <xhtml:link rel="alternate" hreflang="fa" href="https://rebeccapanel.github.io/RebConnect/fa/guides/shortcuts/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rebeccapanel.github.io/RebConnect/guides/shortcuts/" />
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -113,6 +257,22 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://rebeccapanel.github.io/RebConnect/fa/guides/subscriptions/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rebeccapanel.github.io/RebConnect/guides/subscriptions/" />
+    <xhtml:link rel="alternate" hreflang="fa" href="https://rebeccapanel.github.io/RebConnect/fa/guides/subscriptions/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rebeccapanel.github.io/RebConnect/guides/subscriptions/" />
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://rebeccapanel.github.io/RebConnect/guides/subscriptions/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rebeccapanel.github.io/RebConnect/guides/subscriptions/" />
+    <xhtml:link rel="alternate" hreflang="fa" href="https://rebeccapanel.github.io/RebConnect/fa/guides/subscriptions/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rebeccapanel.github.io/RebConnect/guides/subscriptions/" />
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://rebeccapanel.github.io/RebConnect/fa/help/faq/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://rebeccapanel.github.io/RebConnect/help/faq/" />
     <xhtml:link rel="alternate" hreflang="fa" href="https://rebeccapanel.github.io/RebConnect/fa/help/faq/" />
@@ -125,6 +285,86 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://rebeccapanel.github.io/RebConnect/help/faq/" />
     <xhtml:link rel="alternate" hreflang="fa" href="https://rebeccapanel.github.io/RebConnect/fa/help/faq/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rebeccapanel.github.io/RebConnect/help/faq/" />
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://rebeccapanel.github.io/RebConnect/fa/help/troubleshooting/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rebeccapanel.github.io/RebConnect/help/troubleshooting/" />
+    <xhtml:link rel="alternate" hreflang="fa" href="https://rebeccapanel.github.io/RebConnect/fa/help/troubleshooting/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rebeccapanel.github.io/RebConnect/help/troubleshooting/" />
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://rebeccapanel.github.io/RebConnect/help/troubleshooting/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rebeccapanel.github.io/RebConnect/help/troubleshooting/" />
+    <xhtml:link rel="alternate" hreflang="fa" href="https://rebeccapanel.github.io/RebConnect/fa/help/troubleshooting/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rebeccapanel.github.io/RebConnect/help/troubleshooting/" />
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://rebeccapanel.github.io/RebConnect/fa/reference/headless/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rebeccapanel.github.io/RebConnect/reference/headless/" />
+    <xhtml:link rel="alternate" hreflang="fa" href="https://rebeccapanel.github.io/RebConnect/fa/reference/headless/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rebeccapanel.github.io/RebConnect/reference/headless/" />
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://rebeccapanel.github.io/RebConnect/reference/headless/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rebeccapanel.github.io/RebConnect/reference/headless/" />
+    <xhtml:link rel="alternate" hreflang="fa" href="https://rebeccapanel.github.io/RebConnect/fa/reference/headless/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rebeccapanel.github.io/RebConnect/reference/headless/" />
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://rebeccapanel.github.io/RebConnect/fa/reference/protocols/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rebeccapanel.github.io/RebConnect/reference/protocols/" />
+    <xhtml:link rel="alternate" hreflang="fa" href="https://rebeccapanel.github.io/RebConnect/fa/reference/protocols/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rebeccapanel.github.io/RebConnect/reference/protocols/" />
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://rebeccapanel.github.io/RebConnect/reference/protocols/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rebeccapanel.github.io/RebConnect/reference/protocols/" />
+    <xhtml:link rel="alternate" hreflang="fa" href="https://rebeccapanel.github.io/RebConnect/fa/reference/protocols/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rebeccapanel.github.io/RebConnect/reference/protocols/" />
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://rebeccapanel.github.io/RebConnect/fa/reference/providers/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rebeccapanel.github.io/RebConnect/reference/providers/" />
+    <xhtml:link rel="alternate" hreflang="fa" href="https://rebeccapanel.github.io/RebConnect/fa/reference/providers/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rebeccapanel.github.io/RebConnect/reference/providers/" />
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://rebeccapanel.github.io/RebConnect/reference/providers/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rebeccapanel.github.io/RebConnect/reference/providers/" />
+    <xhtml:link rel="alternate" hreflang="fa" href="https://rebeccapanel.github.io/RebConnect/fa/reference/providers/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rebeccapanel.github.io/RebConnect/reference/providers/" />
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://rebeccapanel.github.io/RebConnect/fa/reference/trust/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rebeccapanel.github.io/RebConnect/reference/trust/" />
+    <xhtml:link rel="alternate" hreflang="fa" href="https://rebeccapanel.github.io/RebConnect/fa/reference/trust/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rebeccapanel.github.io/RebConnect/reference/trust/" />
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://rebeccapanel.github.io/RebConnect/reference/trust/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rebeccapanel.github.io/RebConnect/reference/trust/" />
+    <xhtml:link rel="alternate" hreflang="fa" href="https://rebeccapanel.github.io/RebConnect/fa/reference/trust/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rebeccapanel.github.io/RebConnect/reference/trust/" />
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -189,6 +429,22 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://rebeccapanel.github.io/RebConnect/help/" />
     <xhtml:link rel="alternate" hreflang="fa" href="https://rebeccapanel.github.io/RebConnect/fa/help/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://rebeccapanel.github.io/RebConnect/help/" />
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://rebeccapanel.github.io/RebConnect/fa/reference/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rebeccapanel.github.io/RebConnect/reference/" />
+    <xhtml:link rel="alternate" hreflang="fa" href="https://rebeccapanel.github.io/RebConnect/fa/reference/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rebeccapanel.github.io/RebConnect/reference/" />
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://rebeccapanel.github.io/RebConnect/reference/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rebeccapanel.github.io/RebConnect/reference/" />
+    <xhtml:link rel="alternate" hreflang="fa" href="https://rebeccapanel.github.io/RebConnect/fa/reference/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rebeccapanel.github.io/RebConnect/reference/" />
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>

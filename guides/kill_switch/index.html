@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Block all traffic outside RebConnect while it runs.">
+  <meta name="description" content="Block all traffic outside RebConnect while it runs, so a dropped tunnel never leaks your real address.">
   <title>Kill switch - RebConnect</title>
 
   
@@ -22,41 +22,28 @@
     })();
   </script>
 
-  <meta name="google-site-verification" content="Zzz4doeS45o-EhP56mm1yoyfHSEEZJRJJt0tfj7vPGM" />
-  <script type="text/javascript">
-    (function(m,e,t,r,i,k,a){
-      m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
-      m[i].l=1*new Date();
-      for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
-      k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
-    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=111847353', 'ym');
-
-    
-    ym(111847353, 'init', {ssr:true, webvisor:false, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
-  </script>
-  <noscript><div><img src="https://mc.yandex.ru/watch/111847353" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
-
   <meta property="og:title" content="Kill switch">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://rebeccapanel.github.io/RebConnect/guides/kill_switch/">
-  <meta property="og:description" content="Block all traffic outside RebConnect while it runs.">
+  <meta property="og:description" content="Block all traffic outside RebConnect while it runs, so a dropped tunnel never leaks your real address.">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Kill switch">
-  <meta name="twitter:description" content="Block all traffic outside RebConnect while it runs.">
+  <meta name="twitter:description" content="Block all traffic outside RebConnect while it runs, so a dropped tunnel never leaks your real address.">
   <link rel="canonical" href="https://rebeccapanel.github.io/RebConnect/guides/kill_switch/">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Kill switch","url":"https://rebeccapanel.github.io/RebConnect/guides/kill_switch/","description":"Block all traffic outside RebConnect while it runs."}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Kill switch","url":"https://rebeccapanel.github.io/RebConnect/guides/kill_switch/","description":"Block all traffic outside RebConnect while it runs, so a dropped tunnel never leaks your real address."}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"RebConnect","item":"https://rebeccapanel.github.io/RebConnect/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://rebeccapanel.github.io/RebConnect/guides/"},{"@type":"ListItem","position":3,"name":"Kill switch"}]}</script>
   <link rel="alternate" hreflang="en" href="https://rebeccapanel.github.io/RebConnect/guides/kill_switch/">
 <link rel="alternate" hreflang="fa" href="https://rebeccapanel.github.io/RebConnect/fa/guides/kill_switch/">
 <link rel="alternate" hreflang="x-default" href="https://rebeccapanel.github.io/RebConnect/guides/kill_switch/">
 
   <link rel="icon" href="https://rebeccapanel.github.io/RebConnect/logos/favicon.ico" sizes="any">
-  <link rel="icon" href="https://rebeccapanel.github.io/RebConnect/logos/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="https://rebeccapanel.github.io/RebConnect/logos/favicon-96x96.png" type="image/png" sizes="96x96">
   <link rel="apple-touch-icon" href="https://rebeccapanel.github.io/RebConnect/logos/apple-touch-icon.png">
   <link rel="manifest" href="https://rebeccapanel.github.io/RebConnect/logos/site.webmanifest">
 
+  
   <link rel="preload" href="https://rebeccapanel.github.io/RebConnect/fonts/geist-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+  
 
   
   <link rel="stylesheet" href="https://rebeccapanel.github.io/RebConnect/assets/css/highlight/atom-one-dark.min.css">
@@ -175,11 +162,13 @@
     </button>
 
     <a href="https://rebeccapanel.github.io/RebConnect/" class="header-logo" aria-label="RebConnect homepage">
-      <img class="logo" src="https://rebeccapanel.github.io/RebConnect/images/rebconnect-logo.png" alt="" width="28" height="28"><span class="logo-text">RebConnect</span>
+      <img class="logo" src="https://rebeccapanel.github.io/RebConnect/images/rebconnect-logo.webp" alt="" width="28" height="28"><span class="logo-text">RebConnect</span>
     </a>
 
     <nav class="header-nav" aria-label="Primary">
       <a href="https://rebeccapanel.github.io/RebConnect/get_started/">Get Started</a>
+      <a href="https://rebeccapanel.github.io/RebConnect/guides/">Guides</a>
+      <a href="https://rebeccapanel.github.io/RebConnect/reference/">Reference</a>
       <a href="https://rebeccapanel.github.io/RebConnect/get_started/downloads/">Downloads</a>
     </nav>
 
@@ -255,6 +244,10 @@
         <li><a href="https://rebeccapanel.github.io/RebConnect/get_started/configuration/">Quick Start</a></li>
         
         
+        
+        <li><a href="https://rebeccapanel.github.io/RebConnect/get_started/interface/">The window</a></li>
+        
+        
       </ul>
     </details>
     
@@ -271,11 +264,47 @@
         
         
         
-        <li><a href="https://rebeccapanel.github.io/RebConnect/guides/routing/">Routing</a></li>
+        <li><a href="https://rebeccapanel.github.io/RebConnect/guides/subscriptions/">Subscriptions</a></li>
+        
+        
+        
+        <li><a href="https://rebeccapanel.github.io/RebConnect/guides/profiles/">Profiles and testing</a></li>
+        
+        
+        
+        <li><a href="https://rebeccapanel.github.io/RebConnect/guides/recipes/">Recipes</a></li>
         
         
         
         <li><a href="https://rebeccapanel.github.io/RebConnect/guides/proxy_modes/">System Proxy and Tun mode</a></li>
+        
+        
+        
+        <li><a href="https://rebeccapanel.github.io/RebConnect/guides/routing/">Routing</a></li>
+        
+        
+        
+        <li><a href="https://rebeccapanel.github.io/RebConnect/guides/routing_rules/">Routing rules</a></li>
+        
+        
+        
+        <li><a href="https://rebeccapanel.github.io/RebConnect/guides/dns_warp/">DNS, WARP and IP lists</a></li>
+        
+        
+        
+        <li><a href="https://rebeccapanel.github.io/RebConnect/guides/settings/">Settings</a></li>
+        
+        
+        
+        <li><a href="https://rebeccapanel.github.io/RebConnect/guides/shortcuts/">Shortcuts and command palette</a></li>
+        
+        
+        
+        <li><a href="https://rebeccapanel.github.io/RebConnect/guides/connections_logs/">Connections, logs and traffic</a></li>
+        
+        
+        
+        <li><a href="https://rebeccapanel.github.io/RebConnect/guides/otp_backup/">OTP and backup</a></li>
         
         
         
@@ -284,6 +313,37 @@
         
         
         <li><a href="https://rebeccapanel.github.io/RebConnect/guides/startup/">Start with the system</a></li>
+        
+        
+      </ul>
+    </details>
+    
+    <details class="sidebar-group">
+      <summary class="sidebar-heading">
+        <svg class="ic" aria-hidden="true"><use href="#i-rocket"/></svg>
+        <span>Reference</span>
+        <svg class="ic sidebar-chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+      </summary>
+      <ul class="sidebar-links">
+        
+        
+        <li><a href="https://rebeccapanel.github.io/RebConnect/reference/">Overview</a></li>
+        
+        
+        
+        <li><a href="https://rebeccapanel.github.io/RebConnect/reference/protocols/">Protocols</a></li>
+        
+        
+        
+        <li><a href="https://rebeccapanel.github.io/RebConnect/reference/headless/">Headless, API and web UI</a></li>
+        
+        
+        
+        <li><a href="https://rebeccapanel.github.io/RebConnect/reference/providers/">For providers and panels</a></li>
+        
+        
+        
+        <li><a href="https://rebeccapanel.github.io/RebConnect/reference/trust/">Data, ports and privacy</a></li>
         
         
       </ul>
@@ -305,6 +365,10 @@
         <li><a href="https://rebeccapanel.github.io/RebConnect/help/faq/">FAQ</a></li>
         
         
+        
+        <li><a href="https://rebeccapanel.github.io/RebConnect/help/troubleshooting/">Troubleshooting</a></li>
+        
+        
       </ul>
     </details>
     
@@ -314,20 +378,28 @@
   <main id="main" class="docs-main">
     <article>
       <h1 class="docs-title">Kill switch</h1>
-      <p class="docs-lede">Block all traffic outside RebConnect while it runs.</p>
+      <p class="docs-lede">Block all traffic outside RebConnect while it runs, so a dropped tunnel never leaks your real address.</p>
       <div class="prose">
         <p>The kill switch blocks all traffic that does not go through RebConnect while it runs, even when no profile is on. If the connection drops, nothing leaks out of your real network. Use it for sensitive sites and services.</p>
-<h2 id="enable">Turn it on</h2>
-<p><code>Settings</code> → <code>Network</code> → <code>Kill switch</code>. The same option is in <code>Basic Settings</code> under <code>Protection</code>.</p>
-<p>The kill switch needs the core to run with administrator or root rights, like Tun mode. RebConnect asks for them if they are missing.</p>
-<h2 id="expect">What to expect</h2>
+<h2 id="turn-on">Turn it on</h2>
+<p><code>Settings</code> → <code>Network</code> → <code>Kill switch</code>. The same switch is in <code>Basic Settings</code> → <code>Security</code> → <code>Protection</code>. It needs administrator or root rights for the core, like Tun mode.</p>
+<h2 id="behaviour">What it does</h2>
 <ul>
-<li>With the kill switch on and no profile running, your internet is blocked on purpose. Start a profile, or turn the switch off.</li>
-<li>The status area and the start button tell you when the kill switch is armed, blocking or failed.</li>
-<li>If it cannot arm, RebConnect shows why and keeps blocking instead of letting traffic through.</li>
+<li>While RebConnect runs, traffic that would bypass it is blocked at the OS level.</li>
+<li>With no profile started, you have no internet through the blocked paths. That is the point, and also the most common confusion: if the internet is dead and nothing is running, check this switch first.</li>
+<li>Starting a profile restores connectivity through the tunnel. Stopping the profile does not open the network while the switch stays on.</li>
+<li>Turning the switch off, or quitting RebConnect, removes the block.</li>
 </ul>
-<h2 id="disable">Turn it off</h2>
-<p>Turn the same switch off. A confirmation appears if a connection is running.</p>
+<p>Pair it with Tun mode for full coverage. With only the system proxy, programs that ignore proxy settings are blocked rather than proxied, which is safe but may surprise you.</p>
+<h2 id="when">When to use it</h2>
+<ul>
+<li>Services that must never see your real address, even for a second during a reconnect.</li>
+<li>Untrusted networks where a dropped tunnel would expose traffic.</li>
+<li>Any setup where &quot;no connection&quot; is better than &quot;direct connection&quot;.</li>
+</ul>
+<p>If you only browse and a leak costs nothing, leave it off; you will have fewer &quot;why is the internet dead&quot; moments.</p>
+<h2 id="check-it-worked">Check it worked</h2>
+<div class="verify"><p><b>Check it worked:</b> with the switch on and the profile stopped, a harmless page fails to load instead of loading directly; start the profile and it loads through the tunnel. Never make this check with a sensitive account.</p></div>
 
       </div>
       
@@ -344,9 +416,9 @@
 
 <nav class="prev-next" aria-label="Page navigation">
   
-  <a class="prevnext-prev" href="https://rebeccapanel.github.io/RebConnect/guides/proxy_modes/">
+  <a class="prevnext-prev" href="https://rebeccapanel.github.io/RebConnect/guides/otp_backup/">
     <span class="prevnext-dir">Previous</span>
-    System Proxy and Tun mode
+    OTP and backup
   </a>
   
   
@@ -366,12 +438,55 @@
     <svg class="ic" aria-hidden="true"><use href="#i-list"/></svg>
     On this page
   </p>
-  <ul><li><a href="#enable">Turn it on</a></li><li><a href="#expect">What to expect</a></li><li><a href="#disable">Turn it off</a></li></ul>
+  <ul><li><a href="#turn-on">Turn it on</a></li><li><a href="#behaviour">What it does</a></li><li><a href="#when">When to use it</a></li><li><a href="#check-it-worked">Check it worked</a></li></ul>
 </nav>
 
     </main>
   </div>
 
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <img src="https://rebeccapanel.github.io/RebConnect/images/rebconnect-logo.webp" alt="" width="34" height="34">
+      <b>RebConnect</b>
+      <p>A cross-platform desktop proxy client. Subscriptions, rule-based routing, system proxy and Tun mode, powered by sing-box and Xray-core.</p>
+    </div>
+    <nav class="footer-col" aria-label="Documentation">
+      <h3>Documentation</h3>
+      <ul>
+        <li><a href="https://rebeccapanel.github.io/RebConnect/get_started/">Get Started</a></li>
+        <li><a href="https://rebeccapanel.github.io/RebConnect/get_started/configuration/">Quick start</a></li>
+        <li><a href="https://rebeccapanel.github.io/RebConnect/guides/subscriptions/">Subscriptions</a></li>
+        <li><a href="https://rebeccapanel.github.io/RebConnect/guides/routing/">Routing</a></li>
+        <li><a href="https://rebeccapanel.github.io/RebConnect/get_started/downloads/">Downloads</a></li>
+      </ul>
+    </nav>
+    <nav class="footer-col" aria-label="Project">
+      <h3>Project</h3>
+      <ul>
+        <li><a href="https://github.com/rebeccapanel/RebConnect" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://github.com/rebeccapanel/RebConnect/releases" target="_blank" rel="noopener noreferrer">All releases</a></li>
+        <li><a href="https://rebeccapanel.github.io/RebConnect/reference/protocols/">Protocols</a></li>
+        <li><a href="https://rebeccapanel.github.io/RebConnect/reference/headless/">Headless and API</a></li>
+        <li><a href="https://github.com/rebeccapanel/Rebecca" target="_blank" rel="noopener noreferrer">Rebecca</a></li>
+      </ul>
+    </nav>
+    <nav class="footer-col" aria-label="Help">
+      <h3>Help</h3>
+      <ul>
+        <li><a href="https://rebeccapanel.github.io/RebConnect/help/faq/">FAQ</a></li>
+        <li><a href="https://rebeccapanel.github.io/RebConnect/help/troubleshooting/">Troubleshooting</a></li>
+        <li><a href="https://github.com/rebeccapanel/RebConnect/issues" target="_blank" rel="noopener noreferrer">Report an issue</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="footer-base">
+    <span class="route-dots" aria-hidden="true">
+      <i style="--c:#4f9bff"></i><i style="--c:#4ac78e"></i><i style="--c:#a9a7a3"></i><i style="--c:#e8b860"></i><i style="--c:#f06e6e"></i>
+    </span>
+    <span>RebConnect · Free and open-source under GPL-3.0.</span>
+  </div>
+</footer>
   
 <script src="https://rebeccapanel.github.io/RebConnect/assets/js/highlight.min.js" defer></script>
 <script>

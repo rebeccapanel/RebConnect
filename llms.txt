@@ -6,31 +6,64 @@ RebConnect documentation.
 
 ## Pages
 
-- [RebConnect](https://rebeccapanel.github.io/RebConnect/): Cross-platform desktop proxy client, powered by sing-box and Xray-core.
-- [RebConnect](https://rebeccapanel.github.io/RebConnect/fa/): کلاینت پروکسی دسکتاپ؛ چندپلتفرمی و مبتنی بر sing-box و Xray-core.
+- [RebConnect](https://rebeccapanel.github.io/RebConnect/): Cross-platform desktop proxy client with subscriptions, rule-based routing, system proxy and Tun mode, powered by sing-box and Xray-core.
+- [RebConnect](https://rebeccapanel.github.io/RebConnect/fa/): کلاینت پروکسی دسکتاپ با اشتراک، مسیریابی مبتنی بر قانون، پروکسی سیستمی و حالت Tun، با موتور sing-box و Xray-core.
 
 ## Get Started
 
-- [شروع سریع](https://rebeccapanel.github.io/RebConnect/fa/get_started/configuration/): اولین کانفیگ را اضافه کنید و وصل شوید.
+- [شروع سریع](https://rebeccapanel.github.io/RebConnect/fa/get_started/configuration/): اولین اشتراک یا کانفیگ را اضافه کنید، تست بگیرید و وصل شوید.
 - [دانلودها](https://rebeccapanel.github.io/RebConnect/fa/get_started/downloads/): RebConnect را برای Windows، Linux و macOS از کجا بگیریم.
-- [نصب](https://rebeccapanel.github.io/RebConnect/fa/get_started/installation/): نصب RebConnect روی Windows، Linux و macOS.
-- [Quick Start](https://rebeccapanel.github.io/RebConnect/get_started/configuration/): Add your first config and connect.
+- [نصب](https://rebeccapanel.github.io/RebConnect/fa/get_started/installation/): نصب RebConnect روی Windows، Linux و macOS و به‌روز نگه داشتن آن.
+- [پنجرهٔ برنامه](https://rebeccapanel.github.io/RebConnect/fa/get_started/interface/): تور پنجرهٔ RebConnect: نوار کناری، چیدمان‌های Home، بخش وضعیت، سینی سیستم و پالت فرمان.
+- [Quick Start](https://rebeccapanel.github.io/RebConnect/get_started/configuration/): Add your first subscription or config, test it, and connect.
 - [Downloads](https://rebeccapanel.github.io/RebConnect/get_started/downloads/): Where to get RebConnect for Windows, Linux and macOS.
-- [Installation](https://rebeccapanel.github.io/RebConnect/get_started/installation/): Install RebConnect on Windows, Linux and macOS.
+- [Installation](https://rebeccapanel.github.io/RebConnect/get_started/installation/): Install RebConnect on Windows, Linux and macOS, and keep it updated.
+- [The window](https://rebeccapanel.github.io/RebConnect/get_started/interface/): A tour of the RebConnect window: sidebar, Home layouts, status area, tray and command palette.
 
 ## Guides
 
-- [کیل‌سوییچ](https://rebeccapanel.github.io/RebConnect/fa/guides/kill_switch/): تا وقتی RebConnect اجراست، همهٔ ترافیکی را که از آن نمی‌گذرد مسدود کن.
-- [پروکسی سیستمی و حالت Tun](https://rebeccapanel.github.io/RebConnect/fa/guides/proxy_modes/): انتخاب میان پروکسی سیستمی و حالت Tun.
-- [مسیریابی](https://rebeccapanel.github.io/RebConnect/fa/guides/routing/): تعیین کنید کدام ترافیک از پروکسی بگذرد، بخشی از ترافیک را از کانفیگ دیگری عبور دهید و از WARP استفاده کنید.
-- [اجرا همراه سیستم](https://rebeccapanel.github.io/RebConnect/fa/guides/startup/): RebConnect را هنگام بوت اجرا کنید و به آخرین کانفیگ در آخرین حالت وصل شوید.
-- [Kill switch](https://rebeccapanel.github.io/RebConnect/guides/kill_switch/): Block all traffic outside RebConnect while it runs.
-- [System Proxy and Tun mode](https://rebeccapanel.github.io/RebConnect/guides/proxy_modes/): Choose between the system proxy and Tun mode.
-- [Routing](https://rebeccapanel.github.io/RebConnect/guides/routing/): Choose which traffic goes through the proxy, send some traffic through another config, and use WARP.
-- [Start with the system](https://rebeccapanel.github.io/RebConnect/guides/startup/): Start RebConnect at boot and reconnect to the last config in the last mode.
+- [اتصال‌ها، لاگ و ترافیک](https://rebeccapanel.github.io/RebConnect/fa/guides/connections_logs/): اتصال‌های زنده با تغییر مسیر، فیلتر لاگ، نمودار و آمار ترافیک و آمار لحظه‌ای.
+- [DNS، WARP و فهرست‌های IP](https://rebeccapanel.github.io/RebConnect/fa/guides/dns_warp/): DNS راه‌دور و مستقیم، FakeIP، حالت‌های WARP کلادفلر و یابندهٔ اندپوینت، فهرست‌های IP و اسکن ریزالور.
+- [کیل‌سوییچ](https://rebeccapanel.github.io/RebConnect/fa/guides/kill_switch/): تا وقتی RebConnect اجراست همهٔ ترافیک بیرون از آن را مسدود کنید تا تونل قطع‌شده هرگز آدرس واقعی شما را نشت ندهد.
+- [OTP و پشتیبان‌گیری](https://rebeccapanel.github.io/RebConnect/fa/guides/otp_backup/): احراز هویت داخلی TOTP/HOTP، پشتیبان محلی، بازیابی و همگام‌سازی WebDAV.
+- [پروفایل‌ها و تست](https://rebeccapanel.github.io/RebConnect/fa/guides/profiles/): افزودن و وارد کردن پروفایل، تست تأخیر، آی‌پی خروجی، سرویس و سرعت، اشتراک‌گذاری، پاک‌سازی، زنجیره و انتخاب خودکار.
+- [پروکسی سیستمی و حالت Tun](https://rebeccapanel.github.io/RebConnect/fa/guides/proxy_modes/): ترافیک چطور وارد RebConnect می‌شود: پروکسی سیستمی، حالت Tun، هر دو با هم و اشتراک با دستگاه‌های دیگر.
+- [دستورالعمل‌های عملی](https://rebeccapanel.github.io/RebConnect/fa/guides/recipes/): چیدمان‌های هدف‌محور: سایت داخلی مستقیم، یک برنامه از کانفیگ دوم، کانفیگ آمادهٔ سرویس، اشتراک‌گذاری، بدون نشت و جابه‌جایی ماشین.
+- [مسیریابی](https://rebeccapanel.github.io/RebConnect/fa/guides/routing/): پروفایل‌های مسیریابی، پروفایل آمادهٔ کشورها، عبور ترافیک از کانفیگ دوم، مسدودسازی تبلیغات و خروجی WARP.
+- [قانون‌های مسیریابی](https://rebeccapanel.github.io/RebConnect/fa/guides/routing_rules/): ویرایشگر پروفایل مسیریابی: فهرست‌های سریع، قانون سفارشی و شرط‌ها، عمل‌ها، اندپوینت‌ها، DNS هر پروفایل، JSON خام و Route lookup.
+- [تنظیمات](https://rebeccapanel.github.io/RebConnect/fa/guides/settings/): توضیح تک‌تک تنظیمات RebConnect: صفحهٔ Settings، تب‌های Basic Settings و تنظیمات Tun، Preset و Integration.
+- [شورتکات‌ها و پالت فرمان](https://rebeccapanel.github.io/RebConnect/fa/guides/shortcuts/): پالت فرمان Ctrl+K، هات‌کی‌های سراسری و همهٔ شورتکات‌های داخلی با پیش‌فرضشان.
+- [اجرا همراه سیستم](https://rebeccapanel.github.io/RebConnect/fa/guides/startup/): RebConnect را هنگام ورود اجرا کنید و به آخرین پروفایل در آخرین حالت وصل شوید.
+- [اشتراک‌ها](https://rebeccapanel.github.io/RebConnect/fa/guides/subscriptions/): اشتراک اضافه کنید، به‌روزش نگه دارید، کانفیگ‌هایش را فیلتر کنید و مصرف، انقضا و اطلاعیه‌ها را بخوانید.
+- [Connections, logs and traffic](https://rebeccapanel.github.io/RebConnect/guides/connections_logs/): Live connections with rerouting, log filtering, traffic graph and statistics, and runtime stats.
+- [DNS, WARP and IP lists](https://rebeccapanel.github.io/RebConnect/guides/dns_warp/): Remote and direct DNS, FakeIP, Cloudflare WARP modes and endpoint finder, IP lists and resolver scanning.
+- [Kill switch](https://rebeccapanel.github.io/RebConnect/guides/kill_switch/): Block all traffic outside RebConnect while it runs, so a dropped tunnel never leaks your real address.
+- [OTP and backup](https://rebeccapanel.github.io/RebConnect/guides/otp_backup/): The built-in TOTP/HOTP authenticator, local backups, restore, and WebDAV sync.
+- [Profiles and testing](https://rebeccapanel.github.io/RebConnect/guides/profiles/): Add and import profiles, test latency, exit IP, services and speed, share, clean up, chain and auto-select.
+- [System Proxy and Tun mode](https://rebeccapanel.github.io/RebConnect/guides/proxy_modes/): How traffic enters RebConnect: system proxy, Tun mode, both together, and sharing with other devices.
+- [Recipes](https://rebeccapanel.github.io/RebConnect/guides/recipes/): Goal-first setups: local sites direct, one app through a second config, service-ready configs, sharing, no leaks, moving machines.
+- [Routing](https://rebeccapanel.github.io/RebConnect/guides/routing/): Routing profiles, ready-made country profiles, sending traffic through a second config, ad blocking and the WARP exit.
+- [Routing rules](https://rebeccapanel.github.io/RebConnect/guides/routing_rules/): The routing profile editor: quick lists, custom rules and conditions, actions, endpoints, per-profile DNS, raw JSON and route lookup.
+- [Settings](https://rebeccapanel.github.io/RebConnect/guides/settings/): Every RebConnect setting explained: the Settings page, Basic Settings tabs, Tun, Preset and Integration settings.
+- [Shortcuts and command palette](https://rebeccapanel.github.io/RebConnect/guides/shortcuts/): Ctrl+K command palette, global hotkeys, and every in-app shortcut with its default.
+- [Start with the system](https://rebeccapanel.github.io/RebConnect/guides/startup/): Launch RebConnect at sign-in and reconnect to the last profile in the last mode.
+- [Subscriptions](https://rebeccapanel.github.io/RebConnect/guides/subscriptions/): Add a subscription, keep it updated, filter its configs, and read traffic, expiry and announcements.
 
 ## Help
 
 - [پرسش‌های متداول](https://rebeccapanel.github.io/RebConnect/fa/help/faq/): پاسخ پرسش‌های رایج دربارهٔ RebConnect.
+- [رفع اشکال](https://rebeccapanel.github.io/RebConnect/fa/help/troubleshooting/): رفع‌هایی با نام دقیق پیام یا نشانه: Unavailable، Unknown، بی‌اینترنت، گزارش اشتراک و مشکل‌های Tun و macOS.
 - [FAQ](https://rebeccapanel.github.io/RebConnect/help/faq/): Answers to common questions about RebConnect.
+- [Troubleshooting](https://rebeccapanel.github.io/RebConnect/help/troubleshooting/): Fixes named by the exact message or symptom: Unavailable, Unknown, no internet, subscription reports, Tun and macOS issues.
+
+## Reference
+
+- [بدون رابط، API و رابط وب](https://rebeccapanel.github.io/RebConnect/fa/reference/headless/): اجرای RebConnect بدون پنجره روی سرور یا روتر و کنترل آن با API، thronectl، رابط وب، Docker یا سرویس.
+- [پروتکل‌ها](https://rebeccapanel.github.io/RebConnect/fa/reference/protocols/): هر 32 نوع پروفایل RebConnect، فیلدهایی که هر ویرایشگر نشان می‌دهد و بخش‌های مشترک انتقال، TLS و مالتی‌پلکس.
+- [برای ارائه‌دهنده‌ها و پنل‌ها](https://rebeccapanel.github.io/RebConnect/fa/reference/providers/): RebConnect از اشتراک چه می‌خواند، لینک‌های عمیقی که می‌توانید به کاربران بدهید، تحویل مسیریابی و رفتار HWID.
+- [داده، پورت‌ها و حریم خصوصی](https://rebeccapanel.github.io/RebConnect/fa/reference/trust/): RebConnect چه نگه می‌دارد، کدام پورت‌ها را باز می‌کند، کی امتیاز می‌پرسد و چه از دستگاه شما بیرون می‌رود.
+- [Headless, API and web UI](https://rebeccapanel.github.io/RebConnect/reference/headless/): Run RebConnect without a window on a server or router, and control it through the API, thronectl, web UI, Docker or a service.
+- [Protocols](https://rebeccapanel.github.io/RebConnect/reference/protocols/): All 32 profile types in RebConnect, the fields each editor shows, and shared transport, TLS and multiplex sections.
+- [For providers and panels](https://rebeccapanel.github.io/RebConnect/reference/providers/): What RebConnect reads from a subscription, deep links you can offer users, routing delivery, and HWID behaviour.
+- [Data, ports and privacy](https://rebeccapanel.github.io/RebConnect/reference/trust/): What RebConnect stores, which ports it opens, when it asks for privileges, and what leaves your device.
 

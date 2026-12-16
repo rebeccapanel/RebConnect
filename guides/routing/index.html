@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Choose which traffic goes through the proxy, send some traffic through another config, and use WARP.">
+  <meta name="description" content="Routing profiles, ready-made country profiles, sending traffic through a second config, ad blocking and the WARP exit.">
   <title>Routing - RebConnect</title>
 
   
@@ -22,41 +22,28 @@
     })();
   </script>
 
-  <meta name="google-site-verification" content="Zzz4doeS45o-EhP56mm1yoyfHSEEZJRJJt0tfj7vPGM" />
-  <script type="text/javascript">
-    (function(m,e,t,r,i,k,a){
-      m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
-      m[i].l=1*new Date();
-      for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
-      k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
-    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=111847353', 'ym');
-
-    
-    ym(111847353, 'init', {ssr:true, webvisor:false, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
-  </script>
-  <noscript><div><img src="https://mc.yandex.ru/watch/111847353" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
-
   <meta property="og:title" content="Routing">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://rebeccapanel.github.io/RebConnect/guides/routing/">
-  <meta property="og:description" content="Choose which traffic goes through the proxy, send some traffic through another config, and use WARP.">
+  <meta property="og:description" content="Routing profiles, ready-made country profiles, sending traffic through a second config, ad blocking and the WARP exit.">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Routing">
-  <meta name="twitter:description" content="Choose which traffic goes through the proxy, send some traffic through another config, and use WARP.">
+  <meta name="twitter:description" content="Routing profiles, ready-made country profiles, sending traffic through a second config, ad blocking and the WARP exit.">
   <link rel="canonical" href="https://rebeccapanel.github.io/RebConnect/guides/routing/">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Routing","url":"https://rebeccapanel.github.io/RebConnect/guides/routing/","description":"Choose which traffic goes through the proxy, send some traffic through another config, and use WARP."}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Routing","url":"https://rebeccapanel.github.io/RebConnect/guides/routing/","description":"Routing profiles, ready-made country profiles, sending traffic through a second config, ad blocking and the WARP exit."}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"RebConnect","item":"https://rebeccapanel.github.io/RebConnect/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://rebeccapanel.github.io/RebConnect/guides/"},{"@type":"ListItem","position":3,"name":"Routing"}]}</script>
   <link rel="alternate" hreflang="en" href="https://rebeccapanel.github.io/RebConnect/guides/routing/">
 <link rel="alternate" hreflang="fa" href="https://rebeccapanel.github.io/RebConnect/fa/guides/routing/">
 <link rel="alternate" hreflang="x-default" href="https://rebeccapanel.github.io/RebConnect/guides/routing/">
 
   <link rel="icon" href="https://rebeccapanel.github.io/RebConnect/logos/favicon.ico" sizes="any">
-  <link rel="icon" href="https://rebeccapanel.github.io/RebConnect/logos/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="https://rebeccapanel.github.io/RebConnect/logos/favicon-96x96.png" type="image/png" sizes="96x96">
   <link rel="apple-touch-icon" href="https://rebeccapanel.github.io/RebConnect/logos/apple-touch-icon.png">
   <link rel="manifest" href="https://rebeccapanel.github.io/RebConnect/logos/site.webmanifest">
 
+  
   <link rel="preload" href="https://rebeccapanel.github.io/RebConnect/fonts/geist-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+  
 
   
   <link rel="stylesheet" href="https://rebeccapanel.github.io/RebConnect/assets/css/highlight/atom-one-dark.min.css">
@@ -175,11 +162,13 @@
     </button>
 
     <a href="https://rebeccapanel.github.io/RebConnect/" class="header-logo" aria-label="RebConnect homepage">
-      <img class="logo" src="https://rebeccapanel.github.io/RebConnect/images/rebconnect-logo.png" alt="" width="28" height="28"><span class="logo-text">RebConnect</span>
+      <img class="logo" src="https://rebeccapanel.github.io/RebConnect/images/rebconnect-logo.webp" alt="" width="28" height="28"><span class="logo-text">RebConnect</span>
     </a>
 
     <nav class="header-nav" aria-label="Primary">
       <a href="https://rebeccapanel.github.io/RebConnect/get_started/">Get Started</a>
+      <a href="https://rebeccapanel.github.io/RebConnect/guides/">Guides</a>
+      <a href="https://rebeccapanel.github.io/RebConnect/reference/">Reference</a>
       <a href="https://rebeccapanel.github.io/RebConnect/get_started/downloads/">Downloads</a>
     </nav>
 
@@ -255,6 +244,10 @@
         <li><a href="https://rebeccapanel.github.io/RebConnect/get_started/configuration/">Quick Start</a></li>
         
         
+        
+        <li><a href="https://rebeccapanel.github.io/RebConnect/get_started/interface/">The window</a></li>
+        
+        
       </ul>
     </details>
     
@@ -271,11 +264,47 @@
         
         
         
-        <li><a href="https://rebeccapanel.github.io/RebConnect/guides/routing/" aria-current="page">Routing</a></li>
+        <li><a href="https://rebeccapanel.github.io/RebConnect/guides/subscriptions/">Subscriptions</a></li>
+        
+        
+        
+        <li><a href="https://rebeccapanel.github.io/RebConnect/guides/profiles/">Profiles and testing</a></li>
+        
+        
+        
+        <li><a href="https://rebeccapanel.github.io/RebConnect/guides/recipes/">Recipes</a></li>
         
         
         
         <li><a href="https://rebeccapanel.github.io/RebConnect/guides/proxy_modes/">System Proxy and Tun mode</a></li>
+        
+        
+        
+        <li><a href="https://rebeccapanel.github.io/RebConnect/guides/routing/" aria-current="page">Routing</a></li>
+        
+        
+        
+        <li><a href="https://rebeccapanel.github.io/RebConnect/guides/routing_rules/">Routing rules</a></li>
+        
+        
+        
+        <li><a href="https://rebeccapanel.github.io/RebConnect/guides/dns_warp/">DNS, WARP and IP lists</a></li>
+        
+        
+        
+        <li><a href="https://rebeccapanel.github.io/RebConnect/guides/settings/">Settings</a></li>
+        
+        
+        
+        <li><a href="https://rebeccapanel.github.io/RebConnect/guides/shortcuts/">Shortcuts and command palette</a></li>
+        
+        
+        
+        <li><a href="https://rebeccapanel.github.io/RebConnect/guides/connections_logs/">Connections, logs and traffic</a></li>
+        
+        
+        
+        <li><a href="https://rebeccapanel.github.io/RebConnect/guides/otp_backup/">OTP and backup</a></li>
         
         
         
@@ -284,6 +313,37 @@
         
         
         <li><a href="https://rebeccapanel.github.io/RebConnect/guides/startup/">Start with the system</a></li>
+        
+        
+      </ul>
+    </details>
+    
+    <details class="sidebar-group">
+      <summary class="sidebar-heading">
+        <svg class="ic" aria-hidden="true"><use href="#i-rocket"/></svg>
+        <span>Reference</span>
+        <svg class="ic sidebar-chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+      </summary>
+      <ul class="sidebar-links">
+        
+        
+        <li><a href="https://rebeccapanel.github.io/RebConnect/reference/">Overview</a></li>
+        
+        
+        
+        <li><a href="https://rebeccapanel.github.io/RebConnect/reference/protocols/">Protocols</a></li>
+        
+        
+        
+        <li><a href="https://rebeccapanel.github.io/RebConnect/reference/headless/">Headless, API and web UI</a></li>
+        
+        
+        
+        <li><a href="https://rebeccapanel.github.io/RebConnect/reference/providers/">For providers and panels</a></li>
+        
+        
+        
+        <li><a href="https://rebeccapanel.github.io/RebConnect/reference/trust/">Data, ports and privacy</a></li>
         
         
       </ul>
@@ -305,6 +365,10 @@
         <li><a href="https://rebeccapanel.github.io/RebConnect/help/faq/">FAQ</a></li>
         
         
+        
+        <li><a href="https://rebeccapanel.github.io/RebConnect/help/troubleshooting/">Troubleshooting</a></li>
+        
+        
       </ul>
     </details>
     
@@ -314,39 +378,160 @@
   <main id="main" class="docs-main">
     <article>
       <h1 class="docs-title">Routing</h1>
-      <p class="docs-lede">Choose which traffic goes through the proxy, send some traffic through another config, and use WARP.</p>
+      <p class="docs-lede">Routing profiles, ready-made country profiles, sending traffic through a second config, ad blocking and the WARP exit.</p>
       <div class="prose">
-        <p>A routing profile decides which traffic goes through the proxy, which goes direct and which is blocked. Open it from <code>Routing</code> in the sidebar.</p>
-<h2 id="profiles">Routing profiles</h2>
-<p>The <code>Profiles</code> card lists your profiles. Click one to make it active. The pencil opens its rules, and <code>More</code> duplicates, shares or deletes it. <code>New</code> creates a profile from the rule list, raw JSON, a remote URL or the clipboard.</p>
-<p><code>Download a ready-made profile</code> offers profiles for China, Iran and Russia.</p>
-<h2 id="other-configs">Send traffic through another config</h2>
-<p>Everything you connect runs in <strong>one</strong> core. You do not need a second core to use two configs at once.</p>
-<p>The <code>Through other configs</code> card lets traffic that matches a rule leave through a different config than the one you selected. The rest keeps using the selected one.</p>
-<ol>
-<li>Click <code>Send traffic through another config</code>.</li>
-<li>Choose what to match: a domain with its sub-domains, an exact domain, part of a domain, an IP address or range, or an app name.</li>
-<li>Type the value, for example <code>example.com</code>.</li>
-<li>Choose the config the traffic should use, then click <code>OK</code>.</li>
-</ol>
-<p>The rule appears in the card with a button to remove it. For example, with Tun mode on config X, <code>example.com</code> can leave through config Z while everything else leaves through X.</p>
-<p>Limits:</p>
-<ul>
-<li>A config that uses an extra core, or a custom full config, cannot be a target.</li>
-<li>An Auto Selector profile cannot be a target.</li>
-<li>If a target config is deleted later, the configuration cannot be built until you remove or change the rule.</li>
-<li>The card cannot change a profile that is locked, raw JSON, updated from a URL or updated by a subscription. Duplicate it first.</li>
-</ul>
+        <p>A <strong>routing profile</strong> decides which traffic goes through the proxy, which goes direct and which is blocked. Open <code>Routing</code> in the sidebar. The active profile can also be switched from the Home connect card, and a group can carry its own routing profile that overrides the global one for its configs.</p>
+<figure class="shot">
+  <img src="../../images/screens/routing.webp" alt="The Routing page" loading="lazy">
+  <figcaption>Routing: profiles, ready-made downloads, second-config rules, options and the exit.</figcaption>
+</figure>
+<h2 id="profiles">Profiles</h2>
+<p>Click a profile to make it active. The pencil edits its rules; <code>More</code> duplicates it, copies a <code>throne://route/…</code> share link, or deletes it. At least one routing profile must exist. The seeded <strong>Default</strong> profile has no rules and sends everything through the proxy.</p>
+<p><code>New</code> creates a profile four ways:</p>
+<table>
+<thead>
+<tr>
+<th>Kind</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rule list</td>
+<td>The structured editor: quick lists, rules, endpoints, DNS</td>
+</tr>
+<tr>
+<td>Raw JSON</td>
+<td>A hand-written sing-box <code>route</code> object</td>
+</tr>
+<tr>
+<td>From URL (remote)</td>
+<td>Rules fetched from a URL and refreshed on schedule</td>
+</tr>
+<tr>
+<td>Import from clipboard</td>
+<td>A shared routing profile from the clipboard, confirmed before import</td>
+</tr>
+</tbody>
+</table>
+<figure class="shot">
+  <img src="../../images/screens/routing-profiles.webp" alt="Routing profile list with the active profile marked" loading="lazy">
+  <figcaption>The profile list. The check and Active badge mark the one in use.</figcaption>
+</figure>
+<h2 id="ready-made">Ready-made profiles</h2>
+<p><code>Download a ready-made profile</code> offers <strong>Iran</strong>, <strong>China</strong> and <strong>Russia</strong>. Each downloads a maintained remote profile whose rule-sets send domestic sites and addresses direct while censored and foreign traffic goes through the proxy. You confirm the import, auto-update is on by default, and the profile then refreshes itself like any remote profile.</p>
+<p>This is the fastest sane setup for most people: download your country's profile, make it active, connect.</p>
+<h2 id="second-config">Through other configs</h2>
+<p><code>Send traffic through another config</code> adds a rule to the active profile: pick what to match, type the value, choose the config. Everything else keeps using the selected one. Both configs run in the same core, so there is no second connection to manage.</p>
+<table>
+<thead>
+<tr>
+<th>Match</th>
+<th>Example value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Domain and its sub-domains</td>
+<td><code>example.com</code></td>
+</tr>
+<tr>
+<td>Exact domain</td>
+<td><code>api.example.com</code></td>
+</tr>
+<tr>
+<td>Domain contains</td>
+<td><code>video</code></td>
+</tr>
+<tr>
+<td>IP address or range</td>
+<td><code>203.0.113.0/24</code></td>
+</tr>
+<tr>
+<td>App name</td>
+<td><code>telegram.exe</code></td>
+</tr>
+</tbody>
+</table>
+<p>Existing second-config rules are listed above the button with a remove action. The full rule editor offers the same thing plus ports, processes, rule-sets and more; see <a href="/RebConnect/guides/routing_rules/">Routing rules</a>.</p>
+<div class="admonition admonition-warning">
+<p class="admonition-title">Warning</p>
+<p>A rule points at a specific profile. If you delete that profile, the rule breaks the configuration until you remove or retarget it. RebConnect warns when a running config references a missing profile.</p>
+</div>
+<p>Rules cannot be added this way to a locked, raw-JSON, auto-updating remote or subscription-owned profile, or while the editor is open; the app explains which.</p>
+<h2 id="simulator">Try it: where will this go?</h2>
+<p>Pick a sample destination and a sample routing profile. This is an illustration with sample rules; use <code>Route lookup</code> in the app for your real profile.</p>
+<div class="sim" id="routeSim">
+<div class="sim-controls"><label>Destination</label><button type="button" data-dest="example.ir" aria-pressed="true">example.ir</button><button type="button" data-dest="youtube.com" aria-pressed="false">youtube.com</button><button type="button" data-dest="telegram.exe" aria-pressed="false">telegram.exe</button><button type="button" data-dest="ads.example.com" aria-pressed="false">ads.example.com</button><button type="button" data-dest="192.168.1.1" aria-pressed="false">192.168.1.1</button></div>
+<div class="sim-controls"><label for="simProfile">Routing profile</label><select id="simProfile"><option value="default">Default (everything proxy)</option><option value="iran">Iran ready-made style</option><option value="second">Second config for Telegram</option><option value="warp">Block ads + WARP exit</option></select></div>
+<div class="sim-line"></div>
+<div class="sim-exits"><div class="sim-exit exit-proxy" data-exit="proxy"><span class="exit-dot exit-proxy"></span>Proxy</div><div class="sim-exit exit-second" data-exit="second"><span class="exit-dot exit-second"></span>Second config</div><div class="sim-exit exit-direct" data-exit="direct"><span class="exit-dot exit-direct"></span>Direct</div><div class="sim-exit exit-warp" data-exit="warp"><span class="exit-dot exit-warp"></span>WARP</div><div class="sim-exit exit-block" data-exit="block"><span class="exit-dot exit-block"></span>Block</div></div>
+<p class="sim-result" id="simResult"></p>
+<p class="sim-note">Sample rules only. Your profile, rule order and Final Exit decide for real.</p>
+</div>
+<script>
+(function(){var dest="example.ir";var rules={default:{},iran:{"example.ir":["direct","Matched the Iran rule-set: domestic sites go direct."]},second:{"telegram.exe":["second","Matched the app rule: Telegram goes through the second config."]},warp:{"ads.example.com":["block","Matched Block ads before the other rules."]}};function run(){var p=document.getElementById("simProfile").value;var r=(rules[p]||{})[dest];var exit=r?r[0]:(p==="warp"?"warp":"proxy");var why=r?r[1]:(p==="warp"?"No rule matched, so the Final Exit applies: proxy, then out through WARP.":"No rule matched, so the Final Exit applies: Proxy.");document.querySelectorAll("#routeSim .sim-exit").forEach(function(e){e.classList.toggle("on",e.dataset.exit===exit)});document.getElementById("simResult").textContent=dest+" → "+why}document.querySelectorAll("#routeSim [data-dest]").forEach(function(b){b.addEventListener("click",function(){dest=b.dataset.dest;document.querySelectorAll("#routeSim [data-dest]").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});run()})});document.getElementById("simProfile").addEventListener("change",run);run()})();
+</script>
 <h2 id="options">Options</h2>
-<ul>
-<li><code>Block ads</code> adds a block rule for ads.</li>
-<li><code>Toggle WARP</code> routes through Cloudflare WARP.</li>
-<li><code>Route lookup</code> shows which rule a host would match.</li>
-<li><code>Update rule-sets</code> refreshes the rule-set files.</li>
-<li><code>DNS, WARP and IP lists</code> opens the advanced window.</li>
-</ul>
+<figure class="shot">
+  <img src="../../images/screens/routing-options.webp" alt="Routing options: Block ads, Toggle WARP, Route lookup, Update rule-sets, DNS WARP and IP lists" loading="lazy">
+  <figcaption>Options and the exit choice.</figcaption>
+</figure>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Block ads</td>
+<td>Reject connections matching a maintained ad and tracker rule-set, before your other rules</td>
+</tr>
+<tr>
+<td>Toggle WARP</td>
+<td>Same as Exit through → Cloudflare WARP below</td>
+</tr>
+<tr>
+<td>Route lookup</td>
+<td>Test which rule a domain, IP or process would match, without connecting</td>
+</tr>
+<tr>
+<td>Update rule-sets</td>
+<td>Refresh remote rule-sets in the running core; only while a profile runs</td>
+</tr>
+<tr>
+<td>DNS, WARP and IP lists</td>
+<td>Opens Routing Settings: global DNS, WARP identity, IP lists</td>
+</tr>
+</tbody>
+</table>
 <h2 id="exit">Exit through</h2>
-<p><code>Selected profile</code> leaves through the config you picked on <code>Home</code>. <code>Cloudflare WARP</code> leaves through WARP instead.</p>
+<table>
+<thead>
+<tr>
+<th>Choice</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Selected profile</td>
+<td>Proxied traffic leaves through the config you started. The default</td>
+</tr>
+<tr>
+<td>Cloudflare WARP</td>
+<td>Traffic goes through the selected config, then out through WARP, so sites see a Cloudflare address</td>
+</tr>
+</tbody>
+</table>
+<p>WARP needs a generated identity first: <code>DNS, WARP and IP lists</code> → <code>Exit</code> → <code>Generate WARP config</code>. Modes, endpoint finding and the advanced fields are in <a href="/RebConnect/guides/dns_warp/#warp">DNS, WARP and IP lists</a>.</p>
+<p>Rules can also use <strong>Bypass WARP</strong>: like Proxy, but skipping WARP while it is on, for sites that dislike Cloudflare addresses.</p>
+<h2 id="per-group">Per-group routing</h2>
+<p>In a group's editor, <code>Routing Profile</code> overrides the global profile for every config in that group. Use it when one subscription needs different rules, or let the subscription bring its own routing with <code>Use the subscription's routing profile</code>; see <a href="/RebConnect/guides/subscriptions/#subscription-routing">Subscriptions</a>.</p>
+<h2 id="check-it-worked">Check it worked</h2>
+<div class="verify"><p><b>Check it worked:</b> Route lookup agrees with your intent for a local and a foreign domain, then Connections shows the same rule and outbound for live traffic. Lookup right but live wrong means a per-group profile or an earlier rule is winning.</p></div>
 
       </div>
       
@@ -363,15 +548,15 @@
 
 <nav class="prev-next" aria-label="Page navigation">
   
-  <a class="prevnext-prev" href="https://rebeccapanel.github.io/RebConnect/guides/">
+  <a class="prevnext-prev" href="https://rebeccapanel.github.io/RebConnect/guides/proxy_modes/">
     <span class="prevnext-dir">Previous</span>
-    Guides
+    System Proxy and Tun mode
   </a>
   
   
-  <a class="prevnext-next" href="https://rebeccapanel.github.io/RebConnect/guides/proxy_modes/">
+  <a class="prevnext-next" href="https://rebeccapanel.github.io/RebConnect/guides/routing_rules/">
     <span class="prevnext-dir">Next</span>
-    System Proxy and Tun mode
+    Routing rules
   </a>
   
 </nav>
@@ -385,12 +570,55 @@
     <svg class="ic" aria-hidden="true"><use href="#i-list"/></svg>
     On this page
   </p>
-  <ul><li><a href="#profiles">Routing profiles</a></li><li><a href="#other-configs">Send traffic through another config</a></li><li><a href="#options">Options</a></li><li><a href="#exit">Exit through</a></li></ul>
+  <ul><li><a href="#profiles">Profiles</a></li><li><a href="#ready-made">Ready-made profiles</a></li><li><a href="#second-config">Through other configs</a></li><li><a href="#simulator">Try it: where will this go?</a></li><li><a href="#options">Options</a></li><li><a href="#exit">Exit through</a></li><li><a href="#per-group">Per-group routing</a></li><li><a href="#check-it-worked">Check it worked</a></li></ul>
 </nav>
 
     </main>
   </div>
 
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <img src="https://rebeccapanel.github.io/RebConnect/images/rebconnect-logo.webp" alt="" width="34" height="34">
+      <b>RebConnect</b>
+      <p>A cross-platform desktop proxy client. Subscriptions, rule-based routing, system proxy and Tun mode, powered by sing-box and Xray-core.</p>
+    </div>
+    <nav class="footer-col" aria-label="Documentation">
+      <h3>Documentation</h3>
+      <ul>
+        <li><a href="https://rebeccapanel.github.io/RebConnect/get_started/">Get Started</a></li>
+        <li><a href="https://rebeccapanel.github.io/RebConnect/get_started/configuration/">Quick start</a></li>
+        <li><a href="https://rebeccapanel.github.io/RebConnect/guides/subscriptions/">Subscriptions</a></li>
+        <li><a href="https://rebeccapanel.github.io/RebConnect/guides/routing/">Routing</a></li>
+        <li><a href="https://rebeccapanel.github.io/RebConnect/get_started/downloads/">Downloads</a></li>
+      </ul>
+    </nav>
+    <nav class="footer-col" aria-label="Project">
+      <h3>Project</h3>
+      <ul>
+        <li><a href="https://github.com/rebeccapanel/RebConnect" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://github.com/rebeccapanel/RebConnect/releases" target="_blank" rel="noopener noreferrer">All releases</a></li>
+        <li><a href="https://rebeccapanel.github.io/RebConnect/reference/protocols/">Protocols</a></li>
+        <li><a href="https://rebeccapanel.github.io/RebConnect/reference/headless/">Headless and API</a></li>
+        <li><a href="https://github.com/rebeccapanel/Rebecca" target="_blank" rel="noopener noreferrer">Rebecca</a></li>
+      </ul>
+    </nav>
+    <nav class="footer-col" aria-label="Help">
+      <h3>Help</h3>
+      <ul>
+        <li><a href="https://rebeccapanel.github.io/RebConnect/help/faq/">FAQ</a></li>
+        <li><a href="https://rebeccapanel.github.io/RebConnect/help/troubleshooting/">Troubleshooting</a></li>
+        <li><a href="https://github.com/rebeccapanel/RebConnect/issues" target="_blank" rel="noopener noreferrer">Report an issue</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="footer-base">
+    <span class="route-dots" aria-hidden="true">
+      <i style="--c:#4f9bff"></i><i style="--c:#4ac78e"></i><i style="--c:#a9a7a3"></i><i style="--c:#e8b860"></i><i style="--c:#f06e6e"></i>
+    </span>
+    <span>RebConnect · Free and open-source under GPL-3.0.</span>
+  </div>
+</footer>
   
 <script src="https://rebeccapanel.github.io/RebConnect/assets/js/highlight.min.js" defer></script>
 <script>

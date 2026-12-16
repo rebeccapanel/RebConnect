@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Every RebConnect setting explained: the Settings page, Basic Settings tabs, Tun, Preset and Integration settings.">
+  <title>Settings - RebConnect</title>
+
+  
+  <meta name="theme-color" content="#0b0b0c" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#fbfbfa" media="(prefers-color-scheme: light)">
+
+  
+  <script>
+    (function () {
+      var r = document.documentElement;
+      r.classList.add("js");
+      try {
+        var t = localStorage.getItem("rebconnect-theme");
+        if (t === "light" || t === "dark") r.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+
+  <meta property="og:title" content="Settings">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://rebeccapanel.github.io/RebConnect/guides/settings/">
+  <meta property="og:description" content="Every RebConnect setting explained: the Settings page, Basic Settings tabs, Tun, Preset and Integration settings.">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Settings">
+  <meta name="twitter:description" content="Every RebConnect setting explained: the Settings page, Basic Settings tabs, Tun, Preset and Integration settings.">
+  <link rel="canonical" href="https://rebeccapanel.github.io/RebConnect/guides/settings/">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Settings","url":"https://rebeccapanel.github.io/RebConnect/guides/settings/","description":"Every RebConnect setting explained: the Settings page, Basic Settings tabs, Tun, Preset and Integration settings."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"RebConnect","item":"https://rebeccapanel.github.io/RebConnect/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://rebeccapanel.github.io/RebConnect/guides/"},{"@type":"ListItem","position":3,"name":"Settings"}]}</script>
+  <link rel="alternate" hreflang="en" href="https://rebeccapanel.github.io/RebConnect/guides/settings/">
+<link rel="alternate" hreflang="fa" href="https://rebeccapanel.github.io/RebConnect/fa/guides/settings/">
+<link rel="alternate" hreflang="x-default" href="https://rebeccapanel.github.io/RebConnect/guides/settings/">
+
+  <link rel="icon" href="https://rebeccapanel.github.io/RebConnect/logos/favicon.ico" sizes="any">
+  <link rel="icon" href="https://rebeccapanel.github.io/RebConnect/logos/favicon-96x96.png" type="image/png" sizes="96x96">
+  <link rel="apple-touch-icon" href="https://rebeccapanel.github.io/RebConnect/logos/apple-touch-icon.png">
+  <link rel="manifest" href="https://rebeccapanel.github.io/RebConnect/logos/site.webmanifest">
+
+  
+  <link rel="preload" href="https://rebeccapanel.github.io/RebConnect/fonts/geist-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+  
+
+  
+  <link rel="stylesheet" href="https://rebeccapanel.github.io/RebConnect/assets/css/highlight/atom-one-dark.min.css">
+  <link rel="stylesheet" href="https://rebeccapanel.github.io/RebConnect/css/style.css">
+  
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  
+<svg xmlns="http://www.w3.org/2000/svg" class="icon-sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0" />
+    <path d="M21 21l-6 -6" />
+  </symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M8 12a4 4 0 1 0 8 0a4 4 0 1 0 -8 0" />
+    <path d="M3 12h1m8 -9v1m8 8h1m-9 8v1m-6.4 -15.4l.7 .7m12.1 -.7l-.7 .7m0 11.4l.7 .7m-12.1 -.7l-.7 .7" />
+  </symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454l0 .008" />
+  </symbol>
+  <symbol id="i-contrast" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" />
+    <path d="M12 17a5 5 0 0 0 0 -10v10" />
+  </symbol>
+  <symbol id="i-chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M6 9l6 6l6 -6" />
+  </symbol>
+  <symbol id="i-menu-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 6l16 0" />
+    <path d="M4 12l16 0" />
+    <path d="M4 18l16 0" />
+  </symbol>
+  <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M18 6l-12 12" />
+    <path d="M6 6l12 12" />
+  </symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M7 9.667a2.667 2.667 0 0 1 2.667 -2.667h8.666a2.667 2.667 0 0 1 2.667 2.667v8.666a2.667 2.667 0 0 1 -2.667 2.667h-8.666a2.667 2.667 0 0 1 -2.667 -2.667l0 -8.666" />
+    <path d="M4.012 16.737a2.005 2.005 0 0 1 -1.012 -1.737v-10c0 -1.1 .9 -2 2 -2h10c.75 0 1.158 .385 1.5 1" />
+  </symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 12l5 5l10 -10" />
+  </symbol>
+  <symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 12l14 0" />
+    <path d="M13 18l6 -6" />
+    <path d="M13 6l6 6" />
+  </symbol>
+  <symbol id="i-arrow-up-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M17 7l-10 10" />
+    <path d="M8 7l9 0l0 9" />
+  </symbol>
+  <symbol id="i-arrow-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 12l14 0" />
+    <path d="M5 12l6 6" />
+    <path d="M5 12l6 -6" />
+  </symbol>
+  <symbol id="i-brand-github" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M9 19c-4.3 1.4 -4.3 -2.5 -6 -3m12 5v-3.5c0 -1 .1 -1.4 -.5 -2c2.8 -.3 5.5 -1.4 5.5 -6a4.6 4.6 0 0 0 -1.3 -3.2a4.2 4.2 0 0 0 -.1 -3.2s-1.1 -.3 -3.5 1.3a12.3 12.3 0 0 0 -6.2 0c-2.4 -1.6 -3.5 -1.3 -3.5 -1.3a4.2 4.2 0 0 0 -.1 3.2a4.6 4.6 0 0 0 -1.3 3.2c0 4.6 2.7 5.7 5.5 6c-.6 .6 -.6 1.2 -.5 2v3.5" />
+  </symbol>
+  <symbol id="i-pencil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+    <path d="M13.5 6.5l4 4" />
+  </symbol>
+  <symbol id="i-rocket" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 13a8 8 0 0 1 7 7a6 6 0 0 0 3 -5a9 9 0 0 0 6 -8a3 3 0 0 0 -3 -3a9 9 0 0 0 -8 6a6 6 0 0 0 -5 3" />
+    <path d="M7 14a6 6 0 0 0 -3 6a6 6 0 0 0 6 -3" />
+    <path d="M14 9a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" />
+  </symbol>
+  <symbol id="i-terminal-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M8 9l3 3l-3 3" />
+    <path d="M13 15l3 0" />
+    <path d="M3 6a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2l0 -12" />
+  </symbol>
+  <symbol id="i-lifebuoy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M8 12a4 4 0 1 0 8 0a4 4 0 1 0 -8 0" />
+    <path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" />
+    <path d="M15 15l3.35 3.35" />
+    <path d="M9 15l-3.35 3.35" />
+    <path d="M5.65 5.65l3.35 3.35" />
+    <path d="M18.35 5.65l-3.35 3.35" />
+  </symbol>
+  <symbol id="i-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M9 6l11 0" />
+    <path d="M9 12l11 0" />
+    <path d="M9 18l11 0" />
+    <path d="M5 6l0 .01" />
+    <path d="M5 12l0 .01" />
+    <path d="M5 18l0 .01" />
+  </symbol>
+  <symbol id="i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M7 8l-4 4l4 4" />
+    <path d="M17 8l4 4l-4 4" />
+    <path d="M14 4l-4 16" />
+  </symbol>
+  <symbol id="i-rss" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 19a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" />
+    <path d="M4 4a16 16 0 0 1 16 16" />
+    <path d="M4 11a9 9 0 0 1 9 9" />
+  </symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12" />
+    <path d="M16 3v4" />
+    <path d="M8 3v4" />
+    <path d="M4 11h16" />
+    <path d="M11 15h1" />
+    <path d="M12 15v3" />
+  </symbol>
+</svg>
+
+<header class="site-header">
+  <div class="header-inner">
+    <button class="icon-btn hamburger" id="drawerToggle" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar">
+      <svg class="ic" aria-hidden="true"><use href="#i-menu-2"/></svg>
+    </button>
+
+    <a href="https://rebeccapanel.github.io/RebConnect/" class="header-logo" aria-label="RebConnect homepage">
+      <img class="logo" src="https://rebeccapanel.github.io/RebConnect/images/rebconnect-logo.webp" alt="" width="28" height="28"><span class="logo-text">RebConnect</span>
+    </a>
+
+    <nav class="header-nav" aria-label="Primary">
+      <a href="https://rebeccapanel.github.io/RebConnect/get_started/">Get Started</a>
+      <a href="https://rebeccapanel.github.io/RebConnect/guides/">Guides</a>
+      <a href="https://rebeccapanel.github.io/RebConnect/reference/">Reference</a>
+      <a href="https://rebeccapanel.github.io/RebConnect/get_started/downloads/">Downloads</a>
+    </nav>
+
+    <div class="header-right">
+      <button class="header-btn search-trigger" id="searchTrigger" aria-label="Search documentation">
+        <svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>
+        <span>Search</span>
+        <kbd>Ctrl K</kbd>
+      </button>
+
+      
+      
+      <nav class="lang-switcher" aria-label="Language">
+        
+        <a href="https://rebeccapanel.github.io/RebConnect/guides/settings/" hreflang="en" aria-current="true">EN</a>
+        
+        <a href="https://rebeccapanel.github.io/RebConnect/fa/guides/settings/" hreflang="fa">FA</a>
+        
+      </nav>
+      
+
+      <a class="icon-btn" href="https://github.com/rebeccapanel/RebConnect" target="_blank" rel="noopener noreferrer" aria-label="RebConnect on GitHub">
+        <svg class="ic" aria-hidden="true"><use href="#i-brand-github"/></svg>
+      </a>
+
+      
+      <button class="icon-btn theme-toggle" id="themeToggle" data-mode="auto" type="button" aria-label="Theme">
+        <svg class="ic ic-auto" aria-hidden="true"><use href="#i-contrast"/></svg>
+        <svg class="ic ic-light" aria-hidden="true"><use href="#i-sun"/></svg>
+        <svg class="ic ic-dark" aria-hidden="true"><use href="#i-moon"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="search-overlay" id="searchOverlay" role="dialog" aria-modal="true" aria-label="Search documentation" hidden>
+  <div class="search-modal">
+    <div class="search-input-wrap">
+      <svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>
+      <input type="search" id="searchInput" aria-label="Search documentation" placeholder="Search the docs" autocomplete="off" spellcheck="false">
+      <kbd id="searchClose" role="button" tabindex="0">Esc</kbd>
+    </div>
+    <div class="search-results" id="searchResults" role="listbox" aria-label="Search"></div>
+  </div>
+</div>
+<div class="docs-container">
+<div class="drawer-scrim" id="drawerScrim"></div>
+<aside class="docs-sidebar" id="sidebar">
+  <nav class="sidebar-nav" aria-label="Documentation">
+
+    
+    
+    <details class="sidebar-group">
+      <summary class="sidebar-heading">
+        <svg class="ic" aria-hidden="true"><use href="#i-rocket"/></svg>
+        <span>Get Started</span>
+        <svg class="ic sidebar-chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+      </summary>
+      <ul class="sidebar-links">
+        
+        
+        <li><a href="https://rebeccapanel.github.io/RebConnect/get_started/">Overview</a></li>
+        
+        
+        
+        <li><a href="https://rebeccapanel.github.io/RebConnect/get_started/installation/">Installation</a></li>
+        
+        
+        
+        <li><a href="https://rebeccapanel.github.io/RebConnect/get_started/downloads/">Downloads</a></li>
+        
+        
+        
+        <li><a href="https://rebeccapanel.github.io/RebConnect/get_started/configuration/">Quick Start</a></li>
+        
+        
+        
+        <li><a href="https://rebeccapanel.github.io/RebConnect/get_started/interface/">The window</a></li>
+        
+        
+      </ul>
+    </details>
+    
+    <details class="sidebar-group" open>
+      <summary class="sidebar-heading">
+        <svg class="ic" aria-hidden="true"><use href="#i-rocket"/></svg>
+        <span>Guides</span>
+        <svg class="ic sidebar-chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+      </summary>
+      <ul class="sidebar-links">
+        
+        
+        <li><a href="https://rebeccapanel.github.io/RebConnect/guides/">Overview</a></li>
+        
+        
+        
+        <li><a href="https://rebeccapanel.github.io/RebConnect/guides/subscriptions/">Subscriptions</a></li>
+        
+        
+        
+        <li><a href="https://rebeccapanel.github.io/RebConnect/guides/profiles/">Profiles and testing</a></li>
+        
+        
+        
+        <li><a href="https://rebeccapanel.github.io/RebConnect/guides/recipes/">Recipes</a></li>
+        
+        
+        
+        <li><a href="https://rebeccapanel.github.io/RebConnect/guides/proxy_modes/">System Proxy and Tun mode</a></li>
+        
+        
+        
+        <li><a href="https://rebeccapanel.github.io/RebConnect/guides/routing/">Routing</a></li>
+        
+        
+        
+        <li><a href="https://rebeccapanel.github.io/RebConnect/guides/routing_rules/">Routing rules</a></li>
+        
+        
+        
+        <li><a href="https://rebeccapanel.github.io/RebConnect/guides/dns_warp/">DNS, WARP and IP lists</a></li>
+        
+        
+        
+        <li><a href="https://rebeccapanel.github.io/RebConnect/guides/settings/" aria-current="page">Settings</a></li>
+        
+        
+        
+        <li><a href="https://rebeccapanel.github.io/RebConnect/guides/shortcuts/">Shortcuts and command palette</a></li>
+        
+        
+        
+        <li><a href="https://rebeccapanel.github.io/RebConnect/guides/connections_logs/">Connections, logs and traffic</a></li>
+        
+        
+        
+        <li><a href="https://rebeccapanel.github.io/RebConnect/guides/otp_backup/">OTP and backup</a></li>
+        
+        
+        
+        <li><a href="https://rebeccapanel.github.io/RebConnect/guides/kill_switch/">Kill switch</a></li>
+        
+        
+        
+        <li><a href="https://rebeccapanel.github.io/RebConnect/guides/startup/">Start with the system</a></li>
+        
+        
+      </ul>
+    </details>
+    
+    <details class="sidebar-group">
+      <summary class="sidebar-heading">
+        <svg class="ic" aria-hidden="true"><use href="#i-rocket"/></svg>
+        <span>Reference</span>
+        <svg class="ic sidebar-chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+      </summary>
+      <ul class="sidebar-links">
+        
+        
+        <li><a href="https://rebeccapanel.github.io/RebConnect/reference/">Overview</a></li>
+        
+        
+        
+        <li><a href="https://rebeccapanel.github.io/RebConnect/reference/protocols/">Protocols</a></li>
+        
+        
+        
+        <li><a href="https://rebeccapanel.github.io/RebConnect/reference/headless/">Headless, API and web UI</a></li>
+        
+        
+        
+        <li><a href="https://rebeccapanel.github.io/RebConnect/reference/providers/">For providers and panels</a></li>
+        
+        
+        
+        <li><a href="https://rebeccapanel.github.io/RebConnect/reference/trust/">Data, ports and privacy</a></li>
+        
+        
+      </ul>
+    </details>
+    
+    <details class="sidebar-group">
+      <summary class="sidebar-heading">
+        <svg class="ic" aria-hidden="true"><use href="#i-rocket"/></svg>
+        <span>Help</span>
+        <svg class="ic sidebar-chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+      </summary>
+      <ul class="sidebar-links">
+        
+        
+        <li><a href="https://rebeccapanel.github.io/RebConnect/help/">Overview</a></li>
+        
+        
+        
+        <li><a href="https://rebeccapanel.github.io/RebConnect/help/faq/">FAQ</a></li>
+        
+        
+        
+        <li><a href="https://rebeccapanel.github.io/RebConnect/help/troubleshooting/">Troubleshooting</a></li>
+        
+        
+      </ul>
+    </details>
+    
+
+  </nav>
+</aside>
+  <main id="main" class="docs-main">
+    <article>
+      <h1 class="docs-title">Settings</h1>
+      <p class="docs-lede">Every RebConnect setting explained: the Settings page, Basic Settings tabs, Tun, Preset and Integration settings.</p>
+      <div class="prose">
+        <p><code>Settings</code> in the sidebar is the front door. Everyday switches are there; detailed options open as dialogs. <strong>Ctrl+K</strong> searches every setting by name and opens its dialog with the field highlighted, which is usually faster than remembering where things live.</p>
+<figure class="shot">
+  <img src="../../images/screens/settings.webp" alt="The Settings page" loading="lazy">
+  <figcaption>Settings: Appearance, General, Network, Tools, About.</figcaption>
+</figure>
+<h2 id="settings-page">The Settings page</h2>
+<h3 id="appearance">Appearance</h3>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Theme</td>
+<td><code>Default</code></td>
+<td>The bundled dark theme, <code>System</code>, your platform&#39;s Qt styles, or a bundled theme: QDarkStyle, FlatGray, LightBlue, SoftPink, BlackSoft</td>
+</tr>
+<tr>
+<td>Home layout</td>
+<td><code>Cards</code></td>
+<td><code>Cards</code> group list, or <code>Table</code> with sorting, filters and choosable columns</td>
+</tr>
+</tbody>
+</table>
+<h3 id="general-dialogs">General</h3>
+<p>Rows that open dialogs: <code>Basic Settings</code>, <code>Tun Settings</code>, <code>Preset Settings</code>, <code>Integration Settings</code>, <code>Keyboard shortcuts</code> (Integration Settings on the Shortcuts tab) and <code>OTP Manager</code>.</p>
+<h3 id="network">Network</h3>
+<figure class="shot">
+  <img src="../../images/screens/settings-network.webp" alt="Network switches in Settings" loading="lazy">
+  <figcaption>Network switches.</figcaption>
+</figure>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Allow other devices to connect</td>
+<td>Off</td>
+<td>Open the local proxy inbound to your LAN; see <a href="/RebConnect/guides/proxy_modes/#lan">sharing</a></td>
+</tr>
+<tr>
+<td>Kill switch</td>
+<td>Off</td>
+<td>Block all traffic outside RebConnect while it runs</td>
+</tr>
+<tr>
+<td>Remember last profile</td>
+<td>Off</td>
+<td>Restart the last profile, in its last mode, on launch</td>
+</tr>
+<tr>
+<td>Start with system</td>
+<td>Off</td>
+<td>Launch RebConnect when you sign in</td>
+</tr>
+<tr>
+<td>Restart core</td>
+<td>Action</td>
+<td>Restart the core without restarting the program</td>
+</tr>
+</tbody>
+</table>
+<h3 id="tools-about">Tools and About</h3>
+<p><code>Auto Selector Stats</code> appears while an auto selector runs. <code>Open web dashboard</code> appears when the sing-box API port is enabled. <code>Traffic Statistics</code>, <code>Route lookup</code>, <code>Update rule-sets</code> (only while a profile runs) and <code>Open config folder</code> are always here. <code>Check for updates</code> and <code>About</code> show the version, core versions and project links; <code>Hide window</code>, <code>Restart program</code> and <code>Quit</code> finish the page.</p>
+<h2 id="basic-settings">Basic Settings</h2>
+<p>Nine tabs with a search field on the left. Changes apply when you confirm the dialog.</p>
+<h3 id="basic-general">General</h3>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Language</td>
+<td><code>System</code></td>
+<td>English, 简体中文, فارسی, Русский, العربية; applies after restart</td>
+</tr>
+<tr>
+<td>Hide main window at startup</td>
+<td>Off</td>
+<td>Start in the tray</td>
+</tr>
+<tr>
+<td>Disable tray</td>
+<td>Off</td>
+<td>Closing the window quits instead of hiding to the tray</td>
+</tr>
+<tr>
+<td>Skip confirmation when deleting profiles</td>
+<td>Off</td>
+<td>Delete without asking</td>
+</tr>
+<tr>
+<td>Allow updating to beta versions</td>
+<td>Off</td>
+<td>Include prereleases in update checks</td>
+</tr>
+<tr>
+<td>Send RebConnect&#39;s own requests through the proxy</td>
+<td>Off</td>
+<td>Subscription and update fetches use the running profile</td>
+</tr>
+<tr>
+<td>Ignore TLS errors in RebConnect&#39;s own requests</td>
+<td>Off</td>
+<td>For broken certificate setups; weakens safety</td>
+</tr>
+<tr>
+<td>Register throne:// links at startup</td>
+<td>Install-dependent</td>
+<td>Handle <code>throne://</code> deep links, with Install/Uninstall buttons</td>
+</tr>
+<tr>
+<td>Register config files at startup</td>
+<td>Off</td>
+<td>Open JSON/YAML config files with RebConnect</td>
+</tr>
+</tbody>
+</table>
+<h3 id="basic-appearance">Appearance</h3>
+<p>Theme again, with live preview. <code>Enable custom icons</code> replaces the tray/status icons with your own square PNG files for the off, proxy, connected and Tun states. <code>Follow status icon in taskbar</code> mirrors the state there. <code>Animations</code> toggles interface animation. <code>Font</code> and <code>Font Size</code> set the interface font. <code>Show profile security</code> adds transport and TLS detail to the Type column. <code>Table style</code> chooses <code>Classic</code> or <code>Refined</code> row highlighting.</p>
+<h3 id="connection">Connection</h3>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Listen Address</td>
+<td><code>127.0.0.1</code></td>
+<td>Where the local mixed inbound listens</td>
+</tr>
+<tr>
+<td>Listen Port</td>
+<td><code>2080</code></td>
+<td>SOCKS and HTTP on one port</td>
+</tr>
+<tr>
+<td>Random port</td>
+<td>Off</td>
+<td>Pick a free port each start</td>
+</tr>
+<tr>
+<td>Proxy Format</td>
+<td><code>{ip}:{port}</code></td>
+<td>How the address is copied for other programs (Windows)</td>
+</tr>
+<tr>
+<td>Disable mixed inbound</td>
+<td>Off</td>
+<td>No local proxy port at all</td>
+</tr>
+<tr>
+<td>Custom Inbound</td>
+<td>Empty</td>
+<td>Extra sing-box inbounds as JSON</td>
+</tr>
+<tr>
+<td>Restart proxy when the system proxy is turned off</td>
+<td>Off</td>
+<td>Restart the core when System Proxy goes off</td>
+</tr>
+<tr>
+<td>Enable authorization</td>
+<td>Off</td>
+<td>Require username and password on the inbound</td>
+</tr>
+<tr>
+<td>Inbound Username / Password</td>
+<td>Empty</td>
+<td>Credentials for the above</td>
+</tr>
+<tr>
+<td>DNS server Listen Port</td>
+<td><code>5533</code></td>
+<td>Built-in DNS server port</td>
+</tr>
+<tr>
+<td>Allow other devices to use this DNS server</td>
+<td>Off</td>
+<td>Share that DNS server with your LAN</td>
+</tr>
+</tbody>
+</table>
+<h3 id="testing">Testing</h3>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Latency Test URL</td>
+<td><code>http://cp.cloudflare.com/</code></td>
+<td>Address the URL test requests through each profile</td>
+</tr>
+<tr>
+<td>Concurrency</td>
+<td><code>10</code></td>
+<td>Profiles tested at once</td>
+</tr>
+<tr>
+<td>Timeout</td>
+<td><code>5000</code> ms</td>
+<td>Per-request limit</td>
+</tr>
+<tr>
+<td>Direct Test URL</td>
+<td>Empty</td>
+<td>Optional address checked outside the proxy to detect a dead local network</td>
+</tr>
+<tr>
+<td>Speed test mode</td>
+<td>Download + upload</td>
+<td>Or only download, only upload, simple download</td>
+</tr>
+<tr>
+<td>Speed test Timeout</td>
+<td><code>5000</code> ms</td>
+<td>Per direction</td>
+</tr>
+<tr>
+<td>Simple Download URL</td>
+<td><code>http://cachefly.cachefly.net/5mb.test</code></td>
+<td>File for simple download mode</td>
+</tr>
+<tr>
+<td>Look up exit country</td>
+<td>On</td>
+<td>Resolve exit IP to a country after tests</td>
+</tr>
+<tr>
+<td>Lookup service</td>
+<td><code>Automatic</code></td>
+<td>Or ip-api.com, ipwho.is, ipinfo.io, ipapi.co, IP2Location.io, FreeIPAPI, Cloudflare</td>
+</tr>
+<tr>
+<td>Service Check list</td>
+<td>All on</td>
+<td>Which services the service check covers</td>
+</tr>
+</tbody>
+</table>
+<h3 id="basic-subscriptions">Subscriptions</h3>
+<p>Auto-update schedule, clear-before-update, change window, stopping the active profile, User Agent, TLS and HTTP versions, HWID sending and custom system parameters. All explained in <a href="/RebConnect/guides/subscriptions/#auto-update">Subscriptions</a>.</p>
+<h3 id="core">Core</h3>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Enable connection statistics</td>
+<td>On</td>
+<td>Feeds the Connections page</td>
+</tr>
+<tr>
+<td>Disable traffic statistics</td>
+<td>Off</td>
+<td>Stop recording traffic history</td>
+</tr>
+<tr>
+<td>NTP Settings</td>
+<td>Off</td>
+<td>Sync time through the core: server, port, interval, direct or proxy outbound. Helps when a wrong clock breaks TLS</td>
+</tr>
+<tr>
+<td>Xray VLESS Preference</td>
+<td>XHTTP And Reality</td>
+<td>Which VLESS links open in the Xray editor: XHTTP Only, XHTTP And Reality, All VLESS</td>
+</tr>
+<tr>
+<td>GeoIP / GeoSite Asset URL</td>
+<td>Loyalsoldier</td>
+<td>Where Xray geo data downloads from; Iran, Russia and upstream providers offered</td>
+</tr>
+</tbody>
+</table>
+<h3 id="basic-logs">Logs</h3>
+<p><code>Max log lines</code> (default 500), log font and size, sing-box log level (<code>info</code> default, from <code>trace</code> to <code>panic</code>), Xray log level (<code>warning</code> default), and <code>Hide lines matching</code>, a pattern for lines you never want to see.</p>
+<h3 id="security">Security</h3>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kill switch</td>
+<td>Off</td>
+<td>Same switch as Settings → Network</td>
+</tr>
+<tr>
+<td>Use Mozilla certificate store</td>
+<td>Off</td>
+<td>Verify TLS against Mozilla&#39;s root store</td>
+</tr>
+<tr>
+<td>Trust system certificates in Xray</td>
+<td>Off</td>
+<td>Let Xray use the OS certificate store</td>
+</tr>
+<tr>
+<td>Skip TLS certificate authentication by default</td>
+<td>Off</td>
+<td>New profiles allow insecure TLS; convenient and unsafe</td>
+</tr>
+<tr>
+<td>TLS engine</td>
+<td><code>Go</code></td>
+<td>Or the system engine where available</td>
+</tr>
+<tr>
+<td>Disable privilege request</td>
+<td>Off</td>
+<td>Never ask for administrator/root rights</td>
+</tr>
+<tr>
+<td>Always start as standard user</td>
+<td>Off</td>
+<td>Windows only</td>
+</tr>
+</tbody>
+</table>
+<h3 id="backup-diagnostics">Backup and Diagnostics</h3>
+<p>Backup, restore and WebDAV are covered in <a href="/RebConnect/guides/otp_backup/#backup">OTP and backup</a>. <code>Diagnostics</code> can record a performance profile of the running core and <code>Save logs</code> writes the session log, including core output, to a file for bug reports.</p>
+<h2 id="tun-settings">Tun Settings</h2>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MTU</td>
+<td><code>1500</code></td>
+<td>Adapter packet size, 1000–10000; 9000 for jumbo networks</td>
+</tr>
+<tr>
+<td>Enable IPv6</td>
+<td>Off</td>
+<td>Add an IPv6 address to the adapter</td>
+</tr>
+<tr>
+<td>Strict route</td>
+<td>On for Windows 10+, off elsewhere</td>
+<td>Force all traffic into the adapter at the OS level</td>
+</tr>
+<tr>
+<td>Enable Tun routing</td>
+<td>Off</td>
+<td>Also exclude direct addresses and rule-sets in OS routing; large rule-sets cost CPU</td>
+</tr>
+<tr>
+<td>Auto redirect</td>
+<td>On, Linux only</td>
+<td>Faster nftables routing; the machine cannot act as a gateway</td>
+</tr>
+<tr>
+<td>L3 bridge bypass</td>
+<td>Off</td>
+<td>Forward bypassed UDP and ICMP directly, keeping NAT for games</td>
+</tr>
+<tr>
+<td>IPv4 / IPv6 CIDR</td>
+<td><code>172.19.0.1/24</code>, <code>fdfe:dcba:9876::1/96</code></td>
+<td>Adapter addresses, with a restore-defaults button</td>
+</tr>
+<tr>
+<td>Private Range Bypass</td>
+<td>On</td>
+<td>Private and link-local ranges skip the core entirely; editable list</td>
+</tr>
+<tr>
+<td>Restart core</td>
+<td>Action</td>
+<td>Stop the profile and restart the core, e.g. when Tun fails to start</td>
+</tr>
+</tbody>
+</table>
+<h2 id="preset-settings">Preset Settings</h2>
+<p>Presets fill profile fields left on <code>Keep default</code> or empty. A value typed in a profile always wins.</p>
+<ul>
+<li><strong>Multiplex</strong>: sing-box protocol (<code>smux</code> default, <code>yamux</code>, <code>h2mux</code>), mode, max streams/connections, min streams, padding, TCP Brutal with upload/download rates, and whether mux is on by default. Xray concurrency, max connections, XUDP concurrency, UDP/443 handling and default-on.</li>
+<li><strong>TLS</strong>: fragment implementation and timing, TLS Tricks (mixed-case SNI), default uTLS fingerprint, and TLS spoof SNI with method, each with a default-on switch.</li>
+<li><strong>HTTP/2 &amp; QUIC</strong>: idle timeout, keep-alive, stream and connection receive windows, max concurrent streams, QUIC initial packet size and path MTU discovery. Empty keeps the core default. HTTP/2 values also apply to Hysteria and TUIC.</li>
+</ul>
+<h2 id="integration-settings">Integration Settings</h2>
+<p>Four tabs: <code>Global Hotkeys</code> and <code>Shortcuts</code> are covered in <a href="/RebConnect/guides/shortcuts/">Shortcuts and command palette</a>.</p>
+<p><strong>RebConnect API</strong> exposes remote control for scripts: enable it, choose this-computer-only or local-network listening, port (default 9095), allowed addresses, whether LAN clients may manage, and the access key with show/copy/regenerate. <code>Copy for scripts</code> copies ready-made environment lines. The headless side is documented in <a href="/RebConnect/reference/headless/">Headless, API and web UI</a>.</p>
+<p><strong>Core APIs</strong> enables the Clash API (address, port, secret) and the sing-box API with its web dashboard (loopback port and generated secret). Empty port means off. Ports must not collide with each other, the mixed inbound or the DNS server; the dialog checks.</p>
+
+      </div>
+      
+      
+      
+      <footer class="docs-article-footer">
+        
+        <a class="edit-link" href="https://github.com/rebeccapanel/RebConnect/edit/dev/docs-site/content/guides/settings.md" target="_blank" rel="noopener noreferrer">
+        
+          <svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg>
+          Edit this page on GitHub
+        </a>
+        
+
+<nav class="prev-next" aria-label="Page navigation">
+  
+  <a class="prevnext-prev" href="https://rebeccapanel.github.io/RebConnect/guides/dns_warp/">
+    <span class="prevnext-dir">Previous</span>
+    DNS, WARP and IP lists
+  </a>
+  
+  
+  <a class="prevnext-next" href="https://rebeccapanel.github.io/RebConnect/guides/shortcuts/">
+    <span class="prevnext-dir">Next</span>
+    Shortcuts and command palette
+  </a>
+  
+</nav>
+
+      </footer>
+    </article>
+  </main>
+  
+<nav class="docs-toc" aria-label="On this page">
+  <p class="docs-toc-title">
+    <svg class="ic" aria-hidden="true"><use href="#i-list"/></svg>
+    On this page
+  </p>
+  <ul><li><a href="#settings-page">The Settings page</a><ul><li><a href="#appearance">Appearance</a></li><li><a href="#general-dialogs">General</a></li><li><a href="#network">Network</a></li><li><a href="#tools-about">Tools and About</a></li></ul></li><li><a href="#basic-settings">Basic Settings</a><ul><li><a href="#basic-general">General</a></li><li><a href="#basic-appearance">Appearance</a></li><li><a href="#connection">Connection</a></li><li><a href="#testing">Testing</a></li><li><a href="#basic-subscriptions">Subscriptions</a></li><li><a href="#core">Core</a></li><li><a href="#basic-logs">Logs</a></li><li><a href="#security">Security</a></li><li><a href="#backup-diagnostics">Backup and Diagnostics</a></li></ul></li><li><a href="#tun-settings">Tun Settings</a></li><li><a href="#preset-settings">Preset Settings</a></li><li><a href="#integration-settings">Integration Settings</a></li></ul>
+</nav>
+
+    </main>
+  </div>
+
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <img src="https://rebeccapanel.github.io/RebConnect/images/rebconnect-logo.webp" alt="" width="34" height="34">
+      <b>RebConnect</b>
+      <p>A cross-platform desktop proxy client. Subscriptions, rule-based routing, system proxy and Tun mode, powered by sing-box and Xray-core.</p>
+    </div>
+    <nav class="footer-col" aria-label="Documentation">
+      <h3>Documentation</h3>
+      <ul>
+        <li><a href="https://rebeccapanel.github.io/RebConnect/get_started/">Get Started</a></li>
+        <li><a href="https://rebeccapanel.github.io/RebConnect/get_started/configuration/">Quick start</a></li>
+        <li><a href="https://rebeccapanel.github.io/RebConnect/guides/subscriptions/">Subscriptions</a></li>
+        <li><a href="https://rebeccapanel.github.io/RebConnect/guides/routing/">Routing</a></li>
+        <li><a href="https://rebeccapanel.github.io/RebConnect/get_started/downloads/">Downloads</a></li>
+      </ul>
+    </nav>
+    <nav class="footer-col" aria-label="Project">
+      <h3>Project</h3>
+      <ul>
+        <li><a href="https://github.com/rebeccapanel/RebConnect" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://github.com/rebeccapanel/RebConnect/releases" target="_blank" rel="noopener noreferrer">All releases</a></li>
+        <li><a href="https://rebeccapanel.github.io/RebConnect/reference/protocols/">Protocols</a></li>
+        <li><a href="https://rebeccapanel.github.io/RebConnect/reference/headless/">Headless and API</a></li>
+        <li><a href="https://github.com/rebeccapanel/Rebecca" target="_blank" rel="noopener noreferrer">Rebecca</a></li>
+      </ul>
+    </nav>
+    <nav class="footer-col" aria-label="Help">
+      <h3>Help</h3>
+      <ul>
+        <li><a href="https://rebeccapanel.github.io/RebConnect/help/faq/">FAQ</a></li>
+        <li><a href="https://rebeccapanel.github.io/RebConnect/help/troubleshooting/">Troubleshooting</a></li>
+        <li><a href="https://github.com/rebeccapanel/RebConnect/issues" target="_blank" rel="noopener noreferrer">Report an issue</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="footer-base">
+    <span class="route-dots" aria-hidden="true">
+      <i style="--c:#4f9bff"></i><i style="--c:#4ac78e"></i><i style="--c:#a9a7a3"></i><i style="--c:#e8b860"></i><i style="--c:#f06e6e"></i>
+    </span>
+    <span>RebConnect · Free and open-source under GPL-3.0.</span>
+  </div>
+</footer>
+  
+<script src="https://rebeccapanel.github.io/RebConnect/assets/js/highlight.min.js" defer></script>
+<script>
+  window.NOIR_BASE = "https://rebeccapanel.github.io/RebConnect";
+  
+  window.NOIR_I18N = {
+    copy: "Copy",
+    copied: "Copied",
+    copyManual: "Press Ctrl C",
+    noResults: "No results for",
+    theme: "Theme",
+    themeAuto: "auto",
+    themeLight: "light",
+    themeDark: "dark"
+  };
+</script>
+<script src="https://rebeccapanel.github.io/RebConnect/js/theme.js" defer></script>
+<script src="https://rebeccapanel.github.io/RebConnect/js/nav.js" defer></script>
+<script src="https://rebeccapanel.github.io/RebConnect/js/code.js" defer></script>
+<script src="https://rebeccapanel.github.io/RebConnect/js/toc.js" defer></script>
+<script src="https://rebeccapanel.github.io/RebConnect/js/reveal.js" defer></script>
+<script src="https://rebeccapanel.github.io/RebConnect/js/mermaid.js" defer></script>
+<script src="https://rebeccapanel.github.io/RebConnect/js/search.js" defer></script>
+
+</body>
+</html>

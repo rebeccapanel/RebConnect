@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Choose between the system proxy and Tun mode.">
+  <meta name="description" content="How traffic enters RebConnect: system proxy, Tun mode, both together, and sharing with other devices.">
   <title>System Proxy and Tun mode - RebConnect</title>
 
   
@@ -22,41 +22,28 @@
     })();
   </script>
 
-  <meta name="google-site-verification" content="Zzz4doeS45o-EhP56mm1yoyfHSEEZJRJJt0tfj7vPGM" />
-  <script type="text/javascript">
-    (function(m,e,t,r,i,k,a){
-      m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
-      m[i].l=1*new Date();
-      for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
-      k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
-    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=111847353', 'ym');
-
-    
-    ym(111847353, 'init', {ssr:true, webvisor:false, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
-  </script>
-  <noscript><div><img src="https://mc.yandex.ru/watch/111847353" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
-
   <meta property="og:title" content="System Proxy and Tun mode">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://rebeccapanel.github.io/RebConnect/guides/proxy_modes/">
-  <meta property="og:description" content="Choose between the system proxy and Tun mode.">
+  <meta property="og:description" content="How traffic enters RebConnect: system proxy, Tun mode, both together, and sharing with other devices.">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="System Proxy and Tun mode">
-  <meta name="twitter:description" content="Choose between the system proxy and Tun mode.">
+  <meta name="twitter:description" content="How traffic enters RebConnect: system proxy, Tun mode, both together, and sharing with other devices.">
   <link rel="canonical" href="https://rebeccapanel.github.io/RebConnect/guides/proxy_modes/">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"System Proxy and Tun mode","url":"https://rebeccapanel.github.io/RebConnect/guides/proxy_modes/","description":"Choose between the system proxy and Tun mode."}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"System Proxy and Tun mode","url":"https://rebeccapanel.github.io/RebConnect/guides/proxy_modes/","description":"How traffic enters RebConnect: system proxy, Tun mode, both together, and sharing with other devices."}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"RebConnect","item":"https://rebeccapanel.github.io/RebConnect/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://rebeccapanel.github.io/RebConnect/guides/"},{"@type":"ListItem","position":3,"name":"System Proxy and Tun mode"}]}</script>
   <link rel="alternate" hreflang="en" href="https://rebeccapanel.github.io/RebConnect/guides/proxy_modes/">
 <link rel="alternate" hreflang="fa" href="https://rebeccapanel.github.io/RebConnect/fa/guides/proxy_modes/">
 <link rel="alternate" hreflang="x-default" href="https://rebeccapanel.github.io/RebConnect/guides/proxy_modes/">
 
   <link rel="icon" href="https://rebeccapanel.github.io/RebConnect/logos/favicon.ico" sizes="any">
-  <link rel="icon" href="https://rebeccapanel.github.io/RebConnect/logos/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="https://rebeccapanel.github.io/RebConnect/logos/favicon-96x96.png" type="image/png" sizes="96x96">
   <link rel="apple-touch-icon" href="https://rebeccapanel.github.io/RebConnect/logos/apple-touch-icon.png">
   <link rel="manifest" href="https://rebeccapanel.github.io/RebConnect/logos/site.webmanifest">
 
+  
   <link rel="preload" href="https://rebeccapanel.github.io/RebConnect/fonts/geist-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+  
 
   
   <link rel="stylesheet" href="https://rebeccapanel.github.io/RebConnect/assets/css/highlight/atom-one-dark.min.css">
@@ -175,11 +162,13 @@
     </button>
 
     <a href="https://rebeccapanel.github.io/RebConnect/" class="header-logo" aria-label="RebConnect homepage">
-      <img class="logo" src="https://rebeccapanel.github.io/RebConnect/images/rebconnect-logo.png" alt="" width="28" height="28"><span class="logo-text">RebConnect</span>
+      <img class="logo" src="https://rebeccapanel.github.io/RebConnect/images/rebconnect-logo.webp" alt="" width="28" height="28"><span class="logo-text">RebConnect</span>
     </a>
 
     <nav class="header-nav" aria-label="Primary">
       <a href="https://rebeccapanel.github.io/RebConnect/get_started/">Get Started</a>
+      <a href="https://rebeccapanel.github.io/RebConnect/guides/">Guides</a>
+      <a href="https://rebeccapanel.github.io/RebConnect/reference/">Reference</a>
       <a href="https://rebeccapanel.github.io/RebConnect/get_started/downloads/">Downloads</a>
     </nav>
 
@@ -255,6 +244,10 @@
         <li><a href="https://rebeccapanel.github.io/RebConnect/get_started/configuration/">Quick Start</a></li>
         
         
+        
+        <li><a href="https://rebeccapanel.github.io/RebConnect/get_started/interface/">The window</a></li>
+        
+        
       </ul>
     </details>
     
@@ -271,11 +264,47 @@
         
         
         
-        <li><a href="https://rebeccapanel.github.io/RebConnect/guides/routing/">Routing</a></li>
+        <li><a href="https://rebeccapanel.github.io/RebConnect/guides/subscriptions/">Subscriptions</a></li>
+        
+        
+        
+        <li><a href="https://rebeccapanel.github.io/RebConnect/guides/profiles/">Profiles and testing</a></li>
+        
+        
+        
+        <li><a href="https://rebeccapanel.github.io/RebConnect/guides/recipes/">Recipes</a></li>
         
         
         
         <li><a href="https://rebeccapanel.github.io/RebConnect/guides/proxy_modes/" aria-current="page">System Proxy and Tun mode</a></li>
+        
+        
+        
+        <li><a href="https://rebeccapanel.github.io/RebConnect/guides/routing/">Routing</a></li>
+        
+        
+        
+        <li><a href="https://rebeccapanel.github.io/RebConnect/guides/routing_rules/">Routing rules</a></li>
+        
+        
+        
+        <li><a href="https://rebeccapanel.github.io/RebConnect/guides/dns_warp/">DNS, WARP and IP lists</a></li>
+        
+        
+        
+        <li><a href="https://rebeccapanel.github.io/RebConnect/guides/settings/">Settings</a></li>
+        
+        
+        
+        <li><a href="https://rebeccapanel.github.io/RebConnect/guides/shortcuts/">Shortcuts and command palette</a></li>
+        
+        
+        
+        <li><a href="https://rebeccapanel.github.io/RebConnect/guides/connections_logs/">Connections, logs and traffic</a></li>
+        
+        
+        
+        <li><a href="https://rebeccapanel.github.io/RebConnect/guides/otp_backup/">OTP and backup</a></li>
         
         
         
@@ -284,6 +313,37 @@
         
         
         <li><a href="https://rebeccapanel.github.io/RebConnect/guides/startup/">Start with the system</a></li>
+        
+        
+      </ul>
+    </details>
+    
+    <details class="sidebar-group">
+      <summary class="sidebar-heading">
+        <svg class="ic" aria-hidden="true"><use href="#i-rocket"/></svg>
+        <span>Reference</span>
+        <svg class="ic sidebar-chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+      </summary>
+      <ul class="sidebar-links">
+        
+        
+        <li><a href="https://rebeccapanel.github.io/RebConnect/reference/">Overview</a></li>
+        
+        
+        
+        <li><a href="https://rebeccapanel.github.io/RebConnect/reference/protocols/">Protocols</a></li>
+        
+        
+        
+        <li><a href="https://rebeccapanel.github.io/RebConnect/reference/headless/">Headless, API and web UI</a></li>
+        
+        
+        
+        <li><a href="https://rebeccapanel.github.io/RebConnect/reference/providers/">For providers and panels</a></li>
+        
+        
+        
+        <li><a href="https://rebeccapanel.github.io/RebConnect/reference/trust/">Data, ports and privacy</a></li>
         
         
       </ul>
@@ -305,6 +365,10 @@
         <li><a href="https://rebeccapanel.github.io/RebConnect/help/faq/">FAQ</a></li>
         
         
+        
+        <li><a href="https://rebeccapanel.github.io/RebConnect/help/troubleshooting/">Troubleshooting</a></li>
+        
+        
       </ul>
     </details>
     
@@ -314,15 +378,64 @@
   <main id="main" class="docs-main">
     <article>
       <h1 class="docs-title">System Proxy and Tun mode</h1>
-      <p class="docs-lede">Choose between the system proxy and Tun mode.</p>
+      <p class="docs-lede">How traffic enters RebConnect: system proxy, Tun mode, both together, and sharing with other devices.</p>
       <div class="prose">
-        <h2 id="system-proxy">System proxy</h2>
-<p><code>System Proxy</code> sets the proxy of the operating system to RebConnect's mixed port. Programs that respect the system proxy, such as browsers, go through it. Programs that ignore it do not.</p>
-<h2 id="tun">Tun mode</h2>
-<p><code>Tun Mode</code> creates a virtual network adapter and sends the traffic of the whole computer through it, including DNS queries and programs that ignore proxy settings.</p>
-<p>Tun mode needs the core to run with administrator (Windows) or root (Linux and macOS) rights. RebConnect asks for them the first time. If you decline, Tun mode stays off.</p>
-<h2 id="which-mode">Which one</h2>
-<p>Use the system proxy for browsing. Use Tun mode when a program does not follow the system proxy, for games, or when you want everything to be covered. You can turn both on together.</p>
+        <p>Starting a profile runs the core. <code>System Proxy</code> and <code>Tun Mode</code> decide how your traffic gets into it. They are independent switches on the Home connect card, and both can be on at once. Routing rules apply either way.</p>
+<figure class="shot">
+  <img src="../../images/diagrams/proxy-vs-tun.webp" alt="Diagram comparing System Proxy and Tun Mode" loading="lazy">
+  <figcaption>System Proxy covers programs that follow it; Tun Mode covers the whole computer.</figcaption>
+</figure>
+<h2 id="system-proxy">System Proxy</h2>
+<p>RebConnect sets the operating system proxy to its local inbound, <code>127.0.0.1:2080</code> by default. Browsers and every program that follows the system proxy go through it. Programs with their own proxy setting can point at the same address manually; the sidebar status shows it as <code>Mixed: 127.0.0.1:2080</code>, one port serving both SOCKS and HTTP.</p>
+<p>System Proxy needs no administrator rights and switches instantly. Its limit is coverage: games, many command-line tools and anything that ignores proxy settings bypass it, and DNS may still resolve outside.</p>
+<h2 id="tun">Tun Mode</h2>
+<p>Tun mode creates a virtual network adapter and routes the whole computer through RebConnect: every program, every protocol, and DNS. It is the mode to use when you want nothing to leak around the proxy.</p>
+<p>It needs administrator (Windows) or root (Linux, macOS) rights for the core, asked once. Options such as MTU, IPv6, strict route and private-range bypass are in <code>Settings</code> → <code>General</code> → <code>Tun Settings</code>, documented in <a href="/RebConnect/guides/settings/#tun-settings">Settings</a>.</p>
+<p>If Tun fails to start, the Tun Settings dialog has a <code>Restart core</code> button that stops the running profile and restarts the core cleanly.</p>
+<h2 id="both">Both together</h2>
+<p>With both on, programs that follow the system proxy enter through the proxy inbound and everything else through the adapter. This is a common setup: the browser is fast and explicit, and nothing else escapes. The connect card subtitle shows which mode is carrying traffic: <code>Tun mode</code>, <code>System proxy</code>, or <code>Local proxy only</code> when neither is on but a profile is running for manual use.</p>
+<h2 id="local-only">Local proxy only</h2>
+<p>With both switches off and a profile running, RebConnect is a plain local proxy at <code>127.0.0.1:2080</code>. Point a single program at it when you want only that program proxied. The listen address, port, random port, authentication and custom inbounds are in <code>Basic Settings</code> → <code>Connection</code>.</p>
+<h2 id="lan">Share with other devices</h2>
+<p><code>Settings</code> → <code>Network</code> → <code>Allow other devices to connect</code> opens the inbound to your local network, so a phone or another computer can use this machine as its proxy by pointing at its LAN address and port 2080. The sidebar then shows the LAN address instead of <code>127.0.0.1</code>.</p>
+<div class="admonition admonition-warning">
+<p class="admonition-title">Warning</p>
+<p>Anyone on the network can then use your proxy, and your subscription traffic. Turn on <code>Enable authorization</code> in <code>Basic Settings</code> → <code>Connection</code> and set a username and password, especially on shared networks.</p>
+</div>
+<p>A separate switch, <code>Allow other devices to use this DNS server</code> in the same Connection tab, shares the built-in DNS server on port 5533.</p>
+<h2 id="which">Which mode should you use</h2>
+<table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Mode</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Browsing, everyday apps</td>
+<td>System Proxy</td>
+</tr>
+<tr>
+<td>Games, terminal tools, apps ignoring proxies</td>
+<td>Tun Mode</td>
+</tr>
+<tr>
+<td>Nothing may leak, ever</td>
+<td>Tun Mode, plus the <a href="/RebConnect/guides/kill_switch/">kill switch</a></td>
+</tr>
+<tr>
+<td>One program only</td>
+<td>Neither; point it at <code>127.0.0.1:2080</code></td>
+</tr>
+<tr>
+<td>Phone or console through this computer</td>
+<td>Tun or System Proxy, plus Allow other devices</td>
+</tr>
+</tbody>
+</table>
+<h2 id="check-it-worked">Check it worked</h2>
+<div class="verify"><p><b>Check it worked:</b> the connect card subtitle names the mode carrying traffic, the sidebar shows live Proxy speeds while you browse, and in Tun Mode a terminal tool or game also appears in Connections. In System Proxy only, their absence is expected.</p></div>
 
       </div>
       
@@ -339,15 +452,15 @@
 
 <nav class="prev-next" aria-label="Page navigation">
   
-  <a class="prevnext-prev" href="https://rebeccapanel.github.io/RebConnect/guides/routing/">
+  <a class="prevnext-prev" href="https://rebeccapanel.github.io/RebConnect/guides/recipes/">
     <span class="prevnext-dir">Previous</span>
-    Routing
+    Recipes
   </a>
   
   
-  <a class="prevnext-next" href="https://rebeccapanel.github.io/RebConnect/guides/kill_switch/">
+  <a class="prevnext-next" href="https://rebeccapanel.github.io/RebConnect/guides/routing/">
     <span class="prevnext-dir">Next</span>
-    Kill switch
+    Routing
   </a>
   
 </nav>
@@ -361,12 +474,55 @@
     <svg class="ic" aria-hidden="true"><use href="#i-list"/></svg>
     On this page
   </p>
-  <ul><li><a href="#system-proxy">System proxy</a></li><li><a href="#tun">Tun mode</a></li><li><a href="#which-mode">Which one</a></li></ul>
+  <ul><li><a href="#system-proxy">System Proxy</a></li><li><a href="#tun">Tun Mode</a></li><li><a href="#both">Both together</a></li><li><a href="#local-only">Local proxy only</a></li><li><a href="#lan">Share with other devices</a></li><li><a href="#which">Which mode should you use</a></li><li><a href="#check-it-worked">Check it worked</a></li></ul>
 </nav>
 
     </main>
   </div>
 
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <img src="https://rebeccapanel.github.io/RebConnect/images/rebconnect-logo.webp" alt="" width="34" height="34">
+      <b>RebConnect</b>
+      <p>A cross-platform desktop proxy client. Subscriptions, rule-based routing, system proxy and Tun mode, powered by sing-box and Xray-core.</p>
+    </div>
+    <nav class="footer-col" aria-label="Documentation">
+      <h3>Documentation</h3>
+      <ul>
+        <li><a href="https://rebeccapanel.github.io/RebConnect/get_started/">Get Started</a></li>
+        <li><a href="https://rebeccapanel.github.io/RebConnect/get_started/configuration/">Quick start</a></li>
+        <li><a href="https://rebeccapanel.github.io/RebConnect/guides/subscriptions/">Subscriptions</a></li>
+        <li><a href="https://rebeccapanel.github.io/RebConnect/guides/routing/">Routing</a></li>
+        <li><a href="https://rebeccapanel.github.io/RebConnect/get_started/downloads/">Downloads</a></li>
+      </ul>
+    </nav>
+    <nav class="footer-col" aria-label="Project">
+      <h3>Project</h3>
+      <ul>
+        <li><a href="https://github.com/rebeccapanel/RebConnect" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://github.com/rebeccapanel/RebConnect/releases" target="_blank" rel="noopener noreferrer">All releases</a></li>
+        <li><a href="https://rebeccapanel.github.io/RebConnect/reference/protocols/">Protocols</a></li>
+        <li><a href="https://rebeccapanel.github.io/RebConnect/reference/headless/">Headless and API</a></li>
+        <li><a href="https://github.com/rebeccapanel/Rebecca" target="_blank" rel="noopener noreferrer">Rebecca</a></li>
+      </ul>
+    </nav>
+    <nav class="footer-col" aria-label="Help">
+      <h3>Help</h3>
+      <ul>
+        <li><a href="https://rebeccapanel.github.io/RebConnect/help/faq/">FAQ</a></li>
+        <li><a href="https://rebeccapanel.github.io/RebConnect/help/troubleshooting/">Troubleshooting</a></li>
+        <li><a href="https://github.com/rebeccapanel/RebConnect/issues" target="_blank" rel="noopener noreferrer">Report an issue</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="footer-base">
+    <span class="route-dots" aria-hidden="true">
+      <i style="--c:#4f9bff"></i><i style="--c:#4ac78e"></i><i style="--c:#a9a7a3"></i><i style="--c:#e8b860"></i><i style="--c:#f06e6e"></i>
+    </span>
+    <span>RebConnect · Free and open-source under GPL-3.0.</span>
+  </div>
+</footer>
   
 <script src="https://rebeccapanel.github.io/RebConnect/assets/js/highlight.min.js" defer></script>
 <script>

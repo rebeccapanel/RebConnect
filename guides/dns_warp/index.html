@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Remote and direct DNS, FakeIP, Cloudflare WARP modes and endpoint finder, IP lists and resolver scanning.">
+  <title>DNS, WARP and IP lists - RebConnect</title>
+
+  
+  <meta name="theme-color" content="#0b0b0c" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#fbfbfa" media="(prefers-color-scheme: light)">
+
+  
+  <script>
+    (function () {
+      var r = document.documentElement;
+      r.classList.add("js");
+      try {
+        var t = localStorage.getItem("rebconnect-theme");
+        if (t === "light" || t === "dark") r.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+
+  <meta property="og:title" content="DNS, WARP and IP lists">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://rebeccapanel.github.io/RebConnect/guides/dns_warp/">
+  <meta property="og:description" content="Remote and direct DNS, FakeIP, Cloudflare WARP modes and endpoint finder, IP lists and resolver scanning.">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="DNS, WARP and IP lists">
+  <meta name="twitter:description" content="Remote and direct DNS, FakeIP, Cloudflare WARP modes and endpoint finder, IP lists and resolver scanning.">
+  <link rel="canonical" href="https://rebeccapanel.github.io/RebConnect/guides/dns_warp/">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"DNS, WARP and IP lists","url":"https://rebeccapanel.github.io/RebConnect/guides/dns_warp/","description":"Remote and direct DNS, FakeIP, Cloudflare WARP modes and endpoint finder, IP lists and resolver scanning."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"RebConnect","item":"https://rebeccapanel.github.io/RebConnect/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://rebeccapanel.github.io/RebConnect/guides/"},{"@type":"ListItem","position":3,"name":"DNS, WARP and IP lists"}]}</script>
+  <link rel="alternate" hreflang="en" href="https://rebeccapanel.github.io/RebConnect/guides/dns_warp/">
+<link rel="alternate" hreflang="fa" href="https://rebeccapanel.github.io/RebConnect/fa/guides/dns_warp/">
+<link rel="alternate" hreflang="x-default" href="https://rebeccapanel.github.io/RebConnect/guides/dns_warp/">
+
+  <link rel="icon" href="https://rebeccapanel.github.io/RebConnect/logos/favicon.ico" sizes="any">
+  <link rel="icon" href="https://rebeccapanel.github.io/RebConnect/logos/favicon-96x96.png" type="image/png" sizes="96x96">
+  <link rel="apple-touch-icon" href="https://rebeccapanel.github.io/RebConnect/logos/apple-touch-icon.png">
+  <link rel="manifest" href="https://rebeccapanel.github.io/RebConnect/logos/site.webmanifest">
+
+  
+  <link rel="preload" href="https://rebeccapanel.github.io/RebConnect/fonts/geist-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+  
+
+  
+  <link rel="stylesheet" href="https://rebeccapanel.github.io/RebConnect/assets/css/highlight/atom-one-dark.min.css">
+  <link rel="stylesheet" href="https://rebeccapanel.github.io/RebConnect/css/style.css">
+  
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  
+<svg xmlns="http://www.w3.org/2000/svg" class="icon-sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0" />
+    <path d="M21 21l-6 -6" />
+  </symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M8 12a4 4 0 1 0 8 0a4 4 0 1 0 -8 0" />
+    <path d="M3 12h1m8 -9v1m8 8h1m-9 8v1m-6.4 -15.4l.7 .7m12.1 -.7l-.7 .7m0 11.4l.7 .7m-12.1 -.7l-.7 .7" />
+  </symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454l0 .008" />
+  </symbol>
+  <symbol id="i-contrast" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" />
+    <path d="M12 17a5 5 0 0 0 0 -10v10" />
+  </symbol>
+  <symbol id="i-chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M6 9l6 6l6 -6" />
+  </symbol>
+  <symbol id="i-menu-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 6l16 0" />
+    <path d="M4 12l16 0" />
+    <path d="M4 18l16 0" />
+  </symbol>
+  <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M18 6l-12 12" />
+    <path d="M6 6l12 12" />
+  </symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M7 9.667a2.667 2.667 0 0 1 2.667 -2.667h8.666a2.667 2.667 0 0 1 2.667 2.667v8.666a2.667 2.667 0 0 1 -2.667 2.667h-8.666a2.667 2.667 0 0 1 -2.667 -2.667l0 -8.666" />
+    <path d="M4.012 16.737a2.005 2.005 0 0 1 -1.012 -1.737v-10c0 -1.1 .9 -2 2 -2h10c.75 0 1.158 .385 1.5 1" />
+  </symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 12l5 5l10 -10" />
+  </symbol>
+  <symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 12l14 0" />
+    <path d="M13 18l6 -6" />
+    <path d="M13 6l6 6" />
+  </symbol>
+  <symbol id="i-arrow-up-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M17 7l-10 10" />
+    <path d="M8 7l9 0l0 9" />
+  </symbol>
+  <symbol id="i-arrow-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 12l14 0" />
+    <path d="M5 12l6 6" />
+    <path d="M5 12l6 -6" />
+  </symbol>
+  <symbol id="i-brand-github" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M9 19c-4.3 1.4 -4.3 -2.5 -6 -3m12 5v-3.5c0 -1 .1 -1.4 -.5 -2c2.8 -.3 5.5 -1.4 5.5 -6a4.6 4.6 0 0 0 -1.3 -3.2a4.2 4.2 0 0 0 -.1 -3.2s-1.1 -.3 -3.5 1.3a12.3 12.3 0 0 0 -6.2 0c-2.4 -1.6 -3.5 -1.3 -3.5 -1.3a4.2 4.2 0 0 0 -.1 3.2a4.6 4.6 0 0 0 -1.3 3.2c0 4.6 2.7 5.7 5.5 6c-.6 .6 -.6 1.2 -.5 2v3.5" />
+  </symbol>
+  <symbol id="i-pencil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+    <path d="M13.5 6.5l4 4" />
+  </symbol>
+  <symbol id="i-rocket" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 13a8 8 0 0 1 7 7a6 6 0 0 0 3 -5a9 9 0 0 0 6 -8a3 3 0 0 0 -3 -3a9 9 0 0 0 -8 6a6 6 0 0 0 -5 3" />
+    <path d="M7 14a6 6 0 0 0 -3 6a6 6 0 0 0 6 -3" />
+    <path d="M14 9a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" />
+  </symbol>
+  <symbol id="i-terminal-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M8 9l3 3l-3 3" />
+    <path d="M13 15l3 0" />
+    <path d="M3 6a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2l0 -12" />
+  </symbol>
+  <symbol id="i-lifebuoy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M8 12a4 4 0 1 0 8 0a4 4 0 1 0 -8 0" />
+    <path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" />
+    <path d="M15 15l3.35 3.35" />
+    <path d="M9 15l-3.35 3.35" />
+    <path d="M5.65 5.65l3.35 3.35" />
+    <path d="M18.35 5.65l-3.35 3.35" />
+  </symbol>
+  <symbol id="i-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M9 6l11 0" />
+    <path d="M9 12l11 0" />
+    <path d="M9 18l11 0" />
+    <path d="M5 6l0 .01" />
+    <path d="M5 12l0 .01" />
+    <path d="M5 18l0 .01" />
+  </symbol>
+  <symbol id="i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M7 8l-4 4l4 4" />
+    <path d="M17 8l4 4l-4 4" />
+    <path d="M14 4l-4 16" />
+  </symbol>
+  <symbol id="i-rss" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 19a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" />
+    <path d="M4 4a16 16 0 0 1 16 16" />
+    <path d="M4 11a9 9 0 0 1 9 9" />
+  </symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12" />
+    <path d="M16 3v4" />
+    <path d="M8 3v4" />
+    <path d="M4 11h16" />
+    <path d="M11 15h1" />
+    <path d="M12 15v3" />
+  </symbol>
+</svg>
+
+<header class="site-header">
+  <div class="header-inner">
+    <button class="icon-btn hamburger" id="drawerToggle" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar">
+      <svg class="ic" aria-hidden="true"><use href="#i-menu-2"/></svg>
+    </button>
+
+    <a href="https://rebeccapanel.github.io/RebConnect/" class="header-logo" aria-label="RebConnect homepage">
+      <img class="logo" src="https://rebeccapanel.github.io/RebConnect/images/rebconnect-logo.webp" alt="" width="28" height="28"><span class="logo-text">RebConnect</span>
+    </a>
+
+    <nav class="header-nav" aria-label="Primary">
+      <a href="https://rebeccapanel.github.io/RebConnect/get_started/">Get Started</a>
+      <a href="https://rebeccapanel.github.io/RebConnect/guides/">Guides</a>
+      <a href="https://rebeccapanel.github.io/RebConnect/reference/">Reference</a>
+      <a href="https://rebeccapanel.github.io/RebConnect/get_started/downloads/">Downloads</a>
+    </nav>
+
+    <div class="header-right">
+      <button class="header-btn search-trigger" id="searchTrigger" aria-label="Search documentation">
+        <svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>
+        <span>Search</span>
+        <kbd>Ctrl K</kbd>
+      </button>
+
+      
+      
+      <nav class="lang-switcher" aria-label="Language">
+        
+        <a href="https://rebeccapanel.github.io/RebConnect/guides/dns_warp/" hreflang="en" aria-current="true">EN</a>
+        
+        <a href="https://rebeccapanel.github.io/RebConnect/fa/guides/dns_warp/" hreflang="fa">FA</a>
+        
+      </nav>
+      
+
+      <a class="icon-btn" href="https://github.com/rebeccapanel/RebConnect" target="_blank" rel="noopener noreferrer" aria-label="RebConnect on GitHub">
+        <svg class="ic" aria-hidden="true"><use href="#i-brand-github"/></svg>
+      </a>
+
+      
+      <button class="icon-btn theme-toggle" id="themeToggle" data-mode="auto" type="button" aria-label="Theme">
+        <svg class="ic ic-auto" aria-hidden="true"><use href="#i-contrast"/></svg>
+        <svg class="ic ic-light" aria-hidden="true"><use href="#i-sun"/></svg>
+        <svg class="ic ic-dark" aria-hidden="true"><use href="#i-moon"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="search-overlay" id="searchOverlay" role="dialog" aria-modal="true" aria-label="Search documentation" hidden>
+  <div class="search-modal">
+    <div class="search-input-wrap">
+      <svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>
+      <input type="search" id="searchInput" aria-label="Search documentation" placeholder="Search the docs" autocomplete="off" spellcheck="false">
+      <kbd id="searchClose" role="button" tabindex="0">Esc</kbd>
+    </div>
+    <div class="search-results" id="searchResults" role="listbox" aria-label="Search"></div>
+  </div>
+</div>
+<div class="docs-container">
+<div class="drawer-scrim" id="drawerScrim"></div>
+<aside class="docs-sidebar" id="sidebar">
+  <nav class="sidebar-nav" aria-label="Documentation">
+
+    
+    
+    <details class="sidebar-group">
+      <summary class="sidebar-heading">
+        <svg class="ic" aria-hidden="true"><use href="#i-rocket"/></svg>
+        <span>Get Started</span>
+        <svg class="ic sidebar-chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+      </summary>
+      <ul class="sidebar-links">
+        
+        
+        <li><a href="https://rebeccapanel.github.io/RebConnect/get_started/">Overview</a></li>
+        
+        
+        
+        <li><a href="https://rebeccapanel.github.io/RebConnect/get_started/installation/">Installation</a></li>
+        
+        
+        
+        <li><a href="https://rebeccapanel.github.io/RebConnect/get_started/downloads/">Downloads</a></li>
+        
+        
+        
+        <li><a href="https://rebeccapanel.github.io/RebConnect/get_started/configuration/">Quick Start</a></li>
+        
+        
+        
+        <li><a href="https://rebeccapanel.github.io/RebConnect/get_started/interface/">The window</a></li>
+        
+        
+      </ul>
+    </details>
+    
+    <details class="sidebar-group" open>
+      <summary class="sidebar-heading">
+        <svg class="ic" aria-hidden="true"><use href="#i-rocket"/></svg>
+        <span>Guides</span>
+        <svg class="ic sidebar-chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+      </summary>
+      <ul class="sidebar-links">
+        
+        
+        <li><a href="https://rebeccapanel.github.io/RebConnect/guides/">Overview</a></li>
+        
+        
+        
+        <li><a href="https://rebeccapanel.github.io/RebConnect/guides/subscriptions/">Subscriptions</a></li>
+        
+        
+        
+        <li><a href="https://rebeccapanel.github.io/RebConnect/guides/profiles/">Profiles and testing</a></li>
+        
+        
+        
+        <li><a href="https://rebeccapanel.github.io/RebConnect/guides/recipes/">Recipes</a></li>
+        
+        
+        
+        <li><a href="https://rebeccapanel.github.io/RebConnect/guides/proxy_modes/">System Proxy and Tun mode</a></li>
+        
+        
+        
+        <li><a href="https://rebeccapanel.github.io/RebConnect/guides/routing/">Routing</a></li>
+        
+        
+        
+        <li><a href="https://rebeccapanel.github.io/RebConnect/guides/routing_rules/">Routing rules</a></li>
+        
+        
+        
+        <li><a href="https://rebeccapanel.github.io/RebConnect/guides/dns_warp/" aria-current="page">DNS, WARP and IP lists</a></li>
+        
+        
+        
+        <li><a href="https://rebeccapanel.github.io/RebConnect/guides/settings/">Settings</a></li>
+        
+        
+        
+        <li><a href="https://rebeccapanel.github.io/RebConnect/guides/shortcuts/">Shortcuts and command palette</a></li>
+        
+        
+        
+        <li><a href="https://rebeccapanel.github.io/RebConnect/guides/connections_logs/">Connections, logs and traffic</a></li>
+        
+        
+        
+        <li><a href="https://rebeccapanel.github.io/RebConnect/guides/otp_backup/">OTP and backup</a></li>
+        
+        
+        
+        <li><a href="https://rebeccapanel.github.io/RebConnect/guides/kill_switch/">Kill switch</a></li>
+        
+        
+        
+        <li><a href="https://rebeccapanel.github.io/RebConnect/guides/startup/">Start with the system</a></li>
+        
+        
+      </ul>
+    </details>
+    
+    <details class="sidebar-group">
+      <summary class="sidebar-heading">
+        <svg class="ic" aria-hidden="true"><use href="#i-rocket"/></svg>
+        <span>Reference</span>
+        <svg class="ic sidebar-chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+      </summary>
+      <ul class="sidebar-links">
+        
+        
+        <li><a href="https://rebeccapanel.github.io/RebConnect/reference/">Overview</a></li>
+        
+        
+        
+        <li><a href="https://rebeccapanel.github.io/RebConnect/reference/protocols/">Protocols</a></li>
+        
+        
+        
+        <li><a href="https://rebeccapanel.github.io/RebConnect/reference/headless/">Headless, API and web UI</a></li>
+        
+        
+        
+        <li><a href="https://rebeccapanel.github.io/RebConnect/reference/providers/">For providers and panels</a></li>
+        
+        
+        
+        <li><a href="https://rebeccapanel.github.io/RebConnect/reference/trust/">Data, ports and privacy</a></li>
+        
+        
+      </ul>
+    </details>
+    
+    <details class="sidebar-group">
+      <summary class="sidebar-heading">
+        <svg class="ic" aria-hidden="true"><use href="#i-rocket"/></svg>
+        <span>Help</span>
+        <svg class="ic sidebar-chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+      </summary>
+      <ul class="sidebar-links">
+        
+        
+        <li><a href="https://rebeccapanel.github.io/RebConnect/help/">Overview</a></li>
+        
+        
+        
+        <li><a href="https://rebeccapanel.github.io/RebConnect/help/faq/">FAQ</a></li>
+        
+        
+        
+        <li><a href="https://rebeccapanel.github.io/RebConnect/help/troubleshooting/">Troubleshooting</a></li>
+        
+        
+      </ul>
+    </details>
+    
+
+  </nav>
+</aside>
+  <main id="main" class="docs-main">
+    <article>
+      <h1 class="docs-title">DNS, WARP and IP lists</h1>
+      <p class="docs-lede">Remote and direct DNS, FakeIP, Cloudflare WARP modes and endpoint finder, IP lists and resolver scanning.</p>
+      <div class="prose">
+        <p>Open these from <code>Routing</code> → <code>DNS, WARP and IP lists</code>. The window is called Routing Settings and has three tabs: <code>Routing</code>, <code>DNS</code> and <code>Exit</code>.</p>
+<h2 id="dns">DNS</h2>
+<p>RebConnect resolves names in two places: <strong>Remote DNS</strong> for proxied traffic, queried through the proxy so your network never sees the question, and <strong>Direct DNS</strong> for direct traffic, which also resolves your proxy servers' own addresses.</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Remote DNS</td>
+<td><code>https://8.8.8.8/dns-query</code></td>
+<td>Server list for proxied names</td>
+</tr>
+<tr>
+<td>Direct DNS</td>
+<td><code>localhost</code></td>
+<td>Server list for direct names and server addresses</td>
+</tr>
+<tr>
+<td>Disable IPv6 (each list)</td>
+<td>Off</td>
+<td>Answer AAAA queries empty on that side</td>
+</tr>
+<tr>
+<td>Default DNS server</td>
+<td><code>remote</code></td>
+<td>Which side answers when no rule decides</td>
+</tr>
+<tr>
+<td>Enable DNS routing</td>
+<td>On</td>
+<td>Domains routed direct also resolve through Direct DNS</td>
+</tr>
+<tr>
+<td>Enable FakeIP</td>
+<td>Off</td>
+<td>Hand out placeholder addresses and map them back in the core</td>
+</tr>
+<tr>
+<td>Disable IPv6 for FakeIP</td>
+<td>Off</td>
+<td>No fake IPv6 addresses</td>
+</tr>
+<tr>
+<td>Resolver for DNS server names</td>
+<td>Empty</td>
+<td>IP-based server that resolves other DNS servers&#39; hostnames; empty means the system resolver</td>
+</tr>
+<tr>
+<td>Respect hosts file</td>
+<td>Off</td>
+<td>Answer from the system hosts file first</td>
+</tr>
+<tr>
+<td>Predefined Answers</td>
+<td>On</td>
+<td>Hosts-style fixed answers, default <code>127.0.0.1 localhost</code></td>
+</tr>
+</tbody>
+</table>
+<p>Each list can hold several servers. They are queried together and the fastest answer wins, so adding a second resolver is a reliability improvement, not a fallback chain. Drag to reorder, double-click to edit.</p>
+<p>Server address forms:</p>
+<table>
+<thead>
+<tr>
+<th>Form</th>
+<th>Protocol</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>8.8.8.8</code> or <code>dns.example.com</code></td>
+<td>Plain UDP</td>
+</tr>
+<tr>
+<td><code>udp://</code>, <code>tcp://</code></td>
+<td>UDP or TCP</td>
+</tr>
+<tr>
+<td><code>tls://1.1.1.1</code></td>
+<td>DNS over TLS</td>
+</tr>
+<tr>
+<td><code>quic://…</code></td>
+<td>DNS over QUIC</td>
+</tr>
+<tr>
+<td><code>https://…/dns-query</code>, <code>h3://…</code></td>
+<td>DNS over HTTPS / HTTP3</td>
+</tr>
+<tr>
+<td><code>localhost</code>, <code>local</code></td>
+<td>The system resolver</td>
+</tr>
+<tr>
+<td><code>dhcp://auto</code></td>
+<td>The DHCP-provided server</td>
+</tr>
+</tbody>
+</table>
+<h3 id="advanced-dns">Advanced DNS</h3>
+<p><code>Advanced DNS Settings</code> holds cache capacity (default 65536), query timeout (default 10s), optimistic cache with its timeout, and switches to disable the cache, disable expiry, save the cache to file, and reverse mapping. <code>Use custom DNS object</code> replaces the generated DNS with a raw sing-box DNS JSON object; the simple fields then stop applying.</p>
+<p>A routing profile can carry its own DNS on its <code>DNS</code> tab; see <a href="/RebConnect/guides/routing_rules/#dns-tab">Routing rules</a>. Sharing DNS with other devices is separate: <code>Basic Settings</code> → <code>Connection</code> → DNS server, port 5533.</p>
+<h2 id="warp">WARP</h2>
+<p>The <code>Exit</code> tab chooses between <code>Selected profile</code> and <code>Cloudflare WARP</code>. With WARP, proxied traffic leaves through your selected config first and then through Cloudflare, so sites see a Cloudflare address instead of your server's. Rules can skip it per site with the Bypass WARP action.</p>
+<p><code>Generate WARP config</code> registers a new anonymous Cloudflare device, after asking you to accept the WARP terms, and fills the endpoint, interface addresses and keys. There is no WARP+ licence field; the built-in WARP is the free tier.</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mode</td>
+<td><code>WireGuard</code></td>
+<td><code>WireGuard</code>, <code>MASQUE</code>, or <code>AmneziaWG</code> with junk packets against fingerprinting</td>
+</tr>
+<tr>
+<td>Endpoint</td>
+<td>Generated</td>
+<td>WARP server <code>host:port</code></td>
+</tr>
+<tr>
+<td>Interface Addresses</td>
+<td>Generated</td>
+<td>Your WARP IPv4/IPv6 addresses</td>
+</tr>
+<tr>
+<td>Advanced → keys</td>
+<td>Generated</td>
+<td>WireGuard or MASQUE keys and reserved bytes</td>
+</tr>
+<tr>
+<td>Advanced → HTTP Version</td>
+<td>HTTP/3 with HTTP/2 fallback</td>
+<td>MASQUE transport; HTTP/2 helps on UDP-blocked networks</td>
+</tr>
+<tr>
+<td>Advanced → Registration Domains</td>
+<td>Cloudflare defaults</td>
+<td>Domains tried when registering the device</td>
+</tr>
+<tr>
+<td>Advanced → Fragment TLS</td>
+<td>Off</td>
+<td>Fragment the registration connection&#39;s handshake</td>
+</tr>
+</tbody>
+</table>
+<h3 id="warp-endpoint">Find WARP endpoint</h3>
+<p>When WARP is slow or blocked, right-click a WARP profile (or use the button in its editor) and choose <code>Find WARP endpoint</code>. RebConnect scans Cloudflare endpoint ranges and lists working endpoints with node, latency and loss. Filter nodes by code, for example <code>FRA</code> or <code>!DME</code>, then <code>Use endpoint</code>. If plain WireGuard is blocked it suggests AmneziaWG junk; if HTTP/3 is blocked, the HTTP/2 fallback.</p>
+<h2 id="ip-lists">IP lists</h2>
+<p>An <strong>IP list</strong> is a named set of addresses, ranges and optional ports. Lists feed profile endpoint sources, DNS-tunnel resolvers, group address sources and the WARP finder. Manage them from Routing Settings → <code>Routing</code> → <code>Manage IP lists</code>.</p>
+<p>Seeded lists include the Cloudflare WARP ranges for WireGuard and MASQUE, an Iran DNS resolver list, and a Russia DNS resolver list. <code>Import</code> adds lists from text, file or URL, or restores the defaults. A URL list can auto-update on an interval. Entries accept single IPs, CIDR ranges, <code>ip:port</code>, <code>[ipv6]:port</code>, ranges like <code>1.2.3.1-1.2.3.9</code>, comments and CSV; duplicates are removed.</p>
+<p>To use a list as a profile's endpoint source, open the profile's <code>Advanced Settings</code> and set <code>Server Address</code> to <code>IP list</code>. The core then tries addresses from the list instead of the single typed address.</p>
+<h2 id="find-resolvers">Find resolvers</h2>
+<p>DNS-tunnel profiles (DNSTT, MasterDNS) need working DNS resolvers. In the profile editor, <code>Find resolvers</code> scans a base IP list for resolvers that actually answer, with concurrency, a result limit, and latency/loss per result. <code>Use as resolvers</code> writes them into the profile; <code>Save as IP list</code> keeps them for reuse.</p>
+<h2 id="routing-tab">Routing tab extras</h2>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Default Domain Strategy</td>
+<td>Blank</td>
+<td>How server and DNS-server domains resolve: <code>ipv4_only</code>, <code>ipv6_only</code>, <code>prefer_ipv4</code>, <code>prefer_ipv6</code></td>
+</tr>
+<tr>
+<td>Resolve Domain Strategy</td>
+<td>Blank (off)</td>
+<td>Same choice for request domains</td>
+</tr>
+<tr>
+<td>Routing profiles auto update</td>
+<td>Off, 1440 min</td>
+<td>Refresh remote routing profiles on a schedule</td>
+</tr>
+<tr>
+<td>Remote Rule-set Mirror</td>
+<td>jsDelivr (Cloudflare)</td>
+<td>Where remote rule-sets are fetched from: GitHub or a jsDelivr mirror</td>
+</tr>
+</tbody>
+</table>
+
+      </div>
+      
+      
+      
+      <footer class="docs-article-footer">
+        
+        <a class="edit-link" href="https://github.com/rebeccapanel/RebConnect/edit/dev/docs-site/content/guides/dns_warp.md" target="_blank" rel="noopener noreferrer">
+        
+          <svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg>
+          Edit this page on GitHub
+        </a>
+        
+
+<nav class="prev-next" aria-label="Page navigation">
+  
+  <a class="prevnext-prev" href="https://rebeccapanel.github.io/RebConnect/guides/routing_rules/">
+    <span class="prevnext-dir">Previous</span>
+    Routing rules
+  </a>
+  
+  
+  <a class="prevnext-next" href="https://rebeccapanel.github.io/RebConnect/guides/settings/">
+    <span class="prevnext-dir">Next</span>
+    Settings
+  </a>
+  
+</nav>
+
+      </footer>
+    </article>
+  </main>
+  
+<nav class="docs-toc" aria-label="On this page">
+  <p class="docs-toc-title">
+    <svg class="ic" aria-hidden="true"><use href="#i-list"/></svg>
+    On this page
+  </p>
+  <ul><li><a href="#dns">DNS</a><ul><li><a href="#advanced-dns">Advanced DNS</a></li></ul></li><li><a href="#warp">WARP</a><ul><li><a href="#warp-endpoint">Find WARP endpoint</a></li></ul></li><li><a href="#ip-lists">IP lists</a></li><li><a href="#find-resolvers">Find resolvers</a></li><li><a href="#routing-tab">Routing tab extras</a></li></ul>
+</nav>
+
+    </main>
+  </div>
+
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <img src="https://rebeccapanel.github.io/RebConnect/images/rebconnect-logo.webp" alt="" width="34" height="34">
+      <b>RebConnect</b>
+      <p>A cross-platform desktop proxy client. Subscriptions, rule-based routing, system proxy and Tun mode, powered by sing-box and Xray-core.</p>
+    </div>
+    <nav class="footer-col" aria-label="Documentation">
+      <h3>Documentation</h3>
+      <ul>
+        <li><a href="https://rebeccapanel.github.io/RebConnect/get_started/">Get Started</a></li>
+        <li><a href="https://rebeccapanel.github.io/RebConnect/get_started/configuration/">Quick start</a></li>
+        <li><a href="https://rebeccapanel.github.io/RebConnect/guides/subscriptions/">Subscriptions</a></li>
+        <li><a href="https://rebeccapanel.github.io/RebConnect/guides/routing/">Routing</a></li>
+        <li><a href="https://rebeccapanel.github.io/RebConnect/get_started/downloads/">Downloads</a></li>
+      </ul>
+    </nav>
+    <nav class="footer-col" aria-label="Project">
+      <h3>Project</h3>
+      <ul>
+        <li><a href="https://github.com/rebeccapanel/RebConnect" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://github.com/rebeccapanel/RebConnect/releases" target="_blank" rel="noopener noreferrer">All releases</a></li>
+        <li><a href="https://rebeccapanel.github.io/RebConnect/reference/protocols/">Protocols</a></li>
+        <li><a href="https://rebeccapanel.github.io/RebConnect/reference/headless/">Headless and API</a></li>
+        <li><a href="https://github.com/rebeccapanel/Rebecca" target="_blank" rel="noopener noreferrer">Rebecca</a></li>
+      </ul>
+    </nav>
+    <nav class="footer-col" aria-label="Help">
+      <h3>Help</h3>
+      <ul>
+        <li><a href="https://rebeccapanel.github.io/RebConnect/help/faq/">FAQ</a></li>
+        <li><a href="https://rebeccapanel.github.io/RebConnect/help/troubleshooting/">Troubleshooting</a></li>
+        <li><a href="https://github.com/rebeccapanel/RebConnect/issues" target="_blank" rel="noopener noreferrer">Report an issue</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="footer-base">
+    <span class="route-dots" aria-hidden="true">
+      <i style="--c:#4f9bff"></i><i style="--c:#4ac78e"></i><i style="--c:#a9a7a3"></i><i style="--c:#e8b860"></i><i style="--c:#f06e6e"></i>
+    </span>
+    <span>RebConnect · Free and open-source under GPL-3.0.</span>
+  </div>
+</footer>
+  
+<script src="https://rebeccapanel.github.io/RebConnect/assets/js/highlight.min.js" defer></script>
+<script>
+  window.NOIR_BASE = "https://rebeccapanel.github.io/RebConnect";
+  
+  window.NOIR_I18N = {
+    copy: "Copy",
+    copied: "Copied",
+    copyManual: "Press Ctrl C",
+    noResults: "No results for",
+    theme: "Theme",
+    themeAuto: "auto",
+    themeLight: "light",
+    themeDark: "dark"
+  };
+</script>
+<script src="https://rebeccapanel.github.io/RebConnect/js/theme.js" defer></script>
+<script src="https://rebeccapanel.github.io/RebConnect/js/nav.js" defer></script>
+<script src="https://rebeccapanel.github.io/RebConnect/js/code.js" defer></script>
+<script src="https://rebeccapanel.github.io/RebConnect/js/toc.js" defer></script>
+<script src="https://rebeccapanel.github.io/RebConnect/js/reveal.js" defer></script>
+<script src="https://rebeccapanel.github.io/RebConnect/js/mermaid.js" defer></script>
+<script src="https://rebeccapanel.github.io/RebConnect/js/search.js" defer></script>
+
+</body>
+</html>

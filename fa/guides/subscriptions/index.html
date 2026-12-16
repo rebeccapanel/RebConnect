@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" >
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="اشتراک اضافه کنید، به‌روزش نگه دارید، کانفیگ‌هایش را فیلتر کنید و مصرف، انقضا و اطلاعیه‌ها را بخوانید.">
+  <title>اشتراک‌ها - RebConnect</title>
+
+  
+  <meta name="theme-color" content="#0b0b0c" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#fbfbfa" media="(prefers-color-scheme: light)">
+
+  
+  <script>
+    (function () {
+      var r = document.documentElement;
+      r.classList.add("js");
+      try {
+        var t = localStorage.getItem("rebconnect-theme");
+        if (t === "light" || t === "dark") r.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+
+  <meta property="og:title" content="اشتراک‌ها">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://rebeccapanel.github.io/RebConnect/fa/guides/subscriptions/">
+  <meta property="og:description" content="اشتراک اضافه کنید، به‌روزش نگه دارید، کانفیگ‌هایش را فیلتر کنید و مصرف، انقضا و اطلاعیه‌ها را بخوانید.">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="اشتراک‌ها">
+  <meta name="twitter:description" content="اشتراک اضافه کنید، به‌روزش نگه دارید، کانفیگ‌هایش را فیلتر کنید و مصرف، انقضا و اطلاعیه‌ها را بخوانید.">
+  <link rel="canonical" href="https://rebeccapanel.github.io/RebConnect/fa/guides/subscriptions/">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"اشتراک‌ها","url":"https://rebeccapanel.github.io/RebConnect/fa/guides/subscriptions/","description":"اشتراک اضافه کنید، به‌روزش نگه دارید، کانفیگ‌هایش را فیلتر کنید و مصرف، انقضا و اطلاعیه‌ها را بخوانید."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"RebConnect","item":"https://rebeccapanel.github.io/RebConnect/fa/"},{"@type":"ListItem","position":2,"name":"راهنماها","item":"https://rebeccapanel.github.io/RebConnect/fa/guides/"},{"@type":"ListItem","position":3,"name":"اشتراک‌ها"}]}</script>
+  <link rel="alternate" hreflang="fa" href="https://rebeccapanel.github.io/RebConnect/fa/guides/subscriptions/">
+<link rel="alternate" hreflang="en" href="https://rebeccapanel.github.io/RebConnect/guides/subscriptions/">
+<link rel="alternate" hreflang="x-default" href="https://rebeccapanel.github.io/RebConnect/guides/subscriptions/">
+
+  <link rel="icon" href="https://rebeccapanel.github.io/RebConnect/logos/favicon.ico" sizes="any">
+  <link rel="icon" href="https://rebeccapanel.github.io/RebConnect/logos/favicon-96x96.png" type="image/png" sizes="96x96">
+  <link rel="apple-touch-icon" href="https://rebeccapanel.github.io/RebConnect/logos/apple-touch-icon.png">
+  <link rel="manifest" href="https://rebeccapanel.github.io/RebConnect/logos/site.webmanifest">
+
+  
+  <link rel="preload" href="https://rebeccapanel.github.io/RebConnect/fonts/vazirmatn-arabic-variable.woff2" as="font" type="font/woff2" crossorigin>
+  
+
+  
+  <link rel="stylesheet" href="https://rebeccapanel.github.io/RebConnect/assets/css/highlight/atom-one-dark.min.css">
+  <link rel="stylesheet" href="https://rebeccapanel.github.io/RebConnect/css/style.css">
+  
+</head>
+<body>
+  <a class="skip-link" href="#main">پرش به محتوای اصلی</a>
+  
+<svg xmlns="http://www.w3.org/2000/svg" class="icon-sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0" />
+    <path d="M21 21l-6 -6" />
+  </symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M8 12a4 4 0 1 0 8 0a4 4 0 1 0 -8 0" />
+    <path d="M3 12h1m8 -9v1m8 8h1m-9 8v1m-6.4 -15.4l.7 .7m12.1 -.7l-.7 .7m0 11.4l.7 .7m-12.1 -.7l-.7 .7" />
+  </symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454l0 .008" />
+  </symbol>
+  <symbol id="i-contrast" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" />
+    <path d="M12 17a5 5 0 0 0 0 -10v10" />
+  </symbol>
+  <symbol id="i-chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M6 9l6 6l6 -6" />
+  </symbol>
+  <symbol id="i-menu-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 6l16 0" />
+    <path d="M4 12l16 0" />
+    <path d="M4 18l16 0" />
+  </symbol>
+  <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M18 6l-12 12" />
+    <path d="M6 6l12 12" />
+  </symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M7 9.667a2.667 2.667 0 0 1 2.667 -2.667h8.666a2.667 2.667 0 0 1 2.667 2.667v8.666a2.667 2.667 0 0 1 -2.667 2.667h-8.666a2.667 2.667 0 0 1 -2.667 -2.667l0 -8.666" />
+    <path d="M4.012 16.737a2.005 2.005 0 0 1 -1.012 -1.737v-10c0 -1.1 .9 -2 2 -2h10c.75 0 1.158 .385 1.5 1" />
+  </symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 12l5 5l10 -10" />
+  </symbol>
+  <symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 12l14 0" />
+    <path d="M13 18l6 -6" />
+    <path d="M13 6l6 6" />
+  </symbol>
+  <symbol id="i-arrow-up-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M17 7l-10 10" />
+    <path d="M8 7l9 0l0 9" />
+  </symbol>
+  <symbol id="i-arrow-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 12l14 0" />
+    <path d="M5 12l6 6" />
+    <path d="M5 12l6 -6" />
+  </symbol>
+  <symbol id="i-brand-github" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M9 19c-4.3 1.4 -4.3 -2.5 -6 -3m12 5v-3.5c0 -1 .1 -1.4 -.5 -2c2.8 -.3 5.5 -1.4 5.5 -6a4.6 4.6 0 0 0 -1.3 -3.2a4.2 4.2 0 0 0 -.1 -3.2s-1.1 -.3 -3.5 1.3a12.3 12.3 0 0 0 -6.2 0c-2.4 -1.6 -3.5 -1.3 -3.5 -1.3a4.2 4.2 0 0 0 -.1 3.2a4.6 4.6 0 0 0 -1.3 3.2c0 4.6 2.7 5.7 5.5 6c-.6 .6 -.6 1.2 -.5 2v3.5" />
+  </symbol>
+  <symbol id="i-pencil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+    <path d="M13.5 6.5l4 4" />
+  </symbol>
+  <symbol id="i-rocket" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 13a8 8 0 0 1 7 7a6 6 0 0 0 3 -5a9 9 0 0 0 6 -8a3 3 0 0 0 -3 -3a9 9 0 0 0 -8 6a6 6 0 0 0 -5 3" />
+    <path d="M7 14a6 6 0 0 0 -3 6a6 6 0 0 0 6 -3" />
+    <path d="M14 9a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" />
+  </symbol>
+  <symbol id="i-terminal-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M8 9l3 3l-3 3" />
+    <path d="M13 15l3 0" />
+    <path d="M3 6a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2l0 -12" />
+  </symbol>
+  <symbol id="i-lifebuoy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M8 12a4 4 0 1 0 8 0a4 4 0 1 0 -8 0" />
+    <path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" />
+    <path d="M15 15l3.35 3.35" />
+    <path d="M9 15l-3.35 3.35" />
+    <path d="M5.65 5.65l3.35 3.35" />
+    <path d="M18.35 5.65l-3.35 3.35" />
+  </symbol>
+  <symbol id="i-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M9 6l11 0" />
+    <path d="M9 12l11 0" />
+    <path d="M9 18l11 0" />
+    <path d="M5 6l0 .01" />
+    <path d="M5 12l0 .01" />
+    <path d="M5 18l0 .01" />
+  </symbol>
+  <symbol id="i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M7 8l-4 4l4 4" />
+    <path d="M17 8l4 4l-4 4" />
+    <path d="M14 4l-4 16" />
+  </symbol>
+  <symbol id="i-rss" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 19a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" />
+    <path d="M4 4a16 16 0 0 1 16 16" />
+    <path d="M4 11a9 9 0 0 1 9 9" />
+  </symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12" />
+    <path d="M16 3v4" />
+    <path d="M8 3v4" />
+    <path d="M4 11h16" />
+    <path d="M11 15h1" />
+    <path d="M12 15v3" />
+  </symbol>
+</svg>
+
+<header class="site-header">
+  <div class="header-inner">
+    <button class="icon-btn hamburger" id="drawerToggle" aria-label="باز کردن منو" aria-expanded="false" aria-controls="sidebar">
+      <svg class="ic" aria-hidden="true"><use href="#i-menu-2"/></svg>
+    </button>
+
+    <a href="https://rebeccapanel.github.io/RebConnect/fa/" class="header-logo" aria-label="صفحه اصلی RebConnect">
+      <img class="logo" src="https://rebeccapanel.github.io/RebConnect/images/rebconnect-logo.webp" alt="" width="28" height="28"><span class="logo-text">RebConnect</span>
+    </a>
+
+    <nav class="header-nav" aria-label="اصلی">
+      <a href="https://rebeccapanel.github.io/RebConnect/fa/get_started/">شروع کار</a>
+      <a href="https://rebeccapanel.github.io/RebConnect/fa/guides/">راهنماها</a>
+      <a href="https://rebeccapanel.github.io/RebConnect/fa/reference/">مرجع</a>
+      <a href="https://rebeccapanel.github.io/RebConnect/fa/get_started/downloads/">دانلود</a>
+    </nav>
+
+    <div class="header-right">
+      <button class="header-btn search-trigger" id="searchTrigger" aria-label="جستجو در مستندات">
+        <svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>
+        <span>جستجو</span>
+        <kbd>Ctrl K</kbd>
+      </button>
+
+      
+      
+      <nav class="lang-switcher" aria-label="زبان">
+        
+        <a href="https://rebeccapanel.github.io/RebConnect/guides/subscriptions/" hreflang="en">EN</a>
+        
+        <a href="https://rebeccapanel.github.io/RebConnect/fa/guides/subscriptions/" hreflang="fa" aria-current="true">FA</a>
+        
+      </nav>
+      
+
+      <a class="icon-btn" href="https://github.com/rebeccapanel/RebConnect" target="_blank" rel="noopener noreferrer" aria-label="RebConnect در GitHub">
+        <svg class="ic" aria-hidden="true"><use href="#i-brand-github"/></svg>
+      </a>
+
+      
+      <button class="icon-btn theme-toggle" id="themeToggle" data-mode="auto" type="button" aria-label="تم">
+        <svg class="ic ic-auto" aria-hidden="true"><use href="#i-contrast"/></svg>
+        <svg class="ic ic-light" aria-hidden="true"><use href="#i-sun"/></svg>
+        <svg class="ic ic-dark" aria-hidden="true"><use href="#i-moon"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="search-overlay" id="searchOverlay" role="dialog" aria-modal="true" aria-label="جستجو در مستندات" hidden>
+  <div class="search-modal">
+    <div class="search-input-wrap">
+      <svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>
+      <input type="search" id="searchInput" aria-label="جستجو در مستندات" placeholder="جستجو در مستندات" autocomplete="off" spellcheck="false">
+      <kbd id="searchClose" role="button" tabindex="0">Esc</kbd>
+    </div>
+    <div class="search-results" id="searchResults" role="listbox" aria-label="جستجو"></div>
+  </div>
+</div>
+<div class="docs-container">
+<div class="drawer-scrim" id="drawerScrim"></div>
+<aside class="docs-sidebar" id="sidebar">
+  <nav class="sidebar-nav" aria-label="مسیریابی مستندات">
+
+    
+    
+    <details class="sidebar-group">
+      <summary class="sidebar-heading">
+        <svg class="ic" aria-hidden="true"><use href="#i-rocket"/></svg>
+        <span>شروع کار</span>
+        <svg class="ic sidebar-chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+      </summary>
+      <ul class="sidebar-links">
+        
+        
+        <li><a href="https://rebeccapanel.github.io/RebConnect/fa/get_started/">نمای کلی</a></li>
+        
+        
+        
+        <li><a href="https://rebeccapanel.github.io/RebConnect/fa/get_started/installation/">نصب</a></li>
+        
+        
+        
+        <li><a href="https://rebeccapanel.github.io/RebConnect/fa/get_started/downloads/">دانلودها</a></li>
+        
+        
+        
+        <li><a href="https://rebeccapanel.github.io/RebConnect/fa/get_started/configuration/">شروع سریع</a></li>
+        
+        
+        
+        <li><a href="https://rebeccapanel.github.io/RebConnect/fa/get_started/interface/">پنجرهٔ برنامه</a></li>
+        
+        
+      </ul>
+    </details>
+    
+    <details class="sidebar-group" open>
+      <summary class="sidebar-heading">
+        <svg class="ic" aria-hidden="true"><use href="#i-rocket"/></svg>
+        <span>راهنماها</span>
+        <svg class="ic sidebar-chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+      </summary>
+      <ul class="sidebar-links">
+        
+        
+        <li><a href="https://rebeccapanel.github.io/RebConnect/fa/guides/">نمای کلی</a></li>
+        
+        
+        
+        <li><a href="https://rebeccapanel.github.io/RebConnect/fa/guides/subscriptions/" aria-current="page">اشتراک‌ها</a></li>
+        
+        
+        
+        <li><a href="https://rebeccapanel.github.io/RebConnect/fa/guides/profiles/">پروفایل‌ها و تست</a></li>
+        
+        
+        
+        <li><a href="https://rebeccapanel.github.io/RebConnect/fa/guides/recipes/">دستورالعمل‌های عملی</a></li>
+        
+        
+        
+        <li><a href="https://rebeccapanel.github.io/RebConnect/fa/guides/proxy_modes/">پروکسی سیستمی و حالت Tun</a></li>
+        
+        
+        
+        <li><a href="https://rebeccapanel.github.io/RebConnect/fa/guides/routing/">مسیریابی</a></li>
+        
+        
+        
+        <li><a href="https://rebeccapanel.github.io/RebConnect/fa/guides/routing_rules/">قانون‌های مسیریابی</a></li>
+        
+        
+        
+        <li><a href="https://rebeccapanel.github.io/RebConnect/fa/guides/dns_warp/">DNS، WARP و فهرست‌های IP</a></li>
+        
+        
+        
+        <li><a href="https://rebeccapanel.github.io/RebConnect/fa/guides/settings/">تنظیمات</a></li>
+        
+        
+        
+        <li><a href="https://rebeccapanel.github.io/RebConnect/fa/guides/shortcuts/">شورتکات‌ها و پالت فرمان</a></li>
+        
+        
+        
+        <li><a href="https://rebeccapanel.github.io/RebConnect/fa/guides/connections_logs/">اتصال‌ها، لاگ و ترافیک</a></li>
+        
+        
+        
+        <li><a href="https://rebeccapanel.github.io/RebConnect/fa/guides/otp_backup/">OTP و پشتیبان‌گیری</a></li>
+        
+        
+        
+        <li><a href="https://rebeccapanel.github.io/RebConnect/fa/guides/kill_switch/">کیل‌سوییچ</a></li>
+        
+        
+        
+        <li><a href="https://rebeccapanel.github.io/RebConnect/fa/guides/startup/">اجرا همراه سیستم</a></li>
+        
+        
+      </ul>
+    </details>
+    
+    <details class="sidebar-group">
+      <summary class="sidebar-heading">
+        <svg class="ic" aria-hidden="true"><use href="#i-rocket"/></svg>
+        <span>مرجع</span>
+        <svg class="ic sidebar-chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+      </summary>
+      <ul class="sidebar-links">
+        
+        
+        <li><a href="https://rebeccapanel.github.io/RebConnect/fa/reference/">نمای کلی</a></li>
+        
+        
+        
+        <li><a href="https://rebeccapanel.github.io/RebConnect/fa/reference/protocols/">پروتکل‌ها</a></li>
+        
+        
+        
+        <li><a href="https://rebeccapanel.github.io/RebConnect/fa/reference/headless/">بدون رابط، API و رابط وب</a></li>
+        
+        
+        
+        <li><a href="https://rebeccapanel.github.io/RebConnect/fa/reference/providers/">برای ارائه‌دهنده‌ها و پنل‌ها</a></li>
+        
+        
+        
+        <li><a href="https://rebeccapanel.github.io/RebConnect/fa/reference/trust/">داده، پورت‌ها و حریم خصوصی</a></li>
+        
+        
+      </ul>
+    </details>
+    
+    <details class="sidebar-group">
+      <summary class="sidebar-heading">
+        <svg class="ic" aria-hidden="true"><use href="#i-rocket"/></svg>
+        <span>راهنما</span>
+        <svg class="ic sidebar-chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+      </summary>
+      <ul class="sidebar-links">
+        
+        
+        <li><a href="https://rebeccapanel.github.io/RebConnect/fa/help/">نمای کلی</a></li>
+        
+        
+        
+        <li><a href="https://rebeccapanel.github.io/RebConnect/fa/help/faq/">پرسش‌های متداول</a></li>
+        
+        
+        
+        <li><a href="https://rebeccapanel.github.io/RebConnect/fa/help/troubleshooting/">رفع اشکال</a></li>
+        
+        
+      </ul>
+    </details>
+    
+
+  </nav>
+</aside>
+  <main id="main" class="docs-main">
+    <article>
+      <h1 class="docs-title">اشتراک‌ها</h1>
+      <p class="docs-lede">اشتراک اضافه کنید، به‌روزش نگه دارید، کانفیگ‌هایش را فیلتر کنید و مصرف، انقضا و اطلاعیه‌ها را بخوانید.</p>
+      <div class="prose">
+        <p>اشتراک لینکی است که فهرستی از کانفیگ‌ها برمی‌گرداند. RebConnect آن را به‌صورت یک <strong>گروه</strong> نگه می‌دارد و گروه را از روی لینک تازه می‌کند؛ پس وقتی ارائه‌دهنده سرورها را عوض می‌کند، فهرست تازه را بدون دست‌کاری می‌گیرید.</p>
+<figure class="shot">
+  <img src="../../../images/screens/subscriptions.webp" alt="صفحهٔ اشتراک‌ها" loading="lazy">
+  <figcaption>Subscriptions: هر گروه با نوع، تعداد کانفیگ، وضعیت به‌روزرسانی و مصرف.</figcaption>
+</figure>
+<h2 id="add">افزودن اشتراک</h2>
+<ul>
+<li><code>Subscriptions</code> ← <code>Add</code> ← <code>Subscription (from a link)</code>، لینک را بچسبانید و تأیید کنید.</li>
+<li>یا در <code>Home</code> از <code>+</code> گزینهٔ <code>Add subscription</code>.</li>
+<li>یا لینک را هر جا با <strong>Ctrl+V</strong> بچسبانید: لینک سادهٔ <code>http(s)://</code> اشتراک فرض می‌شود و بدون پرسش اضافه می‌شود.</li>
+<li>یا لینک <code>throne://addsub/…</code> ارائه‌دهنده را باز کنید؛ RebConnect اول می‌پرسد و <code>Auto update</code> از قبل روشن است.</li>
+</ul>
+<p>نام گروه از میزبان لینک یا از نامی که ارائه‌دهنده می‌فرستد گرفته می‌شود. هر گروه یک آدرس اشتراک دارد؛ برای ارائه‌دهندهٔ دوم، گروه دوم اضافه کنید.</p>
+<aside class="callout callout--warning">
+  <span class="callout-label">هشدار</span>
+  
+</aside>
+<p>چون لینک ساده اشتراک فرض می‌شود، لینک پروکسی تکی <code>http://user:pass@host:port</code> اگر تنها چسبانده شود گروه اشتراک می‌شود، نه پروفایل. لینک‌های پروکسی HTTP داخل فهرست لینک یا فایل درست وارد می‌شوند.
+{% end %}</p>
+<h2 id="page">صفحهٔ اشتراک‌ها</h2>
+<p>هر ردیف نام گروه، <code>Local group</code> یا <code>Subscription</code> بودن، تعداد کانفیگ، آخرین به‌روزرسانی، مصرف، انقضا و خاموش بودن به‌روزرسانی خودکار را نشان می‌دهد. روی ردیف بزنید تا کانفیگ‌هایش در Home دیده شود. دکمه‌ها به‌روزرسانی فوری، ویرایش گروه یا <code>More</code> برای کپی لینک، نمایش کانفیگ‌ها و حذف هستند.</p>
+<p><code>Update all</code> بالای صفحه همهٔ گروه‌های اشتراک را یکجا تازه می‌کند. <code>Subscription settings</code> گزینه‌های سراسری به‌روزرسانی و درخواست را در Basic Settings باز می‌کند.</p>
+<figure class="shot">
+  <img src="../../../images/screens/subscriptions-groups.webp" alt="ردیف‌های گروه با دکمه‌های به‌روزرسانی، ویرایش و بیشتر" loading="lazy">
+  <figcaption>ردیف‌های گروه: به‌روزرسانی، ویرایش و عمل‌های بیشتر برای هر گروه.</figcaption>
+</figure>
+<h2 id="updating">به‌روزرسانی</h2>
+<p>یک گروه را با آیکون تازه‌سازی در Home، <code>Update now</code> در این صفحه یا <strong>Ctrl+U</strong> به‌روز کنید. بعد از به‌روزرسانی دستی پنجره‌ای نشان می‌دهد چه عوض شده: پروفایل‌های افزوده، به‌روز و حذف‌شده. به‌روزرسانی خودکار همان گزارش را به‌جای مزاحمت در لاگ می‌نویسد.</p>
+<p>RebConnect پروفایل‌ها را اول با محتوا، بعد هویت و بعد نام جور می‌کند؛ پس نتیجهٔ تست‌ها، سنجاق‌ها و پروفایل در حال اجرا از به‌روزرسانی جان سالم به در می‌برند. ترتیبی که ارائه‌دهنده می‌فرستد ترتیب گروه می‌شود و پروفایل‌های سنجاق‌شده بالا می‌مانند. انتخاب‌گرهای خودکاری که به گروه افزوده‌اید هرگز با به‌روزرسانی حذف نمی‌شوند.</p>
+<p>اگر به‌روزرسانی چیزی قابل استفاده برنگرداند، یا فیلترهای شما همه‌چیز را حذف کنند، گروه دقیقاً همان‌طور که بود می‌ماند و گزارش دلیل را می‌گوید. اشتراک منقضی یا خالی هرگز کانفیگ‌هایتان را پاک نمی‌کند.</p>
+<h3 id="auto-update">به‌روزرسانی خودکار</h3>
+<p>گزینه‌های سراسری در <code>Basic Settings</code> ← <code>Subscriptions</code> هستند:</p>
+<table>
+<thead>
+<tr>
+<th>گزینه</th>
+<th>پیش‌فرض</th>
+<th>معنی</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Auto Update → Enable</td>
+<td>خاموش</td>
+<td>تازه‌سازی اشتراک‌ها طبق زمان‌بندی</td>
+</tr>
+<tr>
+<td>Interval (minute)</td>
+<td>30</td>
+<td>هر چند دقیقه؛ کمتر از 30 نامعتبر است</td>
+</tr>
+<tr>
+<td>Use the update interval sent by the server</td>
+<td>خاموش</td>
+<td>احترام به <code>profile-update-interval</code> ارائه‌دهنده</td>
+</tr>
+<tr>
+<td>Clear profiles before updating</td>
+<td>خاموش</td>
+<td>جایگزینی به‌جای تطبیق؛ نتیجهٔ تست و سنجاق از دست می‌رود</td>
+</tr>
+<tr>
+<td>Show the changes window after a manual update</td>
+<td>روشن</td>
+<td>گزارش افزوده/به‌روز/حذف‌شده</td>
+</tr>
+<tr>
+<td>Allow stopping the active profile</td>
+<td>خاموش</td>
+<td>اجازه دهد به‌روزرسانی پروفایل در حال اجرا را اگر ناپدید شده متوقف کند</td>
+</tr>
+</tbody>
+</table>
+<p>هر گروه می‌تواند بازه را عوض کند یا کنار بکشد: در ویرایشگر گروه <code>Skip automatic update</code> آن را از زمان‌بندی بیرون می‌کند (به‌روزرسانی دستی و هنگام اجرا هنوز کار می‌کند) و <code>Update when the app starts</code> چند ثانیه بعد از اجرا تازه‌اش می‌کند. بازهٔ گروه حتی وقتی زمان‌بندی سراسری خاموش است کار می‌کند.</p>
+<h2 id="card">مصرف، انقضا و اطلاعیه‌ها</h2>
+<p>بالای فهرست کانفیگ، گروه اشتراک کارتی نشان می‌دهد: نوار مصرف با مقدار استفاده‌شده و کل (یا ∞)، نشان انقضا و بازهٔ به‌روزرسانی خودکار با منبعش. دکمه‌ها جزئیات، پورتال و صفحهٔ پشتیبانی ارائه‌دهنده را باز می‌کنند یا کارت را پنهان می‌کنند (<code>Hide subscription card</code> در ویرایشگر گروه برای همیشه پنهانش می‌کند).</p>
+<p>اطلاعیهٔ ارائه‌دهنده در دیالوگ جزئیات است، نه روی کارت. نقطهٔ قرمز روی دکمهٔ اطلاعات یعنی هنوز نخوانده‌ایدش؛ باز کردن جزئیات خوانده‌شده علامتش می‌زند. اشتراک منقضی نام گروه را قرمز می‌کند.</p>
+<h2 id="group-options">گزینه‌های گروه</h2>
+<p>روی گروه راست‌کلیک کنید یا در صفحهٔ اشتراک‌ها <code>Edit</code> را بزنید. ویرایشگر برای گروه محلی و اشتراک یکی است؛ بخش اشتراک فقط برای اشتراک‌ها دیده می‌شود. نوع گروه بعد از ساخت ثابت است: گروه محلی نمی‌تواند اشتراک شود.</p>
+<table>
+<thead>
+<tr>
+<th>گزینه</th>
+<th>معنی</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Name</td>
+<td>نام گروه</td>
+</tr>
+<tr>
+<td>Front Proxy</td>
+<td>هر پروفایل گروه اول از این پروفایل می‌گذرد</td>
+</tr>
+<tr>
+<td>Landing Proxy</td>
+<td>هر پروفایل گروه از این پروفایل خارج می‌شود</td>
+</tr>
+<tr>
+<td>Routing Profile</td>
+<td>پروفایل مسیریابی برای پروفایل‌های این گروه، به‌جای سراسری</td>
+</tr>
+<tr>
+<td>Auto clear unavailable profiles</td>
+<td>بعد از تست URL، پروفایل‌های تایم‌اوت‌شده حذف شوند</td>
+</tr>
+<tr>
+<td>URL</td>
+<td>لینک اشتراک؛ <code>http</code>، <code>https</code> یا <code>file</code></td>
+</tr>
+<tr>
+<td>Skip automatic update</td>
+<td>بیرون ماندن از زمان‌بندی</td>
+</tr>
+<tr>
+<td>Update when the app starts</td>
+<td>تازه‌سازی کمی بعد از اجرا</td>
+</tr>
+<tr>
+<td>Use the subscription&#39;s routing profile</td>
+<td>وارد کردن مسیریابی‌ای که ارائه‌دهنده با اشتراک می‌فرستد</td>
+</tr>
+<tr>
+<td>Hide subscription card</td>
+<td>کارت مصرف/انقضا نشان داده نشود</td>
+</tr>
+<tr>
+<td>Copy profile share links</td>
+<td>کپی همهٔ پروفایل‌ها به‌صورت لینک اشتراکی یا لینک عمیق</td>
+</tr>
+</tbody>
+</table>
+<h3 id="subscription-routing">مسیریابی خود اشتراک</h3>
+<p>با روشن بودن <code>Use the subscription's routing profile</code> هر به‌روزرسانی مسیریابی ارسالی ارائه‌دهنده را هم وارد می‌کند، با قالب Happ یا لینک <code>throne://route/…</code>. به‌صورت پروفایل مسیریابی متعلق به گروه نگه داشته می‌شود، خودکار برای گروه انتخاب می‌شود، در هر به‌روزرسانی درجا تازه می‌شود و با گروه حذف می‌شود. تنظیمات DNS داخل آن نادیده گرفته می‌شود؛ DNS شما مال خودتان می‌ماند.</p>
+<h2 id="advanced">تنظیمات پیشرفتهٔ گروه</h2>
+<p>دکمهٔ <code>Advanced</code> در ویرایشگر گروه بازنویسی‌های مخصوص گروه را باز می‌کند. هر چه خالی بماند از تنظیم سراسری ارث می‌برد.</p>
+<h3 id="request">درخواست</h3>
+<table>
+<thead>
+<tr>
+<th>گزینه</th>
+<th>معنی</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>User Agent</td>
+<td>هنگام دریافت فرستاده می‌شود؛ خالی یعنی مقدار سراسری</td>
+</tr>
+<tr>
+<td>TLS Version</td>
+<td><code>Auto</code>، <code>TLS 1.2</code> یا <code>TLS 1.3</code>. TLS 1.2 اغلب از سدهایی که دست‌دهی را انگشت‌نگاری می‌کنند می‌گذرد</td>
+</tr>
+<tr>
+<td>HTTP Version</td>
+<td><code>Auto</code> یا <code>HTTP/1.1</code></td>
+</tr>
+<tr>
+<td>Send HWID</td>
+<td>شناسهٔ دستگاه، مدل و سیستم‌عامل با درخواست فرستاده شود</td>
+</tr>
+<tr>
+<td>HWID / OS / OS Version / Device Model</td>
+<td>بازنویسی مقادیر ارسالی</td>
+</tr>
+</tbody>
+</table>
+<p>بعضی پنل‌ها تعداد دستگاه‌های یک اشتراک را محدود می‌کنند و تا HWID فرستاده نشود به‌روزرسانی را رد می‌کنند. در آن صورت RebConnect گروه را دست‌نخورده می‌گذارد و <code>Send HWID for this subscription</code> را پیشنهاد می‌دهد. HWID دستگاه شما را به ارائه‌دهنده معرفی می‌کند؛ فقط وقتی فعالش کنید که ارائه‌دهنده لازمش دارد.</p>
+<h3 id="filter">فیلتر</h3>
+<p>فیلترها هنگام تجزیهٔ اشتراک اجرا می‌شوند. حذف بر نگه‌داشتن پیروز است و اگر فیلترها همه‌چیز را حذف کنند، گروه دست‌نخورده می‌ماند.</p>
+<table>
+<thead>
+<tr>
+<th>گزینه</th>
+<th>معنی</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Keep only matching</td>
+<td>فقط پروفایل‌هایی بمانند که نامشان با الگو جور است، مثل <code>HK|Hong Kong</code></td>
+</tr>
+<tr>
+<td>Remove matching</td>
+<td>پروفایل‌هایی که نامشان جور است حذف شوند، مثل <code>expire|traffic</code></td>
+</tr>
+<tr>
+<td>Remove types</td>
+<td>پروتکل‌های کامل حذف شوند، مثل همهٔ Shadowsocksها</td>
+</tr>
+<tr>
+<td>Countries</td>
+<td>فقط کشورهای فهرست‌شده بمانند (<code>HK,JP</code>) یا حذف شوند (<code>!RU</code>)؛ با تست آی‌پی خروجی سنجیده می‌شود و ناشناخته‌ها بعد از به‌روزرسانی تست می‌شوند</td>
+</tr>
+</tbody>
+</table>
+<h3 id="after-update">بعد از هر به‌روزرسانی</h3>
+<table>
+<thead>
+<tr>
+<th>گزینه</th>
+<th>معنی</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Update Interval</td>
+<td>زمان‌بندی مخصوص این گروه به دقیقه</td>
+</tr>
+<tr>
+<td>Server Interval</td>
+<td>استفاده یا نادیده گرفتن بازهٔ ارائه‌دهنده برای این گروه</td>
+</tr>
+<tr>
+<td>Keep working profiles</td>
+<td>پروفایل‌هایی که تستشان قبول شده از حذف توسط ارائه‌دهنده جان سالم به در ببرند</td>
+</tr>
+<tr>
+<td>Remove duplicate / insecure / invalid profiles</td>
+<td>پاک‌سازی گروه بعد از هر به‌روزرسانی</td>
+</tr>
+<tr>
+<td>Run URL test</td>
+<td>تست همه بعد از به‌روزرسانی، با امکان حذف دسترس‌ناپذیرها و مرتب‌سازی بر اساس تأخیر</td>
+</tr>
+</tbody>
+</table>
+<h2 id="formats">اشتراک چه می‌تواند داشته باشد</h2>
+<p>بدنه می‌تواند فهرست لینک اشتراکی، base64 آن، JSON مربوط به sing-box یا Xray، YAML کلش/mihomo، SIP008، اشتراک TrustTunnel، فایل WireGuard یا OpenVPN یا لینک‌های پوششی برنامه‌های دیگر باشد. فراداده از هدرهای پاسخ یا کامنت‌های <code>#key: value</code> می‌آید: مصرف و انقضا، بازهٔ به‌روزرسانی، عنوان، آدرس پورتال و پشتیبانی، اطلاعیه، تاریخ شارژ و مسیریابی. لینک‌های رمزگذاری‌شدهٔ Happ و v2raytun با توضیح رد می‌شوند، چون فقط همان برنامه‌ها می‌توانند بخوانندشان.</p>
+<p>اگر دریافت به‌جای کانفیگ صفحهٔ HTML برگرداند، گزارش همین را می‌گوید و عوض کردن نسخهٔ TLS، نسخهٔ HTTP یا User Agent را پیشنهاد می‌دهد؛ معمولاً صفحهٔ مسدودسازی یا دیوار ورود است و گروه دست‌نخورده می‌ماند.</p>
+<h2 id="check-it-worked">بررسی کنید درست شد</h2>
+<div class="verify"><p><b>بررسی کنید درست شد:</b> کارت گروه مصرف و انقضا (یا ∞) نشان می‌دهد، صفحهٔ Subscriptions زمان به‌روزرسانی تازه دارد و به‌روزرسانی دستی با گزارش تغییرات تمام می‌شود. نقطهٔ قرمز روی دکمهٔ اطلاعات اطلاعیهٔ خوانده‌نشدهٔ ارائه‌دهنده است، نه خطا.</p></div>
+
+      </div>
+      
+      
+      
+      <footer class="docs-article-footer">
+        
+        <a class="edit-link" href="https://github.com/rebeccapanel/RebConnect/edit/dev/docs-site/content/guides/subscriptions.fa.md" target="_blank" rel="noopener noreferrer">
+        
+          <svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg>
+          ویرایش این صفحه در GitHub
+        </a>
+        
+
+<nav class="prev-next" aria-label="مسیریابی صفحه">
+  
+  <a class="prevnext-prev" href="https://rebeccapanel.github.io/RebConnect/fa/guides/">
+    <span class="prevnext-dir">قبلی</span>
+    راهنماها
+  </a>
+  
+  
+  <a class="prevnext-next" href="https://rebeccapanel.github.io/RebConnect/fa/guides/profiles/">
+    <span class="prevnext-dir">بعدی</span>
+    پروفایل‌ها و تست
+  </a>
+  
+</nav>
+
+      </footer>
+    </article>
+  </main>
+  
+<nav class="docs-toc" aria-label="در این صفحه">
+  <p class="docs-toc-title">
+    <svg class="ic" aria-hidden="true"><use href="#i-list"/></svg>
+    در این صفحه
+  </p>
+  <ul><li><a href="#add">افزودن اشتراک</a></li><li><a href="#page">صفحهٔ اشتراک‌ها</a></li><li><a href="#updating">به‌روزرسانی</a><ul><li><a href="#auto-update">به‌روزرسانی خودکار</a></li></ul></li><li><a href="#card">مصرف، انقضا و اطلاعیه‌ها</a></li><li><a href="#group-options">گزینه‌های گروه</a><ul><li><a href="#subscription-routing">مسیریابی خود اشتراک</a></li></ul></li><li><a href="#advanced">تنظیمات پیشرفتهٔ گروه</a><ul><li><a href="#request">درخواست</a></li><li><a href="#filter">فیلتر</a></li><li><a href="#after-update">بعد از هر به‌روزرسانی</a></li></ul></li><li><a href="#formats">اشتراک چه می‌تواند داشته باشد</a></li><li><a href="#check-it-worked">بررسی کنید درست شد</a></li></ul>
+</nav>
+
+    </main>
+  </div>
+
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <img src="https://rebeccapanel.github.io/RebConnect/images/rebconnect-logo.webp" alt="" width="34" height="34">
+      <b>RebConnect</b>
+      <p>کلاینت پروکسی دسکتاپ برای همهٔ سیستم‌ها. اشتراک، مسیریابی مبتنی بر قانون، پروکسی سیستمی و حالت Tun، با موتور sing-box و Xray-core.</p>
+    </div>
+    <nav class="footer-col" aria-label="مستندات">
+      <h3>مستندات</h3>
+      <ul>
+        <li><a href="https://rebeccapanel.github.io/RebConnect/fa/get_started/">شروع کار</a></li>
+        <li><a href="https://rebeccapanel.github.io/RebConnect/fa/get_started/configuration/">شروع سریع</a></li>
+        <li><a href="https://rebeccapanel.github.io/RebConnect/fa/guides/subscriptions/">اشتراک‌ها</a></li>
+        <li><a href="https://rebeccapanel.github.io/RebConnect/fa/guides/routing/">مسیریابی</a></li>
+        <li><a href="https://rebeccapanel.github.io/RebConnect/fa/get_started/downloads/">دانلود</a></li>
+      </ul>
+    </nav>
+    <nav class="footer-col" aria-label="پروژه">
+      <h3>پروژه</h3>
+      <ul>
+        <li><a href="https://github.com/rebeccapanel/RebConnect" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://github.com/rebeccapanel/RebConnect/releases" target="_blank" rel="noopener noreferrer">همه نسخه‌ها</a></li>
+        <li><a href="https://rebeccapanel.github.io/RebConnect/fa/reference/protocols/">پروتکل‌ها</a></li>
+        <li><a href="https://rebeccapanel.github.io/RebConnect/fa/reference/headless/">بدون رابط و API</a></li>
+        <li><a href="https://github.com/rebeccapanel/Rebecca" target="_blank" rel="noopener noreferrer">Rebecca</a></li>
+      </ul>
+    </nav>
+    <nav class="footer-col" aria-label="راهنما">
+      <h3>راهنما</h3>
+      <ul>
+        <li><a href="https://rebeccapanel.github.io/RebConnect/fa/help/faq/">پرسش‌های متداول</a></li>
+        <li><a href="https://rebeccapanel.github.io/RebConnect/fa/help/troubleshooting/">رفع اشکال</a></li>
+        <li><a href="https://github.com/rebeccapanel/RebConnect/issues" target="_blank" rel="noopener noreferrer">گزارش مشکل</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="footer-base">
+    <span class="route-dots" aria-hidden="true">
+      <i style="--c:#4f9bff"></i><i style="--c:#4ac78e"></i><i style="--c:#a9a7a3"></i><i style="--c:#e8b860"></i><i style="--c:#f06e6e"></i>
+    </span>
+    <span>RebConnect · رایگان و متن‌باز تحت مجوز GPL-3.0.</span>
+  </div>
+</footer>
+  
+<script src="https://rebeccapanel.github.io/RebConnect/assets/js/highlight.min.js" defer></script>
+<script>
+  window.NOIR_BASE = "https://rebeccapanel.github.io/RebConnect";
+  
+  window.NOIR_I18N = {
+    copy: "کپی",
+    copied: "کپی شد",
+    copyManual: "کلید Ctrl C را فشار دهید",
+    noResults: "نتیجه‌ای یافت نشد برای",
+    theme: "تم",
+    themeAuto: "خودکار",
+    themeLight: "روشن",
+    themeDark: "تاریک"
+  };
+</script>
+<script src="https://rebeccapanel.github.io/RebConnect/js/theme.js" defer></script>
+<script src="https://rebeccapanel.github.io/RebConnect/js/nav.js" defer></script>
+<script src="https://rebeccapanel.github.io/RebConnect/js/code.js" defer></script>
+<script src="https://rebeccapanel.github.io/RebConnect/js/toc.js" defer></script>
+<script src="https://rebeccapanel.github.io/RebConnect/js/reveal.js" defer></script>
+<script src="https://rebeccapanel.github.io/RebConnect/js/mermaid.js" defer></script>
+<script src="https://rebeccapanel.github.io/RebConnect/js/search.js" defer></script>
+
+</body>
+</html>

@@ -496,7 +496,7 @@
 <p>Some things are never included: traffic statistics, logs, geo assets, and the API key file stay out of every backup. WebDAV credentials never enter a backup either, so restoring a backup never restores — or exposes — the password to your WebDAV server.</p>
 <aside class="callout callout--warning">
   <span class="callout-label">Warning</span>
-  <p><strong>Backup files are not encrypted.</strong> The <code>.thrbackup</code> file contains your server credentials and OTP secrets in readable form. Anyone who gets the file gets your configs and can generate your two-factor codes. Store it somewhere private, and encrypt the file yourself before putting it on shared or cloud storage.</p>
+  <p><strong>Backup files are not encrypted.</strong> The <code>.rcbackup</code> file contains your server credentials and OTP secrets in readable form. Anyone who gets the file gets your configs and can generate your two-factor codes. Store it somewhere private, and encrypt the file yourself before putting it on shared or cloud storage.</p>
 
 </aside>
 <p>That warning is the entire security model, so it is worth stating plainly: a backup is as sensitive as your passwords, and it should be handled like one. A private folder on an encrypted disk is a reasonable home for it. A public link, a shared drive, or a chat attachment is not.</p>
@@ -504,13 +504,13 @@
 <ol>
 <li>Open <code>Basic Settings</code> → <code>Backup</code>.</li>
 <li>Tick the parts to include. For a full safety net, tick everything: profiles, routing profiles, settings, OTP entries, IP lists and scans, and custom icons.</li>
-<li>Create the backup and save the <code>.thrbackup</code> file somewhere private.</li>
+<li>Create the backup and save the <code>.rcbackup</code> file somewhere private.</li>
 <li>Make a note of anything you left out. In particular, a backup without OTP entries will not rescue your two-factor codes.</li>
 </ol>
 <p>The moments that call for a backup are the moments before big changes: importing a large pile of configs, rewriting routing rules, reinstalling the system, or handing the computer to someone else.</p>
 <h3 id="backup-restore">Restore a backup</h3>
 <ol>
-<li>Open <code>Basic Settings</code> → <code>Backup</code>, choose restore, and pick the <code>.thrbackup</code> file.</li>
+<li>Open <code>Basic Settings</code> → <code>Backup</code>, choose restore, and pick the <code>.rcbackup</code> file.</li>
 <li>Choose which parts to bring back. Only the ticked parts are replaced; the rest of your current setup stays as it is.</li>
 <li>Confirm. RebConnect replaces those parts and restarts.</li>
 <li>After the restart, check the things that matter: your groups are present, the routing profile is the one you expect, and a test connection works.</li>

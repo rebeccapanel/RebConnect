@@ -561,7 +561,7 @@
 <p><strong>Verify:</strong> names resolve and pages load with Tun still on — turning Tun off to make it work is not the fix, only a confirmation of the cause.</p>
 <h2 id="restore-refused">Backup restore asks for a restart, or refuses the file</h2>
 <p><strong>Symptom:</strong> a restore finishes but nothing changes until you restart, or the backup file is rejected outright.</p>
-<p><strong>Cause:</strong> restored settings apply on restart by design, so the delay is expected. Rejection means the file is not a <code>.thrbackup</code> or is damaged.</p>
+<p><strong>Cause:</strong> restored settings apply on restart by design, so the delay is expected. Rejection means the file is not a <code>.rcbackup</code> or is damaged.</p>
 <p><strong>Check:</strong> check the file extension, and that the file came from a RebConnect backup rather than a subscription export.</p>
 <p><strong>Fix:</strong> restart when asked. For a refused file, re-export the backup from the source machine and restore the fresh copy.</p>
 <p><strong>Verify:</strong> after the restart, groups, routing and settings match the source machine.</p>

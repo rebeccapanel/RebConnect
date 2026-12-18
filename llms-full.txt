@@ -1508,7 +1508,7 @@ RebConnect احراز هویت داخلی برای کدهای دومرحله‌�
 برخی چیزها هرگز گنجانده نمی‌شوند: آمار ترافیک، لاگ‌ها، دارایی‌های جغرافیایی و فایل کلید API از هر پشتیبانی بیرون می‌مانند. اطلاعات ورود WebDAV نیز هرگز وارد پشتیبان نمی‌شوند؛ پس بازیابی پشتیبان هرگز رمز سرور WebDAV شما را بازیابی — یا افشا — نمی‌کند.
 
 {% alert_warning() %}
-**فایل‌های پشتیبان رمزگذاری نشده‌اند.** فایل `.thrbackup` اطلاعات ورود سرور و رازهای OTP شما را به شکل خواندنی دارد. هر کس فایل را به دست آورد کانفیگ‌هایتان را به دست آورده است و می‌تواند کدهای دومرحله‌ای‌تان را بسازد. آن را جایی خصوصی نگه دارید و پیش از گذاشتن روی ذخیره‌سازی مشترک یا ابری، خودتان فایل را رمزگذاری کنید.
+**فایل‌های پشتیبان رمزگذاری نشده‌اند.** فایل `.rcbackup` اطلاعات ورود سرور و رازهای OTP شما را به شکل خواندنی دارد. هر کس فایل را به دست آورد کانفیگ‌هایتان را به دست آورده است و می‌تواند کدهای دومرحله‌ای‌تان را بسازد. آن را جایی خصوصی نگه دارید و پیش از گذاشتن روی ذخیره‌سازی مشترک یا ابری، خودتان فایل را رمزگذاری کنید.
 {% end %}
 
 آن هشدار همهٔ مدل امنیتی است، پس ارزش دارد ساده گفته شود: پشتیبان به‌اندازهٔ رمزهایتان حساس است و باید مانند رمز با آن رفتار شود. پوشه‌ای خصوصی روی دیسکی رمزگذاری‌شده خانهٔ معقولی برای آن است. لینک عمومی، درایو مشترک یا پیوست چت نیست.
@@ -1517,14 +1517,14 @@ RebConnect احراز هویت داخلی برای کدهای دومرحله‌�
 
 1. `Basic Settings` ← `Backup` را باز کنید.
 2. بخش‌های گنجاندنی را تیک بزنید. برای شبکهٔ ایمنی کامل، همه را تیک بزنید: پروفایل‌ها، پروفایل‌های مسیریابی، تنظیمات، ورودی‌های OTP، فهرست‌های IP و اسکن‌ها و آیکون‌های سفارشی.
-3. پشتیبان را بسازید و فایل `.thrbackup` را جایی خصوصی ذخیره کنید.
+3. پشتیبان را بسازید و فایل `.rcbackup` را جایی خصوصی ذخیره کنید.
 4. هر چیزی را که بیرون گذاشته‌اید یادداشت کنید. به‌ویژه، پشتیبانی بدون ورودی‌های OTP کدهای دومرحله‌ای‌تان را نجات نخواهد داد.
 
 لحظه‌هایی که پشتیبان می‌طلبند لحظه‌های پیش از تغییرهای بزرگ‌اند: وارد کردن انبوهی از کانفیگ‌ها، بازنویسی قانون‌های مسیریابی، نصب دوبارهٔ سیستم یا سپردن رایانه به دیگری.
 
 ### پشتیبان را بازیابی کنید {#backup-restore}
 
-1. `Basic Settings` ← `Backup` را باز کنید، بازیابی را انتخاب کنید و فایل `.thrbackup` را برگزینید.
+1. `Basic Settings` ← `Backup` را باز کنید، بازیابی را انتخاب کنید و فایل `.rcbackup` را برگزینید.
 2. انتخاب کنید کدام بخش‌ها برگردند. فقط بخش‌های تیک‌خورده جایگزین می‌شوند؛ بقیهٔ چیدمان فعلی‌تان همان‌طور که هست می‌ماند.
 3. تأیید کنید. RebConnect آن بخش‌ها را جایگزین می‌کند و دوباره راه می‌افتد.
 4. پس از راه‌افتادن دوباره، چیزهای مهم را بررسی کنید: گروه‌هایتان حاضرند، پروفایل مسیریابی همان است که انتظار دارید و اتصال تستی کار می‌کند.
@@ -3833,11 +3833,11 @@ Language: fa
 
 همین آن را برای سرور یا روتری که کسی جلوی صفحه‌اش ننشسته است قابل استفاده می‌کند. جزئیات در [بدون رابط، API و رابط وب](@/reference/headless.fa.md) آمده است.
 
-## چرا پشتیبان‌ها به .thrbackup ختم می‌شوند؟ {#backup-extension}
+## چرا پشتیبان‌ها به .rcbackup ختم می‌شوند؟ {#backup-extension}
 
-آرشیوهای پشتیبان پسوند `.thrbackup` دارند. این قالبی است که برنامهٔ دسکتاپ، نمونهٔ بدون رابط و کلاینت اندروید مشترک به کار می‌برند، پس پشتیبانی که یکی ساخته باشد را بقیه می‌توانند بازیابی کنند.
+آرشیوهای پشتیبان پسوند `.rcbackup` دارند و برنامهٔ دسکتاپ و نمونهٔ بدون رابط از یک قالب استفاده می‌کنند، پس پشتیبانی که یکی ساخته باشد را دیگری می‌تواند بازیابی کند. آرشیوهای ساختهٔ نسخه‌های قدیمی‌تر به `.thrbackup` ختم می‌شوند؛ قالبشان همان است و همچنان فهرست و بازیابی می‌شوند.
 
-فقط پسوند ثابت است؛ بقیهٔ چیزها، از جمله لینک‌های `rebconnect://`، پوشه‌های `RebConnect`، متغیرهای محیطی `REBCONNECT_*`، هستهٔ `RebCore` و ابزار خط فرمان `rebctl`، نام RebConnect را دارند. چیزی برای تغییر دادن از سوی شما وجود ندارد.
+بقیهٔ چیزها، از جمله لینک‌های `rebconnect://`، پوشه‌های `RebConnect`، متغیرهای محیطی `REBCONNECT_*`، هستهٔ `RebCore` و ابزار خط فرمان `rebctl`، نام RebConnect را دارند. چیزی برای تغییر دادن از سوی شما وجود ندارد.
 
 ## چطور به رایانهٔ تازه بروم؟ {#move}
 
@@ -3935,12 +3935,12 @@ Language: fa
 
 ## آیا پشتیبانم رمزگذاری شده است؟ {#backup-encrypted}
 
-نه، نشده است. فایل `.thrbackup` اطلاعات ورود و رازهای OTP شما را به‌صورت خوانا در خود دارد و رمز پشتیبانی وجود ندارد که بتوانید برای محافظت از آن تنظیم کنید.
+نه، نشده است. فایل `.rcbackup` اطلاعات ورود و رازهای OTP شما را به‌صورت خوانا در خود دارد و رمز پشتیبانی وجود ندارد که بتوانید برای محافظت از آن تنظیم کنید.
 
 پس اگر فایل قرار است به فضای مشترک یا فضای ابری برود، نخست خودتان آن را رمزگذاری کنید. [داده، پورت‌ها و حریم خصوصی](@/reference/trust.fa.md#backups) را ببینید.
 
 {% alert_info() %}
-با فایل `.thrbackup` مثل اطلاعات ورودی رفتار کنید که داخل آن است: هرکس بتواند فایل را بخواند، آن‌ها را هم می‌تواند بخواند.
+با فایل `.rcbackup` مثل اطلاعات ورودی رفتار کنید که داخل آن است: هرکس بتواند فایل را بخواند، آن‌ها را هم می‌تواند بخواند.
 {% end %}
 
 ## چرا بستن پنجره خارج نمی‌شود؟ {#close-tray}
@@ -4344,7 +4344,7 @@ xattr -d com.apple.quarantine /Applications/RebConnect.app
 
 **نشانه:** بازیابی تمام می‌شود اما تا ری‌استارت هیچ‌چیز عوض نمی‌شود، یا فایل پشتیبان به‌طور کامل رد می‌شود.
 
-**علت:** تنظیمات بازیابی‌شده عمداً هنگام ری‌استارت اعمال می‌شوند، پس این تأخیر مورد انتظار است. ردشدن یعنی فایل `.thrbackup` نیست یا آسیب دیده است.
+**علت:** تنظیمات بازیابی‌شده عمداً هنگام ری‌استارت اعمال می‌شوند، پس این تأخیر مورد انتظار است. ردشدن یعنی فایل `.rcbackup` نیست یا آسیب دیده است.
 
 **بررسی:** پسوند فایل را بررسی کنید و مطمئن شوید فایل از پشتیبان RebConnect آمده است، نه از خروجی اشتراک.
 
@@ -4398,7 +4398,7 @@ Language: fa
 عبارت‌های اینجا از خود برنامه پیروی می‌کنند تا خوانده‌هایتان با صفحهٔ نمایش هم‌خوان باشد. چند قرارداد کار را آسان‌تر می‌کند:
 
 1. هر چه با `سبک کد` آمده عین عبارت است؛ نام فیلد، نام فایل، پورت یا دستور. آن را حرف‌به‌حرف و با همان حروف بزرگ و کوچک تایپ کنید.
-2. نام‌ها در همه‌جا از نام‌گذاری کنونی پیروی می‌کنند: فایل اجرایی و پوشه‌ها RebConnect هستند، لینک‌ها `rebconnect://` به کار می‌برند و متغیرها با `REBCONNECT_*` آغاز می‌شوند. تنها استثنا پسوند پشتیبان `.thrbackup` است که با کلاینت اندروید مشترک است.
+2. نام‌ها در همه‌جا از نام‌گذاری کنونی پیروی می‌کنند: فایل اجرایی و پوشه‌ها RebConnect هستند، لینک‌ها `rebconnect://` به کار می‌برند و متغیرها با `REBCONNECT_*` آغاز می‌شوند. پشتیبان‌ها پسوند `.rcbackup` دارند؛ `.thrbackup` قدیمی همچنان خوانده می‌شود.
 3. واژه‌های ناآشنا — پروفایل، گروه، پروفایل مسیریابی، خروجی — در واژه‌نامهٔ [نمای کلی](@/get_started/_index.fa.md#glossary) هر یک در یک خط تعریف شده‌اند.
 
 ---
@@ -4565,7 +4565,7 @@ volumes:
 | رابط گرافیکی نصب‌شده | Linux در `~/.config/RebConnect`، macOS در `~/Library/Preferences/RebConnect` و Windows در `%LOCALAPPDATA%\RebConnect` |
 | بدون رابط | نخست `--data-dir`، سپس `REBCONNECT_DATA_DIR`، سپس پوشهٔ وضعیت systemd و پس از آن Linux در `/var/lib/rebconnect`، macOS در `/Library/Application Support/RebConnect` یا مکان سرویس Windows در `%ProgramData%\RebConnect` |
 
-پشتیبان‌ها راه پاکیزهٔ جابه‌جایی داده میان رابط گرافیکی و نمونهٔ بدون رابط‌اند. پسوند `.thrbackup` را دارند و نام پیش‌فرض فایلشان `RebConnect-backup.thrbackup` است؛ [OTP و پشتیبان‌گیری](@/guides/otp_backup.fa.md#backup) را ببینید. توجه کنید که بازیابی از راه API هر آرشیوی را که پروفایل هستهٔ اضافی یا فایل محلی داشته باشد رد می‌کند.
+پشتیبان‌ها راه پاکیزهٔ جابه‌جایی داده میان رابط گرافیکی و نمونهٔ بدون رابط‌اند. پسوند `.rcbackup` را دارند و نام پیش‌فرض فایلشان `RebConnect-backup.rcbackup` است؛ [OTP و پشتیبان‌گیری](@/guides/otp_backup.fa.md#backup) را ببینید. توجه کنید که بازیابی از راه API هر آرشیوی را که پروفایل هستهٔ اضافی یا فایل محلی داشته باشد رد می‌کند.
 
 ## کلید API را امن نگه دارید {#api-safety}
 
@@ -4941,7 +4941,7 @@ Language: fa
 
 هر آنچه RebConnect نگه می‌دارد در یک پوشهٔ داده زندگی می‌کند. پروفایل‌ها، اشتراک‌ها، پروفایل‌های مسیریابی، تنظیمات و ورودی‌های OTP در `config/rebconnect.db` نشسته‌اند؛ تاریخچهٔ ترافیک جداگانه در `config/rebconnect_stats.db` نگه داشته می‌شود و آیکون‌ها، لاگ‌ها و فایل‌های موقت کنارشان قرار دارند. این پوشه را از **Settings** ← **Tools** ← **Open config folder** می‌توانید باز کنید و مکان آن در هر سکو در [بدون رابط، API و رابط وب](@/reference/headless.fa.md#data-folders) آمده است.
 
-نام‌ها با خود برنامه یکی‌اند: فایل‌های اجرایی `RebConnect` و `RebCore` هستند، ابزار خط فرمان `rebctl` نام دارد، متغیرهای محیطی با `REBCONNECT_*` آغاز می‌شوند، لینک‌های عمیق از `rebconnect://` استفاده می‌کنند و پوشه‌ها `RebConnect` نامیده می‌شوند. تنها پسوند پشتیبان، `.thrbackup`، متفاوت است و با کلاینت اندروید مشترک است.
+نام‌ها با خود برنامه یکی‌اند: فایل‌های اجرایی `RebConnect` و `RebCore` هستند، ابزار خط فرمان `rebctl` نام دارد، متغیرهای محیطی با `REBCONNECT_*` آغاز می‌شوند، لینک‌های عمیق از `rebconnect://` استفاده می‌کنند و پوشه‌ها `RebConnect` نامیده می‌شوند. پشتیبان‌ها پسوند `.rcbackup` دارند؛ `.thrbackup` قدیمی همچنان خوانده می‌شود.
 
 ### گشت در پوشهٔ داده {#data-walkthrough}
 
@@ -5005,10 +5005,10 @@ RebConnect/
 
 ## پشتیبان‌ها رمزگذاری نشده‌اند {#backups}
 
-فایل `.thrbackup` اطلاعات ورود سرور و رازهای OTP شما را به‌صورت خوانا در خود دارد و رمز پشتیبانی برای تعیین کردن وجود ندارد. اگر پشتیبان قرار است به فضای مشترکی برود، نخست خودتان فایل را رمزگذاری کنید. اطلاعات ورود WebDAV جداگانه مدیریت می‌شوند و هرگز در پشتیبان نوشته نمی‌شوند.
+فایل `.rcbackup` اطلاعات ورود سرور و رازهای OTP شما را به‌صورت خوانا در خود دارد و رمز پشتیبانی برای تعیین کردن وجود ندارد. اگر پشتیبان قرار است به فضای مشترکی برود، نخست خودتان فایل را رمزگذاری کنید. اطلاعات ورود WebDAV جداگانه مدیریت می‌شوند و هرگز در پشتیبان نوشته نمی‌شوند.
 
 {% alert_warning() %}
-با فایل `.thrbackup` همان‌طور رفتار کنید که با خود پوشهٔ داده رفتار می‌کنید: هر کس بتواند آن را بخواند، می‌تواند اطلاعات ورود و رازهای OTP شما را هم بخواند.
+با فایل `.rcbackup` همان‌طور رفتار کنید که با خود پوشهٔ داده رفتار می‌کنید: هر کس بتواند آن را بخواند، می‌تواند اطلاعات ورود و رازهای OTP شما را هم بخواند.
 {% end %}
 
 ## روی ماشین خودتان بررسی کنید {#check-yourself}
@@ -6295,7 +6295,7 @@ The parts you can include are:
 Some things are never included: traffic statistics, logs, geo assets, and the API key file stay out of every backup. WebDAV credentials never enter a backup either, so restoring a backup never restores — or exposes — the password to your WebDAV server.
 
 {% alert_warning() %}
-**Backup files are not encrypted.** The `.thrbackup` file contains your server credentials and OTP secrets in readable form. Anyone who gets the file gets your configs and can generate your two-factor codes. Store it somewhere private, and encrypt the file yourself before putting it on shared or cloud storage.
+**Backup files are not encrypted.** The `.rcbackup` file contains your server credentials and OTP secrets in readable form. Anyone who gets the file gets your configs and can generate your two-factor codes. Store it somewhere private, and encrypt the file yourself before putting it on shared or cloud storage.
 {% end %}
 
 That warning is the entire security model, so it is worth stating plainly: a backup is as sensitive as your passwords, and it should be handled like one. A private folder on an encrypted disk is a reasonable home for it. A public link, a shared drive, or a chat attachment is not.
@@ -6304,14 +6304,14 @@ That warning is the entire security model, so it is worth stating plainly: a bac
 
 1. Open `Basic Settings` → `Backup`.
 2. Tick the parts to include. For a full safety net, tick everything: profiles, routing profiles, settings, OTP entries, IP lists and scans, and custom icons.
-3. Create the backup and save the `.thrbackup` file somewhere private.
+3. Create the backup and save the `.rcbackup` file somewhere private.
 4. Make a note of anything you left out. In particular, a backup without OTP entries will not rescue your two-factor codes.
 
 The moments that call for a backup are the moments before big changes: importing a large pile of configs, rewriting routing rules, reinstalling the system, or handing the computer to someone else.
 
 ### Restore a backup {#backup-restore}
 
-1. Open `Basic Settings` → `Backup`, choose restore, and pick the `.thrbackup` file.
+1. Open `Basic Settings` → `Backup`, choose restore, and pick the `.rcbackup` file.
 2. Choose which parts to bring back. Only the ticked parts are replaced; the rest of your current setup stays as it is.
 3. Confirm. RebConnect replaces those parts and restarts.
 4. After the restart, check the things that matter: your groups are present, the routing profile is the one you expect, and a test connection works.
@@ -8613,11 +8613,11 @@ Yes. RebConnect is not limited to a desktop window: it has a headless mode with 
 
 That makes it usable on a server or router where nobody is sitting in front of a screen. The details are in [Headless, API and web UI](@/reference/headless.md).
 
-## Why do backups end in .thrbackup? {#backup-extension}
+## Why do backups end in .rcbackup? {#backup-extension}
 
-Backup archives use the `.thrbackup` extension. It is the format the desktop app, the headless instance and the Android client all share, so a backup made by one can be restored by the others.
+Backup archives use the `.rcbackup` extension, and the desktop app and the headless instance share the format, so a backup made by one can be restored by the other. Archives made by older builds end in `.thrbackup`; they are the same format and are still listed and restored.
 
-Only the extension is fixed; everything else, including `rebconnect://` links, `RebConnect` folders, `REBCONNECT_*` environment variables, the `RebCore` core and the `rebctl` command-line tool, carries the RebConnect name. There is nothing for you to change.
+Everything else, including `rebconnect://` links, `RebConnect` folders, `REBCONNECT_*` environment variables, the `RebCore` core and the `rebctl` command-line tool, carries the RebConnect name. There is nothing for you to change.
 
 ## How do I move to a new computer? {#move}
 
@@ -8714,12 +8714,12 @@ The entries live in the same database as everything else, and they travel inside
 
 ## Is my backup encrypted? {#backup-encrypted}
 
-No, it is not. A `.thrbackup` file contains your credentials and your OTP secrets in readable form, and there is no backup password you can set to protect it.
+No, it is not. A `.rcbackup` file contains your credentials and your OTP secrets in readable form, and there is no backup password you can set to protect it.
 
 So if the file is going anywhere shared or into cloud storage, encrypt it yourself first. See [Data, ports and privacy](@/reference/trust.md#backups).
 
 > [!NOTE]
-> Treat a `.thrbackup` file like the credentials inside it: whoever can read the file can read them.
+> Treat a `.rcbackup` file like the credentials inside it: whoever can read the file can read them.
 
 ## Why does closing the window not quit? {#close-tray}
 
@@ -9119,7 +9119,7 @@ xattr -d com.apple.quarantine /Applications/RebConnect.app
 
 **Symptom:** a restore finishes but nothing changes until you restart, or the backup file is rejected outright.
 
-**Cause:** restored settings apply on restart by design, so the delay is expected. Rejection means the file is not a `.thrbackup` or is damaged.
+**Cause:** restored settings apply on restart by design, so the delay is expected. Rejection means the file is not a `.rcbackup` or is damaged.
 
 **Check:** check the file extension, and that the file came from a RebConnect backup rather than a subscription export.
 
@@ -9173,7 +9173,7 @@ Task-oriented explanations live in the guides; come here when you need a precise
 Wording here follows the program itself, so what you read should line up with what is on your screen. A few conventions help:
 
 1. Anything in `code style` is literal — a field name, a filename, a port or a command — and should be typed character for character, capitals included.
-2. Names follow the current branding throughout: the binary and folders say RebConnect, links use `rebconnect://`, and variables begin with `REBCONNECT_*`. The one exception is the `.thrbackup` backup extension, which is shared with the Android client.
+2. Names follow the current branding throughout: the binary and folders say RebConnect, links use `rebconnect://`, and variables begin with `REBCONNECT_*`. Backups use the `.rcbackup` extension; the older `.thrbackup` is still read.
 3. Unfamiliar vocabulary — profile, group, routing profile, exit — is defined in a single line each in the glossary on the [overview](@/get_started/_index.md#glossary).
 
 ---
@@ -9339,7 +9339,7 @@ Within the data folder, the `config/` directory holds `rebconnect.db`, `rebconne
 | GUI installed | Linux `~/.config/RebConnect`, macOS `~/Library/Preferences/RebConnect`, Windows `%LOCALAPPDATA%\RebConnect` |
 | Headless | `--data-dir` first, then `REBCONNECT_DATA_DIR`, then the systemd state directory, then Linux `/var/lib/rebconnect`, macOS `/Library/Application Support/RebConnect`, or the Windows service location `%ProgramData%\RebConnect` |
 
-Backups are the clean way to move data between the GUI and a headless instance. They use the `.thrbackup` extension, with `RebConnect-backup.thrbackup` as the default filename; see [OTP and backup](@/guides/otp_backup.md#backup). Note that restoring through the API rejects any archive containing extra-core or local-file profiles.
+Backups are the clean way to move data between the GUI and a headless instance. They use the `.rcbackup` extension, with `RebConnect-backup.rcbackup` as the default filename; see [OTP and backup](@/guides/otp_backup.md#backup). Note that restoring through the API rejects any archive containing extra-core or local-file profiles.
 
 ## Keeping the API key safe {#api-safety}
 
@@ -9712,7 +9712,7 @@ A proxy client is in a sensitive position: all of your traffic passes through it
 
 Everything RebConnect keeps lives in one data folder. Profiles, subscriptions, routing profiles, settings, and OTP entries sit in `config/rebconnect.db`; traffic history is kept separately in `config/rebconnect_stats.db`; and icons, logs, and temp files live alongside them. You can open the folder from **Settings** → **Tools** → **Open config folder**, and the location on each platform is listed in [Headless, API and web UI](@/reference/headless.md#data-folders).
 
-The names match the program: the binaries are `RebConnect` and `RebCore`, the command-line tool is `rebctl`, environment variables start with `REBCONNECT_*`, deep links use `rebconnect://`, and the folders are called `RebConnect`. Only the backup extension, `.thrbackup`, is different: it is shared with the Android client.
+The names match the program: the binaries are `RebConnect` and `RebCore`, the command-line tool is `rebctl`, environment variables start with `REBCONNECT_*`, deep links use `rebconnect://`, and the folders are called `RebConnect`. Backups use the `.rcbackup` extension; the older `.thrbackup` is still read.
 
 ### Walking the data folder {#data-walkthrough}
 
@@ -9776,10 +9776,10 @@ Beyond that, there is no account to sign into, no analytics, and no traffic logg
 
 ## Backups are not encrypted {#backups}
 
-A `.thrbackup` file contains your server credentials and OTP secrets in readable form, and there is no backup password to set. If a backup is going anywhere shared, encrypt the file yourself first. WebDAV credentials are handled separately: they are never written into a backup.
+A `.rcbackup` file contains your server credentials and OTP secrets in readable form, and there is no backup password to set. If a backup is going anywhere shared, encrypt the file yourself first. WebDAV credentials are handled separately: they are never written into a backup.
 
 > [!NOTE]
-> Treat a `.thrbackup` file like the data folder itself: anyone who can read it can read your credentials and OTP secrets.
+> Treat a `.rcbackup` file like the data folder itself: anyone who can read it can read your credentials and OTP secrets.
 
 ## Check it on your own machine {#check-yourself}
 

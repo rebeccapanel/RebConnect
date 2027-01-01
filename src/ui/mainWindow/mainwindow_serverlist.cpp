@@ -142,7 +142,6 @@ void MainWindow::setupHomeBoard(QWidget *body, QVBoxLayout *layout) {
         for (const int gid : std::as_const(m_serverExpanded)) serverList->expandGroup(gid);
     });
     connect(homeToolbar, &HomeToolbar::sortClicked, this, [this] { sortCurrentGroup({GroupSortMethod::ByLatency, false}); });
-    connect(homeToolbar, &HomeToolbar::autoClicked, this, &MainWindow::startAutoConnect);
     connect(homeToolbar, &HomeToolbar::filterPicked, this, [this](int i) {
         serverModel->setStatusFilter(static_cast<ServerListModel::StatusFilter>(i));
         for (const int gid : std::as_const(m_serverExpanded)) serverList->expandGroup(gid);
@@ -282,36 +281,6 @@ void MainWindow::setupSelectionBar() {
     connect(profileBoard, &ProfileBoard::pickingChanged, bar, update);
     // A reset drops the selection without saying so.
     connect(serverModel, &QAbstractItemModel::modelReset, bar, update, Qt::QueuedConnection);
-}
-
-void MainWindow::startAutoConnect() {
-    const int gid = Configs::dataManager->settingsRepo->current_group;
-    const auto group = Configs::dataManager->groupsRepo->GetGroup(gid);
-    if (!group) return;
-    int selectorId = -1;
-    bool hasMembers = false;
-    for (const int id : group->Profiles()) {
-        const auto profile = Configs::dataManager->profilesRepo->GetProfile(id);
-        if (!profile) continue;
-        if (profile->type != QLatin1String("autoselector")) hasMembers = true;
-        else if (selectorId < 0 && profile->AutoSelector()->gids == QList<int>{gid}) selectorId = id;
-    }
-    if (!hasMembers) {
-        MessageBoxWarning(software_name, tr("This group has no configs to choose from."));
-        return;
-    }
-    if (selectorId < 0) {
-        const auto profile = Configs::ProfilesRepo::NewProfile(QStringLiteral("autoselector"));
-        profile->outbound->name = tr("Auto");
-        profile->AutoSelector()->gids = {gid};
-        if (const auto error = Engine::ProfileService::Add(profile, gid)) {
-            MessageBoxWarning(software_name, tr("Could not create the auto selector."));
-            return;
-        }
-        selectorId = profile->id;
-    }
-    if (const auto running = runningSnapshot(); running != nullptr && running->id == selectorId) return;
-    profile_start(selectorId);
 }
 
 void MainWindow::showServerListMenu(const QModelIndex &idx, const QPoint &globalPos) {

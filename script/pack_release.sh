@@ -95,6 +95,8 @@ windows)
         "zip-windows64 zip_dir windows-amd64 windows64"
         "zip-windows-arm64 zip_dir windows-arm64 windows-arm64"
         "zip-windows32 zip_dir windows-386 windows32"
+        # 1.0.0-beta.1 on Windows older than 10 1809 updates from windowslegacy64. Drop it once a stable release has shipped it.
+        "zip-windowslegacy64 zip_dir windows-amd64 windowslegacy64"
     )
     ;;
 linux-amd64 | linux-arm64)

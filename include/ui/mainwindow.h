@@ -182,8 +182,6 @@ public:
     void setupHomeBoard(QWidget *body, class QVBoxLayout *layout);
     // The actions for the picked profiles, below the list; shown only while something is picked.
     void setupSelectionBar();
-    // Connects through the current group's auto selector, making one first when it has none.
-    void startAutoConnect();
     void sortGroupBy(int gid, GroupSortMethod::GroupSortMethod method);
     class ProfileBoard *profileBoard = nullptr;
     class HomeToolbar *homeToolbar = nullptr;

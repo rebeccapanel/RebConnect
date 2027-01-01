@@ -832,6 +832,7 @@ void ServerListView::resizeEvent(QResizeEvent *event) {
 }
 
 void ServerListView::mousePressEvent(QMouseEvent *event) {
+    m_pressConsumed = false;
     const QModelIndex idx = indexAt(event->pos());
     auto *m = qobject_cast<ServerListModel *>(model());
     if (!idx.isValid() || !m || event->button() != Qt::LeftButton) {
@@ -840,6 +841,9 @@ void ServerListView::mousePressEvent(QMouseEvent *event) {
     }
     const auto button = buttonAt(idx, event->pos());
     const int gid = m->groupIdAt(idx);
+    // The base view never sees such a press, so it must not see the drag or release that follow either: it would
+    // select everything from the row it last saw pressed down to this one.
+    m_pressConsumed = ServerListModel::isGroup(idx) || button == RowButton::Test;
     if (ServerListModel::isGroup(idx)) {
         if (button == RowButton::Update) {
             emit groupRefreshClicked(gid);
@@ -923,7 +927,16 @@ void ServerListView::mouseMoveEvent(QMouseEvent *event) {
     const QModelIndex under = indexAt(event->pos());
     hoverTo(under);
     hoverButton(under, buttonAt(under, event->pos()));
+    if (m_pressConsumed && (event->buttons() & Qt::LeftButton)) return;
     QTreeView::mouseMoveEvent(event);
+}
+
+void ServerListView::mouseReleaseEvent(QMouseEvent *event) {
+    if (m_pressConsumed && event->button() == Qt::LeftButton) {
+        m_pressConsumed = false;
+        return;
+    }
+    QTreeView::mouseReleaseEvent(event);
 }
 
 void ServerListView::leaveEvent(QEvent *event) {
@@ -936,13 +949,19 @@ void ServerListView::mouseDoubleClickEvent(QMouseEvent *event) {
     const QModelIndex idx = indexAt(event->pos());
     if (idx.isValid() && !ServerListModel::isGroup(idx) && event->button() == Qt::LeftButton) {
         // A quick second press on a row button is not a request to connect.
-        if (buttonAt(idx, event->pos()) != RowButton::None) return;
+        if (buttonAt(idx, event->pos()) != RowButton::None) {
+            m_pressConsumed = true;
+            return;
+        }
         auto *m = qobject_cast<ServerListModel *>(model());
         emit profileActivated(m->groupIdAt(idx), idx.data(ServerListModel::ProfileIdRole).toInt());
         return;
     }
     // Group headers toggle on a single press; ignore the second one so it does not flip back.
-    if (idx.isValid()) return;
+    if (idx.isValid()) {
+        m_pressConsumed = true;
+        return;
+    }
     QTreeView::mouseDoubleClickEvent(event);
 }
 

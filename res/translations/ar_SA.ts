@@ -12331,14 +12331,6 @@ Update now?</source>
         <translation>الأقل تأخيرًا أولًا في المجموعة الحالية</translation>
     </message>
     <message>
-        <source>Auto connect</source>
-        <translation>اتصال تلقائي</translation>
-    </message>
-    <message>
-        <source>Connect to the best config of the current group, and switch when it stops working</source>
-        <translation>الاتصال بأفضل إعداد في المجموعة الحالية والتبديل عند توقفه</translation>
-    </message>
-    <message>
         <source>Deselect all</source>
         <translation>إلغاء تحديد الكل</translation>
     </message>
@@ -12351,16 +12343,8 @@ Update now?</source>
         <translation>مسح التحديد</translation>
     </message>
     <message>
-        <source>This group has no configs to choose from.</source>
-        <translation>لا توجد إعدادات في هذه المجموعة للاختيار منها.</translation>
-    </message>
-    <message>
         <source>Auto</source>
         <translation>تلقائي</translation>
-    </message>
-    <message>
-        <source>Could not create the auto selector.</source>
-        <translation>تعذّر إنشاء المحدد التلقائي.</translation>
     </message>
     <message>
         <source>Filter</source>

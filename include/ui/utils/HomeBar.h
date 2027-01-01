@@ -5,7 +5,7 @@
 class QLineEdit;
 class QToolButton;
 
-// Home's toolbar: search, one capsule of icon buttons, and Auto connect as the single prominent action.
+// Home's toolbar: search and one capsule of icon buttons.
 class HomeToolbar : public QWidget {
     Q_OBJECT
 public:
@@ -22,16 +22,12 @@ signals:
     void selectAllClicked();
     void sortClicked();
     void testClicked();
-    void autoClicked();
-
-protected:
-    void resizeEvent(QResizeEvent *event) override;
 
 private:
     void paintIcons();
 
     QLineEdit *m_search;
-    QToolButton *m_filter, *m_select, *m_sort, *m_test, *m_view, *m_auto;
+    QToolButton *m_filter, *m_select, *m_sort, *m_test, *m_view;
     int m_viewIndex = 0;
     int m_filterIndex = 0;
 };

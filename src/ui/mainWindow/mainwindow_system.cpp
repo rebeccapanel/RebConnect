@@ -34,6 +34,7 @@
 #include "include/global/HTTPRequestHelper.hpp"
 #include "include/global/LocalNetwork.hpp"
 #include "include/global/Logger.hpp"
+#include "include/global/ReleaseVersion.hpp"
 #include "include/scanner/ScanManager.h"
 #include "include/sys/HostPresence.hpp"
 #include "include/sys/KillSwitch.hpp"
@@ -326,48 +327,21 @@ void MainWindow::confirm_disable_kill_switch() {
 
 namespace {
 
-// [major, minor, patch, stage, number]; alpha, beta and rc are stages 1-3, so they rank below the release itself.
-using Version = std::array<int, 5>;
-constexpr int kReleaseStage = 4;
-
-std::optional<Version> parseVersion(const QString &text) {
-    static const QRegularExpression pattern(QStringLiteral(R"(^v?(\d+)\.(\d+)\.(\d+)(?:-(alpha|beta|rc)\.?(\d*))?$)"));
-    const auto match = pattern.match(text.trimmed());
-    if (!match.hasMatch()) return std::nullopt;
-    const auto stage = match.captured(4);
-    const int stageRank = stage.isEmpty() ? kReleaseStage
-                        : stage == QLatin1String("alpha") ? 1
-                        : stage == QLatin1String("beta") ? 2 : 3;
-    return Version{match.captured(1).toInt(), match.captured(2).toInt(), match.captured(3).toInt(), stageRank,
-                   match.captured(5).toInt()};
-}
-
-bool isNewer(const QString &version) {
-    if (QString(NKR_VERSION).isEmpty()) return false;
-    const auto current = parseVersion(NKR_VERSION);
-    const auto offered = parseVersion(version);
-    if (!current || !offered) {
-        MW_show_log("Version strings seem to be invalid " + QString(NKR_VERSION) + " and " + version);
-        return false;
-    }
-    return *offered > *current;
-}
-
 // Sections after the running version up to the offered one; a stable release's own section covers its pre-releases.
 QString releaseNotes(const QString &changelog, const QString &target) {
-    const auto current = parseVersion(NKR_VERSION);
-    const auto offered = parseVersion(target);
+    const auto current = Release::parseVersion(NKR_VERSION);
+    const auto offered = Release::parseVersion(target);
     if (!current || !offered) return {};
-    const bool withPreReleases = offered->at(3) != kReleaseStage;
+    const bool withPreReleases = offered->at(3) != Release::kStableStage;
 
     QStringList sections;
     QString heading;
     QStringList body;
     const auto flush = [&] {
-        const auto version = parseVersion(heading);
+        const auto version = Release::parseVersion(heading);
         const auto text = body.join('\n').trimmed();
         if (!version || text.isEmpty() || *version <= *current || *version > *offered) return;
-        if (version->at(3) != kReleaseStage && !withPreReleases) return;
+        if (version->at(3) != Release::kStableStage && !withPreReleases) return;
         sections << QStringLiteral("#### ") + heading + QStringLiteral("\n\n") + text;
     };
     for (auto line : changelog.split('\n')) {
@@ -382,28 +356,6 @@ QString releaseNotes(const QString &changelog, const QString &target) {
     }
     flush();
     return sections.join(QStringLiteral("\n\n"));
-}
-
-struct UpdateOffer {
-    QString tag, pageUrl, archiveUrl, digest;
-    bool preRelease = false;
-};
-
-// The newest release with an archive for this platform, when it is newer than the running version.
-std::optional<UpdateOffer> newerRelease(const QJsonArray &releases, const QString &platform) {
-    for (const QJsonValue release : releases) {
-        const bool preRelease = release["prerelease"].toBool();
-        if (preRelease && !Configs::dataManager->settingsRepo->allow_beta_update) continue;
-        for (const QJsonValue asset : release["assets"].toArray()) {
-            const auto name = asset["name"].toString();
-            if (!name.contains(platform) || !name.endsWith(QLatin1String(".zip"))) continue;
-            UpdateOffer offer{release["tag_name"].toString(), release["html_url"].toString(), asset["browser_download_url"].toString(),
-                              asset["digest"].toString(), preRelease};
-            if (!isNewer(offer.tag)) return std::nullopt;
-            return offer;
-        }
-    }
-    return std::nullopt;
 }
 
 // A GitHub asset digest is "sha256:<hex>"; an asset without one is not checked.
@@ -529,7 +481,8 @@ void MainWindow::CheckUpdate() {
         });
         return;
     }
-    const auto found = newerRelease(QString2QJsonArray(resp.data), search);
+    const auto found = Release::newest(QString2QJsonArray(resp.data), search, QStringLiteral(NKR_VERSION),
+                                        Configs::dataManager->settingsRepo->allow_beta_update);
     if (!found) {
         runOnUiThread([=,this] {
             MessageBoxInfo(QObject::tr("Update"), QObject::tr("No update"));

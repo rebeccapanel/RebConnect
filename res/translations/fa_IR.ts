@@ -12152,14 +12152,6 @@ Update now?</source>
         <translation>کمترین تأخیر اول، در گروه فعلی</translation>
     </message>
     <message>
-        <source>Auto connect</source>
-        <translation>اتصال خودکار</translation>
-    </message>
-    <message>
-        <source>Connect to the best config of the current group, and switch when it stops working</source>
-        <translation>به بهترین کانفیگ گروه فعلی وصل شو و اگر از کار افتاد عوضش کن</translation>
-    </message>
-    <message>
         <source>Deselect all</source>
         <translation>لغو انتخاب همه</translation>
     </message>
@@ -12172,16 +12164,8 @@ Update now?</source>
         <translation>پاک‌کردن انتخاب</translation>
     </message>
     <message>
-        <source>This group has no configs to choose from.</source>
-        <translation>این گروه کانفیگی برای انتخاب ندارد.</translation>
-    </message>
-    <message>
         <source>Auto</source>
         <translation>خودکار</translation>
-    </message>
-    <message>
-        <source>Could not create the auto selector.</source>
-        <translation>ساخت انتخاب‌گر خودکار انجام نشد.</translation>
     </message>
     <message>
         <source>Filter</source>

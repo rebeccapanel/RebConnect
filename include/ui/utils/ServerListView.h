@@ -135,6 +135,7 @@ protected:
     void mousePressEvent(QMouseEvent *event) override;
     void mouseDoubleClickEvent(QMouseEvent *event) override;
     void mouseMoveEvent(QMouseEvent *event) override;
+    void mouseReleaseEvent(QMouseEvent *event) override;
     void leaveEvent(QEvent *event) override;
 
 private:
@@ -153,6 +154,8 @@ private:
     void restoreKeptSelection();
     QSet<int> m_updating;
     qreal m_spin = 0.0;
+    // A press the view handled itself, without the base view.
+    bool m_pressConsumed = false;
     class QTimer *m_spinTimer = nullptr;
     QPersistentModelIndex m_hover, m_prev;
     qreal m_lift = 1.0;

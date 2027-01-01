@@ -11325,14 +11325,6 @@ Erro: %2</translation>
         <translation>Menor latência primeiro, no grupo atual</translation>
     </message>
     <message>
-        <source>Auto connect</source>
-        <translation>Conexão automática</translation>
-    </message>
-    <message>
-        <source>Connect to the best config of the current group, and switch when it stops working</source>
-        <translation>Conectar à melhor configuração do grupo atual e trocar quando ela parar de funcionar</translation>
-    </message>
-    <message>
         <source>Deselect all</source>
         <translation>Desmarcar tudo</translation>
     </message>
@@ -11345,16 +11337,8 @@ Erro: %2</translation>
         <translation>Limpar seleção</translation>
     </message>
     <message>
-        <source>This group has no configs to choose from.</source>
-        <translation>Este grupo não tem configurações para escolher.</translation>
-    </message>
-    <message>
         <source>Auto</source>
         <translation>Automático</translation>
-    </message>
-    <message>
-        <source>Could not create the auto selector.</source>
-        <translation>Não foi possível criar o seletor automático.</translation>
     </message>
     <message>
         <source>Copy URL</source>

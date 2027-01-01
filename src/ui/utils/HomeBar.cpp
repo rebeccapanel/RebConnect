@@ -18,12 +18,6 @@
 
 namespace {
     constexpr int kToolHeight = 36;
-    // Below this width Auto connect keeps only its icon, so the row never gets cut off.
-    constexpr int kCompactBelow = 560;
-
-    QColor onAccent(const QColor &accent) {
-        return accent.lightness() < 160 ? QColor(Qt::white) : QColor(Qt::black);
-    }
 
     QToolButton *toolButton(QWidget *parent, const QString &tip) {
         auto *button = new QToolButton(parent);
@@ -81,14 +75,6 @@ HomeToolbar::HomeToolbar(QWidget *parent) : QWidget(parent) {
     m_view = tool(QString());
     row->addWidget(capsule);
 
-    m_auto = toolButton(this, QCoreApplication::translate("MainWindow", "Connect to the best config of the current group, and switch when it stops working"));
-    m_auto->setObjectName(QStringLiteral("primaryTool"));
-    m_auto->setText(QCoreApplication::translate("MainWindow", "Auto connect"));
-    m_auto->setFixedHeight(kToolHeight);
-    m_auto->setIconSize(QSize(17, 17));
-    m_auto->setToolButtonStyle(Qt::ToolButtonTextBesideIcon);
-    row->addWidget(m_auto);
-
     auto *menu = new QMenu(m_filter);
     auto *group = new QActionGroup(menu);
     const QStringList filters{QCoreApplication::translate("MainWindow", "All"), QCoreApplication::translate("MainWindow", "Working"),
@@ -108,7 +94,6 @@ HomeToolbar::HomeToolbar(QWidget *parent) : QWidget(parent) {
     connect(m_select, &QToolButton::clicked, this, &HomeToolbar::selectAllClicked);
     connect(m_sort, &QToolButton::clicked, this, &HomeToolbar::sortClicked);
     connect(m_test, &QToolButton::clicked, this, &HomeToolbar::testClicked);
-    connect(m_auto, &QToolButton::clicked, this, &HomeToolbar::autoClicked);
     connect(m_view, &QToolButton::clicked, this, [this] { emit viewPicked((m_viewIndex + 1) % 3); });
     connect(themeManager(), &ThemeManager::themeChanged, this, [this] { paintIcons(); });
     setView(0);
@@ -143,14 +128,7 @@ void HomeToolbar::paintIcons() {
     paint(m_sort, QStringLiteral("arrow-up-narrow-wide"), c.text);
     paint(m_test, QStringLiteral("zap"), c.text);
     paint(m_view, views[m_viewIndex], c.text);
-    paint(m_auto, QStringLiteral("wand-sparkles"), onAccent(c.accent));
     m_search->findChild<QAction *>(QStringLiteral("magnifier"))->setIcon(Lucide::icon(QStringLiteral("search"), c.muted, c.muted, 16));
-}
-
-void HomeToolbar::resizeEvent(QResizeEvent *event) {
-    QWidget::resizeEvent(event);
-    const auto style = width() < kCompactBelow ? Qt::ToolButtonIconOnly : Qt::ToolButtonTextBesideIcon;
-    if (m_auto->toolButtonStyle() != style) m_auto->setToolButtonStyle(style);
 }
 
 SelectionBar::SelectionBar(QWidget *parent) : QFrame(parent) {

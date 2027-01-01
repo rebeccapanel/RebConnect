@@ -12412,14 +12412,6 @@ Update now?</source>
         <translation>Сначала с наименьшей задержкой в текущей группе</translation>
     </message>
     <message>
-        <source>Auto connect</source>
-        <translation>Автоподключение</translation>
-    </message>
-    <message>
-        <source>Connect to the best config of the current group, and switch when it stops working</source>
-        <translation>Подключиться к лучшей конфигурации текущей группы и переключаться, когда она перестаёт работать</translation>
-    </message>
-    <message>
         <source>Deselect all</source>
         <translation>Снять выделение</translation>
     </message>
@@ -12432,16 +12424,8 @@ Update now?</source>
         <translation>Снять выбор</translation>
     </message>
     <message>
-        <source>This group has no configs to choose from.</source>
-        <translation>В этой группе нет конфигураций для выбора.</translation>
-    </message>
-    <message>
         <source>Auto</source>
         <translation>Авто</translation>
-    </message>
-    <message>
-        <source>Could not create the auto selector.</source>
-        <translation>Не удалось создать автоселектор.</translation>
     </message>
     <message>
         <source>Filter</source>

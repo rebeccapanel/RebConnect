@@ -12344,14 +12344,6 @@ Update now?</source>
         <translation>当前分组中延迟最低的排在最前</translation>
     </message>
     <message>
-        <source>Auto connect</source>
-        <translation>自动连接</translation>
-    </message>
-    <message>
-        <source>Connect to the best config of the current group, and switch when it stops working</source>
-        <translation>连接当前分组中最优的配置，失效时自动切换</translation>
-    </message>
-    <message>
         <source>Deselect all</source>
         <translation>取消全选</translation>
     </message>
@@ -12364,16 +12356,8 @@ Update now?</source>
         <translation>清除选择</translation>
     </message>
     <message>
-        <source>This group has no configs to choose from.</source>
-        <translation>此分组没有可供选择的配置。</translation>
-    </message>
-    <message>
         <source>Auto</source>
         <translation>自动</translation>
-    </message>
-    <message>
-        <source>Could not create the auto selector.</source>
-        <translation>无法创建自动选择器。</translation>
     </message>
     <message>
         <source>Filter</source>

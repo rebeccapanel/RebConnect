@@ -503,8 +503,6 @@ static QString shellStyleSheet(const QPalette &pal, const ThemeTokens &tokens) {
         "QFrame#toolCapsule QToolButton:hover{background:%2;}"
         "QFrame#toolCapsule QToolButton:checked{background:%9;}"
         "QFrame#toolDivider{background:%3;border:none;}"
-        "QToolButton#primaryTool{background:%7;color:%14;border:none;border-radius:10px;padding:0 14px;font-weight:600;}"
-        "QToolButton#primaryTool:hover{background:%15;}"
         "QFrame#selectionBar{background:%1;border:1px solid %3;border-radius:17px;}"
         "QFrame#selectionBar QLabel#selectionCount{font-weight:600;font-size:11px;color:%5;}"
         "QFrame#selectionBar QToolButton{background:transparent;border:none;border-radius:14px;padding:0;}"
@@ -516,9 +514,7 @@ static QString shellStyleSheet(const QPalette &pal, const ThemeTokens &tokens) {
         "QTableView#profilesTableView QTableCornerButton::section{background:transparent;border:none;}"
         "QTreeView#serverList{background:transparent;border:none;}"
         "QTreeView#serverList::item,QTreeView#serverList::item:hover,QTreeView#serverList::item:selected{background:transparent;border:none;padding:0;}")
-        .arg(n(c.surface), n(c.hover), n(c.border), n(c.muted), n(c.text), n(ShellColors::mix(c.window, c.text, c.dark ? 0.03 : 0.02)), n(c.accent), n(ShellColors::mix(c.surface, c.text, 0.05)), n(ShellColors::mix(c.surface, c.accent, c.dark ? 0.24 : 0.14)), n(page), n(tokens.success), n(tokens.danger), n(sidebar),
-             c.accent.lightness() < 160 ? QStringLiteral("#ffffff") : QStringLiteral("#000000"),
-             n(ShellColors::mix(c.accent, c.text, 0.12)));
+        .arg(n(c.surface), n(c.hover), n(c.border), n(c.muted), n(c.text), n(ShellColors::mix(c.window, c.text, c.dark ? 0.03 : 0.02)), n(c.accent), n(ShellColors::mix(c.surface, c.text, 0.05)), n(ShellColors::mix(c.surface, c.accent, c.dark ? 0.24 : 0.14)), n(page), n(tokens.success), n(tokens.danger), n(sidebar));
 }
 
 // windows11 insets the first tab, never opens the selected one into the pane (zero base overlap) and marks it with a 45% fill.

@@ -14,6 +14,7 @@
 #include "include/configs/sub/vpnFileImport.hpp"
 #include "include/database/entities/Profile.h"
 #include "include/global/Configs.hpp"
+#include "include/global/ReleaseVersion.hpp"
 #include "include/ui/profile/JsonFields.h"
 #include "include/engine/services/ProfileService.h"
 
@@ -106,6 +107,27 @@ private slots:
         group->SetArrangement(listed);
         QCOMPARE(group->DisplayedProfiles(), listed);
         QVERIFY(group->sort.method == GroupSortMethod::Raw);
+    }
+
+    void update_picksNewestRelease() {
+        const auto release = [](const QString &tag, bool preRelease) {
+            return QJsonObject{{"tag_name", tag}, {"prerelease", preRelease},
+                               {"assets", QJsonArray{QJsonObject{{"name", "RebConnect-" + tag + "-windows64.zip"}}}}};
+        };
+        const QJsonArray releases{release("1.0.0-beta.2", true), release("1.0.0-beta.10", true), release("1.0.0-beta.1", true)};
+        const auto offered = [&releases](const QString &current, bool allowBeta) {
+            const auto found = Release::newest(releases, "windows64", current, allowBeta);
+            return found ? found->tag : QString();
+        };
+        // A beta hears of later betas whatever the setting says; the highest number wins, not the first listed.
+        QCOMPARE(offered("1.0.0-beta.1", false), QString("1.0.0-beta.10"));
+        QCOMPARE(offered("1.0.0-beta.10", false), QString());
+        // A stable build is offered betas only on request, and never an older one.
+        QCOMPARE(offered("0.9.0", false), QString());
+        QCOMPARE(offered("0.9.0", true), QString("1.0.0-beta.10"));
+        QCOMPARE(offered("1.0.0", true), QString());
+        QVERIFY(!Release::newest(releases, "linux-amd64", "0.9.0", true));
+        QVERIFY(!Release::newest(releases, "windows64", "", true));
     }
 
     void json_convertOutboundInPlace() {

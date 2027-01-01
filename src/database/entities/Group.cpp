@@ -207,6 +207,15 @@ namespace Configs
         QMutexLocker locker(&mutex);
         profiles = orderedMembers(order, profiles);
         custom_order = profiles;
+        // This is the order now: a sort asked for earlier no longer applies.
+        sort = {};
+        before_sort.clear();
+    }
+
+    namespace {
+        bool sortsOnce(GroupSortMethod::GroupSortMethod method) {
+            return method == GroupSortMethod::ByLatency || method == GroupSortMethod::ByTestResult;
+        }
     }
 
     double bitrateToBps(const QString& str)
@@ -232,10 +241,10 @@ namespace Configs
             switch (method) {
                 case GroupSortMethod::Raw:
                 case GroupSortMethod::ById:
-                    return false;
+                // Test results sort once when asked (SortsOnce), so rows do not move on every ping.
                 case GroupSortMethod::ByTestResult:
                 case GroupSortMethod::ByLatency:
-                    return input == SortInput::Membership || input == SortInput::TestResult;
+                    return false;
                 case GroupSortMethod::ByTraffic:
                     return input == SortInput::Membership || input == SortInput::Traffic;
                 default:
@@ -392,6 +401,7 @@ namespace Configs
 
     void Group::RestoreOriginalOrder() {
         QMutexLocker locker(&mutex);
+        if (!before_sort.isEmpty()) custom_order = std::exchange(before_sort, {});
         QSet<int> remaining(profiles.cbegin(), profiles.cend());
         QList<int> restored;
         restored.reserve(remaining.size());
@@ -410,8 +420,28 @@ namespace Configs
     }
 
     bool Group::SortProfiles(GroupSortAction action) {
-        SetSort(action);
-        return Resort();
+        if (!sortsOnce(action.method)) {
+            SetSort(action);
+            return Resort();
+        }
+        QList<int> snapshot;
+        {
+            QMutexLocker locker(&mutex);
+            snapshot = Arrangement();
+        }
+        const SortRule rule(*this, action);
+        SortKeys keys(rule);
+        keys.load(snapshot);
+        QList<int> order = snapshot;
+        std::ranges::stable_sort(order, [&keys](int a, int b) { return keys.less(a, b); });
+
+        QMutexLocker locker(&mutex);
+        if (before_sort.isEmpty()) before_sort = snapshot;
+        // Remembered for the column's arrow and for flipping the direction; nothing keeps the rows this way.
+        sort = action;
+        profiles = orderedMembers(order, profiles);
+        custom_order = profiles;
+        return order != snapshot;
     }
 
     bool Group::Resort() {

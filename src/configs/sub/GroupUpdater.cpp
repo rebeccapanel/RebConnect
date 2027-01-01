@@ -1493,6 +1493,9 @@ namespace Subscription {
         QString change_text;
         if (cleared) {
             result.added = sink.stored();
+            // In the subscription's order, whatever the group was sorted by.
+            group->SetArrangement(sink.addedIds());
+            groupsRepo->Save(group);
             if (sink.entries.size() >= 1000) {
                 change_text += "[+] " + Int2String(sink.entries.size()) + " profiles\n";
             } else {

@@ -12266,6 +12266,110 @@ Update now?</source>
             <numerusform>عدد المحدّدات التلقائية التي تستخدمها قواعد التوجيه: %n، منها %1 لديها ملف تعريف يعمل</numerusform>
         </translation>
     </message>
+    <message>
+        <source>Working</source>
+        <translation>يعمل</translation>
+    </message>
+    <message>
+        <source>Failed</source>
+        <translation>فشل</translation>
+    </message>
+    <message>
+        <source>Untested</source>
+        <translation>غير مختبر</translation>
+    </message>
+    <message>
+        <source>List</source>
+        <translation>قائمة</translation>
+    </message>
+    <message>
+        <source>Cards</source>
+        <translation>بطاقات</translation>
+    </message>
+    <message>
+        <source>Table</source>
+        <translation>جدول</translation>
+    </message>
+    <message>
+        <source>Connected</source>
+        <translation>متصل</translation>
+    </message>
+    <message>
+        <source>Local proxy: %1</source>
+        <translation>الوكيل المحلي: %1</translation>
+    </message>
+    <message>
+        <source>TUN mode</source>
+        <translation>وضع TUN</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>متوقف</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>مفعّل</translation>
+    </message>
+    <message>
+        <source>Applied</source>
+        <translation>مطبّق</translation>
+    </message>
+    <message>
+        <source>QR code read (%1 characters)</source>
+        <translation>تمت قراءة رمز QR (%1 حرفًا)</translation>
+    </message>
+    <message>
+        <source>Sort by ping</source>
+        <translation>ترتيب حسب زمن الاستجابة</translation>
+    </message>
+    <message>
+        <source>Lowest latency first, in the current group</source>
+        <translation>الأقل تأخيرًا أولًا في المجموعة الحالية</translation>
+    </message>
+    <message>
+        <source>Auto connect</source>
+        <translation>اتصال تلقائي</translation>
+    </message>
+    <message>
+        <source>Connect to the best config of the current group, and switch when it stops working</source>
+        <translation>الاتصال بأفضل إعداد في المجموعة الحالية والتبديل عند توقفه</translation>
+    </message>
+    <message>
+        <source>Deselect all</source>
+        <translation>إلغاء تحديد الكل</translation>
+    </message>
+    <message>
+        <source>%1 selected</source>
+        <translation>تم تحديد %1</translation>
+    </message>
+    <message>
+        <source>Clear selection</source>
+        <translation>مسح التحديد</translation>
+    </message>
+    <message>
+        <source>This group has no configs to choose from.</source>
+        <translation>لا توجد إعدادات في هذه المجموعة للاختيار منها.</translation>
+    </message>
+    <message>
+        <source>Auto</source>
+        <translation>تلقائي</translation>
+    </message>
+    <message>
+        <source>Could not create the auto selector.</source>
+        <translation>تعذّر إنشاء المحدد التلقائي.</translation>
+    </message>
+    <message>
+        <source>Filter</source>
+        <translation>تصفية</translation>
+    </message>
+    <message>
+        <source>View: %1. Click for %2</source>
+        <translation>العرض: %1. انقر للانتقال إلى %2</translation>
+    </message>
+    <message>
+        <source>Move</source>
+        <translation>نقل</translation>
+    </message>
 </context>
 <context>
     <name>MuxSettingsWidget</name>
@@ -17012,6 +17116,10 @@ Remove that endpoint from this routing profile as well?</source>
         <source>Timeout</source>
         <translation type="unfinished">المهلة</translation>
     </message>
+    <message>
+        <source>Custom</source>
+        <translation>مخصص</translation>
+    </message>
 </context>
 <context>
     <name>ServiceCheckSelector</name>
@@ -17073,6 +17181,10 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>Table adds sorting, filters and choosable columns</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>List</source>
+        <translation>قائمة</translation>
     </message>
 </context>
 <context>
@@ -21686,6 +21798,37 @@ Click a card to change it, right-click for everything else. Drag a card up or do
     <message>
         <source>Table Type</source>
         <translation>نوع الجدول</translation>
+    </message>
+</context>
+<context>
+    <name>ProfileBoard</name>
+    <message>
+        <source>Test</source>
+        <translation>اختبار</translation>
+    </message>
+    <message>
+        <source>Running</source>
+        <translation>قيد التشغيل</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>الاسم</translation>
+    </message>
+    <message>
+        <source>Protocol</source>
+        <translation>البروتوكول</translation>
+    </message>
+    <message>
+        <source>Latency</source>
+        <translation>الكمون</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>الحالة</translation>
+    </message>
+    <message>
+        <source>Exit IP: %1</source>
+        <translation>IP الخروج: %1</translation>
     </message>
 </context>
 </TS>

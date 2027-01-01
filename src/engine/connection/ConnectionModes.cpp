@@ -1,3 +1,4 @@
+#include <QPointer>
 #include "include/engine/connection/ConnectionManager.h"
 
 #include "include/api/RPC.h"
@@ -113,15 +114,23 @@ namespace Engine {
         const auto host = LocalNetwork::InboundConnectHost();
         const auto port = settings->inbound_socks_port;
         const auto format = settings->proxy_scheme;
-        runOnThread([=] {
+        runOnThread([=, state = m_systemProxyState, self = QPointer<ConnectionManager>(this)] {
             QString error;
+            auto outcome = state->load();
             if (!enable) {
                 error = SystemProxy_Clear();
+                outcome = SystemProxyState::Off;
             } else if (Configs::dataManager->settingsRepo->spmode_system_proxy && !Configs::dataManager->settingsRepo->prepare_exit) {
                 // Rechecked: a profile start can queue this after the box was unchecked, or after the exit cleared the proxy.
                 error = SystemProxy_Apply(host, port, format);
+                outcome = error.isEmpty() ? SystemProxyState::Applied : SystemProxyState::Failed;
             }
             if (!error.isEmpty()) MW_show_log(MainWindowTr::tr("System proxy: %1").arg(error));
+            if (state->exchange(outcome) != outcome) {
+                runOnUiThread([self] {
+                    if (self) emit self->statusChanged();
+                });
+            }
         }, connectionModesSystemProxyThread(), wait);
     }
 

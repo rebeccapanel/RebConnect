@@ -469,6 +469,17 @@ static QString shellStyleSheet(const QPalette &pal, const ThemeTokens &tokens) {
         "QTableView#profilesTableView{background:%1;alternate-background-color:%1;border:1px solid %3;border-radius:12px;gridline-color:transparent;outline:0;padding:4px 4px 6px 4px;}"
         "QTableView#profilesTableView::item{padding:0 12px;border:none;border-bottom:1px solid %3;}"
         "QTableView#profilesTableView::item:hover{background:%2;}"
+        "QFrame#toolCapsule{background:%1;border:1px solid %3;border-radius:10px;}"
+        "QFrame#toolCapsule QToolButton{background:transparent;border:none;border-radius:7px;padding:0;}"
+        "QFrame#toolCapsule QToolButton:hover{background:%2;}"
+        "QFrame#toolCapsule QToolButton:checked{background:%9;}"
+        "QFrame#toolDivider{background:%3;border:none;}"
+        "QToolButton#primaryTool{background:%7;color:%14;border:none;border-radius:10px;padding:0 14px;font-weight:600;}"
+        "QToolButton#primaryTool:hover{background:%15;}"
+        "QFrame#selectionBar{background:%1;border:1px solid %3;border-radius:17px;}"
+        "QFrame#selectionBar QLabel#selectionCount{font-weight:600;font-size:11px;color:%5;}"
+        "QFrame#selectionBar QToolButton{background:transparent;border:none;border-radius:14px;padding:0;}"
+        "QFrame#selectionBar QToolButton:hover{background:%2;}"
         "QTableView#profilesTableView::item:selected{background:%2;color:%5;}"
         "QTableView#profilesTableView QHeaderView{background:transparent;border:none;}"
         "QTableView#profilesTableView QHeaderView::section{background:transparent;border:none;border-bottom:1px solid %3;color:%4;font-size:11px;font-weight:600;padding:10px 12px;text-align:left;}"
@@ -476,7 +487,9 @@ static QString shellStyleSheet(const QPalette &pal, const ThemeTokens &tokens) {
         "QTableView#profilesTableView QTableCornerButton::section{background:transparent;border:none;}"
         "QTreeView#serverList{background:transparent;border:none;}"
         "QTreeView#serverList::item,QTreeView#serverList::item:hover,QTreeView#serverList::item:selected{background:transparent;border:none;padding:0;}")
-        .arg(n(c.surface), n(c.hover), n(c.border), n(c.muted), n(c.text), n(ShellColors::mix(c.window, c.text, c.dark ? 0.03 : 0.02)), n(c.accent), n(ShellColors::mix(c.surface, c.text, 0.05)), n(ShellColors::mix(c.surface, c.accent, c.dark ? 0.24 : 0.14)), n(page), n(tokens.success), n(tokens.danger), n(sidebar));
+        .arg(n(c.surface), n(c.hover), n(c.border), n(c.muted), n(c.text), n(ShellColors::mix(c.window, c.text, c.dark ? 0.03 : 0.02)), n(c.accent), n(ShellColors::mix(c.surface, c.text, 0.05)), n(ShellColors::mix(c.surface, c.accent, c.dark ? 0.24 : 0.14)), n(page), n(tokens.success), n(tokens.danger), n(sidebar),
+             c.accent.lightness() < 160 ? QStringLiteral("#ffffff") : QStringLiteral("#000000"),
+             n(ShellColors::mix(c.accent, c.text, 0.12)));
 }
 
 // windows11 insets the first tab, never opens the selected one into the pane (zero base overlap) and marks it with a 45% fill.

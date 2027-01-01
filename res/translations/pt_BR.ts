@@ -11252,6 +11252,126 @@ Erro: %2</translation>
             <numerusform>Regras de roteamento usam %n seletores automáticos, %1 com um perfil funcionando</numerusform>
         </translation>
     </message>
+    <message>
+        <source>Search configs</source>
+        <translation>Pesquisar configurações</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Todos</translation>
+    </message>
+    <message>
+        <source>Working</source>
+        <translation>Funcionando</translation>
+    </message>
+    <message>
+        <source>Failed</source>
+        <translation>Com falha</translation>
+    </message>
+    <message>
+        <source>Untested</source>
+        <translation>Não testados</translation>
+    </message>
+    <message>
+        <source>List</source>
+        <translation>Lista</translation>
+    </message>
+    <message>
+        <source>Cards</source>
+        <translation>Cartões</translation>
+    </message>
+    <message>
+        <source>Table</source>
+        <translation>Tabela</translation>
+    </message>
+    <message>
+        <source>Connected</source>
+        <translation>Conectado</translation>
+    </message>
+    <message>
+        <source>Local proxy: %1</source>
+        <translation>Proxy local: %1</translation>
+    </message>
+    <message>
+        <source>TUN mode</source>
+        <translation>Modo TUN</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Desligado</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Ligado</translation>
+    </message>
+    <message>
+        <source>Applied</source>
+        <translation>Aplicado</translation>
+    </message>
+    <message>
+        <source>QR code read (%1 characters)</source>
+        <translation>Código QR lido (%1 caracteres)</translation>
+    </message>
+    <message>
+        <source>Sort by ping</source>
+        <translation>Ordenar por ping</translation>
+    </message>
+    <message>
+        <source>Lowest latency first, in the current group</source>
+        <translation>Menor latência primeiro, no grupo atual</translation>
+    </message>
+    <message>
+        <source>Auto connect</source>
+        <translation>Conexão automática</translation>
+    </message>
+    <message>
+        <source>Connect to the best config of the current group, and switch when it stops working</source>
+        <translation>Conectar à melhor configuração do grupo atual e trocar quando ela parar de funcionar</translation>
+    </message>
+    <message>
+        <source>Deselect all</source>
+        <translation>Desmarcar tudo</translation>
+    </message>
+    <message>
+        <source>%1 selected</source>
+        <translation>%1 selecionado(s)</translation>
+    </message>
+    <message>
+        <source>Clear selection</source>
+        <translation>Limpar seleção</translation>
+    </message>
+    <message>
+        <source>This group has no configs to choose from.</source>
+        <translation>Este grupo não tem configurações para escolher.</translation>
+    </message>
+    <message>
+        <source>Auto</source>
+        <translation>Automático</translation>
+    </message>
+    <message>
+        <source>Could not create the auto selector.</source>
+        <translation>Não foi possível criar o seletor automático.</translation>
+    </message>
+    <message>
+        <source>Copy URL</source>
+        <translation>Copiar URL</translation>
+    </message>
+    <message>
+        <source>Find configs by name, address or type</source>
+        <translation>Encontrar por nome, endereço ou tipo</translation>
+    </message>
+    <message>
+        <source>Filter</source>
+        <translation>Filtrar</translation>
+    </message>
+    <message>
+        <source>View: %1. Click for %2</source>
+        <translation>Visualização: %1. Clique para %2</translation>
+    </message>
+    <message>
+        <source>Move</source>
+        <translation>Mover</translation>
+    </message>
 </context>
 <context>
     <name>MuxSettingsWidget</name>
@@ -19690,6 +19810,59 @@ Remover também esse endpoint deste perfil de roteamento?</translation>
     <message>
         <source>This file holds no OpenVPN key.</source>
         <translation>Este arquivo não contém nenhuma chave OpenVPN.</translation>
+    </message>
+</context>
+<context>
+    <name>ProfileBoard</name>
+    <message>
+        <source>Test</source>
+        <translation>Testar</translation>
+    </message>
+    <message>
+        <source>Running</source>
+        <translation>Ativo</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>Nome</translation>
+    </message>
+    <message>
+        <source>Protocol</source>
+        <translation>Protocolo</translation>
+    </message>
+    <message>
+        <source>Latency</source>
+        <translation>Latência</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>Status</translation>
+    </message>
+    <message>
+        <source>Exit IP: %1</source>
+        <translation>IP de saída: %1</translation>
+    </message>
+</context>
+<context>
+    <name>SettingsPage</name>
+    <message>
+        <source>List</source>
+        <translation>Lista</translation>
+    </message>
+    <message>
+        <source>Cards</source>
+        <translation>Cartões</translation>
+    </message>
+    <message>
+        <source>Table</source>
+        <translation>Tabela</translation>
+    </message>
+</context>
+<context>
+    <name>ServerListModel</name>
+    <message>
+        <source>Custom</source>
+        <translation>Personalizado</translation>
     </message>
 </context>
 </TS>

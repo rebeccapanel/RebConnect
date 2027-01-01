@@ -12347,6 +12347,110 @@ Update now?</source>
             <numerusform>Правила маршрутизации используют %n автовыборов, с рабочим профилем: %1</numerusform>
         </translation>
     </message>
+    <message>
+        <source>Working</source>
+        <translation>Рабочие</translation>
+    </message>
+    <message>
+        <source>Failed</source>
+        <translation>С ошибкой</translation>
+    </message>
+    <message>
+        <source>Untested</source>
+        <translation>Не проверены</translation>
+    </message>
+    <message>
+        <source>List</source>
+        <translation>Список</translation>
+    </message>
+    <message>
+        <source>Cards</source>
+        <translation>Карточки</translation>
+    </message>
+    <message>
+        <source>Table</source>
+        <translation>Таблица</translation>
+    </message>
+    <message>
+        <source>Connected</source>
+        <translation>Подключено</translation>
+    </message>
+    <message>
+        <source>Local proxy: %1</source>
+        <translation>Локальный прокси: %1</translation>
+    </message>
+    <message>
+        <source>TUN mode</source>
+        <translation>Режим TUN</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Выкл.</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Вкл.</translation>
+    </message>
+    <message>
+        <source>Applied</source>
+        <translation>Применено</translation>
+    </message>
+    <message>
+        <source>QR code read (%1 characters)</source>
+        <translation>QR-код прочитан (символов: %1)</translation>
+    </message>
+    <message>
+        <source>Sort by ping</source>
+        <translation>По пингу</translation>
+    </message>
+    <message>
+        <source>Lowest latency first, in the current group</source>
+        <translation>Сначала с наименьшей задержкой в текущей группе</translation>
+    </message>
+    <message>
+        <source>Auto connect</source>
+        <translation>Автоподключение</translation>
+    </message>
+    <message>
+        <source>Connect to the best config of the current group, and switch when it stops working</source>
+        <translation>Подключиться к лучшей конфигурации текущей группы и переключаться, когда она перестаёт работать</translation>
+    </message>
+    <message>
+        <source>Deselect all</source>
+        <translation>Снять выделение</translation>
+    </message>
+    <message>
+        <source>%1 selected</source>
+        <translation>Выбрано: %1</translation>
+    </message>
+    <message>
+        <source>Clear selection</source>
+        <translation>Снять выбор</translation>
+    </message>
+    <message>
+        <source>This group has no configs to choose from.</source>
+        <translation>В этой группе нет конфигураций для выбора.</translation>
+    </message>
+    <message>
+        <source>Auto</source>
+        <translation>Авто</translation>
+    </message>
+    <message>
+        <source>Could not create the auto selector.</source>
+        <translation>Не удалось создать автоселектор.</translation>
+    </message>
+    <message>
+        <source>Filter</source>
+        <translation>Фильтр</translation>
+    </message>
+    <message>
+        <source>View: %1. Click for %2</source>
+        <translation>Вид: %1. Нажмите, чтобы выбрать: %2</translation>
+    </message>
+    <message>
+        <source>Move</source>
+        <translation>Переместить</translation>
+    </message>
 </context>
 <context>
     <name>MuxSettingsWidget</name>
@@ -16995,6 +17099,10 @@ Remove that endpoint from this routing profile as well?</source>
         <source>Timeout</source>
         <translation type="unfinished">Таймаут</translation>
     </message>
+    <message>
+        <source>Custom</source>
+        <translation>Своя</translation>
+    </message>
 </context>
 <context>
     <name>ServiceCheckSelector</name>
@@ -17056,6 +17164,10 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>Table adds sorting, filters and choosable columns</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>List</source>
+        <translation>Список</translation>
     </message>
 </context>
 <context>
@@ -21697,6 +21809,37 @@ Click a card to change it, right-click for everything else. Drag a card up or do
     <message>
         <source>Table Type</source>
         <translation>Тип таблицы</translation>
+    </message>
+</context>
+<context>
+    <name>ProfileBoard</name>
+    <message>
+        <source>Test</source>
+        <translation>Тест</translation>
+    </message>
+    <message>
+        <source>Running</source>
+        <translation>Работает</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>Имя</translation>
+    </message>
+    <message>
+        <source>Protocol</source>
+        <translation>Протокол</translation>
+    </message>
+    <message>
+        <source>Latency</source>
+        <translation>Задержка</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>Статус</translation>
+    </message>
+    <message>
+        <source>Exit IP: %1</source>
+        <translation>Выходной IP: %1</translation>
     </message>
 </context>
 </TS>

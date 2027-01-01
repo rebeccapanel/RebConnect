@@ -303,10 +303,10 @@ SettingsPage::SettingsPage(const QList<Section> &sections, QWidget *parent) : QW
             first = false;
             addSeparator();
             homeLayoutCombo = addPicker(QStringLiteral("layout-dashboard"), tr("Home layout"));
+            homeLayoutCombo->addItem(tr("List"));
             homeLayoutCombo->addItem(tr("Cards"));
             homeLayoutCombo->addItem(tr("Table"));
-            homeLayoutCombo->setToolTip(tr("Table adds sorting, filters and choosable columns"));
-            connect(homeLayoutCombo, &QComboBox::activated, this, [this](int i) { emit homeLayoutPicked(i == 1); });
+            connect(homeLayoutCombo, &QComboBox::activated, this, &SettingsPage::homeLayoutPicked);
         }
         for (QAction *action : section.actions) {
             if (action == nullptr) continue;
@@ -318,8 +318,8 @@ SettingsPage::SettingsPage(const QList<Section> &sections, QWidget *parent) : QW
     lay->addStretch(1);
 }
 
-void SettingsPage::setHomeLayoutTable(bool table) {
-    if (homeLayoutCombo != nullptr) homeLayoutCombo->setCurrentIndex(table ? 1 : 0);
+void SettingsPage::setHomeLayout(int layout) {
+    if (homeLayoutCombo != nullptr) homeLayoutCombo->setCurrentIndex(layout);
 }
 
 void SettingsPage::setCurrentTheme(const QString &theme) {

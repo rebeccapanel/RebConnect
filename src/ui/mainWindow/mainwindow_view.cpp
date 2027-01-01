@@ -25,6 +25,7 @@
 #include "include/database/ProfilesRepo.h"
 #include "include/database/RoutesRepo.h"
 #include "include/database/SettingsRepo.h"
+#include "include/engine/EngineEvents.h"
 #include "include/engine/Lifecycle.h"
 #include "include/engine/connection/ConnectionManager.h"
 #include "include/engine/vpn/VpnAuthController.h"
@@ -33,6 +34,8 @@
 #include "include/global/RunningProfiles.hpp"
 #include "include/stats/autoselector/AutoSelectorMonitor.hpp"
 #include "include/sys/KillSwitch.hpp"
+#include "include/ui/setting/ThemeManager.hpp"
+#include "include/ui/utils/ServerListView.h"
 #include "include/ui/app/GuiStartup.h"
 #include "include/ui/setting/Icon.hpp"
 #include "include/ui/stats/dialog_auto_selector.h"
@@ -367,11 +370,9 @@ void MainWindow::refresh_status(const QString &traffic_update) {
     const auto* settings = Configs::dataManager->settingsRepo.get();
 
     auto refresh_speed_label = [=,this] {
-        if (traffic_update_cache == "") {
-            ui->label_speed->setText(QObject::tr("Proxy: %1\nDirect: %2").arg("", ""));
-        } else {
-            ui->label_speed->setText(traffic_update_cache);
-        }
+        const auto lines = traffic_update_cache.split(QLatin1Char('\n'));
+        ui->label_speed->setText(traffic_update_cache.isEmpty() ? QStringLiteral("↓ —   ↑ —") : lines.first());
+        ui->label_speed->setToolTip(lines.mid(1).join(QLatin1Char('\n')));
     };
 
     if (!traffic_update.isEmpty()) {
@@ -400,17 +401,8 @@ void MainWindow::refresh_status(const QString &traffic_update) {
     }
 
     if (QDateTime::currentSecsSinceEpoch() - last_test_time > 2) {
-        QString runningLabelText;
-        if (running) {
-            runningLabelText = QString("[%1] %2").arg(group_name, running->outbound->DisplayName());
-            if (!runningDetail.isEmpty()) {
-                runningLabelText += "\n" + runningDetail;
-            }
-        } else {
-            runningLabelText = tr("Not Running");
-        }
         stopStatusSpinner();
-        ui->label_running->setText(runningLabelText);
+        ui->label_running->setText(running ? tr("Connected") : tr("Not Running"));
     }
     const auto inbound_disabled = settings->disable_mixed_inbound;
     auto display_socks = DisplayAddress(settings->inbound_address, settings->inbound_socks_port);
@@ -421,7 +413,7 @@ void MainWindow::refresh_status(const QString &traffic_update) {
             display_socks = DisplayAddress(lan, settings->inbound_socks_port);
         }
     }
-    ui->label_inbound->setText(tr("Mixed: %1").arg(inbound_disabled ? tr("Disabled") : display_socks));
+    ui->label_inbound->setText(tr("Local proxy: %1").arg(inbound_disabled ? tr("Disabled") : display_socks));
     ui->label_inbound->setToolTip(inbound_tip);
     syncConnectionSourceColumn();
     ui->checkBox_VPN->setChecked(settings->spmode_vpn);
@@ -431,12 +423,58 @@ void MainWindow::refresh_status(const QString &traffic_update) {
         ui->label_running->setText(tr("Select") + " *");
         ui->label_running->setToolTip(tr("Double-click or press Enter to pick a profile; Esc to cancel."));
     } else {
-        ui->label_running->setToolTip({});
+        ui->label_running->setToolTip(running ? QStringLiteral("[%1] %2").arg(group_name, running->outbound->DisplayName()) : QString());
     }
 
     refresh_window_title();
     refresh_tray_tooltip();
     refresh_startstop_button();
+}
+
+void MainWindow::updateSidebarState() {
+    if (m_statusDot == nullptr) return;
+    const auto &settings = Configs::dataManager->settingsRepo;
+    const auto &tokens = themeManager()->tokens;
+    const auto running = runningSnapshot();
+    const QString muted = ShellColors::from(qApp->palette()).muted.name();
+    m_statusDot->setStyleSheet(QStringLiteral("background:%1;border-radius:4px;").arg(running ? tokens.success.name() : muted));
+
+    // The profile's own flag and name; the exit country a test found wins over the name's flag, as in the list.
+    QString code, name;
+    if (running) {
+        ServerListModel::splitName(*running, &code, &name);
+        const auto [group, detail] = runningContextOf(running.get(), vpnAuth()->exitStateText());
+        if (!detail.isEmpty()) name += QLatin1Char('\n') + detail;
+    }
+    const QPixmap flag = code.isEmpty() ? QPixmap() : ServerItemDelegate::flagPixmap(code, 16, devicePixelRatioF());
+    m_statusFlag->setPixmap(flag);
+    m_statusFlag->setVisible(!flag.isNull());
+    m_statusName->setText(name);
+    m_statusName->parentWidget()->setVisible(running != nullptr);
+
+    const auto show = [](QLabel *label, const QString &text, const QColor &color) {
+        label->setText(text);
+        label->setStyleSheet(color.isValid() ? QStringLiteral("color:%1;").arg(color.name()) : QString());
+    };
+    // "Applied" only for what really took effect; a mode that is switched on and not in effect is just "On".
+    const auto mode = [&](QLabel *label, bool on, bool applied) {
+        if (applied) show(label, tr("Applied"), tokens.success);
+        else if (on) show(label, tr("On"), {});
+        else show(label, tr("Off"), {});
+    };
+    const auto proxy = connection()->systemProxyState();
+    if (settings->spmode_system_proxy && proxy == Engine::ConnectionManager::SystemProxyState::Failed) {
+        show(m_statusValues[0], tr("Failed"), tokens.danger);
+    } else {
+        mode(m_statusValues[0], settings->spmode_system_proxy,
+             running && proxy == Engine::ConnectionManager::SystemProxyState::Applied);
+    }
+    mode(m_statusValues[1], settings->spmode_vpn, running && connection()->runningTun());
+    const auto state = Sys::KillSwitch::instance()->state();
+    if (!settings->kill_switch) show(m_statusValues[2], tr("Off"), {});
+    else if (state == Sys::KillSwitch::State::Failed) show(m_statusValues[2], tr("Failed"), tokens.danger);
+    else if (state == Sys::KillSwitch::State::Armed) show(m_statusValues[2], tr("Applied"), tokens.success);
+    else show(m_statusValues[2], tr("On"), {});
 }
 
 void MainWindow::refresh_window_title() {
@@ -522,6 +560,7 @@ void MainWindow::refresh_startstop_button() {
     }
     btn->setLock(lock);
     updateConnectCard();
+    updateSidebarState();
 
     if (trayConnectAction != nullptr) {
         if (connecting && !stopHeld) {
@@ -817,6 +856,15 @@ void MainWindow::refresh_sort_indicator() {
 void MainWindow::sortCurrentGroup(GroupSortAction action) {
     const auto group = Configs::dataManager->groupsRepo->CurrentGroup();
     if (group == nullptr) return;
+    if (action.method == GroupSortMethod::ByLatency || action.method == GroupSortMethod::ByTestResult) {
+        // One pass over the results as they are now; it loads every profile, so off the UI thread.
+        runOnNewThread([group, action] {
+            group->SortProfiles(action);
+            Configs::dataManager->groupsRepo->Save(group);
+            Engine::EngineEvents::GroupOrderChanged({group->id});
+        });
+        return;
+    }
     group->SetSort(action);
     Configs::dataManager->groupsRepo->Save(group);
     refresh_sort_indicator();

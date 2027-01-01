@@ -175,12 +175,22 @@ public:
     void syncRoutingActionStates();
     // Home shows either the card list or the profile table with its sorting, filters and columns; the user picks.
     void applyHomeView();
-    class QToolButton *homeSearchButton = nullptr;
-    class QLabel *homeTitle = nullptr;
+    // Home's views: 0 list, 1 cards, 2 table.
+    [[nodiscard]] int homeLayout() const;
+    void setHomeLayout(int layout);
+    // The toolbar above the profiles, and the cards/table widget.
+    void setupHomeBoard(QWidget *body, class QVBoxLayout *layout);
+    // The actions for the picked profiles, below the list; shown only while something is picked.
+    void setupSelectionBar();
+    // Connects through the current group's auto selector, making one first when it has none.
+    void startAutoConnect();
+    void sortGroupBy(int gid, GroupSortMethod::GroupSortMethod method);
+    class ProfileBoard *profileBoard = nullptr;
+    class HomeToolbar *homeToolbar = nullptr;
     class QLineEdit *homeSearch = nullptr;
     void scheduleServerListSync(bool structural);
     void syncServerSelectionToTable();
-    void showServerListMenu(const QPoint &pos);
+    void showServerListMenu(const QModelIndex &index, const QPoint &globalPos);
     void selectGroupInList(int gid);
 
 
@@ -514,6 +524,12 @@ private:
 
     QList<int> get_now_selected_list();
     void refresh_startstop_button();
+    // The connection summary at the foot of the sidebar.
+    void updateSidebarState();
+    class QLabel *m_statusDot = nullptr;
+    class QLabel *m_statusFlag = nullptr;
+    class QLabel *m_statusName = nullptr;
+    class QLabel *m_statusValues[3] = {};
     void refresh_window_title();
     void refresh_tray_tooltip();
     void refresh_pin_action();

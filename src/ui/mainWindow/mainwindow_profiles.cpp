@@ -417,7 +417,7 @@ void MainWindow::on_menu_scan_qr_triggered() {
         return;
     }
     for (const QString &text : texts) {
-        MW_show_log("QR Code Result:\n" + text);
+        MW_show_log(tr("QR code read (%1 characters)").arg(text.size()));
         import_or_handle_deeplink(text, gid);
     }
 }

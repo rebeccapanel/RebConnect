@@ -201,8 +201,9 @@ namespace Configs {
         QString backup_dir = "";
         // "gid=md5" of each subscription announcement already opened in the details dialog; device-local UI state.
         QStringList sub_announce_seen = {};
-        // Home shows the redesigned profile table (sorting, filters, columns) instead of the card list.
+        // Home shows each group as a table, or as a grid of cards, instead of the list; the table wins if both are set.
         bool home_table_view = false;
+        bool home_cards_view = false;
         bool home_card_details = false;
 
         // Remember

@@ -122,7 +122,7 @@ void MainWindow::importFromFiles(const QStringList &paths, int gid)
             }
             // An image's file name is usually a camera or screenshot name, so QR payloads go unnamed.
             for (const QString &text : texts) {
-                MW_show_log("QR Code Result:\n" + text);
+                MW_show_log(tr("QR code read (%1 characters)").arg(text.size()));
                 payloads << Subscription::ImportFile{text.trimmed(), {}};
             }
             continue;

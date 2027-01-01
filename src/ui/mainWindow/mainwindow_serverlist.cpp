@@ -2,6 +2,10 @@
 #include "include/ui/mainWindow/MainWindowInternal.h"
 
 #include <QApplication>
+#include "include/ui/setting/ThemeManager.hpp"
+#include "include/configs/outbounds/autoselector.h"
+#include "include/engine/services/ProfileService.h"
+#include "include/database/ProfilesRepo.h"
 #include <QClipboard>
 #include <QScopedValueRollback>
 #include <QItemSelectionModel>
@@ -20,6 +24,11 @@
 #include "include/ui/utils/ShellColors.h"
 #include <QScrollArea>
 #include "include/ui/utils/ServerListView.h"
+#include "include/ui/utils/ProfileBoard.h"
+#include "include/ui/utils/HomeBar.h"
+#include <QHBoxLayout>
+#include <QLineEdit>
+#include "include/ui/widget/SettingsPage.h"
 #include "include/ui/widget/SubscriptionInfoCard.hpp"
 #include "include/ui/widget/ConnectCard.h"
 
@@ -62,7 +71,9 @@ void MainWindow::setupServerList() {
         else m_serverExpanded.remove(gid);
     });
     connect(serverList->selectionModel(), &QItemSelectionModel::selectionChanged, this, [this] { syncServerSelectionToTable(); });
-    connect(serverList, &QWidget::customContextMenuRequested, this, [this](const QPoint &pos) { showServerListMenu(pos); });
+    connect(serverList, &QWidget::customContextMenuRequested, this, [this](const QPoint &pos) {
+        showServerListMenu(serverList->indexAt(pos), serverList->viewport()->mapToGlobal(pos));
+    });
 
     connect(serverList, &ServerListView::groupRefreshClicked, this, [this](int gid) {
         selectGroupInList(gid);
@@ -101,36 +112,74 @@ void MainWindow::setupServerList() {
     for (const int gid : std::as_const(m_serverExpanded)) serverList->expandGroup(gid);
 }
 
+int MainWindow::homeLayout() const {
+    const auto &settings = Configs::dataManager->settingsRepo;
+    return settings->home_table_view ? 2 : settings->home_cards_view ? 1 : 0;
+}
+
+void MainWindow::setHomeLayout(int layout) {
+    auto &settings = *Configs::dataManager->settingsRepo;
+    settings.home_table_view = layout == 2;
+    settings.home_cards_view = layout == 1;
+    settings.Save();
+    applyHomeView();
+}
+
+void MainWindow::setupHomeBoard(QWidget *body, QVBoxLayout *layout) {
+    profileBoard = new ProfileBoard(serverList, serverModel, body);
+    homeToolbar = new HomeToolbar(body);
+    homeSearch = homeToolbar->search();
+    layout->addWidget(homeToolbar);
+
+    connect(homeToolbar, &HomeToolbar::viewPicked, this, &MainWindow::setHomeLayout);
+    connect(homeSearch, &QLineEdit::textChanged, this, [this](const QString &text) {
+        // Take the pending reload before reset signals can queue more work.
+        // Keep the timer running to handle current-group changes and expansion.
+        const bool pendingReload = m_serverSync == ServerSync::Groups;
+        if (pendingReload) m_serverSync = ServerSync::None;
+        const bool reloaded = serverModel->setFilter(text);
+        if (pendingReload && !reloaded) m_serverSync = ServerSync::Groups;
+        for (const int gid : std::as_const(m_serverExpanded)) serverList->expandGroup(gid);
+    });
+    connect(homeToolbar, &HomeToolbar::sortClicked, this, [this] { sortCurrentGroup({GroupSortMethod::ByLatency, false}); });
+    connect(homeToolbar, &HomeToolbar::autoClicked, this, &MainWindow::startAutoConnect);
+    connect(homeToolbar, &HomeToolbar::filterPicked, this, [this](int i) {
+        serverModel->setStatusFilter(static_cast<ServerListModel::StatusFilter>(i));
+        for (const int gid : std::as_const(m_serverExpanded)) serverList->expandGroup(gid);
+    });
+    connect(homeToolbar, &HomeToolbar::selectAllClicked, this, [this] {
+        profileBoard->selectAll();
+        homeToolbar->setAllSelected(profileBoard->picking() && profileBoard->allSelected());
+    });
+    connect(homeToolbar, &HomeToolbar::testClicked, this, [this] {
+        // A picked set is tested on its own; otherwise everything the filter leaves.
+        auto ids = profileBoard->selectedIds();
+        if (ids.size() < 2) ids = profileBoard->shownIds();
+        if (!ids.isEmpty()) runUrlTestsWithExit(ids);
+    });
+    connect(profileBoard, &ProfileBoard::menuRequested, this, &MainWindow::showServerListMenu);
+    connect(profileBoard, &ProfileBoard::sortRequested, this, [this](int gid, bool byLatency) {
+        sortGroupBy(gid, byLatency ? GroupSortMethod::ByLatency : GroupSortMethod::ByName);
+    });
+}
+
 void MainWindow::applyHomeView() {
-    const bool table = Configs::dataManager->settingsRepo->home_table_view;
-    auto *header = ui->profilesTableView->verticalHeader();
-    header->setVisible(false);
-    header->setDefaultSectionSize(44);
-    ui->profilesTableView->setShowGrid(false);
-    ui->profilesTableView->setAlternatingRowColors(false);
+    const int view = homeLayout();
     // List actions use the table selection. Flush its debounced filters before mapping rows.
-    if (!table && profileFilterButton) {
+    if (profileFilterButton) {
         profileFilterButton->setChecked(false);
         if (m_filterRefreshDebounce) m_filterRefreshDebounce->stop();
         applyProfileFilters();
         syncServerSelectionToTable();
     }
-    serverList->setVisible(!table);
-    if (table) {
-        homeSearch->clear();
-        homeSearch->hide();
-        homeTitle->show();
-    }
-    homeSearchButton->setVisible(!table);
-    ui->splitter->setVisible(table);
-    if (auto *scroll = ui->pageHome->findChild<QScrollArea *>(QStringLiteral("homeScroll"))) {
-        // In table mode the connect card stays on top and the table takes the rest.
-        ui->pageHomeLayout->removeWidget(scroll);
-        ui->pageHomeLayout->insertWidget(0, scroll);
-        scroll->setMaximumHeight(table ? connectCard->sizeHint().height() + 24 : QWIDGETSIZE_MAX);
-        ui->pageHomeLayout->setStretchFactor(scroll, table ? 0 : 1);
-        ui->pageHomeLayout->setStretchFactor(ui->splitter, table ? 1 : 0);
-    }
+    // The profiles table only backs the actions now; none of the three views shows it.
+    ui->splitter->hide();
+    serverList->setVisible(view == 0);
+    if (view != 0) profileBoard->setMode(view == 2 ? ProfileBoard::Mode::Table : ProfileBoard::Mode::Cards);
+    profileBoard->setVisible(view != 0);
+    homeToolbar->setView(view);
+    // Null while the window is still being built; the page reads the layout when it is made.
+    if (auto *page = findChild<SettingsPage *>()) page->setHomeLayout(view);
 }
 
 void MainWindow::scheduleServerListSync(bool structural) {
@@ -150,10 +199,21 @@ void MainWindow::syncServerSelectionToTable() {
     if (m_syncingServerSelection || serverModel == nullptr) return;
     const QScopedValueRollback guard(m_syncingServerSelection, true);
 
+    auto *selection = serverList->selectionModel();
+    // The actions work on one group, so a selection never spans two: the group just clicked wins.
+    int keep = selection->isSelected(selection->currentIndex()) ? serverModel->groupIdAt(selection->currentIndex()) : -1;
+    QItemSelection others;
+    for (const QModelIndex &idx : selection->selectedIndexes()) {
+        if (ServerListModel::isGroup(idx)) continue;
+        if (keep < 0) keep = serverModel->groupIdAt(idx);
+        else if (serverModel->groupIdAt(idx) != keep) others.select(idx, idx);
+    }
+    if (!others.isEmpty()) selection->select(others, QItemSelectionModel::Deselect | QItemSelectionModel::Rows);
+
     int gid = -1;
     int groupOnly = -1;
     QList<int> ids;
-    for (const QModelIndex &idx : serverList->selectionModel()->selectedIndexes()) {
+    for (const QModelIndex &idx : selection->selectedIndexes()) {
         if (ServerListModel::isGroup(idx)) {
             if (groupOnly < 0) groupOnly = serverModel->groupIdAt(idx);
             continue;
@@ -163,7 +223,10 @@ void MainWindow::syncServerSelectionToTable() {
         if (g == gid) ids << idx.data(ServerListModel::ProfileIdRole).toInt();
     }
     if (gid < 0) gid = groupOnly;
-    if (gid < 0) return;
+    if (gid < 0) {
+        if (profilesTableModel != nullptr) ui->profilesTableView->selectionModel()->clearSelection();
+        return;
+    }
 
     if (gid != Configs::dataManager->settingsRepo->current_group) {
         ui->tabWidget->setCurrentIndex(groupId2TabIndex(gid));
@@ -180,9 +243,78 @@ void MainWindow::syncServerSelectionToTable() {
     else selectProfileRows(rows);
 }
 
-void MainWindow::showServerListMenu(const QPoint &pos) {
-    const QModelIndex idx = serverList->indexAt(pos);
-    const QPoint globalPos = serverList->viewport()->mapToGlobal(pos);
+void MainWindow::sortGroupBy(int gid, GroupSortMethod::GroupSortMethod method) {
+    selectGroupInList(gid);
+    const auto group = Configs::dataManager->groupsRepo->GetGroup(gid);
+    if (!group) return;
+    // The same key again flips the direction.
+    GroupSortAction action{method, false};
+    if (group->sort.method == method) action.descending = !group->sort.descending;
+    sortCurrentGroup(action);
+}
+
+void MainWindow::setupSelectionBar() {
+    auto *bar = new SelectionBar(ui->pageHome);
+    connect(bar, &SelectionBar::testClicked, this, [this] {
+        if (const auto ids = profileBoard->selectedIds(); !ids.isEmpty()) runUrlTestsWithExit(ids);
+    });
+    connect(bar, &SelectionBar::copyClicked, ui->menu_copy_links, &QAction::trigger);
+    connect(bar, &SelectionBar::moveClicked, this, [this](const QPoint &pos) {
+        fillMoveToGroupMenu();
+        ui->menu_move_to_group->popup(pos);
+    });
+    connect(bar, &SelectionBar::deleteClicked, ui->menu_delete, &QAction::trigger);
+    connect(bar, &SelectionBar::moreClicked, this, [this](const QPoint &pos) {
+        for (const QModelIndex &index : serverList->selectionModel()->selectedIndexes()) {
+            if (ServerListModel::isGroup(index)) continue;
+            showServerListMenu(index, pos);
+            return;
+        }
+    });
+    connect(bar, &SelectionBar::clearClicked, serverList->selectionModel(), &QItemSelectionModel::clearSelection);
+
+    const auto update = [this, bar] {
+        const bool picking = profileBoard->picking();
+        bar->setCount(picking ? static_cast<int>(profileBoard->selectedIds().size()) : 0);
+        homeToolbar->setAllSelected(picking && profileBoard->allSelected());
+    };
+    connect(serverList->selectionModel(), &QItemSelectionModel::selectionChanged, bar, update);
+    connect(profileBoard, &ProfileBoard::pickingChanged, bar, update);
+    // A reset drops the selection without saying so.
+    connect(serverModel, &QAbstractItemModel::modelReset, bar, update, Qt::QueuedConnection);
+}
+
+void MainWindow::startAutoConnect() {
+    const int gid = Configs::dataManager->settingsRepo->current_group;
+    const auto group = Configs::dataManager->groupsRepo->GetGroup(gid);
+    if (!group) return;
+    int selectorId = -1;
+    bool hasMembers = false;
+    for (const int id : group->Profiles()) {
+        const auto profile = Configs::dataManager->profilesRepo->GetProfile(id);
+        if (!profile) continue;
+        if (profile->type != QLatin1String("autoselector")) hasMembers = true;
+        else if (selectorId < 0 && profile->AutoSelector()->gids == QList<int>{gid}) selectorId = id;
+    }
+    if (!hasMembers) {
+        MessageBoxWarning(software_name, tr("This group has no configs to choose from."));
+        return;
+    }
+    if (selectorId < 0) {
+        const auto profile = Configs::ProfilesRepo::NewProfile(QStringLiteral("autoselector"));
+        profile->outbound->name = tr("Auto");
+        profile->AutoSelector()->gids = {gid};
+        if (const auto error = Engine::ProfileService::Add(profile, gid)) {
+            MessageBoxWarning(software_name, tr("Could not create the auto selector."));
+            return;
+        }
+        selectorId = profile->id;
+    }
+    if (const auto running = runningSnapshot(); running != nullptr && running->id == selectorId) return;
+    profile_start(selectorId);
+}
+
+void MainWindow::showServerListMenu(const QModelIndex &idx, const QPoint &globalPos) {
     if (!idx.isValid()) {
         ui->menu_profiles_space->popup(globalPos);
         return;
@@ -242,14 +374,7 @@ void MainWindow::showServerListMenu(const QPoint &pos) {
                 auto *entry = sort->addAction(text);
                 entry->setCheckable(true);
                 entry->setChecked(group && group->sort.method == method);
-                connect(entry, &QAction::triggered, this, [this, gid, method] {
-                    selectGroupInList(gid);
-                    const auto g = Configs::dataManager->groupsRepo->GetGroup(gid);
-                    if (!g) return;
-                    GroupSortAction action{method, false};
-                    if (g->sort.method == method) action.descending = !g->sort.descending;
-                    sortCurrentGroup(action);
-                });
+                connect(entry, &QAction::triggered, this, [this, gid, method] { sortGroupBy(gid, method); });
             };
             sortBy(tr("Name"), GroupSortMethod::ByName);
             sortBy(tr("Latency"), GroupSortMethod::ByLatency);

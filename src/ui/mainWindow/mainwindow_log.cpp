@@ -476,6 +476,7 @@ void MainWindow::applyLogSearch() {
     const bool barShown = logFilterButton->isChecked();
     const QString text = barShown ? ui->logSearchEdit->text() : QString();
     QRegularExpression search;
+    bool invalid = false;
     if (!text.isEmpty()) {
         search.setPattern(ui->logSearchRegex->isChecked() ? text : QRegularExpression::escape(text));
         if (!ui->logSearchCase->isChecked()) search.setPatternOptions(QRegularExpression::CaseInsensitiveOption);
@@ -483,12 +484,16 @@ void MainWindow::applyLogSearch() {
             // Keep the last valid filter rather than blanking the view while a pattern is half-typed.
             ui->logSearchEdit->setStyleSheet(QStringLiteral("QLineEdit { color: %1; }").arg(themeManager()->tokens.danger.name()));
             ui->logSearchEdit->setToolTip(search.errorString());
-            return;
+            search = m_logSearch;
+            invalid = true;
+        } else {
+            search.optimize();
         }
-        search.optimize();
     }
-    ui->logSearchEdit->setStyleSheet({});
-    ui->logSearchEdit->setToolTip({});
+    if (!invalid) {
+        ui->logSearchEdit->setStyleSheet({});
+        ui->logSearchEdit->setToolTip({});
+    }
     const quint8 levels = barShown ? m_logLevelChoice : ALL_LOG_LEVELS;
     if (search == m_logSearch && levels == m_logLevelFilter) return;
 

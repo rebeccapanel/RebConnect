@@ -48,10 +48,16 @@ public:
     // Matches name, displayed address, type and exit IP, or an exact country code. Empty shows all.
     // Returns true only when the normalized filter changed and the groups were reloaded.
     bool setFilter(const QString &text);
+    // Narrows every group to profiles with such a latency result, on top of the text filter.
+    enum class StatusFilter { All, Working, Failed, Untested };
+    void setStatusFilter(StatusFilter filter);
 
     QModelIndex indexOfGroup(int gid) const;
     QModelIndex indexOfProfile(int gid, int profileId) const;
     int groupIdAt(const QModelIndex &index) const;
+
+    // A profile's flag (a lower-case country code, empty without one) and its name without the flag emoji.
+    static void splitName(const Configs::Profile &profile, QString *code, QString *name);
 
     static bool isGroup(const QModelIndex &index) { return index.isValid() && index.internalId() == 0; }
 
@@ -67,6 +73,7 @@ private:
 
     QList<int> m_groups;
     QString m_filter;
+    StatusFilter m_status = StatusFilter::All;
     mutable QHash<int, QList<int>> m_ids;
     mutable QHash<int, std::shared_ptr<Configs::Profile>> m_cache;
     mutable QHash<int, SearchKey> m_searchKeys;
@@ -90,6 +97,8 @@ public:
     static QRect infoButtonRect(const QRect &row);
     // Where a config row writes its latency or failure, before any right-to-left mirroring.
     static QRect latencyRect(const QRect &row, const QFont &font, const QString &text, bool picking);
+    // A round flag for a lower-case country code; null when there is none.
+    static QPixmap flagPixmap(const QString &code, int diameter, qreal dpr);
 };
 
 class ServerListView : public QTreeView {

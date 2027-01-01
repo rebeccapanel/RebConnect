@@ -163,6 +163,8 @@ namespace Configs
         // The manual arrangement of the members, pinned ones included: unsorted rows follow it, members it lacks go last.
         // Starting a kept sort saves the arrangement here for RestoreOriginalOrder; a subscription refresh resets it to the subscription's order.
         QList<int> custom_order;
+        // Memory only: the arrangement a one-off sort replaced, for RestoreOriginalOrder.
+        QList<int> before_sort;
         // Shown first, in this order, whatever the sort; each keeps its place in the arrangement for when it is unpinned.
         QList<int> pinned;
         int scroll_last_profile = -1;
@@ -201,7 +203,7 @@ namespace Configs
 
         // The sorts below load profiles, so call them off the UI thread. Each is true when the order moved.
 
-        // Sorts by `action` and keeps the group sorted that way.
+        // Sorts by `action` and keeps the group sorted that way; latency and test results only sort it once.
         bool SortProfiles(GroupSortAction action);
 
         // Re-applies the kept sort to every member, pinned ones too.

@@ -1,3 +1,5 @@
+#include "include/ui/setting/dialog_manage_routes.h"
+#include "include/ui/setting/dialog_basic_settings.h"
 #include "include/ui/split/TrafficMapPage.h"
 #include "include/ui/mainWindow/MainWindowInternal.h"
 #include <QLibrary>
@@ -179,13 +181,17 @@ void MainWindow::setupShell() {
         auto *body = new QWidget;
         body->setObjectName(QStringLiteral("homeBody"));
         auto *bl = new QVBoxLayout(body);
-        bl->setContentsMargins(0, 4, 6, 10);
+        // Room below the last row, so the floating selection bar never keeps it covered.
+        bl->setContentsMargins(0, 4, 6, 56);
         bl->setSpacing(14);
         bl->addWidget(connectCard);
+        setupHomeBoard(body, bl);
         bl->addWidget(serverList);
+        bl->addWidget(profileBoard);
         bl->addStretch(1);
         scroll->setWidget(body);
         ui->pageHomeLayout->addWidget(scroll, 1);
+        setupSelectionBar();
     }
     ui->pageHomeLayout->setSpacing(0);
 
@@ -209,7 +215,6 @@ void MainWindow::setupShell() {
         bar->addWidget(scan);
         bar->addStretch(1);
         auto *title = new QLabel(software_name, ui->pageHome);
-        homeTitle = title;
         title->setObjectName(QStringLiteral("appTitle"));
         title->setAlignment(Qt::AlignCenter);
         bar->addWidget(title);
@@ -243,68 +248,6 @@ void MainWindow::setupShell() {
             add(QStringLiteral("folders"), tr("New group"), ui->actionAdd_New_Group);
             menu.exec(plus->mapToGlobal(QPoint(plus->width() - menu.sizeHint().width(), plus->height() + 4)));
         });
-        // Search: a button beside "+" that turns the title into a search field; the list below is filtered as you type.
-        homeSearch = new QLineEdit(ui->pageHome);
-        homeSearch->setObjectName(QStringLiteral("homeSearch"));
-        homeSearch->setPlaceholderText(tr("Search configs"));
-        homeSearch->setToolTip(tr("Find configs by name, address or type"));
-        homeSearch->setMaximumWidth(420);
-        homeSearch->hide();
-        bar->insertWidget(bar->indexOf(title), homeSearch, 3);
-        const auto closeSearch = [this, title] {
-            homeSearch->clear();
-            homeSearch->hide();
-            title->show();
-        };
-        connect(homeSearch, &QLineEdit::textChanged, this, [this](const QString &text) {
-            // Take the pending reload before reset signals can queue more work.
-            // Keep the timer running to handle current-group changes and expansion.
-            const bool pendingReload = m_serverSync == ServerSync::Groups;
-            if (pendingReload) m_serverSync = ServerSync::None;
-            const bool reloaded = serverModel->setFilter(text);
-            if (pendingReload && !reloaded) m_serverSync = ServerSync::Groups;
-            for (const int gid : std::as_const(m_serverExpanded)) serverList->expandGroup(gid);
-        });
-        {
-            auto *esc = new QShortcut(QKeySequence(Qt::Key_Escape), homeSearch);
-            esc->setContext(Qt::WidgetShortcut);
-            connect(esc, &QShortcut::activated, this, closeSearch);
-            auto *icon = new QAction(homeSearch);
-            const auto paintIcon = [icon] {
-                const auto c = ShellColors::from(qApp->palette());
-                icon->setIcon(Lucide::icon(QStringLiteral("search"), c.muted, c.muted, 16));
-            };
-            paintIcon();
-            connect(themeManager(), &ThemeManager::themeChanged, homeSearch, paintIcon);
-            homeSearch->addAction(icon, QLineEdit::LeadingPosition);
-            auto *close = new QAction(homeSearch);
-            const auto paintClose = [close] {
-                const auto c = ShellColors::from(qApp->palette());
-                close->setIcon(Lucide::icon(QStringLiteral("x"), c.muted, c.muted, 16));
-            };
-            paintClose();
-            connect(themeManager(), &ThemeManager::themeChanged, homeSearch, paintClose);
-            connect(close, &QAction::triggered, this, closeSearch);
-            homeSearch->addAction(close, QLineEdit::TrailingPosition);
-        }
-        homeSearchButton = new QToolButton(ui->pageHome);
-        homeSearchButton->setObjectName(QStringLiteral("plusButton"));
-        homeSearchButton->setCursor(Qt::PointingHandCursor);
-        homeSearchButton->setToolTip(tr("Search"));
-        homeSearchButton->setFixedSize(30, 30);
-        const auto paintSearchButton = [this] {
-            const auto c = ShellColors::from(qApp->palette());
-            homeSearchButton->setIcon(Lucide::icon(QStringLiteral("search"), c.text, c.accent, 18));
-            homeSearchButton->setIconSize(QSize(18, 18));
-        };
-        paintSearchButton();
-        connect(themeManager(), &ThemeManager::themeChanged, homeSearchButton, paintSearchButton);
-        connect(homeSearchButton, &QToolButton::clicked, this, [this, title] {
-            title->hide();
-            homeSearch->show();
-            homeSearch->setFocus();
-        });
-        bar->addWidget(homeSearchButton);
         bar->addWidget(plus);
         auto *header = new QWidget(ui->contentPane);
         header->setObjectName(QStringLiteral("headerBar"));
@@ -388,6 +331,53 @@ void MainWindow::setupShell() {
             l->setWordWrap(l != static_cast<QLabel *>(ui->label_running));
             sl->addWidget(l);
         }
+        const auto line = [box] {
+            auto *divider = new QFrame(box);
+            divider->setObjectName(QStringLiteral("cardSeparator"));
+            divider->setFixedHeight(1);
+            return divider;
+        };
+        // "● Connected": the dot sits beside the status label, which keeps its clicks, menu and spinner.
+        {
+            auto *head = new QHBoxLayout;
+            head->setSpacing(6);
+            m_statusDot = new QLabel(box);
+            m_statusDot->setFixedSize(8, 8);
+            head->addWidget(m_statusDot);
+            sl->removeWidget(ui->label_running);
+            head->addWidget(ui->label_running, 1);
+            sl->insertLayout(0, head);
+        }
+        {
+            auto *place = new QWidget(box);
+            auto *row = new QHBoxLayout(place);
+            row->setContentsMargins(0, 0, 0, 0);
+            row->setSpacing(6);
+            m_statusFlag = new QLabel(place);
+            m_statusFlag->setFixedSize(16, 16);
+            row->addWidget(m_statusFlag, 0, Qt::AlignTop);
+            m_statusName = new QLabel(place);
+            m_statusName->setTextFormat(Qt::PlainText);
+            m_statusName->setWordWrap(true);
+            m_statusName->setSizePolicy(QSizePolicy::Ignored, QSizePolicy::Minimum);
+            row->addWidget(m_statusName, 1);
+            place->hide();
+            sl->insertWidget(1, place);
+        }
+        {
+            auto *modes = new QGridLayout;
+            modes->setContentsMargins(0, 2, 0, 2);
+            modes->setVerticalSpacing(3);
+            const QStringList names{tr("System proxy"), tr("TUN mode"), tr("Kill switch")};
+            for (int i = 0; i < names.size(); ++i) {
+                modes->addWidget(new QLabel(names[i], box), i, 0);
+                m_statusValues[i] = new QLabel(box);
+                modes->addWidget(m_statusValues[i], i, 1, Qt::AlignRight);
+            }
+            const int at = sl->indexOf(ui->label_speed);
+            sl->insertWidget(at, line());
+            sl->insertLayout(at + 1, modes);
+        }
         m_runningExitIp = new QLabel(box);
         m_runningExitIp->setTextFormat(Qt::PlainText);
         m_runningExitIp->setSizePolicy(QSizePolicy::Ignored, QSizePolicy::Minimum);
@@ -400,7 +390,7 @@ void MainWindow::setupShell() {
                 QApplication::clipboard()->setText(running->runningExitIp);
         });
         m_runningExitIp->hide();
-        sl->insertWidget(1, m_runningExitIp);
+        sl->insertWidget(sl->indexOf(ui->label_inbound) + 1, m_runningExitIp);
         auto *divider = new QFrame(box);
         divider->setObjectName(QStringLiteral("cardSeparator"));
         divider->setFixedHeight(1);
@@ -435,10 +425,8 @@ void MainWindow::setupShell() {
         ui->label_running->setProperty("statusRole", "title");
         ui->sidebarLayout->setContentsMargins(7, 8, 7, 8);
         ui->sidebarLayout->setSpacing(4);
-        ui->sidebarLayout->removeWidget(ui->sideBtn_settings);
         ui->sidebarSpacer->changeSize(0, 0, QSizePolicy::Minimum, QSizePolicy::Fixed);
         ui->sidebarLayout->addWidget(status, 1);
-        ui->sidebarLayout->addWidget(ui->sideBtn_settings);
         ui->horizontalLayout->setContentsMargins(0, 0, 0, 0);
     }
     // Settings pages need room: the old 800x600 floor clips the wider dialogs.
@@ -556,13 +544,8 @@ void MainWindow::setupShell() {
         Configs::dataManager->settingsRepo->theme = theme;
         Configs::dataManager->settingsRepo->Save();
     });
-    settingsPage->setHomeLayoutTable(Configs::dataManager->settingsRepo->home_table_view);
-    connect(settingsPage, &SettingsPage::homeLayoutPicked, this, [this](bool table) {
-        auto &settings = *Configs::dataManager->settingsRepo;
-        settings.home_table_view = table;
-        settings.Save();
-        applyHomeView();
-    });
+    settingsPage->setHomeLayout(homeLayout());
+    connect(settingsPage, &SettingsPage::homeLayoutPicked, this, &MainWindow::setHomeLayout);
     ui->pages->addWidget(pageSettings);
     setupRoutingPage();
     setupSubscriptionsPage();
@@ -744,7 +727,12 @@ void MainWindow::applyCompactSidebar() {
 
 void MainWindow::syncSidebar() {
     QWidget *page = ui->pages->currentWidget();
-    if (page == pageDialog) page = pageBeforeDialog;
+    if (page == pageDialog) {
+        QWidget *editor = dialogScroll->widget();
+        page = qobject_cast<DialogBasicSettings *>(editor) ? pageSettings
+               : qobject_cast<DialogManageRoutes *>(editor) ? pageRouting
+                                                            : pageBeforeDialog;
+    }
     ui->sideBtn_home->setChecked(page == ui->pageHome);
     ui->sideBtn_settings->setChecked(page == pageSettings);
     ui->sideBtn_config->setChecked(page == pageRouting);
@@ -831,6 +819,7 @@ void MainWindow::embedDialog(QDialog *dialog) {
     dialog->setAutoFillBackground(false);
     attachApplyButton(dialog);
     ui->pages->setCurrentWidget(pageDialog);
+    syncSidebar();
     dialog->show();
 
     connect(dialog, &QDialog::finished, this, [this, dialog] {

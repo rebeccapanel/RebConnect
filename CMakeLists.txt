@@ -299,6 +299,8 @@ set(PROJECT_SOURCES
         include/ui/utils/ProfilesTableView.h
         src/ui/utils/ProfilesTableView.cpp
         src/ui/utils/ServerListView.cpp
+        src/ui/utils/ProfileBoard.cpp
+        src/ui/utils/HomeBar.cpp
         src/ui/utils/LucideIcon.cpp
         include/ui/utils/LucideIcon.h
         src/ui/widget/ConnectCard.cpp
@@ -306,6 +308,8 @@ set(PROJECT_SOURCES
         src/ui/widget/SettingsPage.cpp
         include/ui/widget/SettingsPage.h
         include/ui/utils/ServerListView.h
+        include/ui/utils/ProfileBoard.h
+        include/ui/utils/HomeBar.h
         include/ui/utils/ProfilesTableVerticalHeader.h
         src/ui/utils/ProfilesTableVerticalHeader.cpp
         include/ui/utils/ProfilesTableMotion.h

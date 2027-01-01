@@ -306,17 +306,14 @@ QVariant ServerListModel::data(const QModelIndex &index, int role) const {
     switch (role) {
     case Qt::DisplayRole: return rest;
     case FlagRole: {
-        // A lower-case country code; the emoji stays in the profile's name for the editor and for copying.
-        // The exit country found by a test is where the traffic really comes out, so it wins over the name's flag.
-        if (!profile->test_country.trimmed().isEmpty()) return profile->test_country.trimmed().toLower();
-        if (!flag.isEmpty()) {
-            const auto cps = flag.toUcs4();
-            return QString(QChar(char16_t('a' + (cps[0] - 0x1F1E6)))) + QChar(char16_t('a' + (cps[1] - 0x1F1E6)));
-        }
-        return profile->test_country.toLower();
+        QString code, name;
+        splitName(*profile, &code, &name);
+        return code;
     }
     case SubtitleRole: {
         if (!profile->outbound) return QString();
+        // Which kind of custom config it is says little; the word is enough.
+        if (profile->type == QLatin1String("custom")) return tr("Custom").toUpper();
         QString text = profile->outbound->DisplayType();
         const QString sec = profile->outbound->DisplaySecurity();
         if (!sec.isEmpty()) text += QStringLiteral(" / ") + sec;
@@ -346,10 +343,35 @@ bool ServerListModel::SearchKey::matches(const QString &text) const {
     return name.contains(text) || address.contains(text) || type.contains(text) || exitIp.contains(text) || country == text;
 }
 
+void ServerListModel::splitName(const Configs::Profile &profile, QString *code, QString *name) {
+    QString flag;
+    splitFlag(profile.outbound ? profile.outbound->name : QString(), &flag, name);
+    // The exit country found by a test is where the traffic really comes out, so it wins over the name's flag.
+    // The emoji stays in the profile's name for the editor and for copying.
+    *code = profile.test_country.trimmed().toLower();
+    if (code->isEmpty() && !flag.isEmpty()) {
+        const auto cps = flag.toUcs4();
+        *code = QString(QChar(char16_t('a' + (cps[0] - 0x1F1E6)))) + QChar(char16_t('a' + (cps[1] - 0x1F1E6)));
+    }
+}
+
 QList<int> ServerListModel::displayedOf(int gid) const {
     const auto group = Configs::dataManager->groupsRepo->GetGroup(gid);
     if (!group) return {};
     QList<int> ids = group->DisplayedProfiles();
+    if (m_status != StatusFilter::All) {
+        QSet<int> matching;
+        for (qsizetype off = 0; off < ids.size(); off += 256) {
+            for (const auto &profile : Configs::dataManager->profilesRepo->GetProfileBatch(ids.mid(off, 256))) {
+                if (!profile) continue;
+                const bool match = m_status == StatusFilter::Working  ? profile->IsWorking()
+                                   : m_status == StatusFilter::Failed ? profile->IsUnavailable()
+                                                                      : !profile->HasLatencyResult();
+                if (match) matching.insert(profile->id);
+            }
+        }
+        ids.removeIf([&matching](int id) { return !matching.contains(id); });
+    }
     if (m_filter.isEmpty()) return ids;
 
     const auto &repo = Configs::dataManager->profilesRepo;
@@ -410,6 +432,12 @@ bool ServerListModel::setFilter(const QString &text) {
     m_filter = lowered;
     reloadGroups();
     return true;
+}
+
+void ServerListModel::setStatusFilter(StatusFilter filter) {
+    if (filter == m_status) return;
+    m_status = filter;
+    reloadGroups();
 }
 
 void ServerListModel::reloadGroups() {
@@ -495,6 +523,10 @@ QRect ServerItemDelegate::updateButtonRect(const QRect &content) {
 
 QRect ServerItemDelegate::infoButtonRect(const QRect &content) {
     return QRect(content.right() - 32, content.center().y() - 12, 24, 24);
+}
+
+QPixmap ServerItemDelegate::flagPixmap(const QString &code, int diameter, qreal dpr) {
+    return ::flagPixmap(code, diameter, dpr);
 }
 
 QRect ServerItemDelegate::latencyRect(const QRect &row, const QFont &font, const QString &text, bool picking) {

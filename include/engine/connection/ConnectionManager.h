@@ -1,5 +1,7 @@
 #pragma once
 
+#include <atomic>
+#include <memory>
 #include <memory>
 
 #include <QList>
@@ -91,6 +93,10 @@ namespace Engine {
         // Any thread. Queued on one worker thread in call order; wait spins a nested loop until this change ran.
         void applySystemProxy(bool enable, bool wait = false);
 
+        // Any thread. What the last change really did to the system proxy, unlike the setting that asks for it.
+        enum class SystemProxyState { Off, Applied, Failed };
+        SystemProxyState systemProxyState() const { return m_systemProxyState->load(); }
+
         bool ensureTunPrivileges(bool interactive, bool confirmed = false);
 
         void disableKillSwitch();
@@ -149,6 +155,9 @@ namespace Engine {
 
         RuntimeOptions m_options;
         bool m_tunRestoreHeld = false;
+        // Shared with the worker, which may still run while this object goes.
+        std::shared_ptr<std::atomic<SystemProxyState>> m_systemProxyState =
+            std::make_shared<std::atomic<SystemProxyState>>(SystemProxyState::Off);
         QString m_tunBlockedCache;
         // The inputs m_tunBlockedCache was computed from (Tun CIDR and probed DNS port); a change recomputes it.
         QString m_tunBlockedKey;

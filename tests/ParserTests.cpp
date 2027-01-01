@@ -3,6 +3,9 @@
 
 #include <QtTest>
 
+#include "include/database/entities/Group.h"
+#include "include/database/ProfilesRepo.h"
+#include "include/database/GroupsRepo.h"
 #include "include/configs/SplitRouting.h"
 #include "include/configs/outbounds/custom.h"
 #include "include/configs/outbounds/openconnect.h"
@@ -71,6 +74,38 @@ private slots:
         QVERIFY(dataDir.isValid());
         Configs::initDB(dataDir.filePath(QStringLiteral("test.db")).toStdString());
         QVERIFY(Configs::dataManager != nullptr);
+    }
+
+    void group_latencySortRunsOnce() {
+        auto group = Configs::GroupsRepo::NewGroup();
+        group->name = "sort";
+        QVERIFY(Configs::dataManager->groupsRepo->AddGroup(group));
+        QList<std::shared_ptr<Configs::Profile>> added;
+        for (const int latency : {300, 100, 200}) {
+            auto profile = Configs::ProfilesRepo::NewProfile("vless");
+            profile->latency = latency;
+            QVERIFY(Configs::dataManager->profilesRepo->AddProfile(profile, group->id));
+            added << profile;
+        }
+        const QList<int> listed{added[0]->id, added[1]->id, added[2]->id};
+        const QList<int> byLatency{added[1]->id, added[2]->id, added[0]->id};
+        QCOMPARE(group->DisplayedProfiles(), listed);
+
+        group->SortProfiles({GroupSortMethod::ByLatency, false});
+        QCOMPARE(group->DisplayedProfiles(), byLatency);
+        // A new result moves nothing.
+        added[0]->latency = 1;
+        QVERIFY(!group->SortReads(Configs::SortInput::TestResult));
+        group->Resort();
+        QCOMPARE(group->DisplayedProfiles(), byLatency);
+
+        group->RestoreOriginalOrder();
+        QCOMPARE(group->DisplayedProfiles(), listed);
+        // A subscription update's order wins over an earlier sort.
+        group->SortProfiles({GroupSortMethod::ByLatency, false});
+        group->SetArrangement(listed);
+        QCOMPARE(group->DisplayedProfiles(), listed);
+        QVERIFY(group->sort.method == GroupSortMethod::Raw);
     }
 
     void json_convertOutboundInPlace() {

@@ -12279,6 +12279,110 @@ Update now?</source>
             <numerusform>路由规则正在使用 %n 个自动选择器，其中 %1 个有可用的配置档</numerusform>
         </translation>
     </message>
+    <message>
+        <source>Working</source>
+        <translation>可用</translation>
+    </message>
+    <message>
+        <source>Failed</source>
+        <translation>失败</translation>
+    </message>
+    <message>
+        <source>Untested</source>
+        <translation>未测试</translation>
+    </message>
+    <message>
+        <source>List</source>
+        <translation>列表</translation>
+    </message>
+    <message>
+        <source>Cards</source>
+        <translation>卡片</translation>
+    </message>
+    <message>
+        <source>Table</source>
+        <translation>表格</translation>
+    </message>
+    <message>
+        <source>Connected</source>
+        <translation>已连接</translation>
+    </message>
+    <message>
+        <source>Local proxy: %1</source>
+        <translation>本地代理：%1</translation>
+    </message>
+    <message>
+        <source>TUN mode</source>
+        <translation>TUN 模式</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>关闭</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>开启</translation>
+    </message>
+    <message>
+        <source>Applied</source>
+        <translation>已应用</translation>
+    </message>
+    <message>
+        <source>QR code read (%1 characters)</source>
+        <translation>已读取二维码（%1 个字符）</translation>
+    </message>
+    <message>
+        <source>Sort by ping</source>
+        <translation>按延迟排序</translation>
+    </message>
+    <message>
+        <source>Lowest latency first, in the current group</source>
+        <translation>当前分组中延迟最低的排在最前</translation>
+    </message>
+    <message>
+        <source>Auto connect</source>
+        <translation>自动连接</translation>
+    </message>
+    <message>
+        <source>Connect to the best config of the current group, and switch when it stops working</source>
+        <translation>连接当前分组中最优的配置，失效时自动切换</translation>
+    </message>
+    <message>
+        <source>Deselect all</source>
+        <translation>取消全选</translation>
+    </message>
+    <message>
+        <source>%1 selected</source>
+        <translation>已选择 %1 项</translation>
+    </message>
+    <message>
+        <source>Clear selection</source>
+        <translation>清除选择</translation>
+    </message>
+    <message>
+        <source>This group has no configs to choose from.</source>
+        <translation>此分组没有可供选择的配置。</translation>
+    </message>
+    <message>
+        <source>Auto</source>
+        <translation>自动</translation>
+    </message>
+    <message>
+        <source>Could not create the auto selector.</source>
+        <translation>无法创建自动选择器。</translation>
+    </message>
+    <message>
+        <source>Filter</source>
+        <translation>筛选</translation>
+    </message>
+    <message>
+        <source>View: %1. Click for %2</source>
+        <translation>视图：%1。点击切换到%2</translation>
+    </message>
+    <message>
+        <source>Move</source>
+        <translation>移动</translation>
+    </message>
 </context>
 <context>
     <name>MuxSettingsWidget</name>
@@ -16859,6 +16963,10 @@ Remove that endpoint from this routing profile as well?</source>
         <source>Timeout</source>
         <translation type="unfinished">超时</translation>
     </message>
+    <message>
+        <source>Custom</source>
+        <translation>自定义</translation>
+    </message>
 </context>
 <context>
     <name>ServiceCheckSelector</name>
@@ -16920,6 +17028,10 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>Table adds sorting, filters and choosable columns</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>List</source>
+        <translation>列表</translation>
     </message>
 </context>
 <context>
@@ -21535,6 +21647,37 @@ Click a card to change it, right-click for everything else. Drag a card up or do
     <message>
         <source>Table Type</source>
         <translation>表类型</translation>
+    </message>
+</context>
+<context>
+    <name>ProfileBoard</name>
+    <message>
+        <source>Test</source>
+        <translation>测试</translation>
+    </message>
+    <message>
+        <source>Running</source>
+        <translation>运行中</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>名称</translation>
+    </message>
+    <message>
+        <source>Protocol</source>
+        <translation>协议</translation>
+    </message>
+    <message>
+        <source>Latency</source>
+        <translation>延迟</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>状态</translation>
+    </message>
+    <message>
+        <source>Exit IP: %1</source>
+        <translation>出口 IP：%1</translation>
     </message>
 </context>
 </TS>

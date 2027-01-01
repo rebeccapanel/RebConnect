@@ -12087,6 +12087,110 @@ Update now?</source>
             <numerusform>قوانین مسیریابی از %n انتخابگر خودکار استفاده می‌کنند که %1 تای آن‌ها پروفایل سالم دارند</numerusform>
         </translation>
     </message>
+    <message>
+        <source>Working</source>
+        <translation>سالم</translation>
+    </message>
+    <message>
+        <source>Failed</source>
+        <translation>ناموفق</translation>
+    </message>
+    <message>
+        <source>Untested</source>
+        <translation>تست‌نشده</translation>
+    </message>
+    <message>
+        <source>List</source>
+        <translation>لیست</translation>
+    </message>
+    <message>
+        <source>Cards</source>
+        <translation>کارت</translation>
+    </message>
+    <message>
+        <source>Table</source>
+        <translation>جدول</translation>
+    </message>
+    <message>
+        <source>Connected</source>
+        <translation>متصل</translation>
+    </message>
+    <message>
+        <source>Local proxy: %1</source>
+        <translation>پروکسی محلی: %1</translation>
+    </message>
+    <message>
+        <source>TUN mode</source>
+        <translation>حالت TUN</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>خاموش</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>روشن</translation>
+    </message>
+    <message>
+        <source>Applied</source>
+        <translation>اعمال شد</translation>
+    </message>
+    <message>
+        <source>QR code read (%1 characters)</source>
+        <translation>کد QR خوانده شد (%1 نویسه)</translation>
+    </message>
+    <message>
+        <source>Sort by ping</source>
+        <translation>مرتب‌سازی با پینگ</translation>
+    </message>
+    <message>
+        <source>Lowest latency first, in the current group</source>
+        <translation>کمترین تأخیر اول، در گروه فعلی</translation>
+    </message>
+    <message>
+        <source>Auto connect</source>
+        <translation>اتصال خودکار</translation>
+    </message>
+    <message>
+        <source>Connect to the best config of the current group, and switch when it stops working</source>
+        <translation>به بهترین کانفیگ گروه فعلی وصل شو و اگر از کار افتاد عوضش کن</translation>
+    </message>
+    <message>
+        <source>Deselect all</source>
+        <translation>لغو انتخاب همه</translation>
+    </message>
+    <message>
+        <source>%1 selected</source>
+        <translation>%1 مورد انتخاب شده</translation>
+    </message>
+    <message>
+        <source>Clear selection</source>
+        <translation>پاک‌کردن انتخاب</translation>
+    </message>
+    <message>
+        <source>This group has no configs to choose from.</source>
+        <translation>این گروه کانفیگی برای انتخاب ندارد.</translation>
+    </message>
+    <message>
+        <source>Auto</source>
+        <translation>خودکار</translation>
+    </message>
+    <message>
+        <source>Could not create the auto selector.</source>
+        <translation>ساخت انتخاب‌گر خودکار انجام نشد.</translation>
+    </message>
+    <message>
+        <source>Filter</source>
+        <translation>فیلتر</translation>
+    </message>
+    <message>
+        <source>View: %1. Click for %2</source>
+        <translation>نما: %1. برای %2 کلیک کنید</translation>
+    </message>
+    <message>
+        <source>Move</source>
+        <translation>انتقال</translation>
+    </message>
 </context>
 <context>
     <name>MuxSettingsWidget</name>
@@ -16525,6 +16629,10 @@ Remove that endpoint from this routing profile as well?</source>
         <source>Timeout</source>
         <translation>مهلت</translation>
     </message>
+    <message>
+        <source>Custom</source>
+        <translation>کاستوم</translation>
+    </message>
 </context>
 <context>
     <name>ServiceCheckSelector</name>
@@ -16586,6 +16694,10 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>Table adds sorting, filters and choosable columns</source>
         <translation>جدول مرتب‌سازی، فیلتر و ستون‌های قابل انتخاب دارد</translation>
+    </message>
+    <message>
+        <source>List</source>
+        <translation>لیست</translation>
     </message>
 </context>
 <context>
@@ -21175,6 +21287,37 @@ Click a card to change it, right-click for everything else. Drag a card up or do
     <message>
         <source>Table Type</source>
         <translation>نوع جدول</translation>
+    </message>
+</context>
+<context>
+    <name>ProfileBoard</name>
+    <message>
+        <source>Test</source>
+        <translation>تست</translation>
+    </message>
+    <message>
+        <source>Running</source>
+        <translation>فعال</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>نام</translation>
+    </message>
+    <message>
+        <source>Protocol</source>
+        <translation>پروتکل</translation>
+    </message>
+    <message>
+        <source>Latency</source>
+        <translation>تأخیر</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>وضعیت</translation>
+    </message>
+    <message>
+        <source>Exit IP: %1</source>
+        <translation>IP خروجی: %1</translation>
     </message>
 </context>
 </TS>

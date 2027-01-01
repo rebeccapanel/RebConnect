@@ -851,14 +851,51 @@ namespace Engine {
 
     bool TestRunner::runLatencyGroup(TestKind kind, const QList<int>& requestedIDs, const UrlFinish& onFinished,
                                      bool waitForSession, bool interactive, const ResultHook& onResult) {
-        const auto profileIDs = testRunnerWithoutAutoSelectors(requestedIDs);
+        auto profileIDs = testRunnerWithoutAutoSelectors(requestedIDs);
+        // An auto selector has no server of its own: asked for its latency, its members are tested and it shows the best.
+        QList<QPair<int, QList<int>>> selectors;
+        if (kind == TestKind::Latency && !onResult && profileIDs.size() != requestedIDs.size()) {
+            QSet<int> known(profileIDs.begin(), profileIDs.end());
+            for (const int id : requestedIDs) {
+                const auto ent = Configs::dataManager->profilesRepo->GetProfile(id);
+                if (ent == nullptr || ent->type != QLatin1String("autoselector")) continue;
+                const auto members = Configs::PlanAutoSelector(ent).pool;
+                selectors << qMakePair(id, members);
+                for (const int member : members) {
+                    if (known.contains(member)) continue;
+                    known.insert(member);
+                    profileIDs << member;
+                }
+            }
+        }
         if (profileIDs.isEmpty() || !beginSession(interactive, waitForSession)) return testRunnerRefuse([&onFinished] { onFinished({}); });
 
-        runOnNewThread([this, kind, profileIDs, onFinished, onResult] {
+        runOnNewThread([this, kind, profileIDs, selectors, onFinished, onResult] {
             const bool isUrl = kind == TestKind::Latency;
             const auto tested = latencyPass(kind, profileIDs, onResult);
             // Results are set on the main thread, and everything below reads them.
             testRunnerAwaitResults();
+            if (!selectors.isEmpty()) {
+                runOnUiThreadAndWait([&] {
+                    QList<std::shared_ptr<Configs::Profile>> applied;
+                    QList<int> ids;
+                    for (const auto& [id, members] : selectors) {
+                        const auto ent = Configs::dataManager->profilesRepo->GetProfile(id);
+                        if (ent == nullptr) continue;
+                        int best = 0;
+                        for (const int member : members) {
+                            const auto profile = Configs::dataManager->profilesRepo->GetProfile(member);
+                            if (profile && profile->latency > 0 && (best == 0 || profile->latency < best)) best = profile->latency;
+                        }
+                        // With nothing answering it stays unmeasured rather than failed, which clean-up would delete.
+                        ent->SetLatency(best);
+                        applied << ent;
+                        ids << id;
+                    }
+                    Configs::dataManager->profilesRepo->SaveColumns(applied, Configs::ProfileColumn::Latency);
+                    observer_->testedProfilesChanged(ids);
+                });
+            }
             // Once the run is over, so rows do not jump while results stream in.
             Configs::RepositionLater(tested, Configs::SortInput::TestResult);
             const int inconclusive = inconclusive_.exchange(0);

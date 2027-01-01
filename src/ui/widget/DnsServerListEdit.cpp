@@ -21,6 +21,7 @@
 #include <QMenu>
 #include <QPainter>
 #include <QScreen>
+#include <QScrollArea>
 #include <QScrollBar>
 #include <QStyle>
 #include <QStyleOptionToolButton>
@@ -36,8 +37,6 @@
 
 namespace {
     constexpr int dnsListVisibleRows = 6;
-    // Below this many rows the list never scrolls, however tight the dialog.
-    constexpr int dnsListMinimumRows = 4;
     constexpr int dnsListRecentLimit = 8;
     constexpr int dnsListTextLines = 8;
     constexpr int dnsListInset = 8;
@@ -263,6 +262,10 @@ namespace {
         void paintEvent(QPaintEvent *) override {
             if (!selected) return;
             QPainter painter(this);
+            if (const auto *look = themeManager()->look()) {
+                ThronePaint::fillRounded(&painter, rect(), 6, look->wash(look->selected * (isEnabled() ? 1 : 0.5)));
+                return;
+            }
             const QColor accent = themeManager()->tokens.accent;
             QColor tint = accent.isValid() ? accent : palette().color(QPalette::Highlight);
             tint.setAlphaF(isEnabled() ? 0.2f : 0.1f);
@@ -367,9 +370,9 @@ public:
         addScrollBarWidget(barEnd, Qt::AlignBottom);
     }
 
-    [[nodiscard]] QSize sizeHint() const override { return {ReorderListWidget::sizeHint().width(), heightFor(dnsListVisibleRows)}; }
+    [[nodiscard]] QSize sizeHint() const override { return {ReorderListWidget::sizeHint().width(), rowsHeight()}; }
 
-    [[nodiscard]] QSize minimumSizeHint() const override { return {ReorderListWidget::minimumSizeHint().width(), heightFor(dnsListMinimumRows)}; }
+    [[nodiscard]] QSize minimumSizeHint() const override { return {ReorderListWidget::minimumSizeHint().width(), rowsHeight()}; }
 
     // A band under the rows, inside the frame, that never scrolls: the add row's place.
     void setFooterHeight(const int height) {
@@ -415,10 +418,10 @@ protected:
     }
 
 private:
-    [[nodiscard]] int heightFor(const int shown) const {
+    [[nodiscard]] int rowsHeight() const {
         ensurePolished();
         int height = count() == 0 ? owner->rowHeight : 0;
-        for (int row = 0; row < qMin(shown, count()); ++row) height += item(row)->sizeHint().height();
+        for (int row = 0; row < qMin(dnsListVisibleRows, count()); ++row) height += item(row)->sizeHint().height();
         const QMargins inner = viewportMargins();
         return height + 2 * frameWidth() + inner.top() + inner.bottom();
     }
@@ -860,6 +863,7 @@ void DnsServerListEdit::addServers(const QStringList &entered) {
     if (addresses.size() == before) return;
     rebuildRows(int(addresses.size()) - 1);
     rows->scrollToBottom();
+    keepInView(addRow);
     notifyChanged();
 }
 
@@ -1023,6 +1027,7 @@ void DnsServerListEdit::openText() {
     rows->hide();
     addRow->hide();
     textButton->hide();
+    keepInView(textPage);
     revalidate();
 }
 
@@ -1040,6 +1045,17 @@ void DnsServerListEdit::closeText(const bool apply) {
     if (form) form->refresh();
     if (addresses != before) notifyChanged();
     else revalidate();
+}
+
+// The list grows inside a page that scrolls, which would leave its end below the edge.
+void DnsServerListEdit::keepInView(QWidget *part) {
+    QScrollArea *area = nullptr;
+    for (QWidget *widget = this; widget != nullptr && area == nullptr; widget = widget->parentWidget()) {
+        area = qobject_cast<QScrollArea *>(widget);
+        // Now rather than by a chain of posted requests, so that the page has its new height by the next turn.
+        if (area == nullptr && widget->layout() != nullptr) widget->layout()->activate();
+    }
+    if (area != nullptr) QTimer::singleShot(0, part, [area, part] { area->ensureWidgetVisible(part); });
 }
 
 void DnsServerListEdit::notifyChanged() {

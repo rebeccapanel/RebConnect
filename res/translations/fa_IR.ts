@@ -5508,6 +5508,10 @@ Close without saving?</source>
         <source>This covers every address, which would stop Tun from routing anything.</source>
         <translation>این همهٔ نشانی‌ها را می‌پوشاند و باعث می‌شود Tun هیچ‌چیز را مسیریابی نکند.</translation>
     </message>
+    <message>
+        <source>Restart the core and the running profile, e.g. when Tun stops working.</source>
+        <translation>راه‌اندازی مجدد هسته و نمایه در حال اجرا، مثلاً وقتی Tun از کار می‌افتد.</translation>
+    </message>
 </context>
 <context>
     <name>DialogVpnAuth</name>
@@ -15906,6 +15910,30 @@ Remove that endpoint from this routing profile as well?</source>
         <source>Disable</source>
         <translation>غیرفعال کردن</translation>
     </message>
+    <message>
+        <source>Right-click to import from the clipboard</source>
+        <translation>برای وارد کردن از کلیپ‌بورد راست‌کلیک کنید</translation>
+    </message>
+    <message>
+        <source>Import from clipboard</source>
+        <translation>وارد کردن از کلیپ‌بورد</translation>
+    </message>
+    <message>
+        <source>The clipboard has no routing rule in JSON.</source>
+        <translation>در کلیپ‌بورد هیچ قانون مسیریابی به صورت JSON نیست.</translation>
+    </message>
+    <message>
+        <source>Imported with warnings</source>
+        <translation>با هشدار وارد شد</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>خروجی گرفتن</translation>
+    </message>
+    <message>
+        <source>Copied!</source>
+        <translation>کپی شد!</translation>
+    </message>
 </context>
 <context>
     <name>RouteThenPicker</name>
@@ -20637,6 +20665,10 @@ Click a card to change it, right-click for everything else. Drag a card up or do
     <message>
         <source>Removed the NetBird state folder from the imported configuration: it could reuse the NetBird device of another profile. The default state folder is used instead.</source>
         <translation>پوشهٔ وضعیت NetBird از پیکربندی واردشده حذف شد: ممکن بود دستگاه NetBird نمایهٔ دیگری را دوباره به کار ببرد. به‌جای آن از پوشهٔ وضعیت پیش‌فرض استفاده می‌شود.</translation>
+    </message>
+    <message>
+        <source>Only the https and quic protocols are supported, so this server cannot be reached.</source>
+        <translation>فقط پروتکل‌های https و quic پشتیبانی می‌شوند، بنابراین نمی‌توان به این سرور متصل شد.</translation>
     </message>
 </context>
 <context>

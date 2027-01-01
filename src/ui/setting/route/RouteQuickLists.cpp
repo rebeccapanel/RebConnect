@@ -767,14 +767,17 @@ namespace QuickListsDetail {
         // A tint of our own with the usual text colours, as the rule list does: windows11 draws a pale selection under white HighlightedText.
         QColor background;
         if (selected) {
-            background = RouteEditor::Mix(tokens.accent, tokens.surface, (option.state & QStyle::State_HasFocus) ? 0.2 : 0.14);
+            background = RouteEditor::SelectionTint((option.state & QStyle::State_HasFocus) ? 0.2 : 0.14);
         } else if (item.issue) {
             background = item.error ? tokens.danger : tokens.warning;
             background.setAlphaF(0.10f);
         } else if (option.state & QStyle::State_MouseOver) {
             background = RouteEditor::Mix(tokens.onSurface, tokens.surface, 0.035);
         }
-        if (background.isValid()) painter->fillRect(option.rect, background);
+        if (background.isValid()) {
+            if (themeManager()->look() != nullptr) ThronePaint::fillRounded(painter, option.rect, 6, background);
+            else painter->fillRect(option.rect, background);
+        }
         painter->setRenderHint(QPainter::Antialiasing);
 
         const QRect line(option.rect.left() + m.pad, option.rect.top() + m.vpad, option.rect.width() - m.pad * 2, m.line);
@@ -1080,13 +1083,14 @@ QWidget* QuickListEditor::revealEntry(const QuickLists::Entry& entry) {
 void QuickListEditor::reload(int current, int scroll) {
     const auto list = d->row.list;
     const QString title = tr("%1 list").arg(RouteEditor::ListName(list));
-    d->title->setText(title);
+    const QString hint = list == Configs::warpBypass ? noWarpHint() : QString();
+    d->title->setText(hint.isEmpty() ? title : title + QLatin1Char('*'));
+    d->title->setToolTip(hint);
     d->view->setAccessibleName(title);
     d->text->setAccessibleName(tr("%1 (text)").arg(title));
     d->input->setAccessibleName(tr("Add to %1").arg(title));
     d->addButton->setAccessibleName(tr("Add to %1").arg(title));
     d->textButton->setAccessibleName(tr("Edit %1 as text").arg(title));
-    d->title->setToolTip(list == Configs::warpBypass ? noWarpHint() : QString());
 
     d->offNote->setVisible(d->allOff());
 

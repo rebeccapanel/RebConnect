@@ -38,6 +38,7 @@
 #include "include/ui/utils/ServerListView.h"
 #include "include/ui/app/GuiStartup.h"
 #include "include/ui/setting/Icon.hpp"
+#include "include/ui/setting/ThemeManager.hpp"
 #include "include/ui/stats/dialog_auto_selector.h"
 #include "include/ui/utils/LatencyGrade.h"
 #include "include/ui/utils/ProfilesTableFilterHeader.h"
@@ -82,11 +83,17 @@ bool MainWindow::usesTightLabels() const {
     return locale.startsWith("zh") || locale.startsWith("ru");
 }
 
+// Only the style follows the theme: Throne's own rearrangement of the classic window does not fit this shell.
+void MainWindow::applyThemeLayout() {
+    ui->profilesTableView->applyLook();
+}
+
+QList<QToolButton *> MainWindow::topBarButtons() const {
+    return {ui->toolButton_program, ui->toolButton_preferences, ui->toolButton_testing, ui->toolButton_routing, ui->toolButton_tools};
+}
+
 void MainWindow::applyTopBarMetrics() {
-    const QList<QToolButton*> menuButtons = {
-        ui->toolButton_program, ui->toolButton_preferences, ui->toolButton_testing,
-        ui->toolButton_routing, ui->toolButton_tools,
-    };
+    const QList<QToolButton*> menuButtons = topBarButtons();
     // Drop the previous run's floor: a stale minimum gets baked into minimumSizeHint() below.
     for (auto* b : menuButtons) b->setMinimumWidth(0);
 

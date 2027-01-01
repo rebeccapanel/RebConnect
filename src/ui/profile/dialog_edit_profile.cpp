@@ -448,7 +448,7 @@ bool DialogEditProfile::loadEditor() {
         ui->address->setText(ent->outbound->GetAddress());
         ui->port->setText(ent->outbound->GetPort());
 
-        ADD_ASTERISK(this)
+        MarkToolTips(this);
         editor_cache_updated_impl();
         relayout();
         if (nativeJson) {

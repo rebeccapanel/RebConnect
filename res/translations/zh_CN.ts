@@ -5517,6 +5517,10 @@ Close without saving?</source>
         <source>This covers every address, which would stop Tun from routing anything.</source>
         <translation>这涵盖了每个地址，这会阻止 Tun 路由任何内容。</translation>
     </message>
+    <message>
+        <source>Restart the core and the running profile, e.g. when Tun stops working.</source>
+        <translation>重启核心和正在运行的配置档，例如在 Tun 停止工作时。</translation>
+    </message>
 </context>
 <context>
     <name>DialogVpnAuth</name>
@@ -16238,6 +16242,30 @@ Remove that endpoint from this routing profile as well?</source>
         <source>Disable</source>
         <translation>禁用</translation>
     </message>
+    <message>
+        <source>Right-click to import from the clipboard</source>
+        <translation>右键单击可从剪贴板导入</translation>
+    </message>
+    <message>
+        <source>Import from clipboard</source>
+        <translation>从剪贴板导入</translation>
+    </message>
+    <message>
+        <source>The clipboard has no routing rule in JSON.</source>
+        <translation>剪贴板中没有 JSON 格式的路由规则。</translation>
+    </message>
+    <message>
+        <source>Imported with warnings</source>
+        <translation>带警告导入</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>导出</translation>
+    </message>
+    <message>
+        <source>Copied!</source>
+        <translation>已复制!</translation>
+    </message>
 </context>
 <context>
     <name>RouteThenPicker</name>
@@ -20997,6 +21025,10 @@ Click a card to change it, right-click for everything else. Drag a card up or do
     <message>
         <source>Removed the NetBird state folder from the imported configuration: it could reuse the NetBird device of another profile. The default state folder is used instead.</source>
         <translation>已从导入的配置中移除 NetBird 状态文件夹：它可能会复用另一个配置档的 NetBird 设备。现在改用默认状态文件夹。</translation>
+    </message>
+    <message>
+        <source>Only the https and quic protocols are supported, so this server cannot be reached.</source>
+        <translation>只支持 https 和 quic 协议，因此无法访问这个服务器。</translation>
     </message>
 </context>
 <context>

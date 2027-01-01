@@ -1,8 +1,17 @@
 #include "include/ui/utils/GuiUtils.hpp"
 
+#include <QCheckBox>
 #include <QComboBox>
 #include <QCoreApplication>
+#include <QFormLayout>
+#include <QGridLayout>
+#include <QGroupBox>
+#include <QHBoxLayout>
+#include <QLabel>
 #include <QMessageBox>
+#include <QRadioButton>
+#include <QScrollArea>
+#include <QScrollBar>
 #include <QSet>
 
 #include <algorithm>
@@ -53,11 +62,69 @@ QString SettingsApplyErrorText(const Engine::ServiceError &error) {
     return error.message;
 }
 
+namespace {
+    // Buttons carry their own mark, and a field with an issue shows that as its tooltip.
+    QString fieldToolTip(QLayoutItem *item) {
+        if (item != nullptr && item->layout() != nullptr) item = item->layout()->itemAt(0);
+        const auto *field = item != nullptr ? item->widget() : nullptr;
+        if (field == nullptr || qobject_cast<const QLabel *>(field) || qobject_cast<const QAbstractButton *>(field)
+            || field->property("invalid").isValid()) return {};
+        return field->toolTip();
+    }
+
+    void takeFieldToolTip(QLayoutItem *labelItem, QLayoutItem *fieldItem) {
+        auto *label = labelItem != nullptr ? qobject_cast<QLabel *>(labelItem->widget()) : nullptr;
+        if (label != nullptr && !label->text().isEmpty() && label->toolTip().isEmpty()) label->setToolTip(fieldToolTip(fieldItem));
+    }
+
+    QString markedText(const QString &text) {
+        return text.isEmpty() || text.endsWith(QLatin1Char('*')) ? text : text + QLatin1Char('*');
+    }
+}
+
+void MarkToolTips(QWidget *root) {
+    for (auto *layout : root->findChildren<QLayout *>()) {
+        if (const auto *form = qobject_cast<QFormLayout *>(layout)) {
+            for (int row = 0; row < form->rowCount(); ++row) {
+                takeFieldToolTip(form->itemAt(row, QFormLayout::LabelRole), form->itemAt(row, QFormLayout::FieldRole));
+            }
+        } else if (const auto *grid = qobject_cast<QGridLayout *>(layout)) {
+            for (int i = 0; i < grid->count(); ++i) {
+                int row, column, rowSpan, columnSpan;
+                grid->getItemPosition(i, &row, &column, &rowSpan, &columnSpan);
+                takeFieldToolTip(grid->itemAt(i), grid->itemAtPosition(row, column + columnSpan));
+            }
+        } else if (const auto *box = qobject_cast<QHBoxLayout *>(layout)) {
+            for (int i = 0; i + 1 < box->count(); ++i) takeFieldToolTip(box->itemAt(i), box->itemAt(i + 1));
+        }
+    }
+    for (auto *label : root->findChildren<QLabel *>()) {
+        if (!label->toolTip().isEmpty()) label->setText(markedText(label->text()));
+    }
+    for (auto *button : root->findChildren<QAbstractButton *>()) {
+        if (button->toolTip().isEmpty() || !(qobject_cast<QCheckBox *>(button) || qobject_cast<QRadioButton *>(button))) continue;
+        button->setText(markedText(button->text()));
+    }
+    for (auto *group : root->findChildren<QGroupBox *>()) {
+        if (!group->toolTip().isEmpty()) group->setTitle(markedText(group->title()));
+    }
+}
+
 void AddTlsFragmentItems(QComboBox *combo) {
     combo->addItem(QObject::tr("Off"), QString());
     combo->addItem(QObject::tr("Segment"), Configs::tlsFragmentSegment);
     combo->addItem(QObject::tr("Disorder"), Configs::tlsFragmentDisorder);
     combo->addItem(QObject::tr("Record"), Configs::tlsFragmentRecord);
+}
+
+void InitScrollPage(QScrollArea *scroll) {
+    QWidget *contents = scroll->widget();
+    scroll->setFocusPolicy(Qt::NoFocus);
+    scroll->viewport()->setAutoFillBackground(false);
+    contents->setAutoFillBackground(false);
+    // Nested layouts keep stale size hints until activated.
+    for (auto *nested : contents->findChildren<QLayout *>()) nested->activate();
+    scroll->setMinimumWidth(contents->minimumSizeHint().width() + scroll->verticalScrollBar()->sizeHint().width() + 2 * scroll->frameWidth());
 }
 
 QString HopReferenceWarning(const QList<int> &profileIds, int deletedGroup) {

@@ -5005,6 +5005,10 @@ Fechar sem salvar?</translation>
         <source>This covers every address, which would stop Tun from routing anything.</source>
         <translation>Isto abrange todos os endereços, o que impediria o TUN de rotear qualquer coisa.</translation>
     </message>
+    <message>
+        <source>Restart the core and the running profile, e.g. when Tun stops working.</source>
+        <translation>Reiniciar o núcleo e o perfil em execução, por exemplo quando o TUN para de funcionar.</translation>
+    </message>
 </context>
 <context>
     <name>DialogVpnAuth</name>
@@ -18050,6 +18054,10 @@ Remover também esse endpoint deste perfil de roteamento?</translation>
         <source>Removed the NetBird state folder from the imported configuration: it could reuse the NetBird device of another profile. The default state folder is used instead.</source>
         <translation>A pasta de estado do NetBird foi removida da configuração importada: ela poderia reutilizar o dispositivo NetBird de outro perfil. Em vez dela, é usada a pasta de estado padrão.</translation>
     </message>
+    <message>
+        <source>Only the https and quic protocols are supported, so this server cannot be reached.</source>
+        <translation>Só os protocolos https e quic são suportados, então este servidor não pode ser alcançado.</translation>
+    </message>
 </context>
 <context>
     <name>XrayMuxSettingsWidget</name>
@@ -19668,6 +19676,30 @@ Remover também esse endpoint deste perfil de roteamento?</translation>
     <message>
         <source>Disable</source>
         <translation>Desativar</translation>
+    </message>
+    <message>
+        <source>Right-click to import from the clipboard</source>
+        <translation>Clique com o botão direito para importar da área de transferência</translation>
+    </message>
+    <message>
+        <source>Import from clipboard</source>
+        <translation>Importar da área de transferência</translation>
+    </message>
+    <message>
+        <source>The clipboard has no routing rule in JSON.</source>
+        <translation>A área de transferência não tem nenhuma regra de roteamento em JSON.</translation>
+    </message>
+    <message>
+        <source>Imported with warnings</source>
+        <translation>Importado com avisos</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>Exportar</translation>
+    </message>
+    <message>
+        <source>Copied!</source>
+        <translation>Copiado!</translation>
     </message>
 </context>
 <context>

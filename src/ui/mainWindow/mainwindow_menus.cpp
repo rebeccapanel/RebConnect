@@ -6,9 +6,12 @@
 #include <QItemSelectionModel>
 #include <QMenu>
 #include <QMouseEvent>
+#include <QScreen>
 #include <QScrollArea>
 #include <QStyleOptionMenuItem>
+#include <QTimer>
 
+#include <algorithm>
 #include <utility>
 
 #include "include/configs/generate.h"
@@ -75,6 +78,7 @@ namespace {
         // 6.10 a menu runs the item under a release it saw no press for: closing to the tray and opening this menu could quit.
         void showEvent(QShowEvent *event) override {
             pressed_ = false;
+            keepAboveTaskbar();
             QMenu::showEvent(event);
         }
 
@@ -88,6 +92,14 @@ namespace {
         }
 
     private:
+        // Qt lays a menu out over the whole screen and shows it without activating it, so the taskbar can cover its last items.
+        void keepAboveTaskbar() {
+            const QRect area = screen()->availableGeometry();
+            move(std::max(area.left(), std::min(x(), area.right() + 1 - width())),
+                 std::max(area.top(), std::min(y(), area.bottom() + 1 - height())));
+            QTimer::singleShot(0, this, &QWidget::raise);
+        }
+
         bool pressed_ = false;
 #endif
     };

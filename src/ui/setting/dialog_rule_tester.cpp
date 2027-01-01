@@ -30,6 +30,7 @@
 #include "include/global/RunningProfiles.hpp"
 #include "include/global/Utils.hpp"
 #include "include/ui/setting/ProcessPicker.h"
+#include "include/ui/utils/GuiUtils.hpp"
 
 namespace {
     enum RuleTesterColumn { RuleTesterColRule = 0, RuleTesterColAction, RuleTesterColDetails, RuleTesterColCount };
@@ -157,6 +158,7 @@ DialogRuleTester::DialogRuleTester(Engine::ConnectionManager *connection, int pr
     formCardLayout->setContentsMargins(14, 12, 14, 12);
     formCardLayout->addLayout(form);
     layout->addWidget(formCard);
+    MarkToolTips(this);
 
     auto *testRow = new QHBoxLayout();
     testRow->addStretch();

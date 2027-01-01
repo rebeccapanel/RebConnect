@@ -21,6 +21,7 @@
 #include "include/global/RunningProfiles.hpp"
 #include "include/global/Validation.hpp"
 #include "include/ui/group/dialog_edit_group_advanced.h"
+#include "include/ui/utils/GuiUtils.hpp"
 #include "include/ui/utils/ValidationForm.h"
 
 
@@ -28,6 +29,7 @@
 
 DialogEditGroup::DialogEditGroup(const std::shared_ptr<Configs::Group> &ent, QWidget *parent) : QDialog(parent), ui(new Ui::DialogEditGroup) {
     ui->setupUi(this);
+    MarkToolTips(this);
     this->ent = ent;
     if (ent->id >= 0) editLock.emplace(Engine::EditTarget::Group, ent->id);
     form = new Validation::Form(this);

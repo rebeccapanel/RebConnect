@@ -5625,6 +5625,10 @@ Close without saving?</source>
         <source>This covers every address, which would stop Tun from routing anything.</source>
         <translation>يشمل هذا كل العناوين، وهذا سيمنع Tun من توجيه أي حركة بيانات.</translation>
     </message>
+    <message>
+        <source>Restart the core and the running profile, e.g. when Tun stops working.</source>
+        <translation>أعد تشغيل النواة وملف التعريف قيد التشغيل، مثلًا عندما يتوقف وضع Tun عن العمل.</translation>
+    </message>
 </context>
 <context>
     <name>DialogVpnAuth</name>
@@ -16291,6 +16295,30 @@ Remove that endpoint from this routing profile as well?</source>
         <source>Disable</source>
         <translation>تعطيل</translation>
     </message>
+    <message>
+        <source>Right-click to import from the clipboard</source>
+        <translation>انقر بالزر الأيمن للاستيراد من الحافظة</translation>
+    </message>
+    <message>
+        <source>Import from clipboard</source>
+        <translation>استيراد من الحافظة</translation>
+    </message>
+    <message>
+        <source>The clipboard has no routing rule in JSON.</source>
+        <translation>لا توجد في الحافظة قاعدة توجيه بصيغة JSON.</translation>
+    </message>
+    <message>
+        <source>Imported with warnings</source>
+        <translation>تم الاستيراد مع تحذيرات</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>تصدير</translation>
+    </message>
+    <message>
+        <source>Copied!</source>
+        <translation>تم النسخ!</translation>
+    </message>
 </context>
 <context>
     <name>RouteThenPicker</name>
@@ -21167,6 +21195,10 @@ Click a card to change it, right-click for everything else. Drag a card up or do
     <message>
         <source>Removed the NetBird state folder from the imported configuration: it could reuse the NetBird device of another profile. The default state folder is used instead.</source>
         <translation>تمت إزالة مجلد حالة NetBird من التكوين المستورد: فقد يعيد استخدام جهاز NetBird الخاص بملف تعريف آخر. يُستخدم مجلد الحالة الافتراضي بدلًا منه.</translation>
+    </message>
+    <message>
+        <source>Only the https and quic protocols are supported, so this server cannot be reached.</source>
+        <translation>لا يُدعم إلا بروتوكولا https وquic، لذلك لا يمكن الوصول إلى هذا الخادم.</translation>
     </message>
 </context>
 <context>

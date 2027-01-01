@@ -45,6 +45,9 @@ namespace Engine::Bootstrap {
     // Sets the application name first, since AppConfigLocation depends on it. Creates wd and wd/config; a relative -appdata resolves against relativeBase.
     DataDir ResolveDataDir(const QStringList &arguments, const QDir &relativeBase);
 
+    // The data dir in use is the fallback of an unwritable install dir, so a launch without -appdata comes back to it.
+    bool PinnedToUserDataDir();
+
     QString InstanceServerName(const QDir &wd);
 
     // The data directories used to be named RebConnect: copies one that sits next to dir under the old name into dir when dir does not exist

@@ -11,6 +11,7 @@
 #include "include/ui/setting/route/RouteQuickLists.h"
 #include "include/ui/setting/route/RouteQuickListsPage.h"
 #include "include/ui/setting/route/RouteRulesPage.h"
+#include "include/ui/utils/GuiUtils.hpp"
 #include "include/ui/utils/ValidationForm.h"
 
 #include <algorithm>
@@ -170,6 +171,10 @@ RouteItem::RouteItem(QWidget *parent, const std::shared_ptr<Configs::RouteProfil
         recordStep();
     });
     connect(rulesPage, &RouteRulesPage::openEndpointsRequested, this, [this] { ui->tabWidget->setCurrentWidget(ui->endpointsTab); });
+    // A click on a tab leaves the focus where it was, and Ctrl+V would paste a rule's JSON into the name.
+    connect(ui->tabWidget, &QTabWidget::tabBarClicked, this, [this](int index) {
+        if (index == ui->tabWidget->indexOf(ui->rulesTab)) QTimer::singleShot(0, rulesPage, &RouteRulesPage::focusList);
+    });
     // Deferred: both come from the page's own handlers, and syncing the endpoints reloads the page.
     connect(rulesPage, &RouteRulesPage::endpointRemovalRequested, this, [this](int profileId) {
         QTimer::singleShot(0, this, [this, profileId] { removeEndpointRow(profileId); });
@@ -195,6 +200,7 @@ RouteItem::RouteItem(QWidget *parent, const std::shared_ptr<Configs::RouteProfil
     ui->tabWidget->tabBar()->setVisible(visibleTabs > 1);
     ui->tabWidget->setCurrentWidget(quickListsPage);
 
+    MarkToolTips(this);
     form = new Validation::Form(this);
     form->attachStatus(ui->buttonBox);
     form->bind(ui->nameEdit, Validation::Rules::Required());
@@ -479,6 +485,7 @@ void RouteItem::addEndpointRow(int profileId, bool innerHops) {
     remove->setAutoDefault(false);
     connect(remove, &QPushButton::clicked, this, [this, profileId] { removeEndpointRow(profileId); });
     layout->addWidget(remove);
+    MarkToolTips(frame);
 
     row.widget = frame;
     // Before the spacer that keeps the rows at the top.

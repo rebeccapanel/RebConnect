@@ -5,8 +5,8 @@
 #include "include/global/Validation.hpp"
 #include "include/database/SettingsSchema.h"
 #include "include/engine/EngineHost.h"
+#include "include/engine/connection/ConnectionManager.h"
 #include "include/engine/services/SettingsService.h"
-#include "include/engine/supervisor/CoreSupervisor.h"
 #include "include/ui/utils/ValidationForm.h"
 
 #include <QHostAddress>
@@ -34,7 +34,7 @@ namespace {
 DialogVPNSettings::DialogVPNSettings(QWidget *parent) : QDialog(parent), ui(new Ui::DialogVPNSettings) {
     snapshot_ = *Configs::dataManager->settingsRepo;
     ui->setupUi(this);
-    ADD_ASTERISK(this);
+    MarkToolTips(this);
     form = new Validation::Form(this);
     form->attachStatus(ui->buttonBox);
 
@@ -135,5 +135,5 @@ void DialogVPNSettings::on_restore_default_ranges_clicked() {
 }
 
 void DialogVPNSettings::on_restart_core_clicked() {
-    Engine::host()->supervisor()->resetCore();
+    Engine::host()->connection()->restartCore();
 }

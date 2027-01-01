@@ -5565,6 +5565,10 @@ Close without saving?</source>
         <source>Stop the running profile and restart the core, e.g. when Tun fails to start.</source>
         <translation>Остановить запущенный профиль и перезапустить ядро, например если Tun не запускается.</translation>
     </message>
+    <message>
+        <source>Restart the core and the running profile, e.g. when Tun stops working.</source>
+        <translation>Перезапустить ядро и запущенный профиль, например если Tun перестал работать.</translation>
+    </message>
 </context>
 <context>
     <name>DialogVpnAuth</name>
@@ -16334,6 +16338,30 @@ Remove that endpoint from this routing profile as well?</source>
         <source>Disable</source>
         <translation>Отключить</translation>
     </message>
+    <message>
+        <source>Right-click to import from the clipboard</source>
+        <translation>Щёлкните правой кнопкой, чтобы импортировать из буфера обмена</translation>
+    </message>
+    <message>
+        <source>Import from clipboard</source>
+        <translation>Импортировать из буфера обмена</translation>
+    </message>
+    <message>
+        <source>The clipboard has no routing rule in JSON.</source>
+        <translation>В буфере обмена нет правила маршрутизации в формате JSON.</translation>
+    </message>
+    <message>
+        <source>Imported with warnings</source>
+        <translation>Импортировано с предупреждениями</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation>Экспорт</translation>
+    </message>
+    <message>
+        <source>Copied!</source>
+        <translation>Скопировано!</translation>
+    </message>
 </context>
 <context>
     <name>RouteThenPicker</name>
@@ -21159,6 +21187,10 @@ Click a card to change it, right-click for everything else. Drag a card up or do
     <message>
         <source>Removed the NetBird state folder from the imported configuration: it could reuse the NetBird device of another profile. The default state folder is used instead.</source>
         <translation>Папка состояния NetBird удалена из импортированной конфигурации: из-за нее могло бы повторно использоваться устройство NetBird другого профиля. Вместо нее используется папка состояния по умолчанию.</translation>
+    </message>
+    <message>
+        <source>Only the https and quic protocols are supported, so this server cannot be reached.</source>
+        <translation>Поддерживаются только протоколы https и quic, поэтому к этому серверу нельзя подключиться.</translation>
     </message>
 </context>
 <context>

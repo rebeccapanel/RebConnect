@@ -559,8 +559,8 @@ DialogBasicSettings::DialogBasicSettings(QWidget *parent)
     ui->setupUi(this);
     form = new Validation::Form(this);
     form->attachStatus(ui->buttonBox);
-    ADD_ASTERISK(this);
     rebuildConnectionTab();
+    MarkToolTips(this);
 
     ui->inbound_socks_port_l->setText(ui->inbound_socks_port_l->text().replace("Socks", "Mixed (SOCKS+HTTP)"));
     ui->log_level->addItems(QString("trace debug info warn error fatal panic").split(" "));
@@ -697,6 +697,7 @@ DialogBasicSettings::DialogBasicSettings(QWidget *parent)
     const int logFontSize = snapshot_.log_font_size;
     ui->log_font_size->setCurrentText(Int2String(logFontSize > 0 ? logFontSize : qApp->font().pointSize()));
     CACHE.shownLogFontSize = ui->log_font_size->currentText().toInt();
+    ui->theme->addItem("Modern");
     ui->theme->addItems(QStyleFactory::keys());
     ui->theme->addItem("QDarkStyle");
     // Custom stylesheet themes, not QStyleFactory keys.
@@ -739,13 +740,7 @@ DialogBasicSettings::DialogBasicSettings(QWidget *parent)
             }
         }
     });
-    bool ok;
-    auto themeId = snapshot_.theme.toInt(&ok);
-    if (ok) {
-        ui->theme->setCurrentIndex(themeId);
-    } else {
-        ui->theme->setCurrentText(snapshot_.theme);
-    }
+    ui->theme->setCurrentText(snapshot_.theme);
     connect(ui->theme, &QComboBox::currentIndexChanged, this, [=,this](int index) {
         themeManager()->ApplyTheme(ui->theme->currentText());
         CACHE.theme = ui->theme->currentText().trimmed();

@@ -8,13 +8,17 @@ set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 if(MSVC)
     set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
-    string(REPLACE "/Zi" "/Z7" CMAKE_CXX_FLAGS_RELWITHDEBINFO "${CMAKE_CXX_FLAGS_RELWITHDEBINFO}")
-    string(REPLACE "/Zi" "/Z7" CMAKE_C_FLAGS_RELWITHDEBINFO "${CMAKE_C_FLAGS_RELWITHDEBINFO}")
+    # The release builds are RelWithDebInfo, for which CMake inlines less (/Ob1) than for Release.
+    foreach (lang C CXX)
+        string(REPLACE "/Zi" "/Z7" CMAKE_${lang}_FLAGS_RELWITHDEBINFO "${CMAKE_${lang}_FLAGS_RELWITHDEBINFO}")
+        string(REPLACE "/Ob1" "/Ob2" CMAKE_${lang}_FLAGS_RELWITHDEBINFO "${CMAKE_${lang}_FLAGS_RELWITHDEBINFO}")
+    endforeach ()
 endif()
 
 #### Dead code stripping ####
 # link.exe disables /OPT:REF and /OPT:ICF whenever /DEBUG is passed.
 if (MSVC)
+    add_compile_options($<$<COMPILE_LANGUAGE:C,CXX>:/Zc:inline>)
     add_link_options(
             $<$<NOT:$<CONFIG:Debug>>:/INCREMENTAL:NO>
             $<$<NOT:$<CONFIG:Debug>>:/OPT:REF>
@@ -101,6 +105,8 @@ set(PROJECT_SOURCES
         src/global/Validation.cpp
         include/global/Logger.hpp
         src/global/Logger.cpp
+        include/global/BuildStamp.hpp
+        src/global/BuildStamp.cpp
         include/global/PeriodicRunner.hpp
         src/global/PeriodicRunner.cpp
         src/global/HTTPRequestHelper.cpp
@@ -217,6 +223,10 @@ set(PROJECT_SOURCES
 
         include/ui/setting/ThemeManager.hpp
         src/ui/setting/ThemeManager.cpp
+        include/ui/setting/ThroneLook.hpp
+        src/ui/setting/ThroneLook.cpp
+        include/ui/setting/ThroneStyle.hpp
+        src/ui/setting/ThroneStyle.cpp
         src/ui/setting/Icon.cpp
 
         src/ui/mainWindow/mainwindow_setup.cpp
@@ -997,6 +1007,8 @@ endif ()
 set_property(TARGET RebConnect PROPERTY AUTOUIC ON)
 set_property(TARGET RebConnect PROPERTY AUTOMOC ON)
 set_property(TARGET RebConnect PROPERTY AUTORCC ON)
+# moc and uic read nothing the linked libraries generate, so they need not wait for the protobuf compiler to be built.
+set_property(TARGET RebConnect PROPERTY AUTOGEN_ORIGIN_DEPENDS OFF)
 
 
 # Target Source macOS
@@ -1020,13 +1032,15 @@ if (WIN32 AND MSVC)
 endif ()
 set_property(SOURCE "3rdparty/SQLiteCpp/src/sqlite3.c" PROPERTY SKIP_UNITY_BUILD_INCLUSION ON)
 set_property(SOURCE "3rdparty/monocypher/monocypher.c" PROPERTY SKIP_UNITY_BUILD_INCLUSION ON)
+set_property(SOURCE src/global/BuildStamp.cpp PROPERTY SKIP_UNITY_BUILD_INCLUSION ON)
 # Listed mid-way, they would regroup every MSVC unity batch after them.
 set_property(SOURCE src/ui/utils/ProfilesTableMotion.cpp src/ui/utils/MotionPrefs.cpp src/ui/widget/DataView.cpp src/ui/widget/BusySpinner.cpp
              src/ui/widget/DisclosureButton.cpp src/ui/widget/DnsAddressCompleter.cpp
              src/api/DataStream.cpp src/ui/utils/PemDialog.cpp src/configs/common/Pem.cpp
              src/configs/HopPath.cpp src/ui/utils/SearchListPopup.cpp src/ui/profile/HandshakePicker.cpp
              src/configs/outbounds/sudoku.cpp src/ui/profile/edit_sudoku.cpp
-             src/configs/common/NodeState.cpp src/configs/outbounds/netbird.cpp src/ui/profile/edit_netbird.cpp PROPERTY SKIP_UNITY_BUILD_INCLUSION ON)
+             src/configs/common/NodeState.cpp src/configs/outbounds/netbird.cpp src/ui/profile/edit_netbird.cpp
+             src/ui/setting/ThroneLook.cpp src/ui/setting/ThroneStyle.cpp PROPERTY SKIP_UNITY_BUILD_INCLUSION ON)
 
 # Verified to link. OMIT_VIRTUALTABLE/VIEW/ANALYZE/CTE/WINDOWFUNC/DECLTYPE all break this build.
 target_compile_definitions(RebConnect PRIVATE

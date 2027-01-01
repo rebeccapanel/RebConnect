@@ -347,6 +347,7 @@ void DialogManageRoutes::show_dns_advanced_editor() {
     auto reverseMapping = new QCheckBox(tr("Reverse mapping"), w);
     reverseMapping->setChecked(dns_advanced.reverse_mapping);
     layout->addRow(reverseMapping);
+    MarkToolTips(w);
 
     // The core rejects optimistic alongside either cache switch, so the UI keeps them exclusive.
     auto syncConflicts = [=] {
@@ -531,7 +532,7 @@ void DialogManageRoutes::show_warp_advanced_editor() {
 
     auto buttons = new QDialogButtonBox(QDialogButtonBox::Ok | QDialogButtonBox::Cancel, Qt::Horizontal, w);
     layout->addWidget(buttons);
-    ADD_ASTERISK(w)
+    MarkToolTips(w);
 
     const auto warpOn = [this] { return ui->enable_warp->isChecked(); };
     const auto warpKey = Validation::Rules::Base64Key(32, false, true, Validation::Empty::Allowed);
@@ -788,12 +789,21 @@ DialogManageRoutes::DialogManageRoutes(QWidget *parent) : QDialog(parent), ui(ne
     }, nullptr, Validation::Severity::Error, ui->warp_mode_l->text());
     form->markAll();
 
-    ADD_ASTERISK(this)
+    MarkToolTips(this);
+    ensurePolished();
+    InitScrollPage(ui->dns_scroll);
     // The size it was last closed at, which the layout still grows to its minimum; else the .ui geometry, grown once a translation outgrows it.
     const QStringList savedSize = snapshot_.routing_settings_size.split('x');
     QSize initialSize = savedSize.size() == 2 ? QSize(savedSize[0].toInt(), savedSize[1].toInt()) : QSize();
-    if (initialSize.isEmpty()) initialSize = sizeHint().expandedTo(size());
-    resize(initialSize.boundedTo(screen()->availableGeometry().size()));
+    if (initialSize.isEmpty()) {
+        // QScrollArea::sizeHint() caps the height at 24 font heights, so add what the DNS page still lacks.
+        int pagesHeight = 0;
+        for (int i = 0; i < ui->tabWidget->count(); ++i) pagesHeight = qMax(pagesHeight, ui->tabWidget->widget(i)->sizeHint().height());
+        const int lacking = qMax(0, ui->dns_scroll->widget()->sizeHint().height() - pagesHeight);
+        initialSize = (sizeHint() + QSize(0, lacking)).expandedTo(size());
+    }
+    // Less room for the title bar and borders, or they push the buttons off the screen.
+    resize(initialSize.boundedTo(screen()->availableGeometry().size() - QSize(24, 72)));
     connect(this, &QDialog::finished, this, [this] {
         if (windowState() & (Qt::WindowMaximized | Qt::WindowFullScreen)) return;
         const auto &settings = Configs::dataManager->settingsRepo;

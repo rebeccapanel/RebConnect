@@ -25,6 +25,7 @@
 #include "include/engine/EngineHost.h"
 #include "include/engine/Lifecycle.h"
 #include "include/engine/ThreadCheck.h"
+#include "include/engine/app/Bootstrap.h"
 #include "include/engine/app/ExitController.h"
 #include "include/engine/connection/ConnectionManager.h"
 #include "include/engine/services/Dashboard.h"
@@ -230,8 +231,10 @@ void MainWindow::on_menu_exit_triggered() {
         Configs::dataManager->settingsRepo->Save();
         relaunched = true;
     }
-    if (reason == ExitReason::RunUpdater && !Windows_IsInAdmin() && !Sys::CoreElevation::InstallDirWritable()) {
-        // This RebConnect cannot replace its own files: the elevated helper starts the updater once this process has exited.
+    if (reason == ExitReason::RunUpdater && (Windows_IsInAdmin() ? Configs::dataManager->settingsRepo->flag_use_appdata
+                                                                 : !Sys::CoreElevation::InstallDirWritable())) {
+        // This RebConnect cannot replace its own files, or its archive is in AppData, where the updater does not look: the elevated
+        // helper copies the archive over and starts the updater once this process has exited.
         const int code = Sys::CoreElevation::RunUpdater(Configs::GetBasePath() + "/RebConnect.zip", QCoreApplication::applicationPid());
         if (code != Sys::CoreElevation::HelperOk) {
             exitController()->setExitInProgress(false);
@@ -381,6 +384,28 @@ QString releaseNotes(const QString &changelog, const QString &target) {
     return sections.join(QStringLiteral("\n\n"));
 }
 
+struct UpdateOffer {
+    QString tag, pageUrl, archiveUrl, digest;
+    bool preRelease = false;
+};
+
+// The newest release with an archive for this platform, when it is newer than the running version.
+std::optional<UpdateOffer> newerRelease(const QJsonArray &releases, const QString &platform) {
+    for (const QJsonValue release : releases) {
+        const bool preRelease = release["prerelease"].toBool();
+        if (preRelease && !Configs::dataManager->settingsRepo->allow_beta_update) continue;
+        for (const QJsonValue asset : release["assets"].toArray()) {
+            const auto name = asset["name"].toString();
+            if (!name.contains(platform) || !name.endsWith(QLatin1String(".zip"))) continue;
+            UpdateOffer offer{release["tag_name"].toString(), release["html_url"].toString(), asset["browser_download_url"].toString(),
+                              asset["digest"].toString(), preRelease};
+            if (!isNewer(offer.tag)) return std::nullopt;
+            return offer;
+        }
+    }
+    return std::nullopt;
+}
+
 // A GitHub asset digest is "sha256:<hex>"; an asset without one is not checked.
 bool archiveMatches(const QString &path, const QString &digest) {
     if (!digest.startsWith(QLatin1String("sha256:"))) return true;
@@ -497,34 +522,15 @@ void MainWindow::CheckUpdate() {
     // The archive's checksum comes with its download URL, so TLS is all that vouches for either.
     HttpGetOptions options;
     options.strictTls = true;
-    auto resp = NetworkRequestHelper::HttpGet("https://api.github.com/repos/rebeccapanel/RebConnect/releases", options);
+    const auto resp = NetworkRequestHelper::HttpGet("https://api.github.com/repos/rebeccapanel/RebConnect/releases", options);
     if (!resp.error.isEmpty()) {
         runOnUiThread([=,this] {
             MessageBoxWarning(QObject::tr("Update"), QObject::tr("Requesting update error: %1").arg(resp.error + "\n" + resp.data));
         });
         return;
     }
-
-    QString release_tag, release_download_url, release_digest, release_url;
-    bool pre_release = false;
-    QJsonArray array = QString2QJsonArray(resp.data);
-    for (const QJsonValue value : array) {
-        QJsonObject release = value.toObject();
-        if (release["prerelease"].toBool() && !Configs::dataManager->settingsRepo->allow_beta_update) continue;
-        for (const QJsonValue asset : release["assets"].toArray()) {
-            if (asset["name"].toString().contains(search) && asset["name"].toString().section('.', -1) == QString("zip")) {
-                pre_release = release["prerelease"].toBool();
-                release_url = release["html_url"].toString();
-                release_tag = release["tag_name"].toString();
-                release_download_url = asset["browser_download_url"].toString();
-                release_digest = asset["digest"].toString();
-                break;
-            }
-        }
-        if (!release_download_url.isEmpty()) break;
-    }
-
-    if (release_download_url.isEmpty() || !isNewer(release_tag)) {
+    const auto found = newerRelease(QString2QJsonArray(resp.data), search);
+    if (!found) {
         runOnUiThread([=,this] {
             MessageBoxInfo(QObject::tr("Update"), QObject::tr("No update"));
         });
@@ -532,24 +538,31 @@ void MainWindow::CheckUpdate() {
     }
 
     options.headers = {{"Accept", "application/vnd.github.raw+json"}};
-    const auto changelog = NetworkRequestHelper::HttpGet(
+    const auto file = NetworkRequestHelper::HttpGet(
         QStringLiteral("https://api.github.com/repos/rebeccapanel/RebConnect/contents/CHANGELOG.md?ref=") +
-            QString::fromLatin1(QUrl::toPercentEncoding(release_tag)), options);
-    const auto notes = changelog.error.isEmpty() ? releaseNotes(QString::fromUtf8(changelog.data), release_tag) : QString();
+            QString::fromLatin1(QUrl::toPercentEncoding(found->tag)), options);
+    const auto changelog = file.error.isEmpty() ? QString::fromUtf8(file.data) : QString();
+
+    const auto offer = *found;
+    const auto notes = releaseNotes(changelog, offer.tag);
 
     runOnUiThread([=,this] {
         const auto headless = Sys::HostPresence::OtherHeadless();
         const bool headlessSameInstall = headless && Sys::HostPresence::SameInstall(*headless, QCoreApplication::applicationDirPath());
         bool allow_updater = !Configs::dataManager->settingsRepo->flag_use_appdata;
 #ifdef Q_OS_WIN
-        // The elevated helper installs into a folder this RebConnect cannot write.
-        if (!Sys::CoreElevation::InstallDirWritable() && Sys::CoreElevation::CanGrant()) allow_updater = true;
+        // The elevated helper installs into a folder this Throne cannot write. An elevated RebConnect can write it, but the updater
+        // restarts RebConnect without arguments, which loses a data dir that only -appdata names.
+        if (Sys::CoreElevation::InstallDirWritable() ? Windows_IsInAdmin() && Engine::Bootstrap::PinnedToUserDataDir()
+                                                     : Sys::CoreElevation::CanGrant()) {
+            allow_updater = true;
+        }
 #endif
         allow_updater = allow_updater && !headlessSameInstall;
         const auto notice = headlessSameInstall
             ? tr("Update is unavailable while a background RebConnect (PID %1) runs from this installation; stop it first.").arg(headless->pid)
             : QString();
-        auto *dialog = new DialogUpdate(release_tag, pre_release, notes, QUrl(release_url), allow_updater, notice, this);
+        auto *dialog = new DialogUpdate(offer.tag, offer.preRelease, notes, QUrl(offer.pageUrl), allow_updater, notice, this);
         dialog->setAttribute(Qt::WA_DeleteOnClose);
         connect(dialog, &DialogUpdate::updateRequested, this, [=,this] {
             runOnNewThread([=,this] {
@@ -559,14 +572,11 @@ void MainWindow::CheckUpdate() {
                     });
                     return;
                 }
-                QString errors;
-                if (!release_download_url.isEmpty()) {
-                    const auto archive = Configs::GetBasePath() + "/RebConnect.zip";
-                    errors = NetworkRequestHelper::DownloadAsset(release_download_url, "RebConnect.zip", false, true);
-                    if (errors.isEmpty() && !archiveMatches(archive, release_digest)) {
-                        QFile::remove(archive);
-                        errors = QObject::tr("Download failed: the file does not match the checksum published with the release.");
-                    }
+                const auto archive = Configs::GetBasePath() + "/RebConnect.zip";
+                auto errors = NetworkRequestHelper::DownloadAsset(offer.archiveUrl, "RebConnect.zip", false, true);
+                if (errors.isEmpty() && !archiveMatches(archive, offer.digest)) {
+                    QFile::remove(archive);
+                    errors = QObject::tr("Download failed: the file does not match the checksum published with the release.");
                 }
                 mu_download_update.unlock();
                 runOnUiThread([=,this] {

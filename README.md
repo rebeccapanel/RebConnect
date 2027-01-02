@@ -96,9 +96,9 @@ For networks where only DNS gets through. Each needs its own server.
 | MasterDNS | `masterdns://`, `stormdns://`, `dnst://` | the core |
 | CottenDNS (normal mode; CottenMax is not supported) | `cottendns://` | the core |
 | Soar | `soar://`, `unbar://` | the core |
-| Slipstream | `slipnet://` | the bundled `slipstream-client` |
+| Slipstream | `slipnet://` | `slipstream-client`: bundled on Windows, downloaded on first use on Linux and macOS |
 
-Slipstream runs only as the connected profile: it has no group latency test, Auto Selector or proxy chain.
+Slipstream runs only as the connected profile: it has no group latency test, Auto Selector or proxy chain. On Linux and macOS it needs OpenSSL 3 on the system.
 
 ## Subscription Formats
 

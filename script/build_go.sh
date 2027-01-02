@@ -14,29 +14,21 @@ if [[ ( "$GOOS" == "windows" || "$GOOS" == "linux" ) && -z "$NO_UPDATER" ]]; the
     [[ "$GOOS" == "linux" ]] && chmod +x "$DEST/updater"
 fi
 
-# The Slipstream client is a Rust program, so it ships beside the core, from its author's release and only with this checksum.
-# NO_UPDATER: source builds leave it out, and RebConnect downloads it on first use. The same pins are in slipstream.cpp.
-if [[ -z "$NO_UPDATER" ]]; then
-    case "$GOOS-$GOARCH" in
-      windows-amd64) SLIP=windows-x86_64.zip SLIP_SHA=7efc45bafab08aebacba10aa19562793de29dcd67e89f75ce8a3942b8da1e59e ;;
-      windows-arm64) SLIP=windows-arm64.zip SLIP_SHA=bfb36b6cf7b87601906e0c6e2c26429cbb10a9b0b7b4bf21caa3531a8ad17235 ;;
-      linux-amd64) SLIP=linux-x86_64.tar.gz SLIP_SHA=5572d407d685a4a87e4de5a7121566d48ac719068e50ad69705793dc6d9ff682 ;;
-      linux-arm64) SLIP=linux-arm64.tar.gz SLIP_SHA=4220db98c49617c8453514afe6ea7455ccc6f31aad14f206643e9d81cd9b7e31 ;;
-      darwin-amd64) SLIP=macos-x86_64.tar.gz SLIP_SHA=6e348795a8afbdec141b56c3126cecdedc16c7d88d2894c09d9c2488570276ad ;;
-      darwin-arm64) SLIP=macos-arm64.tar.gz SLIP_SHA=ca48e23090575d4170dea79a077f2c9680d91de9cf5d57e5a666e5d658c1466d ;;
+# The Slipstream client is a Rust program, so on Windows it ships beside the core, from its author's release and only with
+# this checksum. The Linux and macOS ones link the system's OpenSSL, which the packages cannot promise; RebConnect downloads
+# those on first use. The same pins are in slipstream.cpp. NO_UPDATER: source builds download it the same way.
+if [[ "$GOOS" == "windows" && -z "$NO_UPDATER" ]]; then
+    case "$GOARCH" in
+      amd64) SLIP=windows-x86_64.zip SLIP_SHA=7efc45bafab08aebacba10aa19562793de29dcd67e89f75ce8a3942b8da1e59e ;;
+      arm64) SLIP=windows-arm64.zip SLIP_SHA=bfb36b6cf7b87601906e0c6e2c26429cbb10a9b0b7b4bf21caa3531a8ad17235 ;;
       *) SLIP= ;;
     esac
     if [[ -n "$SLIP" ]]; then
         SLIP_DIR=$(mktemp -d)
         curl -fLso "$SLIP_DIR/$SLIP" "https://github.com/Mygod/slipstream-rust/releases/download/v0.1.1/slipstream-$SLIP"
         echo "$SLIP_SHA  $SLIP_DIR/$SLIP" | shasum -a 256 -c -
-        if [[ "$SLIP" == *.zip ]]; then
-            unzip -q "$SLIP_DIR/$SLIP" -d "$SLIP_DIR"
-        else
-            tar -xzf "$SLIP_DIR/$SLIP" -C "$SLIP_DIR"
-        fi
-        SLIP_BIN=slipstream-client$([[ "$GOOS" == "windows" ]] && echo ".exe" || true)
-        install -m 755 "$(find "$SLIP_DIR" -type f -name "$SLIP_BIN")" "$DEST/$SLIP_BIN"
+        unzip -q "$SLIP_DIR/$SLIP" -d "$SLIP_DIR"
+        install -m 755 "$(find "$SLIP_DIR" -type f -name slipstream-client.exe)" "$DEST/slipstream-client.exe"
         rm -rf "$SLIP_DIR"
     fi
 fi

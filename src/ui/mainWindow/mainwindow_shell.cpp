@@ -41,6 +41,7 @@
 #include "include/global/RunningProfiles.hpp"
 #include "include/global/Configs.hpp"
 #include "include/ui/setting/ThemeManager.hpp"
+#include "include/ui/utils/ProfileBoard.h"
 #include "include/ui/utils/LucideIcon.h"
 #include "include/ui/utils/ShellColors.h"
 #include "include/ui/utils/ServerListView.h"

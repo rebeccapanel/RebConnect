@@ -35,6 +35,7 @@
 #include "include/stats/autoselector/AutoSelectorMonitor.hpp"
 #include "include/sys/KillSwitch.hpp"
 #include "include/ui/setting/ThemeManager.hpp"
+#include "include/ui/utils/ShellColors.h"
 #include "include/ui/utils/ServerListView.h"
 #include "include/ui/app/GuiStartup.h"
 #include "include/ui/setting/Icon.hpp"

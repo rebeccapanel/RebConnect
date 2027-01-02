@@ -410,6 +410,12 @@ set(PROJECT_SOURCES
         include/ui/profile/edit_snell.h
         src/ui/profile/edit_snell.cpp
         include/ui/profile/edit_snell.ui
+        include/ui/profile/edit_soar.h
+        src/ui/profile/edit_soar.cpp
+        include/ui/profile/edit_soar.ui
+        include/ui/profile/edit_slipstream.h
+        src/ui/profile/edit_slipstream.cpp
+        include/ui/profile/edit_slipstream.ui
         include/ui/profile/edit_sudoku.h
         src/ui/profile/edit_sudoku.cpp
         include/ui/profile/edit_sudoku.ui
@@ -693,6 +699,8 @@ set(PROJECT_SOURCES
         include/configs/outbounds/anyTLS.h
         include/configs/outbounds/mieru.h
         include/configs/outbounds/snell.h
+        include/configs/outbounds/soar.h
+        include/configs/outbounds/slipstream.h
         include/configs/outbounds/sudoku.h
         include/configs/outbounds/ssh.h
         
@@ -700,6 +708,8 @@ set(PROJECT_SOURCES
         src/configs/outbounds/anyTLS.cpp
         src/configs/outbounds/mieru.cpp
         src/configs/outbounds/snell.cpp
+        src/configs/outbounds/soar.cpp
+        src/configs/outbounds/slipstream.cpp
         src/configs/outbounds/sudoku.cpp
         src/configs/outbounds/http.cpp
         src/configs/outbounds/hysteria.cpp

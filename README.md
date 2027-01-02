@@ -74,8 +74,7 @@ cmake --build build
 - MASQUE (Cloudflare WARP)
 - MASQUE IP (RFC 9484 CONNECT-IP, e.g. 3x-ui)
 - SSH
-- DNSTT / VayDNS
-- MasterDNS
+- DNS tunnels (see below)
 - Xray VLESS (XHTTP/XDRIVE)
 - OpenVPN/OpenConnect
 - IKEv2
@@ -85,6 +84,21 @@ cmake --build build
 - Custom Config (Both sing-box and Xray)
 - Chaining outbounds
 - Extra Core
+
+### DNS tunnels
+
+For networks where only DNS gets through. Each needs its own server.
+
+| Protocol | Links | Runs in |
+| --- | --- | --- |
+| DNSTT and NoizDNS (NoizDNS is used as plain DNSTT) | `slipnet://`, `dnst://` | the core |
+| VayDNS | `slipnet://`, `dnst://` | the core |
+| MasterDNS | `masterdns://`, `stormdns://`, `dnst://` | the core |
+| CottenDNS (normal mode; CottenMax is not supported) | `cottendns://` | the core |
+| Soar | `soar://`, `unbar://` | the core |
+| Slipstream | `slipnet://` | the bundled `slipstream-client` |
+
+Slipstream runs only as the connected profile: it has no group latency test, Auto Selector or proxy chain.
 
 ## Subscription Formats
 

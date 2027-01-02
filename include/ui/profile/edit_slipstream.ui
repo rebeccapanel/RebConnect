@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>EditSlipstream</class>
+ <widget class="QWidget" name="EditSlipstream">
+  <property name="windowTitle">
+   <string notr="true">EditSlipstream</string>
+  </property>
+  <layout class="QGridLayout" name="gridLayout">
+   <item row="0" column="0">
+    <widget class="QLabel" name="domain_l"><property name="toolTip"><string>The domain the server is the name server for, such as t.example.com.</string></property><property name="text"><string>Domain</string></property><property name="buddy"><cstring>domain</cstring></property></widget>
+   </item>
+   <item row="0" column="1">
+    <widget class="MyLineEdit" name="domain"><property name="toolTip"><string>The domain the server is the name server for, such as t.example.com.</string></property></widget>
+   </item>
+   <item row="1" column="0">
+    <widget class="QLabel" name="resolvers_l"><property name="toolTip"><string>Recursive DNS resolvers, one IP address with an optional port per line.</string></property><property name="text"><string>Resolvers</string></property><property name="buddy"><cstring>resolvers</cstring></property></widget>
+   </item>
+   <item row="1" column="1">
+    <widget class="QPlainTextEdit" name="resolvers"><property name="toolTip"><string>Recursive DNS resolvers, one IP address with an optional port per line.</string></property><property name="maximumSize"><size><width>16777215</width><height>70</height></size></property></widget>
+   </item>
+   <item row="2" column="0">
+    <widget class="QLabel" name="authoritative_l"><property name="toolTip"><string>Addresses of the tunnel server itself, queried with authoritative pacing, one per line.</string></property><property name="text"><string>Authoritative servers</string></property><property name="buddy"><cstring>authoritative</cstring></property></widget>
+   </item>
+   <item row="2" column="1">
+    <widget class="QPlainTextEdit" name="authoritative"><property name="toolTip"><string>Addresses of the tunnel server itself, queried with authoritative pacing, one per line.</string></property><property name="maximumSize"><size><width>16777215</width><height>70</height></size></property></widget>
+   </item>
+   <item row="3" column="0">
+    <widget class="QLabel" name="socks_username_l"><property name="toolTip"><string>User name of the SOCKS5 proxy behind the tunnel.</string></property><property name="text"><string>Username</string></property><property name="buddy"><cstring>socks_username</cstring></property></widget>
+   </item>
+   <item row="3" column="1">
+    <widget class="MyLineEdit" name="socks_username"><property name="toolTip"><string>User name of the SOCKS5 proxy behind the tunnel.</string></property></widget>
+   </item>
+   <item row="4" column="0">
+    <widget class="QLabel" name="socks_password_l"><property name="toolTip"><string>Password of the SOCKS5 proxy behind the tunnel.</string></property><property name="text"><string>Password</string></property><property name="buddy"><cstring>socks_password</cstring></property></widget>
+   </item>
+   <item row="4" column="1">
+    <widget class="MyLineEdit" name="socks_password"><property name="toolTip"><string>Password of the SOCKS5 proxy behind the tunnel.</string></property></widget>
+   </item>
+   <item row="5" column="0">
+    <widget class="QLabel" name="cert_path_l"><property name="toolTip"><string>PEM file of the server certificate to accept. Without it the server is not authenticated.</string></property><property name="text"><string>Server certificate</string></property><property name="buddy"><cstring>cert_path</cstring></property></widget>
+   </item>
+   <item row="5" column="1">
+    <widget class="MyLineEdit" name="cert_path"><property name="toolTip"><string>PEM file of the server certificate to accept. Without it the server is not authenticated.</string></property></widget>
+   </item>
+   <item row="6" column="0">
+    <widget class="QLabel" name="congestion_control_l"><property name="toolTip"><string>Empty lets the client choose.</string></property><property name="text"><string>Congestion control</string></property><property name="buddy"><cstring>congestion_control</cstring></property></widget>
+   </item>
+   <item row="6" column="1">
+    <widget class="QComboBox" name="congestion_control"><property name="toolTip"><string>Empty lets the client choose.</string></property></widget>
+   </item>
+   <item row="7" column="0">
+    <widget class="QLabel" name="keep_alive_interval_l"><property name="toolTip"><string>How often an idle connection is kept alive. 0 keeps the default of 400 ms.</string></property><property name="text"><string>Keepalive (ms)</string></property><property name="buddy"><cstring>keep_alive_interval</cstring></property></widget>
+   </item>
+   <item row="7" column="1">
+    <widget class="QSpinBox" name="keep_alive_interval"><property name="toolTip"><string>How often an idle connection is kept alive. 0 keeps the default of 400 ms.</string></property><property name="maximum"><number>65535</number></property></widget>
+   </item>
+   <item row="8" column="0">
+    <widget class="QLabel" name="local_port_l"><property name="toolTip"><string>Port on this computer the client listens on.</string></property><property name="text"><string>Local port</string></property><property name="buddy"><cstring>local_port</cstring></property></widget>
+   </item>
+   <item row="8" column="1">
+    <widget class="QSpinBox" name="local_port"><property name="toolTip"><string>Port on this computer the client listens on.</string></property><property name="maximum"><number>65535</number></property></widget>
+   </item>
+   <item row="9" column="1">
+    <widget class="QCheckBox" name="gso"><property name="toolTip"><string>Send UDP packets in batches where the system supports it.</string></property><property name="text"><string>Segmentation offload (GSO)</string></property></widget>
+   </item>
+  </layout>
+ </widget>
+ <customwidgets>
+  <customwidget>
+   <class>MyLineEdit</class>
+   <extends>QLineEdit</extends>
+   <header>include/ui/utils/MyLineEdit.h</header>
+  </customwidget>
+ </customwidgets>
+</ui>

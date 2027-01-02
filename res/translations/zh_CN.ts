@@ -21014,6 +21014,62 @@ Click a card to change it, right-click for everything else. Drag a card up or do
         <source>Only the https and quic protocols are supported, so this server cannot be reached.</source>
         <translation>只支持 https 和 quic 协议，因此无法访问这个服务器。</translation>
     </message>
+    <message>
+        <source>Use the server&apos;s public key: 32 bytes in base64, as the server prints it.</source>
+        <translation>请使用服务器的公钥：32 字节的 base64，与服务器输出的一致。</translation>
+    </message>
+    <message>
+        <source>A resolver is an IP address with an optional port.</source>
+        <translation>解析器为 IP 地址，端口可选。</translation>
+    </message>
+    <message>
+        <source>This Soar link version is not supported.</source>
+        <translation>不支持此版本的 Soar 链接。</translation>
+    </message>
+    <message>
+        <source>This Soar link format is not supported.</source>
+        <translation>不支持此格式的 Soar 链接。</translation>
+    </message>
+    <message>
+        <source>Add a resolver or turn discovery on.</source>
+        <translation>请添加解析器或开启发现功能。</translation>
+    </message>
+    <message>
+        <source>This Slipstream link format is not supported.</source>
+        <translation>不支持此格式的 Slipstream 链接。</translation>
+    </message>
+    <message>
+        <source>Slipstream has no client for this processor.</source>
+        <translation>Slipstream 没有适用于此处理器的客户端。</translation>
+    </message>
+    <message>
+        <source>Could not create the folder for the Slipstream client.</source>
+        <translation>无法创建 Slipstream 客户端文件夹。</translation>
+    </message>
+    <message>
+        <source>Could not download the Slipstream client: %1</source>
+        <translation>无法下载 Slipstream 客户端：%1</translation>
+    </message>
+    <message>
+        <source>The Slipstream download does not match its checksum, so it was discarded.</source>
+        <translation>下载的 Slipstream 与校验和不符，已丢弃。</translation>
+    </message>
+    <message>
+        <source>Could not save the Slipstream client.</source>
+        <translation>无法保存 Slipstream 客户端。</translation>
+    </message>
+    <message>
+        <source>Could not unpack the Slipstream client: %1</source>
+        <translation>无法解压 Slipstream 客户端：%1</translation>
+    </message>
+    <message>
+        <source>The Slipstream archive has no client in it.</source>
+        <translation>Slipstream 压缩包中没有客户端。</translation>
+    </message>
+    <message>
+        <source>Add a resolver.</source>
+        <translation>请添加解析器。</translation>
+    </message>
 </context>
 <context>
     <name>XhttpExtraPanel</name>
@@ -21694,6 +21750,192 @@ Click a card to change it, right-click for everything else. Drag a card up or do
     <message>
         <source>Exit IP: %1</source>
         <translation>出口 IP：%1</translation>
+    </message>
+</context>
+<context>
+    <name>EditSoar</name>
+    <message>
+        <source>The domain the server is the name server for, such as t.example.com.</source>
+        <translation>服务器作为域名服务器负责的域，例如 t.example.com。</translation>
+    </message>
+    <message>
+        <source>Zone</source>
+        <translation>区域</translation>
+    </message>
+    <message>
+        <source>The server&apos;s Ed25519 public key in base64, as the server prints it.</source>
+        <translation>服务器输出的 base64 格式 Ed25519 公钥。</translation>
+    </message>
+    <message>
+        <source>Public Key</source>
+        <translation>公钥</translation>
+    </message>
+    <message>
+        <source>Recursive DNS resolvers the tunnel goes through, one IP address with an optional port per line. All of them are used at once.</source>
+        <translation>隧道经过的递归 DNS 解析器，每行一个 IP（端口可选），同时使用全部。</translation>
+    </message>
+    <message>
+        <source>Resolvers</source>
+        <translation>解析器</translation>
+    </message>
+    <message>
+        <source>Whether DNS over TCP is used. Empty or auto adds it for a resolver whose UDP path never answers.</source>
+        <translation>是否使用 TCP DNS。留空或 auto 时，仅为 UDP 无响应的解析器启用。</translation>
+    </message>
+    <message>
+        <source>Also search for other resolvers that carry the tunnel.</source>
+        <translation>同时搜索能承载隧道的其他解析器。</translation>
+    </message>
+    <message>
+        <source>Discover resolvers</source>
+        <translation>发现解析器</translation>
+    </message>
+    <message>
+        <source>Two-letter code of the network this device is on, such as IR. Discovery tries the resolvers bundled for it.</source>
+        <translation>设备所在网络的两字母代码，如 IR。发现功能会尝试该国内置的解析器。</translation>
+    </message>
+    <message>
+        <source>Country</source>
+        <translation>国家</translation>
+    </message>
+    <message>
+        <source>Query name length every path starts at. 0 keeps the default of 101.</source>
+        <translation>每条路径起始的查询名长度。0 表示默认 101。</translation>
+    </message>
+    <message>
+        <source>Safe QNAME length</source>
+        <translation>安全 QNAME 长度</translation>
+    </message>
+    <message>
+        <source>Longest query name a path may grow to. 0 keeps the default of 253.</source>
+        <translation>查询名可增长到的最大长度。0 表示默认 253。</translation>
+    </message>
+    <message>
+        <source>Maximum QNAME length</source>
+        <translation>最大 QNAME 长度</translation>
+    </message>
+    <message>
+        <source>How long the server may hold an idle query, such as 500ms. Empty keeps the default.</source>
+        <translation>服务器可保持空闲查询的时长，如 500ms。留空为默认。</translation>
+    </message>
+    <message>
+        <source>Poll hold</source>
+        <translation>轮询保持</translation>
+    </message>
+    <message>
+        <source>Most queries waiting for an answer across all resolvers. 0 keeps the default of 128.</source>
+        <translation>所有解析器上等待应答的最大查询数。0 表示默认 128。</translation>
+    </message>
+    <message>
+        <source>Queries in flight</source>
+        <translation>在途查询数</translation>
+    </message>
+    <message>
+        <source>Most queries waiting on one resolver. 0 keeps the default of 32.</source>
+        <translation>单个解析器上等待的最大查询数。0 表示默认 32。</translation>
+    </message>
+    <message>
+        <source>Queries per resolver</source>
+        <translation>每解析器查询数</translation>
+    </message>
+    <message>
+        <source>Largest DNS answer in bytes a path may grow to. 0 keeps the default of 1232.</source>
+        <translation>DNS 应答可增长到的最大字节数。0 表示默认 1232。</translation>
+    </message>
+    <message>
+        <source>Maximum answer size</source>
+        <translation>最大应答大小</translation>
+    </message>
+    <message>
+        <source>Most connections carried at the same time. 0 keeps the default of 64.</source>
+        <translation>同时承载的最大连接数。0 表示默认 64。</translation>
+    </message>
+    <message>
+        <source>Streams</source>
+        <translation>流数</translation>
+    </message>
+</context>
+<context>
+    <name>EditSlipstream</name>
+    <message>
+        <source>The domain the server is the name server for, such as t.example.com.</source>
+        <translation>服务器作为域名服务器负责的域，例如 t.example.com。</translation>
+    </message>
+    <message>
+        <source>Domain</source>
+        <translation>域名</translation>
+    </message>
+    <message>
+        <source>Recursive DNS resolvers, one IP address with an optional port per line.</source>
+        <translation>递归 DNS 解析器，每行一个 IP（端口可选）。</translation>
+    </message>
+    <message>
+        <source>Resolvers</source>
+        <translation>解析器</translation>
+    </message>
+    <message>
+        <source>Addresses of the tunnel server itself, queried with authoritative pacing, one per line.</source>
+        <translation>隧道服务器本身的地址，按权威节奏查询，每行一个。</translation>
+    </message>
+    <message>
+        <source>Authoritative servers</source>
+        <translation>权威服务器</translation>
+    </message>
+    <message>
+        <source>User name of the SOCKS5 proxy behind the tunnel.</source>
+        <translation>隧道后端 SOCKS5 代理的用户名。</translation>
+    </message>
+    <message>
+        <source>Username</source>
+        <translation>用户名</translation>
+    </message>
+    <message>
+        <source>Password of the SOCKS5 proxy behind the tunnel.</source>
+        <translation>隧道后端 SOCKS5 代理的密码。</translation>
+    </message>
+    <message>
+        <source>Password</source>
+        <translation>密码</translation>
+    </message>
+    <message>
+        <source>PEM file of the server certificate to accept. Without it the server is not authenticated.</source>
+        <translation>要接受的服务器证书 PEM 文件。不填则不验证服务器。</translation>
+    </message>
+    <message>
+        <source>Server certificate</source>
+        <translation>服务器证书</translation>
+    </message>
+    <message>
+        <source>Empty lets the client choose.</source>
+        <translation>留空由客户端决定。</translation>
+    </message>
+    <message>
+        <source>Congestion control</source>
+        <translation>拥塞控制</translation>
+    </message>
+    <message>
+        <source>How often an idle connection is kept alive. 0 keeps the default of 400 ms.</source>
+        <translation>空闲连接的保活间隔。0 表示默认 400 毫秒。</translation>
+    </message>
+    <message>
+        <source>Keepalive (ms)</source>
+        <translation>保活（毫秒）</translation>
+    </message>
+    <message>
+        <source>Port on this computer the client listens on.</source>
+        <translation>客户端在本机监听的端口。</translation>
+    </message>
+    <message>
+        <source>Local port</source>
+        <translation>本地端口</translation>
+    </message>
+    <message>
+        <source>Send UDP packets in batches where the system supports it.</source>
+        <translation>在系统支持时批量发送 UDP 包。</translation>
+    </message>
+    <message>
+        <source>Segmentation offload (GSO)</source>
+        <translation>分段卸载 (GSO)</translation>
     </message>
 </context>
 </TS>

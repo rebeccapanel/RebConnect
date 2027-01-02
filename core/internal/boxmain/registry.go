@@ -2,6 +2,7 @@ package boxmain
 
 import (
 	"RebCore/internal/balance"
+	"RebCore/internal/soartunnel"
 
 	"github.com/sagernet/sing-box/adapter/outbound"
 	"github.com/sagernet/sing-box/include"
@@ -11,5 +12,6 @@ import (
 func outboundRegistry() *outbound.Registry {
 	registry := include.OutboundRegistry()
 	balance.Register(registry)
+	soartunnel.RegisterOutbound(registry)
 	return registry
 }

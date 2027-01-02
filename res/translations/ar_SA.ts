@@ -21184,6 +21184,62 @@ Click a card to change it, right-click for everything else. Drag a card up or do
         <source>Only the https and quic protocols are supported, so this server cannot be reached.</source>
         <translation>لا يُدعم إلا بروتوكولا https وquic، لذلك لا يمكن الوصول إلى هذا الخادم.</translation>
     </message>
+    <message>
+        <source>Use the server&apos;s public key: 32 bytes in base64, as the server prints it.</source>
+        <translation>استخدم المفتاح العام للخادم: 32 بايت بترميز base64 كما يطبعه الخادم.</translation>
+    </message>
+    <message>
+        <source>A resolver is an IP address with an optional port.</source>
+        <translation>المُحلِّل عنوان IP مع منفذ اختياري.</translation>
+    </message>
+    <message>
+        <source>This Soar link version is not supported.</source>
+        <translation>إصدار رابط Soar هذا غير مدعوم.</translation>
+    </message>
+    <message>
+        <source>This Soar link format is not supported.</source>
+        <translation>تنسيق رابط Soar هذا غير مدعوم.</translation>
+    </message>
+    <message>
+        <source>Add a resolver or turn discovery on.</source>
+        <translation>أضف مُحلِّلاً أو فعّل الاكتشاف.</translation>
+    </message>
+    <message>
+        <source>This Slipstream link format is not supported.</source>
+        <translation>تنسيق رابط Slipstream هذا غير مدعوم.</translation>
+    </message>
+    <message>
+        <source>Slipstream has no client for this processor.</source>
+        <translation>لا يوجد عميل Slipstream لهذا المعالج.</translation>
+    </message>
+    <message>
+        <source>Could not create the folder for the Slipstream client.</source>
+        <translation>تعذر إنشاء مجلد عميل Slipstream.</translation>
+    </message>
+    <message>
+        <source>Could not download the Slipstream client: %1</source>
+        <translation>تعذر تنزيل عميل Slipstream: ‏%1</translation>
+    </message>
+    <message>
+        <source>The Slipstream download does not match its checksum, so it was discarded.</source>
+        <translation>ملف Slipstream المنزَّل لا يطابق المجموع الاختباري فتم حذفه.</translation>
+    </message>
+    <message>
+        <source>Could not save the Slipstream client.</source>
+        <translation>تعذر حفظ عميل Slipstream.</translation>
+    </message>
+    <message>
+        <source>Could not unpack the Slipstream client: %1</source>
+        <translation>تعذر فك ضغط عميل Slipstream: ‏%1</translation>
+    </message>
+    <message>
+        <source>The Slipstream archive has no client in it.</source>
+        <translation>لا يحتوي أرشيف Slipstream على عميل.</translation>
+    </message>
+    <message>
+        <source>Add a resolver.</source>
+        <translation>أضف مُحلِّلاً.</translation>
+    </message>
 </context>
 <context>
     <name>XhttpExtraPanel</name>
@@ -21845,6 +21901,192 @@ Click a card to change it, right-click for everything else. Drag a card up or do
     <message>
         <source>Exit IP: %1</source>
         <translation>IP الخروج: %1</translation>
+    </message>
+</context>
+<context>
+    <name>EditSoar</name>
+    <message>
+        <source>The domain the server is the name server for, such as t.example.com.</source>
+        <translation>النطاق الذي يكون الخادم خادم أسماء له، مثل t.example.com.</translation>
+    </message>
+    <message>
+        <source>Zone</source>
+        <translation>النطاق المفوَّض</translation>
+    </message>
+    <message>
+        <source>The server&apos;s Ed25519 public key in base64, as the server prints it.</source>
+        <translation>مفتاح Ed25519 العام للخادم بترميز base64 كما يطبعه.</translation>
+    </message>
+    <message>
+        <source>Public Key</source>
+        <translation>المفتاح العام</translation>
+    </message>
+    <message>
+        <source>Recursive DNS resolvers the tunnel goes through, one IP address with an optional port per line. All of them are used at once.</source>
+        <translation>مُحلِّلات DNS التي يمر عبرها النفق، عنوان IP واحد مع منفذ اختياري في كل سطر. تُستخدم كلها معًا.</translation>
+    </message>
+    <message>
+        <source>Resolvers</source>
+        <translation>المُحلِّلات</translation>
+    </message>
+    <message>
+        <source>Whether DNS over TCP is used. Empty or auto adds it for a resolver whose UDP path never answers.</source>
+        <translation>استخدام DNS عبر TCP. الفارغ أو auto يضيفه لمُحلِّل لا يرد عبر UDP.</translation>
+    </message>
+    <message>
+        <source>Also search for other resolvers that carry the tunnel.</source>
+        <translation>البحث أيضًا عن مُحلِّلات أخرى تمرر النفق.</translation>
+    </message>
+    <message>
+        <source>Discover resolvers</source>
+        <translation>اكتشاف المُحلِّلات</translation>
+    </message>
+    <message>
+        <source>Two-letter code of the network this device is on, such as IR. Discovery tries the resolvers bundled for it.</source>
+        <translation>رمز من حرفين لبلد الشبكة، مثل IR. يجرب الاكتشاف المُحلِّلات المرفقة له.</translation>
+    </message>
+    <message>
+        <source>Country</source>
+        <translation>البلد</translation>
+    </message>
+    <message>
+        <source>Query name length every path starts at. 0 keeps the default of 101.</source>
+        <translation>طول اسم الاستعلام عند بدء كل مسار. 0 يعني الافتراضي 101.</translation>
+    </message>
+    <message>
+        <source>Safe QNAME length</source>
+        <translation>طول QNAME الآمن</translation>
+    </message>
+    <message>
+        <source>Longest query name a path may grow to. 0 keeps the default of 253.</source>
+        <translation>أطول اسم استعلام ممكن. 0 يعني الافتراضي 253.</translation>
+    </message>
+    <message>
+        <source>Maximum QNAME length</source>
+        <translation>أقصى طول QNAME</translation>
+    </message>
+    <message>
+        <source>How long the server may hold an idle query, such as 500ms. Empty keeps the default.</source>
+        <translation>المدة التي قد يحتفظ فيها الخادم باستعلام خامل، مثل 500ms. الفارغ للافتراضي.</translation>
+    </message>
+    <message>
+        <source>Poll hold</source>
+        <translation>مدة الاحتفاظ بالاستعلام</translation>
+    </message>
+    <message>
+        <source>Most queries waiting for an answer across all resolvers. 0 keeps the default of 128.</source>
+        <translation>أقصى عدد استعلامات تنتظر الرد عبر كل المُحلِّلات. 0 يعني 128.</translation>
+    </message>
+    <message>
+        <source>Queries in flight</source>
+        <translation>الاستعلامات المعلّقة</translation>
+    </message>
+    <message>
+        <source>Most queries waiting on one resolver. 0 keeps the default of 32.</source>
+        <translation>أقصى استعلامات تنتظر مُحلِّلاً واحدًا. 0 يعني 32.</translation>
+    </message>
+    <message>
+        <source>Queries per resolver</source>
+        <translation>الاستعلامات لكل مُحلِّل</translation>
+    </message>
+    <message>
+        <source>Largest DNS answer in bytes a path may grow to. 0 keeps the default of 1232.</source>
+        <translation>أكبر رد DNS بالبايت. 0 يعني 1232.</translation>
+    </message>
+    <message>
+        <source>Maximum answer size</source>
+        <translation>أقصى حجم للرد</translation>
+    </message>
+    <message>
+        <source>Most connections carried at the same time. 0 keeps the default of 64.</source>
+        <translation>أقصى اتصالات متزامنة. 0 يعني 64.</translation>
+    </message>
+    <message>
+        <source>Streams</source>
+        <translation>التدفقات</translation>
+    </message>
+</context>
+<context>
+    <name>EditSlipstream</name>
+    <message>
+        <source>The domain the server is the name server for, such as t.example.com.</source>
+        <translation>النطاق الذي يكون الخادم خادم أسماء له، مثل t.example.com.</translation>
+    </message>
+    <message>
+        <source>Domain</source>
+        <translation>النطاق</translation>
+    </message>
+    <message>
+        <source>Recursive DNS resolvers, one IP address with an optional port per line.</source>
+        <translation>مُحلِّلات DNS، عنوان IP واحد مع منفذ اختياري في كل سطر.</translation>
+    </message>
+    <message>
+        <source>Resolvers</source>
+        <translation>المُحلِّلات</translation>
+    </message>
+    <message>
+        <source>Addresses of the tunnel server itself, queried with authoritative pacing, one per line.</source>
+        <translation>عناوين خادم النفق نفسه، يُستعلم منه مباشرة، واحد في كل سطر.</translation>
+    </message>
+    <message>
+        <source>Authoritative servers</source>
+        <translation>الخوادم المرجعية</translation>
+    </message>
+    <message>
+        <source>User name of the SOCKS5 proxy behind the tunnel.</source>
+        <translation>اسم مستخدم وكيل SOCKS5 خلف النفق.</translation>
+    </message>
+    <message>
+        <source>Username</source>
+        <translation>اسم المستخدم</translation>
+    </message>
+    <message>
+        <source>Password of the SOCKS5 proxy behind the tunnel.</source>
+        <translation>كلمة مرور وكيل SOCKS5 خلف النفق.</translation>
+    </message>
+    <message>
+        <source>Password</source>
+        <translation>كلمة المرور</translation>
+    </message>
+    <message>
+        <source>PEM file of the server certificate to accept. Without it the server is not authenticated.</source>
+        <translation>ملف PEM لشهادة الخادم. بدونه لا يُتحقق من الخادم.</translation>
+    </message>
+    <message>
+        <source>Server certificate</source>
+        <translation>شهادة الخادم</translation>
+    </message>
+    <message>
+        <source>Empty lets the client choose.</source>
+        <translation>الفارغ يترك الاختيار للعميل.</translation>
+    </message>
+    <message>
+        <source>Congestion control</source>
+        <translation>التحكم بالازدحام</translation>
+    </message>
+    <message>
+        <source>How often an idle connection is kept alive. 0 keeps the default of 400 ms.</source>
+        <translation>كم مرة يُبقى الاتصال الخامل حيًا. 0 يعني 400 مللي ثانية.</translation>
+    </message>
+    <message>
+        <source>Keepalive (ms)</source>
+        <translation>إبقاء الاتصال (مللي ثانية)</translation>
+    </message>
+    <message>
+        <source>Port on this computer the client listens on.</source>
+        <translation>المنفذ على هذا الحاسوب الذي يستمع عليه العميل.</translation>
+    </message>
+    <message>
+        <source>Local port</source>
+        <translation>المنفذ المحلي</translation>
+    </message>
+    <message>
+        <source>Send UDP packets in batches where the system supports it.</source>
+        <translation>إرسال حزم UDP على دفعات إن دعم النظام ذلك.</translation>
+    </message>
+    <message>
+        <source>Segmentation offload (GSO)</source>
+        <translation>تفريغ التجزئة (GSO)</translation>
     </message>
 </context>
 </TS>

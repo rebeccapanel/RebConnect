@@ -1,0 +1,225 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>EditSoar</class>
+ <widget class="QWidget" name="EditSoar">
+  <property name="windowTitle">
+   <string notr="true">EditSoar</string>
+  </property>
+  <layout class="QGridLayout" name="gridLayout">
+   <item row="0" column="0">
+    <widget class="QLabel" name="zone_l">
+     <property name="toolTip">
+      <string>The domain the server is the name server for, such as t.example.com.</string>
+     </property>
+     <property name="text"><string>Zone</string></property>
+     <property name="buddy"><cstring>zone</cstring></property>
+    </widget>
+   </item>
+   <item row="0" column="1">
+    <widget class="MyLineEdit" name="zone">
+     <property name="toolTip">
+      <string>The domain the server is the name server for, such as t.example.com.</string>
+     </property>
+    </widget>
+   </item>
+   <item row="1" column="0">
+    <widget class="QLabel" name="public_key_l">
+     <property name="toolTip">
+      <string>The server&apos;s Ed25519 public key in base64, as the server prints it.</string>
+     </property>
+     <property name="text"><string>Public Key</string></property>
+     <property name="buddy"><cstring>public_key</cstring></property>
+    </widget>
+   </item>
+   <item row="1" column="1">
+    <widget class="MyLineEdit" name="public_key">
+     <property name="toolTip">
+      <string>The server&apos;s Ed25519 public key in base64, as the server prints it.</string>
+     </property>
+    </widget>
+   </item>
+   <item row="2" column="0">
+    <widget class="QLabel" name="resolvers_l">
+     <property name="toolTip">
+      <string>Recursive DNS resolvers the tunnel goes through, one IP address with an optional port per line. All of them are used at once.</string>
+     </property>
+     <property name="text"><string>Resolvers</string></property>
+     <property name="buddy"><cstring>resolvers</cstring></property>
+    </widget>
+   </item>
+   <item row="2" column="1">
+    <widget class="QPlainTextEdit" name="resolvers">
+     <property name="toolTip">
+      <string>Recursive DNS resolvers the tunnel goes through, one IP address with an optional port per line. All of them are used at once.</string>
+     </property>
+     <property name="maximumSize"><size><width>16777215</width><height>90</height></size></property>
+    </widget>
+   </item>
+   <item row="3" column="0">
+    <widget class="QLabel" name="tcp_l">
+     <property name="toolTip">
+      <string>Whether DNS over TCP is used. Empty or auto adds it for a resolver whose UDP path never answers.</string>
+     </property>
+     <property name="text"><string>TCP/53</string></property>
+     <property name="buddy"><cstring>tcp</cstring></property>
+    </widget>
+   </item>
+   <item row="3" column="1">
+    <widget class="QComboBox" name="tcp">
+     <property name="toolTip">
+      <string>Whether DNS over TCP is used. Empty or auto adds it for a resolver whose UDP path never answers.</string>
+     </property>
+    </widget>
+   </item>
+   <item row="4" column="1">
+    <widget class="QCheckBox" name="discovery">
+     <property name="toolTip">
+      <string>Also search for other resolvers that carry the tunnel.</string>
+     </property>
+     <property name="text"><string>Discover resolvers</string></property>
+    </widget>
+   </item>
+   <item row="5" column="0">
+    <widget class="QLabel" name="country_l">
+     <property name="toolTip">
+      <string>Two-letter code of the network this device is on, such as IR. Discovery tries the resolvers bundled for it.</string>
+     </property>
+     <property name="text"><string>Country</string></property>
+     <property name="buddy"><cstring>country</cstring></property>
+    </widget>
+   </item>
+   <item row="5" column="1">
+    <widget class="MyLineEdit" name="country">
+     <property name="toolTip">
+      <string>Two-letter code of the network this device is on, such as IR. Discovery tries the resolvers bundled for it.</string>
+     </property>
+    </widget>
+   </item>
+   <item row="6" column="0">
+    <widget class="QLabel" name="safe_qname_l">
+     <property name="toolTip">
+      <string>Query name length every path starts at. 0 keeps the default of 101.</string>
+     </property>
+     <property name="text"><string>Safe QNAME length</string></property>
+     <property name="buddy"><cstring>safe_qname</cstring></property>
+    </widget>
+   </item>
+   <item row="6" column="1">
+    <widget class="QSpinBox" name="safe_qname">
+     <property name="toolTip">
+      <string>Query name length every path starts at. 0 keeps the default of 101.</string>
+     </property>
+     <property name="maximum"><number>253</number></property>
+    </widget>
+   </item>
+   <item row="7" column="0">
+    <widget class="QLabel" name="max_qname_l">
+     <property name="toolTip">
+      <string>Longest query name a path may grow to. 0 keeps the default of 253.</string>
+     </property>
+     <property name="text"><string>Maximum QNAME length</string></property>
+     <property name="buddy"><cstring>max_qname</cstring></property>
+    </widget>
+   </item>
+   <item row="7" column="1">
+    <widget class="QSpinBox" name="max_qname">
+     <property name="toolTip">
+      <string>Longest query name a path may grow to. 0 keeps the default of 253.</string>
+     </property>
+     <property name="maximum"><number>253</number></property>
+    </widget>
+   </item>
+   <item row="8" column="0">
+    <widget class="QLabel" name="hold_l">
+     <property name="toolTip">
+      <string>How long the server may hold an idle query, such as 500ms. Empty keeps the default.</string>
+     </property>
+     <property name="text"><string>Poll hold</string></property>
+     <property name="buddy"><cstring>hold</cstring></property>
+    </widget>
+   </item>
+   <item row="8" column="1">
+    <widget class="MyLineEdit" name="hold">
+     <property name="toolTip">
+      <string>How long the server may hold an idle query, such as 500ms. Empty keeps the default.</string>
+     </property>
+    </widget>
+   </item>
+   <item row="9" column="0">
+    <widget class="QLabel" name="max_inflight_l">
+     <property name="toolTip">
+      <string>Most queries waiting for an answer across all resolvers. 0 keeps the default of 128.</string>
+     </property>
+     <property name="text"><string>Queries in flight</string></property>
+     <property name="buddy"><cstring>max_inflight</cstring></property>
+    </widget>
+   </item>
+   <item row="9" column="1">
+    <widget class="QSpinBox" name="max_inflight">
+     <property name="toolTip">
+      <string>Most queries waiting for an answer across all resolvers. 0 keeps the default of 128.</string>
+     </property>
+     <property name="maximum"><number>1024</number></property>
+    </widget>
+   </item>
+   <item row="10" column="0">
+    <widget class="QLabel" name="max_path_window_l">
+     <property name="toolTip">
+      <string>Most queries waiting on one resolver. 0 keeps the default of 32.</string>
+     </property>
+     <property name="text"><string>Queries per resolver</string></property>
+     <property name="buddy"><cstring>max_path_window</cstring></property>
+    </widget>
+   </item>
+   <item row="10" column="1">
+    <widget class="QSpinBox" name="max_path_window">
+     <property name="toolTip">
+      <string>Most queries waiting on one resolver. 0 keeps the default of 32.</string>
+     </property>
+     <property name="maximum"><number>1024</number></property>
+    </widget>
+   </item>
+   <item row="11" column="0">
+    <widget class="QLabel" name="max_answer_l">
+     <property name="toolTip">
+      <string>Largest DNS answer in bytes a path may grow to. 0 keeps the default of 1232.</string>
+     </property>
+     <property name="text"><string>Maximum answer size</string></property>
+     <property name="buddy"><cstring>max_answer</cstring></property>
+    </widget>
+   </item>
+   <item row="11" column="1">
+    <widget class="QSpinBox" name="max_answer">
+     <property name="toolTip">
+      <string>Largest DNS answer in bytes a path may grow to. 0 keeps the default of 1232.</string>
+     </property>
+     <property name="maximum"><number>4096</number></property>
+    </widget>
+   </item>
+   <item row="12" column="0">
+    <widget class="QLabel" name="max_streams_l">
+     <property name="toolTip">
+      <string>Most connections carried at the same time. 0 keeps the default of 64.</string>
+     </property>
+     <property name="text"><string>Streams</string></property>
+     <property name="buddy"><cstring>max_streams</cstring></property>
+    </widget>
+   </item>
+   <item row="12" column="1">
+    <widget class="QSpinBox" name="max_streams">
+     <property name="toolTip">
+      <string>Most connections carried at the same time. 0 keeps the default of 64.</string>
+     </property>
+     <property name="maximum"><number>256</number></property>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <customwidgets>
+  <customwidget>
+   <class>MyLineEdit</class>
+   <extends>QLineEdit</extends>
+   <header>include/ui/utils/MyLineEdit.h</header>
+  </customwidget>
+ </customwidgets>
+</ui>

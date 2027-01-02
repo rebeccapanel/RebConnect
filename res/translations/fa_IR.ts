@@ -20654,6 +20654,62 @@ Click a card to change it, right-click for everything else. Drag a card up or do
         <source>Only the https and quic protocols are supported, so this server cannot be reached.</source>
         <translation>فقط پروتکل‌های https و quic پشتیبانی می‌شوند، بنابراین نمی‌توان به این سرور متصل شد.</translation>
     </message>
+    <message>
+        <source>Use the server&apos;s public key: 32 bytes in base64, as the server prints it.</source>
+        <translation>کلید عمومی سرور را وارد کنید: ۳۲ بایت در base64، همان‌طور که سرور چاپ می‌کند.</translation>
+    </message>
+    <message>
+        <source>A resolver is an IP address with an optional port.</source>
+        <translation>هر resolver یک نشانی IP با پورت اختیاری است.</translation>
+    </message>
+    <message>
+        <source>This Soar link version is not supported.</source>
+        <translation>این نسخهٔ لینک Soar پشتیبانی نمی‌شود.</translation>
+    </message>
+    <message>
+        <source>This Soar link format is not supported.</source>
+        <translation>این قالب لینک Soar پشتیبانی نمی‌شود.</translation>
+    </message>
+    <message>
+        <source>Add a resolver or turn discovery on.</source>
+        <translation>یک resolver اضافه کنید یا کشف خودکار را روشن کنید.</translation>
+    </message>
+    <message>
+        <source>This Slipstream link format is not supported.</source>
+        <translation>این قالب لینک Slipstream پشتیبانی نمی‌شود.</translation>
+    </message>
+    <message>
+        <source>Slipstream has no client for this processor.</source>
+        <translation>Slipstream برای این پردازنده کلاینت ندارد.</translation>
+    </message>
+    <message>
+        <source>Could not create the folder for the Slipstream client.</source>
+        <translation>پوشهٔ کلاینت Slipstream ساخته نشد.</translation>
+    </message>
+    <message>
+        <source>Could not download the Slipstream client: %1</source>
+        <translation>دانلود کلاینت Slipstream انجام نشد: %1</translation>
+    </message>
+    <message>
+        <source>The Slipstream download does not match its checksum, so it was discarded.</source>
+        <translation>فایل دانلودشدهٔ Slipstream با checksum آن نمی‌خواند و حذف شد.</translation>
+    </message>
+    <message>
+        <source>Could not save the Slipstream client.</source>
+        <translation>کلاینت Slipstream ذخیره نشد.</translation>
+    </message>
+    <message>
+        <source>Could not unpack the Slipstream client: %1</source>
+        <translation>باز کردن کلاینت Slipstream انجام نشد: %1</translation>
+    </message>
+    <message>
+        <source>The Slipstream archive has no client in it.</source>
+        <translation>داخل آرشیو Slipstream کلاینتی نیست.</translation>
+    </message>
+    <message>
+        <source>Add a resolver.</source>
+        <translation>یک resolver اضافه کنید.</translation>
+    </message>
 </context>
 <context>
     <name>XhttpExtraPanel</name>
@@ -21334,6 +21390,192 @@ Click a card to change it, right-click for everything else. Drag a card up or do
     <message>
         <source>Exit IP: %1</source>
         <translation>IP خروجی: %1</translation>
+    </message>
+</context>
+<context>
+    <name>EditSoar</name>
+    <message>
+        <source>The domain the server is the name server for, such as t.example.com.</source>
+        <translation>دامنه‌ای که سرور name server آن است، مثلاً t.example.com.</translation>
+    </message>
+    <message>
+        <source>Zone</source>
+        <translation>زون</translation>
+    </message>
+    <message>
+        <source>The server&apos;s Ed25519 public key in base64, as the server prints it.</source>
+        <translation>کلید عمومی Ed25519 سرور در base64، همان‌طور که سرور چاپ می‌کند.</translation>
+    </message>
+    <message>
+        <source>Public Key</source>
+        <translation>کلید عمومی</translation>
+    </message>
+    <message>
+        <source>Recursive DNS resolvers the tunnel goes through, one IP address with an optional port per line. All of them are used at once.</source>
+        <translation>DNS resolverهایی که تونل از آن‌ها می‌گذرد، در هر خط یک IP با پورت اختیاری. همه هم‌زمان استفاده می‌شوند.</translation>
+    </message>
+    <message>
+        <source>Resolvers</source>
+        <translation>Resolverها</translation>
+    </message>
+    <message>
+        <source>Whether DNS over TCP is used. Empty or auto adds it for a resolver whose UDP path never answers.</source>
+        <translation>استفاده از DNS روی TCP. خالی یا auto آن را برای resolverی که با UDP جواب نمی‌دهد اضافه می‌کند.</translation>
+    </message>
+    <message>
+        <source>Also search for other resolvers that carry the tunnel.</source>
+        <translation>resolverهای دیگری هم که تونل را عبور می‌دهند جست‌وجو شوند.</translation>
+    </message>
+    <message>
+        <source>Discover resolvers</source>
+        <translation>کشف resolverها</translation>
+    </message>
+    <message>
+        <source>Two-letter code of the network this device is on, such as IR. Discovery tries the resolvers bundled for it.</source>
+        <translation>کد دوحرفی کشور شبکه، مثلاً IR. کشف، resolverهای همراه آن کشور را امتحان می‌کند.</translation>
+    </message>
+    <message>
+        <source>Country</source>
+        <translation>کشور</translation>
+    </message>
+    <message>
+        <source>Query name length every path starts at. 0 keeps the default of 101.</source>
+        <translation>طول نام پرس‌وجو در شروع هر مسیر. ۰ یعنی پیش‌فرض ۱۰۱.</translation>
+    </message>
+    <message>
+        <source>Safe QNAME length</source>
+        <translation>طول امن QNAME</translation>
+    </message>
+    <message>
+        <source>Longest query name a path may grow to. 0 keeps the default of 253.</source>
+        <translation>بلندترین نام پرس‌وجو. ۰ یعنی پیش‌فرض ۲۵۳.</translation>
+    </message>
+    <message>
+        <source>Maximum QNAME length</source>
+        <translation>بیشینهٔ طول QNAME</translation>
+    </message>
+    <message>
+        <source>How long the server may hold an idle query, such as 500ms. Empty keeps the default.</source>
+        <translation>مدتی که سرور پرس‌وجوی بیکار را نگه می‌دارد، مثلاً 500ms. خالی یعنی پیش‌فرض.</translation>
+    </message>
+    <message>
+        <source>Poll hold</source>
+        <translation>نگه‌داشتن poll</translation>
+    </message>
+    <message>
+        <source>Most queries waiting for an answer across all resolvers. 0 keeps the default of 128.</source>
+        <translation>بیشترین پرس‌وجوی منتظر پاسخ در همهٔ resolverها. ۰ یعنی پیش‌فرض ۱۲۸.</translation>
+    </message>
+    <message>
+        <source>Queries in flight</source>
+        <translation>پرس‌وجوهای در راه</translation>
+    </message>
+    <message>
+        <source>Most queries waiting on one resolver. 0 keeps the default of 32.</source>
+        <translation>بیشترین پرس‌وجوی منتظر روی یک resolver. ۰ یعنی پیش‌فرض ۳۲.</translation>
+    </message>
+    <message>
+        <source>Queries per resolver</source>
+        <translation>پرس‌وجو برای هر resolver</translation>
+    </message>
+    <message>
+        <source>Largest DNS answer in bytes a path may grow to. 0 keeps the default of 1232.</source>
+        <translation>بزرگ‌ترین پاسخ DNS به بایت. ۰ یعنی پیش‌فرض ۱۲۳۲.</translation>
+    </message>
+    <message>
+        <source>Maximum answer size</source>
+        <translation>بیشینهٔ اندازهٔ پاسخ</translation>
+    </message>
+    <message>
+        <source>Most connections carried at the same time. 0 keeps the default of 64.</source>
+        <translation>بیشترین اتصال هم‌زمان. ۰ یعنی پیش‌فرض ۶۴.</translation>
+    </message>
+    <message>
+        <source>Streams</source>
+        <translation>استریم‌ها</translation>
+    </message>
+</context>
+<context>
+    <name>EditSlipstream</name>
+    <message>
+        <source>The domain the server is the name server for, such as t.example.com.</source>
+        <translation>دامنه‌ای که سرور name server آن است، مثلاً t.example.com.</translation>
+    </message>
+    <message>
+        <source>Domain</source>
+        <translation>دامنه</translation>
+    </message>
+    <message>
+        <source>Recursive DNS resolvers, one IP address with an optional port per line.</source>
+        <translation>DNS resolverها، در هر خط یک IP با پورت اختیاری.</translation>
+    </message>
+    <message>
+        <source>Resolvers</source>
+        <translation>Resolverها</translation>
+    </message>
+    <message>
+        <source>Addresses of the tunnel server itself, queried with authoritative pacing, one per line.</source>
+        <translation>نشانی خود سرور تونل که با زمان‌بندی مرجع پرسیده می‌شود، هر خط یکی.</translation>
+    </message>
+    <message>
+        <source>Authoritative servers</source>
+        <translation>سرورهای مرجع</translation>
+    </message>
+    <message>
+        <source>User name of the SOCKS5 proxy behind the tunnel.</source>
+        <translation>نام کاربری پروکسی SOCKS5 پشت تونل.</translation>
+    </message>
+    <message>
+        <source>Username</source>
+        <translation>نام کاربری</translation>
+    </message>
+    <message>
+        <source>Password of the SOCKS5 proxy behind the tunnel.</source>
+        <translation>گذرواژهٔ پروکسی SOCKS5 پشت تونل.</translation>
+    </message>
+    <message>
+        <source>Password</source>
+        <translation>گذرواژه</translation>
+    </message>
+    <message>
+        <source>PEM file of the server certificate to accept. Without it the server is not authenticated.</source>
+        <translation>فایل PEM گواهی سرور. بدون آن هویت سرور بررسی نمی‌شود.</translation>
+    </message>
+    <message>
+        <source>Server certificate</source>
+        <translation>گواهی سرور</translation>
+    </message>
+    <message>
+        <source>Empty lets the client choose.</source>
+        <translation>خالی یعنی انتخاب با کلاینت.</translation>
+    </message>
+    <message>
+        <source>Congestion control</source>
+        <translation>کنترل ازدحام</translation>
+    </message>
+    <message>
+        <source>How often an idle connection is kept alive. 0 keeps the default of 400 ms.</source>
+        <translation>فاصلهٔ زنده نگه داشتن اتصال بیکار. ۰ یعنی پیش‌فرض ۴۰۰ میلی‌ثانیه.</translation>
+    </message>
+    <message>
+        <source>Keepalive (ms)</source>
+        <translation>Keepalive (میلی‌ثانیه)</translation>
+    </message>
+    <message>
+        <source>Port on this computer the client listens on.</source>
+        <translation>پورتی روی این رایانه که کلاینت روی آن گوش می‌دهد.</translation>
+    </message>
+    <message>
+        <source>Local port</source>
+        <translation>پورت محلی</translation>
+    </message>
+    <message>
+        <source>Send UDP packets in batches where the system supports it.</source>
+        <translation>ارسال دسته‌ای بسته‌های UDP در صورت پشتیبانی سیستم.</translation>
+    </message>
+    <message>
+        <source>Segmentation offload (GSO)</source>
+        <translation>تقسیم سخت‌افزاری (GSO)</translation>
     </message>
 </context>
 </TS>

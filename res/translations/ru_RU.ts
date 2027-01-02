@@ -21176,6 +21176,62 @@ Click a card to change it, right-click for everything else. Drag a card up or do
         <source>Only the https and quic protocols are supported, so this server cannot be reached.</source>
         <translation>Поддерживаются только протоколы https и quic, поэтому к этому серверу нельзя подключиться.</translation>
     </message>
+    <message>
+        <source>Use the server&apos;s public key: 32 bytes in base64, as the server prints it.</source>
+        <translation>Укажите открытый ключ сервера: 32 байта в base64, как его выводит сервер.</translation>
+    </message>
+    <message>
+        <source>A resolver is an IP address with an optional port.</source>
+        <translation>Резолвер — это IP-адрес с необязательным портом.</translation>
+    </message>
+    <message>
+        <source>This Soar link version is not supported.</source>
+        <translation>Эта версия ссылки Soar не поддерживается.</translation>
+    </message>
+    <message>
+        <source>This Soar link format is not supported.</source>
+        <translation>Этот формат ссылки Soar не поддерживается.</translation>
+    </message>
+    <message>
+        <source>Add a resolver or turn discovery on.</source>
+        <translation>Добавьте резолвер или включите поиск.</translation>
+    </message>
+    <message>
+        <source>This Slipstream link format is not supported.</source>
+        <translation>Этот формат ссылки Slipstream не поддерживается.</translation>
+    </message>
+    <message>
+        <source>Slipstream has no client for this processor.</source>
+        <translation>Для этого процессора нет клиента Slipstream.</translation>
+    </message>
+    <message>
+        <source>Could not create the folder for the Slipstream client.</source>
+        <translation>Не удалось создать папку для клиента Slipstream.</translation>
+    </message>
+    <message>
+        <source>Could not download the Slipstream client: %1</source>
+        <translation>Не удалось скачать клиент Slipstream: %1</translation>
+    </message>
+    <message>
+        <source>The Slipstream download does not match its checksum, so it was discarded.</source>
+        <translation>Скачанный Slipstream не совпал с контрольной суммой и удалён.</translation>
+    </message>
+    <message>
+        <source>Could not save the Slipstream client.</source>
+        <translation>Не удалось сохранить клиент Slipstream.</translation>
+    </message>
+    <message>
+        <source>Could not unpack the Slipstream client: %1</source>
+        <translation>Не удалось распаковать клиент Slipstream: %1</translation>
+    </message>
+    <message>
+        <source>The Slipstream archive has no client in it.</source>
+        <translation>В архиве Slipstream нет клиента.</translation>
+    </message>
+    <message>
+        <source>Add a resolver.</source>
+        <translation>Добавьте резолвер.</translation>
+    </message>
 </context>
 <context>
     <name>XhttpExtraPanel</name>
@@ -21856,6 +21912,192 @@ Click a card to change it, right-click for everything else. Drag a card up or do
     <message>
         <source>Exit IP: %1</source>
         <translation>Выходной IP: %1</translation>
+    </message>
+</context>
+<context>
+    <name>EditSoar</name>
+    <message>
+        <source>The domain the server is the name server for, such as t.example.com.</source>
+        <translation>Домен, для которого сервер является DNS-сервером, например t.example.com.</translation>
+    </message>
+    <message>
+        <source>Zone</source>
+        <translation>Зона</translation>
+    </message>
+    <message>
+        <source>The server&apos;s Ed25519 public key in base64, as the server prints it.</source>
+        <translation>Открытый ключ Ed25519 сервера в base64, как его выводит сервер.</translation>
+    </message>
+    <message>
+        <source>Public Key</source>
+        <translation>Открытый ключ</translation>
+    </message>
+    <message>
+        <source>Recursive DNS resolvers the tunnel goes through, one IP address with an optional port per line. All of them are used at once.</source>
+        <translation>Рекурсивные DNS-резолверы туннеля: по одному IP с необязательным портом в строке. Используются все сразу.</translation>
+    </message>
+    <message>
+        <source>Resolvers</source>
+        <translation>Резолверы</translation>
+    </message>
+    <message>
+        <source>Whether DNS over TCP is used. Empty or auto adds it for a resolver whose UDP path never answers.</source>
+        <translation>Использовать ли DNS поверх TCP. Пусто или auto добавляет его для резолвера, не отвечающего по UDP.</translation>
+    </message>
+    <message>
+        <source>Also search for other resolvers that carry the tunnel.</source>
+        <translation>Искать и другие резолверы, пропускающие туннель.</translation>
+    </message>
+    <message>
+        <source>Discover resolvers</source>
+        <translation>Искать резолверы</translation>
+    </message>
+    <message>
+        <source>Two-letter code of the network this device is on, such as IR. Discovery tries the resolvers bundled for it.</source>
+        <translation>Двухбуквенный код страны сети, например IR. Поиск пробует встроенные для неё резолверы.</translation>
+    </message>
+    <message>
+        <source>Country</source>
+        <translation>Страна</translation>
+    </message>
+    <message>
+        <source>Query name length every path starts at. 0 keeps the default of 101.</source>
+        <translation>Начальная длина имени запроса. 0 — по умолчанию 101.</translation>
+    </message>
+    <message>
+        <source>Safe QNAME length</source>
+        <translation>Безопасная длина QNAME</translation>
+    </message>
+    <message>
+        <source>Longest query name a path may grow to. 0 keeps the default of 253.</source>
+        <translation>Наибольшая длина имени запроса. 0 — по умолчанию 253.</translation>
+    </message>
+    <message>
+        <source>Maximum QNAME length</source>
+        <translation>Максимальная длина QNAME</translation>
+    </message>
+    <message>
+        <source>How long the server may hold an idle query, such as 500ms. Empty keeps the default.</source>
+        <translation>Сколько сервер может держать пустой запрос, например 500ms. Пусто — по умолчанию.</translation>
+    </message>
+    <message>
+        <source>Poll hold</source>
+        <translation>Удержание опроса</translation>
+    </message>
+    <message>
+        <source>Most queries waiting for an answer across all resolvers. 0 keeps the default of 128.</source>
+        <translation>Максимум запросов без ответа по всем резолверам. 0 — по умолчанию 128.</translation>
+    </message>
+    <message>
+        <source>Queries in flight</source>
+        <translation>Запросы в пути</translation>
+    </message>
+    <message>
+        <source>Most queries waiting on one resolver. 0 keeps the default of 32.</source>
+        <translation>Максимум запросов к одному резолверу. 0 — по умолчанию 32.</translation>
+    </message>
+    <message>
+        <source>Queries per resolver</source>
+        <translation>Запросов на резолвер</translation>
+    </message>
+    <message>
+        <source>Largest DNS answer in bytes a path may grow to. 0 keeps the default of 1232.</source>
+        <translation>Наибольший DNS-ответ в байтах. 0 — по умолчанию 1232.</translation>
+    </message>
+    <message>
+        <source>Maximum answer size</source>
+        <translation>Максимальный размер ответа</translation>
+    </message>
+    <message>
+        <source>Most connections carried at the same time. 0 keeps the default of 64.</source>
+        <translation>Максимум одновременных соединений. 0 — по умолчанию 64.</translation>
+    </message>
+    <message>
+        <source>Streams</source>
+        <translation>Потоки</translation>
+    </message>
+</context>
+<context>
+    <name>EditSlipstream</name>
+    <message>
+        <source>The domain the server is the name server for, such as t.example.com.</source>
+        <translation>Домен, для которого сервер является DNS-сервером, например t.example.com.</translation>
+    </message>
+    <message>
+        <source>Domain</source>
+        <translation>Домен</translation>
+    </message>
+    <message>
+        <source>Recursive DNS resolvers, one IP address with an optional port per line.</source>
+        <translation>Рекурсивные DNS-резолверы: по одному IP с необязательным портом в строке.</translation>
+    </message>
+    <message>
+        <source>Resolvers</source>
+        <translation>Резолверы</translation>
+    </message>
+    <message>
+        <source>Addresses of the tunnel server itself, queried with authoritative pacing, one per line.</source>
+        <translation>Адреса самого сервера туннеля, опрашиваемого напрямую, по одному в строке.</translation>
+    </message>
+    <message>
+        <source>Authoritative servers</source>
+        <translation>Авторитетные серверы</translation>
+    </message>
+    <message>
+        <source>User name of the SOCKS5 proxy behind the tunnel.</source>
+        <translation>Имя пользователя SOCKS5-прокси за туннелем.</translation>
+    </message>
+    <message>
+        <source>Username</source>
+        <translation>Имя пользователя</translation>
+    </message>
+    <message>
+        <source>Password of the SOCKS5 proxy behind the tunnel.</source>
+        <translation>Пароль SOCKS5-прокси за туннелем.</translation>
+    </message>
+    <message>
+        <source>Password</source>
+        <translation>Пароль</translation>
+    </message>
+    <message>
+        <source>PEM file of the server certificate to accept. Without it the server is not authenticated.</source>
+        <translation>PEM-файл сертификата сервера. Без него сервер не проверяется.</translation>
+    </message>
+    <message>
+        <source>Server certificate</source>
+        <translation>Сертификат сервера</translation>
+    </message>
+    <message>
+        <source>Empty lets the client choose.</source>
+        <translation>Пусто — выбирает клиент.</translation>
+    </message>
+    <message>
+        <source>Congestion control</source>
+        <translation>Управление перегрузкой</translation>
+    </message>
+    <message>
+        <source>How often an idle connection is kept alive. 0 keeps the default of 400 ms.</source>
+        <translation>Как часто поддерживается простаивающее соединение. 0 — 400 мс.</translation>
+    </message>
+    <message>
+        <source>Keepalive (ms)</source>
+        <translation>Keepalive (мс)</translation>
+    </message>
+    <message>
+        <source>Port on this computer the client listens on.</source>
+        <translation>Порт на этом компьютере, который слушает клиент.</translation>
+    </message>
+    <message>
+        <source>Local port</source>
+        <translation>Локальный порт</translation>
+    </message>
+    <message>
+        <source>Send UDP packets in batches where the system supports it.</source>
+        <translation>Отправлять UDP-пакеты пачками, если система поддерживает.</translation>
+    </message>
+    <message>
+        <source>Segmentation offload (GSO)</source>
+        <translation>Разгрузка сегментации (GSO)</translation>
     </message>
 </context>
 </TS>

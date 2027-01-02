@@ -37,7 +37,7 @@ namespace Configs {
 
         int dnsTunnelOwnAllowanceMs(const Profile &profile) {
             if (profile.type == QLatin1String("masterdns")) return kDnsTunnelMasterDnsStartupMs;
-            if (profile.type == QLatin1String("dnstt")) return kDnsTunnelStartupMs;
+            if (profile.type == QLatin1String("dnstt") || profile.type == QLatin1String("soar")) return kDnsTunnelStartupMs;
             // This is an outer RPC deadline. The core decides which mask the dial actually uses.
             return XrayXdnsOutboundCount(profile) * kDnsTunnelStartupMs;
         }

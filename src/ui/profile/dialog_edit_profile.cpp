@@ -27,6 +27,8 @@
 #include "include/ui/profile/edit_shadowsocks.h"
 #include "include/ui/profile/edit_shadowtls.h"
 #include "include/ui/profile/edit_snell.h"
+#include "include/ui/profile/edit_soar.h"
+#include "include/ui/profile/edit_slipstream.h"
 #include "include/ui/profile/edit_socks.h"
 #include "include/ui/profile/edit_ssh.h"
 #include "include/ui/profile/edit_sstp.h"
@@ -95,6 +97,8 @@ EditorFactory editorFactory(const QString &type) {
         {"ssh", makeEditor<EditSSH>},
         {"dnstt", makeEditor<EditDnstt>},
         {"masterdns", makeEditor<EditMasterDns>},
+        {"soar", makeEditor<EditSoar>},
+        {"slipstream", makeEditor<EditSlipstream>},
         {"direct", makeEditor<EditDirect>},
         {"chain", makeEditor<EditChain>},
         {"autoselector", makeEditor<EditAutoSelector>},

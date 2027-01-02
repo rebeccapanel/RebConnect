@@ -7,6 +7,8 @@
 #include "include/configs/outbounds/anyTLS.h"
 #include "include/configs/outbounds/mieru.h"
 #include "include/configs/outbounds/snell.h"
+#include "include/configs/outbounds/soar.h"
+#include "include/configs/outbounds/slipstream.h"
 #include "include/configs/outbounds/sudoku.h"
 #include "include/configs/outbounds/direct.h"
 #include "include/configs/outbounds/chain.h"
@@ -164,6 +166,14 @@ namespace Configs {
         [[nodiscard]] Configs::mieru *Mieru() const {
             return dynamic_cast<Configs::mieru *>(outbound.get());
         };
+
+        [[nodiscard]] Configs::slipstream *Slipstream() const {
+            return dynamic_cast<Configs::slipstream *>(outbound.get());
+        }
+
+        [[nodiscard]] Configs::soar *Soar() const {
+            return dynamic_cast<Configs::soar *>(outbound.get());
+        }
 
         [[nodiscard]] Configs::snell *Snell() const {
             return dynamic_cast<Configs::snell *>(outbound.get());

@@ -13,6 +13,7 @@
 #include "include/configs/sub/SubscriptionParser.hpp"
 #include "include/configs/sub/vpnFileImport.hpp"
 #include "include/database/entities/Profile.h"
+#include "include/configs/common/Protocols.h"
 #include "include/global/Configs.hpp"
 #include "include/global/ReleaseVersion.hpp"
 #include "include/ui/profile/JsonFields.h"
@@ -128,6 +129,71 @@ private slots:
         QCOMPARE(offered("1.0.0", true), QString());
         QVERIFY(!Release::newest(releases, "linux-amd64", "0.9.0", true));
         QVERIFY(!Release::newest(releases, "windows64", "", true));
+    }
+
+    void dnsTunnel_linksAndConfig() {
+        const auto encoded = [](const QJsonObject &object) {
+            return QString::fromLatin1(QJsonDocument(object).toJson(QJsonDocument::Compact)
+                                           .toBase64(QByteArray::Base64UrlEncoding | QByteArray::OmitTrailingEquals));
+        };
+        const auto parsed = [](const QString &type, const QString &link) {
+            auto profile = Configs::ProfilesRepo::NewProfile(type);
+            return std::pair{profile->outbound->ParseFromLink(link), profile};
+        };
+        const QString key = QString::fromLatin1(QByteArray(32, 'k').toBase64());
+
+        const auto soarPayload = encoded({{"schema", "whitedns.profile"}, {"version", 1},
+            {"profile", QJsonObject{{"name", "a"}, {"server", QJsonObject{{"domain", "t.example.com"}, {"public_key", key}}}}}});
+        const auto [soarOk, soarProfile] = parsed("soar", "soar://" + soarPayload);
+        QVERIFY(soarOk);
+        const auto soar = soarProfile->outbound->Build().object;
+        QCOMPARE(soar["type"].toString(), QString("soar"));
+        QCOMPARE(soar["zone"].toString(), QString("t.example.com"));
+        QCOMPARE(soar["public_key"].toString(), key);
+        QCOMPARE(soar["resolvers"].toArray(), QJsonArray({"8.8.8.8", "1.1.1.1"}));
+        QVERIFY(!soar.contains("server"));
+
+        const auto unbarPayload = encoded({{"v", 1}, {"name", "b"}, {"zone", "t.example.com"}, {"pubkey", key},
+            {"resolverMode", "DISCOVERY"}, {"resolvers", QJsonArray{}}, {"country", "IR"}});
+        const auto [unbarOk, unbarProfile] = parsed("soar", "unbar://" + unbarPayload);
+        QVERIFY(unbarOk);
+        const auto unbar = unbarProfile->outbound->Build().object;
+        QVERIFY(unbar["discovery"].toBool());
+        QCOMPARE(unbar["country"].toString(), QString("IR"));
+        QVERIFY(!unbar.contains("resolvers"));
+        Validation::Issues issues;
+        unbarProfile->outbound->Validate(issues);
+        QVERIFY(issues.isEmpty());
+        const auto [againOk, again] = parsed("soar", unbarProfile->outbound->ExportToLink());
+        QVERIFY(againOk);
+        QCOMPARE(again->outbound->Build().object, unbar);
+
+        const auto cottenPayload = encoded({{"schema", "whitedns.profile"}, {"version", 1},
+            {"profile", QJsonObject{{"name", "c"}, {"server", QJsonObject{{"domain", "t.example.com"},
+                {"encryption_key", "0123456789abcdef"}, {"encryption_method", 3}}}}}});
+        const auto [cottenOk, cotten] = parsed("masterdns", "cottendns://" + cottenPayload);
+        QVERIFY(cottenOk);
+        QCOMPARE(cotten->outbound->Build().object["encryption_method"].toString(), QString("aes-128-gcm"));
+        QVERIFY(Configs::Protocols::ForLink("cottendns://") != nullptr);
+        QCOMPARE(QString::fromUtf8(Configs::Protocols::ForLink("unbar://")->id.data()), QString("soar"));
+        QStringList fields(60);
+        fields[0] = "22";
+        fields[1] = "ss";
+        fields[2] = "d";
+        fields[3] = "t.example.com";
+        fields[4] = "9.9.9.9:53:0";
+        fields[12] = "user";
+        fields[13] = "p\"w";
+        const QString slipnet = "slipnet://" + QString::fromLatin1(fields.join('|').toUtf8().toBase64());
+        QVERIFY(Configs::SlipnetIsSlipstream(slipnet));
+        const auto [slipOk, slip] = parsed("slipstream", slipnet);
+        QVERIFY(slipOk);
+        const auto built = slip->outbound->Build().object;
+        QCOMPARE(built["type"].toString(), QString("socks"));
+        QCOMPARE(built["username"].toString(), QString("user"));
+        QCOMPARE(slip->Slipstream()->Arguments(),
+                 QString("--tcp-listen-host 127.0.0.1 --tcp-listen-port 10853 --domain \"t.example.com\" --resolver \"9.9.9.9:53\""));
+        QVERIFY(!Configs::SlipstreamAsset().asset.isEmpty());
     }
 
     void json_convertOutboundInPlace() {

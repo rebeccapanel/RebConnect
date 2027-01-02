@@ -97,6 +97,8 @@ namespace Configs
 
         bool IsExtraCore() override { return true; }
 
+        virtual QString Prepare() { return {}; }
+
         void Validate(Validation::Issues &issues) override
         {
             outbound::Validate(issues);

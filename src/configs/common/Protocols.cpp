@@ -38,6 +38,8 @@
 #include "include/configs/outbounds/direct.h"
 #include "include/configs/outbounds/dnstt.h"
 #include "include/configs/outbounds/masterdns.h"
+#include "include/configs/outbounds/slipstream.h"
+#include "include/configs/outbounds/soar.h"
 
 namespace Configs::Protocols {
     namespace {
@@ -133,11 +135,17 @@ namespace Configs::Protocols {
              .importSchemes = {"dnst://", "slipnet://", "slipnet-enc://", "slipnet-bundle-enc://"}, .importSingBox = {"dnstt"},
              .filterRank = 20, .filterLabel = QT_TRANSLATE_NOOP("DialogEditGroupAdvanced", "DNSTT")},
             {.id = "masterdns", .create = protocolsCreate<masterdns>, .flags = Serverless | NoScan | DnsTunnel,
-             .importSchemes = {"masterdns://", "stormdns://"}, .importSingBox = {"masterdns"},
+             .importSchemes = {"masterdns://", "stormdns://", "cottendns://"}, .importSingBox = {"masterdns"},
              .filterRank = 21, .filterLabel = QT_TRANSLATE_NOOP("DialogEditGroupAdvanced", "MasterDNS")},
+            {.id = "soar", .create = protocolsCreate<soar>, .flags = Serverless | NoScan,
+             .importSchemes = {"soar://", "unbar://"}, .importSingBox = {"soar"},
+             .filterRank = 28, .filterLabel = QT_TRANSLATE_NOOP("DialogEditGroupAdvanced", "Soar")},
+            {.id = "slipstream", .create = protocolsCreate<slipstream>, .flags = Serverless | NoScan,
+             .importSingBox = {"slipstream"},
+             .filterRank = 29, .filterLabel = QT_TRANSLATE_NOOP("DialogEditGroupAdvanced", "Slipstream")},
             {.id = "direct", .create = protocolsCreate<direct>, .flags = Serverless | NoScan},
             {.id = "custom", .create = protocolsCreate<Custom>, .flags = Serverless | NoScan,
-             .filterRank = 28, .filterLabel = QT_TRANSLATE_NOOP("DialogEditGroupAdvanced", "Custom (JSON)")},
+             .filterRank = 30, .filterLabel = QT_TRANSLATE_NOOP("DialogEditGroupAdvanced", "Custom (JSON)")},
             {.id = "extracore", .create = protocolsCreate<extracore>, .flags = Serverless | NoScan | RunsProgram,
              .foreignRefusal = QT_TRANSLATE_NOOP("Validation", "Refused to import an Extra Core profile: it would run a program on this computer.")},
             {.id = "chain", .create = protocolsCreate<chain>, .flags = Serverless | Composite,

@@ -1,3 +1,12 @@
+#### 1.0.0-beta.2
+
+* Add Soar and Slipstream DNS tunnel profiles, and import `cottendns://`, `soar://`, `unbar://` and Slipstream `slipnet://` links
+* Add card and table views to Home, with a selection bar and sorting by latency
+* Add the "Modern" theme as an option
+* Beta versions are now offered to beta users; from 1.0.0-beta.1, turn on "Allow updating to beta versions" once
+* Fix a range of configs getting selected when a row's test button was clicked
+* Bring in the Throne changes up to 1.5.1
+
 #### 1.0.0-beta.1
 
 The first beta of RebConnect.

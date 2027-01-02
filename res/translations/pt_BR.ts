@@ -18042,6 +18042,62 @@ Remover também esse endpoint deste perfil de roteamento?</translation>
         <source>Only the https and quic protocols are supported, so this server cannot be reached.</source>
         <translation>Só os protocolos https e quic são suportados, então este servidor não pode ser alcançado.</translation>
     </message>
+    <message>
+        <source>Use the server&apos;s public key: 32 bytes in base64, as the server prints it.</source>
+        <translation>Use a chave pública do servidor: 32 bytes em base64, como o servidor a exibe.</translation>
+    </message>
+    <message>
+        <source>A resolver is an IP address with an optional port.</source>
+        <translation>Um resolvedor é um endereço IP com porta opcional.</translation>
+    </message>
+    <message>
+        <source>This Soar link version is not supported.</source>
+        <translation>Esta versão de link Soar não é compatível.</translation>
+    </message>
+    <message>
+        <source>This Soar link format is not supported.</source>
+        <translation>Este formato de link Soar não é compatível.</translation>
+    </message>
+    <message>
+        <source>Add a resolver or turn discovery on.</source>
+        <translation>Adicione um resolvedor ou ative a descoberta.</translation>
+    </message>
+    <message>
+        <source>This Slipstream link format is not supported.</source>
+        <translation>Este formato de link Slipstream não é compatível.</translation>
+    </message>
+    <message>
+        <source>Slipstream has no client for this processor.</source>
+        <translation>O Slipstream não tem cliente para este processador.</translation>
+    </message>
+    <message>
+        <source>Could not create the folder for the Slipstream client.</source>
+        <translation>Não foi possível criar a pasta do cliente Slipstream.</translation>
+    </message>
+    <message>
+        <source>Could not download the Slipstream client: %1</source>
+        <translation>Não foi possível baixar o cliente Slipstream: %1</translation>
+    </message>
+    <message>
+        <source>The Slipstream download does not match its checksum, so it was discarded.</source>
+        <translation>O download do Slipstream não confere com o checksum e foi descartado.</translation>
+    </message>
+    <message>
+        <source>Could not save the Slipstream client.</source>
+        <translation>Não foi possível salvar o cliente Slipstream.</translation>
+    </message>
+    <message>
+        <source>Could not unpack the Slipstream client: %1</source>
+        <translation>Não foi possível extrair o cliente Slipstream: %1</translation>
+    </message>
+    <message>
+        <source>The Slipstream archive has no client in it.</source>
+        <translation>O arquivo do Slipstream não contém o cliente.</translation>
+    </message>
+    <message>
+        <source>Add a resolver.</source>
+        <translation>Adicione um resolvedor.</translation>
+    </message>
 </context>
 <context>
     <name>XrayMuxSettingsWidget</name>
@@ -19879,6 +19935,192 @@ Remover também esse endpoint deste perfil de roteamento?</translation>
     <message>
         <source>Custom</source>
         <translation>Personalizado</translation>
+    </message>
+</context>
+<context>
+    <name>EditSoar</name>
+    <message>
+        <source>The domain the server is the name server for, such as t.example.com.</source>
+        <translation>O domínio do qual o servidor é o servidor de nomes, como t.example.com.</translation>
+    </message>
+    <message>
+        <source>Zone</source>
+        <translation>Zona</translation>
+    </message>
+    <message>
+        <source>The server&apos;s Ed25519 public key in base64, as the server prints it.</source>
+        <translation>A chave pública Ed25519 do servidor em base64, como ele a exibe.</translation>
+    </message>
+    <message>
+        <source>Public Key</source>
+        <translation>Chave pública</translation>
+    </message>
+    <message>
+        <source>Recursive DNS resolvers the tunnel goes through, one IP address with an optional port per line. All of them are used at once.</source>
+        <translation>Resolvedores DNS do túnel, um IP com porta opcional por linha. Todos são usados ao mesmo tempo.</translation>
+    </message>
+    <message>
+        <source>Resolvers</source>
+        <translation>Resolvedores</translation>
+    </message>
+    <message>
+        <source>Whether DNS over TCP is used. Empty or auto adds it for a resolver whose UDP path never answers.</source>
+        <translation>Se o DNS sobre TCP é usado. Vazio ou auto o adiciona a um resolvedor que não responde por UDP.</translation>
+    </message>
+    <message>
+        <source>Also search for other resolvers that carry the tunnel.</source>
+        <translation>Procurar também outros resolvedores que carreguem o túnel.</translation>
+    </message>
+    <message>
+        <source>Discover resolvers</source>
+        <translation>Descobrir resolvedores</translation>
+    </message>
+    <message>
+        <source>Two-letter code of the network this device is on, such as IR. Discovery tries the resolvers bundled for it.</source>
+        <translation>Código de duas letras da rede do dispositivo, como IR. A descoberta tenta os resolvedores incluídos para ele.</translation>
+    </message>
+    <message>
+        <source>Country</source>
+        <translation>País</translation>
+    </message>
+    <message>
+        <source>Query name length every path starts at. 0 keeps the default of 101.</source>
+        <translation>Comprimento inicial do nome da consulta. 0 mantém o padrão 101.</translation>
+    </message>
+    <message>
+        <source>Safe QNAME length</source>
+        <translation>Comprimento seguro do QNAME</translation>
+    </message>
+    <message>
+        <source>Longest query name a path may grow to. 0 keeps the default of 253.</source>
+        <translation>Maior nome de consulta possível. 0 mantém o padrão 253.</translation>
+    </message>
+    <message>
+        <source>Maximum QNAME length</source>
+        <translation>Comprimento máximo do QNAME</translation>
+    </message>
+    <message>
+        <source>How long the server may hold an idle query, such as 500ms. Empty keeps the default.</source>
+        <translation>Por quanto tempo o servidor pode reter uma consulta ociosa, como 500ms. Vazio mantém o padrão.</translation>
+    </message>
+    <message>
+        <source>Poll hold</source>
+        <translation>Retenção de consulta</translation>
+    </message>
+    <message>
+        <source>Most queries waiting for an answer across all resolvers. 0 keeps the default of 128.</source>
+        <translation>Máximo de consultas aguardando resposta em todos os resolvedores. 0 mantém 128.</translation>
+    </message>
+    <message>
+        <source>Queries in flight</source>
+        <translation>Consultas em andamento</translation>
+    </message>
+    <message>
+        <source>Most queries waiting on one resolver. 0 keeps the default of 32.</source>
+        <translation>Máximo de consultas em um resolvedor. 0 mantém 32.</translation>
+    </message>
+    <message>
+        <source>Queries per resolver</source>
+        <translation>Consultas por resolvedor</translation>
+    </message>
+    <message>
+        <source>Largest DNS answer in bytes a path may grow to. 0 keeps the default of 1232.</source>
+        <translation>Maior resposta DNS em bytes. 0 mantém 1232.</translation>
+    </message>
+    <message>
+        <source>Maximum answer size</source>
+        <translation>Tamanho máximo da resposta</translation>
+    </message>
+    <message>
+        <source>Most connections carried at the same time. 0 keeps the default of 64.</source>
+        <translation>Máximo de conexões simultâneas. 0 mantém 64.</translation>
+    </message>
+    <message>
+        <source>Streams</source>
+        <translation>Fluxos</translation>
+    </message>
+</context>
+<context>
+    <name>EditSlipstream</name>
+    <message>
+        <source>The domain the server is the name server for, such as t.example.com.</source>
+        <translation>O domínio do qual o servidor é o servidor de nomes, como t.example.com.</translation>
+    </message>
+    <message>
+        <source>Domain</source>
+        <translation>Domínio</translation>
+    </message>
+    <message>
+        <source>Recursive DNS resolvers, one IP address with an optional port per line.</source>
+        <translation>Resolvedores DNS, um IP com porta opcional por linha.</translation>
+    </message>
+    <message>
+        <source>Resolvers</source>
+        <translation>Resolvedores</translation>
+    </message>
+    <message>
+        <source>Addresses of the tunnel server itself, queried with authoritative pacing, one per line.</source>
+        <translation>Endereços do próprio servidor do túnel, um por linha.</translation>
+    </message>
+    <message>
+        <source>Authoritative servers</source>
+        <translation>Servidores autoritativos</translation>
+    </message>
+    <message>
+        <source>User name of the SOCKS5 proxy behind the tunnel.</source>
+        <translation>Usuário do proxy SOCKS5 atrás do túnel.</translation>
+    </message>
+    <message>
+        <source>Username</source>
+        <translation>Usuário</translation>
+    </message>
+    <message>
+        <source>Password of the SOCKS5 proxy behind the tunnel.</source>
+        <translation>Senha do proxy SOCKS5 atrás do túnel.</translation>
+    </message>
+    <message>
+        <source>Password</source>
+        <translation>Senha</translation>
+    </message>
+    <message>
+        <source>PEM file of the server certificate to accept. Without it the server is not authenticated.</source>
+        <translation>Arquivo PEM do certificado do servidor. Sem ele o servidor não é autenticado.</translation>
+    </message>
+    <message>
+        <source>Server certificate</source>
+        <translation>Certificado do servidor</translation>
+    </message>
+    <message>
+        <source>Empty lets the client choose.</source>
+        <translation>Vazio deixa o cliente escolher.</translation>
+    </message>
+    <message>
+        <source>Congestion control</source>
+        <translation>Controle de congestionamento</translation>
+    </message>
+    <message>
+        <source>How often an idle connection is kept alive. 0 keeps the default of 400 ms.</source>
+        <translation>Com que frequência manter a conexão ociosa. 0 mantém 400 ms.</translation>
+    </message>
+    <message>
+        <source>Keepalive (ms)</source>
+        <translation>Keepalive (ms)</translation>
+    </message>
+    <message>
+        <source>Port on this computer the client listens on.</source>
+        <translation>Porta neste computador em que o cliente escuta.</translation>
+    </message>
+    <message>
+        <source>Local port</source>
+        <translation>Porta local</translation>
+    </message>
+    <message>
+        <source>Send UDP packets in batches where the system supports it.</source>
+        <translation>Enviar pacotes UDP em lotes onde o sistema suportar.</translation>
+    </message>
+    <message>
+        <source>Segmentation offload (GSO)</source>
+        <translation>Descarga de segmentação (GSO)</translation>
     </message>
 </context>
 </TS>

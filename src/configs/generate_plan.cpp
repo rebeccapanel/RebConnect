@@ -468,6 +468,10 @@ namespace Configs {
                 ctx.error = "failed to cast to extracore, type is: " + extraCoreEnt->type;
                 return;
             }
+            if (const auto error = outbound->Prepare(); !error.isEmpty()) {
+                ctx.error = error;
+                return;
+            }
             auto &extraCoreData = *ctx.result->extraCoreData;
             extraCoreData.path = QFileInfo(outbound->extraCorePath).canonicalFilePath();
             extraCoreData.args = outbound->extraCoreArgs;

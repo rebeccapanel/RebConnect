@@ -1,3 +1,4 @@
+#include "include/configs/outbounds/slipstream.h"
 #include "include/configs/sub/SubscriptionParser.hpp"
 
 #include "include/configs/ParseDiagnostics.h"
@@ -1546,13 +1547,15 @@ namespace Subscription {
                 ent = Configs::ProfilesRepo::NewProfile("xrayvless");
             } else if (line.starts_with("dnst://") && Configs::DnstLinkTransport(str) == QLatin1String("masterdns")) {
                 ent = Configs::ProfilesRepo::NewProfile("masterdns");
+            } else if (line.starts_with("slipnet://") && Configs::SlipnetIsSlipstream(str)) {
+                ent = Configs::ProfilesRepo::NewProfile("slipstream");
             } else if (line.starts_with("masque://") && Configs::MasqueLinkIsGeneric(str)) {
                 ent = Configs::ProfilesRepo::NewProfile("masque-client");
             } else {
                 ent = Configs::ProfilesRepo::NewProfile(protocol->Id());
             }
             // Go splits the user-info at the last '@' and refuses a port QUrl would wrap; the DNS tunnel links are parsed by hand.
-            const auto parseText = protocol->has(Configs::Protocols::DnsTunnel) ? str : Configs::StrictLinkAuthority(Configs::EscapeUserInfoAts(str));
+            const auto parseText = protocol->has(Configs::Protocols::DnsTunnel) || protocol->id == "soar" ? str : Configs::StrictLinkAuthority(Configs::EscapeUserInfoAts(str));
             Validation::Issues issues;
             const bool parsed = scoped([&] { return ent->outbound->ParseFromLink(parseText); }, issues);
 

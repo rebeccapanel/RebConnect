@@ -141,6 +141,8 @@ namespace Configs {
         void collectDnsTunnelDomains(HopNeeds &needs, const Profile &hop) {
             QStringList domains;
             if (const auto *dnstt = hop.Dnstt()) domains << dnstt->domain;
+            if (const auto *soarHop = hop.Soar()) domains << soarHop->zone;
+            if (const auto *slipstreamHop = hop.Slipstream()) domains << slipstreamHop->domain;
             if (const auto *masterDns = hop.MasterDns()) domains << masterDns->domains;
             for (const auto &domain : domains) {
                 // sing-box lower-cases the query name but matches domain_suffix entries verbatim.

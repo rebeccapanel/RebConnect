@@ -68,7 +68,7 @@ namespace Configs
 
         bool hopPathCarriesUdp(const Profile &hop)
         {
-            static const QSet<QString> tcpOnly = {"masterdns", "shadowtls", "ssh"};
+            static const QSet<QString> tcpOnly = {"masterdns", "shadowtls", "soar", "ssh"};
             if (const auto *naive = hop.Naive(); naive != nullptr) return naive->uot;
             if (const auto *dnstt = hop.Dnstt(); dnstt != nullptr)
             {
@@ -219,7 +219,7 @@ namespace Configs
         QList<int> unusable;
         if (!CanBeGroupProxy(HopKind::Chain, role)) unusable << repo.GetProfileIdsByType("chain");
         if (!CanBeGroupProxy(HopKind::AutoSelector, role)) unusable << repo.GetProfileIdsByType("autoselector");
-        if (!CanBeGroupProxy(HopKind::ExtraCore, role)) unusable << repo.GetProfileIdsByType("extracore");
+        if (!CanBeGroupProxy(HopKind::ExtraCore, role)) unusable << repo.GetProfileIdsByType("extracore") << repo.GetProfileIdsByType("slipstream");
         if (!CanBeGroupProxy(HopKind::Direct, role)) unusable << repo.GetProfileIdsByType("direct");
         for (const auto &profile : repo.GetProfileBatch(repo.GetProfileIdsByType("custom")))
             if (!CanBeGroupProxy(HopKindOf(profile), role)) unusable << profile->id;
@@ -386,7 +386,7 @@ namespace Configs
             if (const auto *chain = profile->Chain(); chain != nullptr) hopIDs << chain->list;
         load(hopIDs);
 
-        const auto extraCores = repo.GetProfileIdsByType("extracore");
+        const auto extraCores = repo.GetProfileIdsByType("extracore") + repo.GetProfileIdsByType("slipstream");
         QSet<int> unroutable(extraCores.cbegin(), extraCores.cend());
         for (const int id : judged)
             if (!RouteOutboundProblem(getLoaded(id), getLoaded).text.isEmpty()) unroutable.insert(id);
